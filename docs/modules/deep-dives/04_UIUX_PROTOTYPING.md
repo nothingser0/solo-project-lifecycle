@@ -618,14 +618,21 @@ INPUT: SCOPE_STATEMENT.md & Valid SOW (or M03 Waived for Solo SaaS)
        - `docs/design/brand/logo-horizontal.svg` (Slim horizontal lockup for desktop navbar/topbar)
        - `docs/design/brand/logo-dark.svg` (High-contrast dark mode variant)
        Craft standards: Valid SVG, explicit `viewBox`, all typography converted to path outlines (no raw <text> requiring local OS fonts), zero raster <image> embedding, zero <foreignObject>. Audit mechanically via `python3 scripts/design/svg_audit.py docs/design/brand/logo.svg`.
- ▼ 0B. SITEMAP.md (Dedicated Per-Role RBAC Sections)
+ ▼ 0B. SITEMAP.md (Makro · Meso · Mikro IA & Dedicated Per-Role RBAC Sections)
        Derived directly from SCOPE_STATEMENT.md (1-to-1 mapping of P0/P1 Feature Inventory, RBAC Matrix, & User Stories).
-       MUST NOT lump all routes into a single ambiguous table. Organize into explicit dedicated sections per role:
-       1. Public / Guest Sitemap (`SCR-PUB-01..NN`): `/`, `/login`, `/register`, `/forgot-password`.
-       2. User / Member / Tenant Sitemap (`SCR-USR-01..NN`): `/user/dashboard`, `/user/profile`, resource CRUD.
-       3. Staff / Operational Sitemap (`SCR-STF-01..NN`): `/ops/workspace`, `/ops/queue`, `/ops/stock-opname`.
-       4. Admin / Owner Sitemap (`SCR-ADM-01..NN`): `/admin/dashboard`, `/admin/users`, `/admin/audit-logs`, `/admin/settings`.
-       Specify route URL, screen name, purpose, layout shell, priority, breadcrumbs, and explicit RBAC route guard/redirects.
+       MUST NOT lump all routes into a single ambiguous table. Organize across all 3 IA layers:
+       - **Makro Layer (Global Surfaces, Role Routing & RBAC)**:
+         1. Public, Legal & Auth/Token Sitemap (`SCR-PUB-01..NN`): `/`, `/about`, `/pricing`, `/features`, `/contact`, `/privacy`, `/terms`, `/login`, `/register`, `/forgot-password`, `/verify-email`, `/invite/:token`.
+         2. User / Member / Tenant Sitemap (`SCR-USR-01..NN`): `/dashboard`, `/profile`, resource CRUD, `/billing`, `/notifications`.
+         3. Staff / Operational Sitemap (`SCR-STF-01..NN`): `/ops/workspace`, `/ops/queue`, `/ops/transactions`, `/ops/stock-opname`.
+         4. Manager / Supervisor Sitemap (`SCR-MGR-01..NN`): `/manager/dashboard`, `/manager/approvals`, `/manager/inventory`, `/manager/reports`.
+         5. Admin / Owner Sitemap (`SCR-ADM-01..NN`): `/admin/overview`, `/admin/finances`, `/admin/users`, `/admin/branches`, `/admin/audit-logs`, `/admin/settings`.
+         Per route: URL, purpose, Screen ID (`SCR-*`), Feature ID (`F-*`), Layout Shell (`SHELL-*`), priority, and explicit RBAC route guard/redirects.
+       - **Meso Layer (Per-Role Navigation, Anatomy, Overlays & Flows)**:
+         - Minimum page anatomy (§1.1 anti-stub mandate) + Per-role Desktop (`>=768px`) & Mobile (`<768px`, max 5 bottom-nav slots / drawer) navigation menus omitting forbidden items.
+         - Non-URL Sub-Views (`OVL-01..NN` modals, drawers, tab panels) and Screen-to-Screen User Journeys (`FLOW-01..NN`: Entry -> Action -> Success Target / Error Fallback).
+       - **Mikro Layer (URL State, Triggers, Titles & Breadcrumbs)**:
+         - Route & URL query-state contracts (`?page=`, `?q=`, `?status=`, `?tab=`, `?from=&to=`, `?redirect=`), element-level trigger map, breadcrumb hierarchy, and unique page `<title>` per screen.
  ▼ 0C. COMPONENT_REQUIREMENTS.md (Exhaustive & Anti-Omission Audit)
        Map every in-scope feature to concrete UI patterns. Tabulate 3-tier inventory with WCAG 2.2 AA enforcement:
        1. Primitives: `Button`, `Input`, `Textarea`, `PopoverMenu` (custom floating; zero raw native select), `Badge`, `Checkbox`, `LoadingSpinner`, `Icon` (Lucide SVG, zero emoticons).

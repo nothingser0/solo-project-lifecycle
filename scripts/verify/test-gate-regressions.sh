@@ -863,7 +863,7 @@ setup_m04() {
     printf '%b' "$INTAKE_MEDIUM" > "$dir/docs/pm/PROJECT_STATE.md"
     printf '%b' "$html" > "$dir/docs/design/screens/SCR-003.html"
     # everything M04 needs that is not under test
-    printf 'SCR-003 admin invoices\n%s\n' "$(printf 'sitemap detail row. %.0s' $(seq 1 120))" > "$dir/docs/specs/SITEMAP.md"
+    printf '# Sitemap\n\n## Navigation & Layout Shell\n- Topbar + Sidebar (`SHELL-APP`)\n\n## Role-Based Access (RBAC)\n- Admin (`SCR-003` -> `/admin/invoices`)\n\n%s\n' "$(printf 'sitemap detail row. %.0s' $(seq 1 120))" > "$dir/docs/specs/SITEMAP.md"
     printf '# DESIGN_SPEC\n\nPrototyping: Interactive Code Prototype\nDefault Loading Empty Error Success\n\n## Motion & Interaction\ntransition 150ms, active scale 0.98\n%s\n' \
         "$(printf 'screen rows and state matrix detail. %.0s' $(seq 1 100))" > "$dir/docs/specs/DESIGN_SPEC.md"
     mkdir -p "$dir/docs/design/shared/css"
@@ -891,7 +891,7 @@ expect_m04_route() {
     setup_m04 "$dir"
     # setup_m04 ships one SCR-003 screen; these cases re-cut the map, so start from an empty screen dir
     rm -f "$dir"/docs/design/screens/*.html
-    printf 'SCR-001 Login screen with an email field and a submit button for the operator\nSCR-002 Dashboard screen with totals and a table of recent invoices for review\n' > "$dir/docs/specs/SITEMAP.md"
+    printf '# Sitemap\n\n## Navigation & Layout Shell\n- Topbar + Sidebar (`SHELL-APP`)\n\n## Role-Based Access (RBAC)\n- Public (`SCR-001`), Operator (`SCR-002`)\n\nSCR-001 Login screen with an email field and a submit button for the operator\nSCR-002 Dashboard screen with totals and a table of recent invoices for review\n' > "$dir/docs/specs/SITEMAP.md"
     printf 'body{color:#3b82f6}\n' > "$dir/docs/design/shared/css/styles.css"
     printf '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#3b82f6"/></svg>\n' > "$dir/docs/design/brand/favicon.svg"
     for f in $files; do
@@ -1290,6 +1290,55 @@ if [ -d "$REPO/scripts/verify/fixtures/m04-design" ]; then
 else
     echo -e "  ${YELLOW}-${NC} M04 component showcase regressions skipped: fixture missing"
 fi
+
+# M04 SITEMAP structure & role-prefixed SCR-* parity (M04 + M06):
+# Regression: SITEMAP.md only checked file size, and SCR-[0-9]+ missed SCR-PUB-01 / SCR-USR-01 / SCR-ADM-01,
+# silently bypassing M04 screen-count match and M06 anti-bundling checks.
+expect_m04_sitemap_and_prefix() {
+    local name="$1" want="$2" gate="$3" mode="$4" want_msg="${5:-}"
+    local dir="$WORK/m04sm"
+    setup_m04 "$dir" '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../shared/css/styles.css"><link rel="icon" href="../brand/favicon.svg"><title>Screen</title></head><body><main><p>Real prototype content for screen check.</p></main></body></html>'
+    case "$mode" in
+        no-rbac)
+            printf '# Sitemap\n\n## Navigation\n- Topbar (`SHELL-MKT`)\n\nSCR-003 admin invoices\n' > "$dir/docs/specs/SITEMAP.md"
+            ;;
+        empty-nav)
+            printf '# Sitemap\n\n## Navigation\n\n## Role-Based Access (RBAC)\n- Admin (`SCR-003`)\n\nSCR-003 admin invoices\n' > "$dir/docs/specs/SITEMAP.md"
+            ;;
+        small-lite-ok)
+            printf -- '- **Scale**: Small\n- Delivery: solo\n- Intake-Success-Metric: 10 users\n- Intake-P0-Features: 3\n- Intake-Time-Capacity: 30 hrs\n- Intake-Sensitive-Data: no\n- Intake-Integrations: none\n- Intake-Branch-Hierarchy: no\n- Intake-Compliance: none\n- Intake-Legacy-Core: no\n- Intake-Status: ANSWERED\n' > "$dir/docs/pm/PROJECT_STATE.md"
+            printf '# SITEMAP (LITE)\n\n## Screen inventory\n- SCR-003 dashboard\n\n## Navigation\n- Desktop sidebar + Mobile bottom nav\n' > "$dir/docs/specs/SITEMAP.md"
+            ;;
+        prefix-m04-mismatch)
+            printf '# Sitemap\n\n## Navigation\n- Topbar + Sidebar\n\n## RBAC\n- Public/User/Admin\n\nSCR-PUB-01 SCR-PUB-02 SCR-USR-01 SCR-USR-02 SCR-ADM-01\n' > "$dir/docs/specs/SITEMAP.md"
+            printf '# DESIGN_SPEC\n\nPrototyping: Interactive Code Prototype\nDefault Loading Empty Error Success\nSCR-PUB-01\n\n## Motion & Interaction\nspring\n' > "$dir/docs/specs/DESIGN_SPEC.md"
+            ;;
+        prefix-m06-bundling)
+            printf '# Sitemap\n\n## Navigation\n- Topbar + Sidebar\n\n## RBAC\n- Public/User/Admin\n\nSCR-PUB-01 SCR-PUB-02 SCR-USR-01 SCR-USR-02 SCR-ADM-01\n' > "$dir/docs/specs/SITEMAP.md"
+            printf '# TODO\n\n- [x] **M06-SETUP-01: Setup**\n  - **Evidence**: ok | Approved: 2026-10-12 by S. Rahma\n- [x] **M06-DB-01: Schema**\n  - **Evidence**: ok | Approved: 2026-10-12 by S. Rahma\n- [x] **M06-BE-01: API**\n  - **Evidence**: ok | Approved: 2026-10-12 by S. Rahma\n- [x] **M06-FE-01: All Screens**\n  - **Evidence**: ok | Approved: 2026-10-12 by S. Rahma\n' > "$dir/TODO.md"
+            ;;
+    esac
+    local out got="PASS"
+    out="$(cd "$dir" && bash "$GATE" "$gate" 2>&1 || true)"
+    if [ -n "$want_msg" ]; then
+        echo "$out" | grep -qE "$want_msg" && got="FAIL"
+    else
+        echo "$out" | grep -qE "SITEMAP\.md missing core section|is a heading with no content" && got="FAIL"
+    fi
+    if [ "$got" = "$want" ]; then
+        echo -e "  ${GREEN}✓${NC} $name  ($gate -> $got)"
+        PASS=$((PASS + 1))
+    else
+        echo -e "  ${RED}✗${NC} $name  ($gate -> $got, expected $want)"
+        printf '%s\n' "$out" | grep -E "❌" | head -3 | sed 's/^/       /'
+        FAIL=$((FAIL + 1))
+    fi
+}
+expect_m04_sitemap_and_prefix "Medium SITEMAP missing RBAC section blocks" FAIL M04 no-rbac "missing core section heading matching 'RBAC"
+expect_m04_sitemap_and_prefix "SITEMAP with empty Navigation heading blocks" FAIL M04 empty-nav "is a heading with no content"
+expect_m04_sitemap_and_prefix "Small LITE SITEMAP with Navigation passes without RBAC heading" PASS M04 small-lite-ok
+expect_m04_sitemap_and_prefix "M04 detects screen count mismatch on SCR-PUB/USR/ADM IDs" FAIL M04 prefix-m04-mismatch "Screen count mismatch: SITEMAP 5 vs DESIGN_SPEC 1"
+expect_m04_sitemap_and_prefix "M06 detects TODO lazy bundling on SCR-PUB/USR/ADM IDs" FAIL M06 prefix-m06-bundling "TODO\.md has lazy bundling! SITEMAP\.md defines 5 unique screens"
 
 # expect_m02_scope <name> <PASS|FAIL> <scope-content>
 expect_m02_scope() {
@@ -3622,6 +3671,8 @@ section_gate() { # section name, keyword, want, doc-with-empty-section
 }
 
 section_gate "M02 User Stories"            "User Stories"                1 docs/pm/SCOPE_STATEMENT.md
+section_gate "M04 SITEMAP Navigation"      "Navigation|Layout Shell"       1 docs/specs/SITEMAP.md
+section_gate "M04 SITEMAP RBAC"            "RBAC|Role-Based|Access Matrix" 1 docs/specs/SITEMAP.md
 section_gate "M04 Composites"              "Composites"                  1 docs/specs/COMPONENT_REQUIREMENTS.md
 section_gate "M05 Document Metadata"       "Document Metadata"           1 docs/specs/PRODUCT_REQUIREMENTS.md
 section_gate "M08 Data Hygiene"            "Data Hygiene"                1 docs/data/DATA_MIGRATION_PLAN.md

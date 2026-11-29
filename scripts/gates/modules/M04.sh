@@ -130,6 +130,12 @@ gate_M04() {
         min_design_spec=1000   # M04-LITE: 5-state matrix on primary screens only
     fi
     check_required "docs/specs/SITEMAP.md" "" $min_sitemap
+    check_sections "docs/specs/SITEMAP.md" "Navigation|Layout Shell"
+    check_section_content "docs/specs/SITEMAP.md" "Navigation|Layout Shell"
+    if ! is_small_scale; then
+        check_sections "docs/specs/SITEMAP.md" "RBAC|Role-Based|Access Matrix"
+        check_section_content "docs/specs/SITEMAP.md" "RBAC|Role-Based|Access Matrix"
+    fi
     check_required "docs/specs/COMPONENT_REQUIREMENTS.md" "" 1000
     check_sections "docs/specs/COMPONENT_REQUIREMENTS.md" "Primitives|Atomic" "Composites" "WCAG|Accessibility"
     check_section_content "docs/specs/COMPONENT_REQUIREMENTS.md" "Primitives|Atomic" "Composites" "WCAG|Accessibility"
@@ -411,7 +417,7 @@ PYEOF
             fi
 
             # 6e. Modern Landing Page Section Depth Check (SCR-01)
-            if [ -f "docs/specs/SITEMAP.md" ] && grep -qiE "SCR-01.*Landing|Landing.*Page" "docs/specs/SITEMAP.md"; then
+            if [ -f "docs/specs/SITEMAP.md" ] && grep -qiE "SCR-(PUB-)?0*1.*Landing|Landing.*Page" "docs/specs/SITEMAP.md"; then
                 landing_has_sections=0
                 if grep -qiE "FAQ|Frequently Asked|Mockup|Product (Preview|Tour|Showcase)|Calculator|Comparison" docs/specs/DESIGN_SPEC.md 2>/dev/null; then
                     landing_has_sections=1
@@ -598,8 +604,8 @@ PYCOLLAPSE
 
         # 7. Screen count match: SITEMAP routes vs DESIGN_SPEC screen rows (±10%)
         if [ -f "docs/specs/SITEMAP.md" ]; then
-            sitemap_screens=$(grep -oE "SCR-[0-9]+" "docs/specs/SITEMAP.md" | sort -u | wc -l | tr -d ' ')
-            spec_screens=$(grep -oE "SCR-[0-9]+" "docs/specs/DESIGN_SPEC.md" | sort -u | wc -l | tr -d ' ')
+            sitemap_screens=$(grep -oE "SCR-[A-Z]*-?[0-9]+" "docs/specs/SITEMAP.md" | sort -u | wc -l | tr -d ' ')
+            spec_screens=$(grep -oE "SCR-[A-Z]*-?[0-9]+" "docs/specs/DESIGN_SPEC.md" | sort -u | wc -l | tr -d ' ')
             if [ "${sitemap_screens:-0}" -ge 1 ]; then
                 diff=$(( sitemap_screens - spec_screens ))
                 [ "$diff" -lt 0 ] && diff=$(( -diff ))

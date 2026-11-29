@@ -39,9 +39,9 @@ STAGE 1: INSPIRATION, BRAND IDENTITY & DESIGN TOKENS
 0A   LOGO_DESIGN_BRIEF.md (<=2KB) -- philosophy, mark symbolism & inspiration palette alignment + SVG
      set in docs/design/brand/: logo.svg, favicon.svg (or logo-icon.svg), logo-horizontal.svg, logo-dark.svg.
      Type as outlines, no raster <image>, no <foreignObject>, explicit viewBox. Verify with svg_audit.py.
-0B   SITEMAP.md -- one dedicated section per role, never a single ambiguous table:
-     Public SCR-PUB-NN / User SCR-USR-NN / Staff SCR-STF-NN / Admin SCR-ADM-NN.
-     Per route: URL, screen name, purpose, layout shell, priority, breadcrumbs, RBAC guard/redirect.
+0B   SITEMAP.md -- Makro/Meso/Mikro IA per role (SCR-PUB/USR/STF/MGR/ADM-NN):
+     Makro: URL, F-xx, SHELL-*, RBAC matrix & redirects; Meso: desktop/mobile nav, OVL-* overlays &
+     user journeys; Mikro: URL query state, element triggers, breadcrumbs & unique <title>.
 0C   COMPONENT_REQUIREMENTS.md -- 3-tier inventory (primitives / composites / domain) at WCAG 2.2 AA:
      verbatim porting of 4-6 benchmark signature organisms from notes.md §4 into §3.3; custom popover menu
      instead of a raw native select; FormField inline error >=13px and >=4.5:1 with focus on first invalid
@@ -143,7 +143,7 @@ Viewport Precedence: apply [`patterns/ui/RESPONSIVE_DESIGN_PRIORITY_PATTERN.md`]
 **Mandatory files**
 - [ ] `docs/specs/COMPONENT_REQUIREMENTS.md` ≥1000B (3-tier inventory + WCAG).
 - [ ] `docs/specs/LOGO_DESIGN_BRIEF.md` ≥500B and ≤2KB.
-- [ ] `docs/specs/SITEMAP.md` ≥1000B Small / ≥2000B Medium+ (dedicated per-role RBAC sections).
+- [ ] `docs/specs/SITEMAP.md` ≥1000B Small / ≥2000B Medium+ (Makro/Meso/Mikro IA, Navigation & RBAC).
 - [ ] `docs/harness-root/DESIGN.md` staged ≥1000B (type scale, semantic triad, z-index, spacing).
 - [ ] `docs/specs/DESIGN_SPEC.md` ≥1000B Small / ≥2000B Medium+ (per-screen 5-state + motion + destructive confirm).
 - [ ] Component showcase `docs/design/components/index.html` created **and** ACC'd before screen assembly.
