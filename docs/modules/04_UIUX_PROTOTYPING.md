@@ -67,10 +67,12 @@ STAGE 2: ASSET STAGING & MASTER COMPONENTS SHOWCASE
      Scaffold docs/design/components/index.html (or modular cmp-xx files) linked to shared styles.css
      and app.js. Build strictly COMPONENT-BY-COMPONENT matching CMP-01..CMP-NN in COMPONENT_REQUIREMENTS.md:
      (1) §3.1 Primitives -> (2) §3.2 Composites -> (3) §3.3 Benchmark Organisms. Never bulk dump.
-     Direct image re-inspection: inspect raw screenshots in docs/design/inspiration/ per component for
-     exact shadows, radius, padding, hover/active states. Render 100% of CMPs; 5-6 subset is forbidden slop.
-     STOP & END TURN per component (or tier batch) for interactive human ACC before next CMP.
-     Screen assembly is strictly blocked until 100% of CMPs pass written human ACC.
+     Primitive Composition Lock: before building CMP-10..CMP-NN, re-read styles.css and CMP-01..09.
+     Composites/Organisms MUST compose CMP-01..09 classes verbatim (.btn .btn-*, .input, .textarea,
+     .select-popover, .badge); zero ad-hoc button colors/paddings or custom input/select fills.
+     Any new variant must be added to and ACC'd in CMP-01..09 first.
+     Re-inspect docs/design/inspiration/ per component for exact shadows, radius, padding, states.
+     Render 100% of CMPs; STOP & END TURN per component/tier batch for ACC before screen assembly.
 
 ================================================================================
 STAGE 3: HIGH-FIDELITY SCREEN ASSEMBLY & WIREFLOW SCENARIOS
@@ -85,15 +87,12 @@ STAGE 3: HIGH-FIDELITY SCREEN ASSEMBLY & WIREFLOW SCENARIOS
      High-fidelity ONLY: M04 never produces low-fidelity sketches or gray wireframe drafts.
      Every screen embeds its staged real photos, circular photo avatars, Lucide SVG icons, and authentic
      domain data (strictly zero "Lorem ipsum", "John Doe", "Jane Doe", or "example.com").
-     Visual DNA: real CSS Grid timelines, never flat full-width rows; segmented progress indicators
-     stay segmented dashes; hex sampled from benchmark (never neon, never default orange); at most one
-     primary action per card; real media with correct aspect ratio and ring border, never text-only card slop;
-     one SVG icon set with consistent stroke and size, never emoji; circular avatars with counter badges;
-     floating menus and popovers rounded-2xl + shadow-xl; tactile micro-interactions (hover duration-150,
-     active scale-[0.98], focus-visible ring-2); dialogs and in-page notices instead of alert/confirm/prompt;
-     no SCR-/REQ-/M06-/FSD- codes in copy; no dead links (href="#") or inert buttons.
-     Shared CSS/JS linkage; zero ad-hoc styling drift. In M06, approved screens are ported as-is:
-     zero ad-hoc layout invention during coding.
+     Visual DNA: CSS Grid timelines (no flat rows); segmented progress dashes; benchmark hex only
+     (no neon/default orange); <=1 primary action per card; real media with aspect ratio & ring border;
+     one SVG icon set, zero emoji; photo avatars + counter badges; rounded-2xl shadow-xl popovers;
+     tactile micro-interactions (hover 150ms, active scale-[0.98], focus-visible ring-2); custom dialogs/
+     notices instead of alert/confirm/prompt; no SCR-/REQ-/M06-/FSD- codes or href="#" dead links.
+     Shared CSS/JS linkage; zero style drift. M06 ports approved screens as-is without inventing layouts.
 2.5  WIREFLOW INTERACTION RUNBOOKS -- docs/specs/wireflows/SCENARIOS_WFxx.md per wireflow screen.
      (NOTE: Wireflows are behavioral test runbooks, NOT wireframe drawings): baseline fixture,
      happy path, sad path (inline validation errors), domain exceptions (offline/timeout/zero results),
@@ -105,9 +104,9 @@ STAGE 4: STATE COVERAGE, AUDIT & DESIGN FREEZE
 3    DESIGN_SPEC.md per screen: 5-state matrix (default, loading, empty with CTA, error with retry,
      success) in real copy; destructive actions require typed confirmation and an audit reason;
      scroll-padding-bottom >=96px keeps focused inputs above the mobile keyboard.
-4    python3 scripts/design/uiux_audit.py docs/design/screens/ --fix (Windows uiux-audit.ps1 -Fix):
-     component uniformity, motion discipline, zero emoji, cross-screen parity, auto-fix of shared
-     stylesheet and viewport links.
+4    Run uiux_audit.py on docs/design/components/ (primitive compliance, zero ad-hoc style drift)
+     and docs/design/screens/ --fix (Windows uiux-audit.ps1 -Fix): uniformity, motion, zero emoji,
+     cross-screen parity, shared stylesheet and viewport links.
 5    Walkthrough + Design Freeze: side-by-side against the reference, five Visual Review dimensions
      scored 0-2 in DESIGN_SPEC.md, human opens the prototype and signs. No M05/M06 before sign-off.
      Conversion flows (landing, signup, paywall) also review offer clarity, friction, trust, hesitation.
@@ -156,9 +155,9 @@ Viewport Precedence: apply [`patterns/ui/RESPONSIVE_DESIGN_PRIORITY_PATTERN.md`]
 - [ ] Non-colour state indicators; 16px mobile inputs; ≥44px touch targets; defined z-index layers; reduced-motion support; visible keyboard focus; no `will-change` outside active animation.
 - [ ] `focus-visible:ring-2` on every interactive element (zero unstyled `outline: none`); data tables reflow to stacked cards under 640px.
 - [ ] Every mutating form button declares a pending state (`disabled={isSubmitting}` + spinner + text transition) with UI debounce.
-- [ ] Screens link `docs/design/shared/css/styles.css` and `shared/js/app.js`; zero inline `<style>` duplicates or drifting buttons, badges, navbars, typography.
-- [ ] Zero placeholder slop (`Lorem ipsum`, `John Doe`, `Jane Doe`, `example.com`, dead `href="#"`) in screens and wireflows; 100% domain-realistic data.
-- [ ] Component showcase (`docs/design/components/index.html`) is 100% interactive via shared `app.js` (working dialogs, popovers, tabs, dismissible toasts; zero inert static elements).
+- [ ] Components & screens link `docs/design/shared/css/styles.css` and `shared/js/app.js`; zero inline `<style>`, zero ad-hoc control overrides, and `CMP-10..NN` reuse `CMP-01..09` classes/variants verbatim.
+- [ ] Zero placeholder slop (`Lorem ipsum`, `John Doe`, `Jane Doe`, `example.com`, dead `href="#"`) in screens/wireflows; 100% domain-realistic data.
+- [ ] Component showcase (`docs/design/components/index.html`) is 100% interactive via shared `app.js` (dialogs, popovers, tabs, toasts; zero inert elements).
 
 **Design Freeze (blocking, recorded in `DESIGN_SPEC.md`)**
 - [ ] Approver name (Client PIC, or the human user on solo work) + date `YYYY-MM-DD` + "Approved via [channel]". The AI agent is never a valid approver.

@@ -313,6 +313,8 @@ M04 requires this section by name. A single spacing scale is what keeps a layout
 
 *Every component implemented in `docs/design/components/index.html` and prototype screens MUST adhere to these exact styling structures and class standards. AI agents MUST NOT invent arbitrary styles or fall back to generic unstyled boxes.*
 
+> **Primitive Inheritance Contract**: Composites (§7.6–§7.10) and prototype screens MUST strictly compose the Primitive classes below (`.btn .btn-*`, `.input`, `.textarea`, `.select-popover`, `.badge`, `.avatar`) verbatim. Never introduce an ad-hoc button color (e.g. an unapproved gray button inside a Table/Modal when `CMP-01` only defines `.btn-primary` and `.btn-outline`) or override `input`/`select` background or border colors inside a composite. Only active variants listed in `CMP-01` may be rendered.
+
 ### 7.1 Layout Shell & Navigation Bar (`.navbar`)
 - **Top-Navigation Bar (`.navbar-top`)**:
   - Structure: Sticky header `h-16` (64px), `bg-white` (or `--card`), border-b `1px solid var(--border)`, `px-6 md:px-8`, `flex items-center justify-between`.
@@ -325,24 +327,30 @@ M04 requires this section by name. A single spacing scale is what keeps a layout
   - User Action Bar: Right-aligned notification bell with unread dot + circular photo avatar (`w-9 h-9 rounded-full ring-2 ring-white`).
 
 ### 7.2 Button & Action System (`.btn`)
+*(Use ONLY the variants registered in `CMP-01` of `COMPONENT_REQUIREMENTS.md`. Never substitute an ad-hoc gray or off-token button inside later composites.)*
 - **Primary Button (`.btn-primary`)**:
   - `h-11 px-5 rounded-xl bg-[var(--primary)] text-white font-medium text-sm inline-flex items-center justify-center gap-2 shadow-sm hover:brightness-105 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 transition-all`.
 - **Secondary Button (`.btn-secondary`)**:
-  - `h-11 px-5 rounded-xl bg-[var(--muted)] text-[var(--foreground)] font-medium text-sm inline-flex items-center justify-center gap-2 hover:bg-slate-200 active:scale-[0.98] transition-all`.
+  - `h-11 px-5 rounded-xl bg-[var(--muted)] text-[var(--foreground)] font-medium text-sm inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-[0.98] transition-all`.
 - **Outline Button (`.btn-outline`)**:
-  - `h-11 px-5 rounded-xl border border-[var(--input)] bg-white text-[var(--foreground)] font-medium text-sm inline-flex items-center justify-center gap-2 hover:bg-slate-50 active:scale-[0.98] transition-all`.
+  - `h-11 px-5 rounded-xl border border-[var(--input)] bg-[var(--card)] text-[var(--foreground)] font-medium text-sm inline-flex items-center justify-center gap-2 hover:bg-[var(--muted)] active:scale-[0.98] transition-all`.
 - **Ghost Button (`.btn-ghost`)**:
   - `h-11 px-4 rounded-xl text-[var(--muted-foreground)] font-medium text-sm inline-flex items-center justify-center gap-2 hover:bg-[var(--muted)] hover:text-[var(--foreground)] transition-all`.
 - **Destructive Button (`.btn-destructive`)**:
   - `h-11 px-5 rounded-xl bg-[var(--destructive)] text-white font-medium text-sm inline-flex items-center justify-center gap-2 shadow-sm hover:brightness-105 active:scale-[0.98] transition-all`.
+- **Inverse Button (`.btn-inverse`)** *(for CTAs sitting on `--primary` / dark hero banners)*:
+  - `h-11 px-5 rounded-xl bg-[var(--card)] text-[var(--primary)] font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-md hover:brightness-95 active:scale-[0.98] transition-all`.
+- **Compact Modifier (`.btn-sm`)** *(for table pagination & inline row actions, keeping 44px touch area on mobile)*:
+  - `h-9 min-h-[44px] md:min-h-0 px-3 rounded-lg text-xs`.
 - **Button Loading State**:
   - `disabled opacity-80 cursor-not-allowed inline-flex items-center justify-center gap-2` pairing a spinning SVG loader with text.
 
 ### 7.3 Form Input & Data Entry System (`.form-field`)
+*(Embedded inputs inside composites such as Table toolbars, Modals, and SearchInput MUST use `.input` / `.textarea` unmodified — zero per-composite background or border overrides.)*
 - **Text & Search Input (`.input`)**:
-  - `h-11 px-4 rounded-xl border border-[var(--input)] bg-white text-base text-[var(--foreground)] placeholder:text-[var(--text-placeholder)] focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20 transition-all`.
+  - `h-11 px-4 rounded-xl border border-[var(--input)] bg-[var(--card)] text-base text-[var(--foreground)] placeholder:text-[var(--text-placeholder)] focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20 transition-all`.
 - **Textarea (`.textarea`)**:
-  - `min-h-[100px] p-4 rounded-xl border border-[var(--input)] bg-white text-base text-[var(--foreground)] placeholder:text-[var(--text-placeholder)] focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20 transition-all`.
+  - `min-h-[100px] p-4 rounded-xl border border-[var(--input)] bg-[var(--card)] text-base text-[var(--foreground)] placeholder:text-[var(--text-placeholder)] focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20 transition-all`.
 - **Currency & Numeric Input (`.currency-input`)**:
   - `inputmode="numeric"` with live thousand-separator dot formatting, without browser spin arrows. Font: tabular numbers.
 - **Label (`.form-label`)**:
@@ -352,14 +360,15 @@ M04 requires this section by name. A single spacing scale is what keeps a layout
 - **Checkbox & Radio**:
   - `w-5 h-5 rounded-md border border-[var(--input)] text-[var(--primary)] focus:ring-[var(--primary)] focus:ring-2 transition-all`.
 - **Toggle Switch (`.switch`)**:
-  - Track: `w-11 h-6 bg-slate-200 rounded-full transition-colors relative cursor-pointer data-[checked=true]:bg-[var(--primary)]`.
-  - Thumb: `w-5 h-5 bg-white rounded-full shadow-md transition-transform transform translate-x-0.5 data-[checked=true]:translate-x-5.5`.
+  - Track: `w-11 h-6 bg-[var(--border)] rounded-full transition-colors relative cursor-pointer data-[checked=true]:bg-[var(--primary)]`.
+  - Thumb: `w-5 h-5 bg-[var(--card)] rounded-full shadow-md transition-transform transform translate-x-0.5 data-[checked=true]:translate-x-5.5`.
 
 ### 7.4 Floating Controls, Select & Popovers
+*(Embedded select/filter controls inside composites MUST reuse `.select-popover` + `.select-trigger` verbatim — zero custom background fills or border styles per component.)*
 - **Custom Popover Select (`.select-popover`)**:
-  - Trigger: `h-11 px-4 rounded-xl border border-[var(--input)] bg-white flex items-center justify-between text-base cursor-pointer`.
-  - Floating Menu: `z-55 mt-2 bg-white rounded-2xl border border-[var(--border)] shadow-xl p-2 min-w-[200px] animate-in fade-in zoom-in-95`.
-  - Options: `px-3 py-2 rounded-lg text-sm hover:bg-[var(--muted)] cursor-pointer flex items-center justify-between`.
+  - Trigger (`.select-trigger`): `h-11 px-4 rounded-xl border border-[var(--input)] bg-[var(--card)] flex items-center justify-between text-base cursor-pointer`.
+  - Floating Menu: `z-55 mt-2 bg-[var(--popover)] rounded-2xl border border-[var(--border)] shadow-xl p-2 min-w-[200px] animate-in fade-in zoom-in-95`.
+  - Options (`.select-option`): `px-3 py-2 rounded-lg text-sm hover:bg-[var(--muted)] cursor-pointer flex items-center justify-between`.
   - Strict Rule: Zero unstyled native `<select>`.
 - **Dropdown Menu (`.dropdown-menu`)**:
   - Container: `z-30 bg-white rounded-2xl border border-[var(--border)] shadow-xl p-1.5 min-w-[180px]`.
@@ -386,7 +395,7 @@ M04 requires this section by name. A single spacing scale is what keeps a layout
   - Title: `text-base font-semibold text-[var(--foreground)]`.
 - **Hero Featured Card (`.card-hero`)**:
   - Structure: `bg-[var(--primary)] rounded-3xl p-8 text-white relative overflow-hidden grid grid-cols-1 md:grid-cols-2 gap-6 items-center`.
-  - Left Col: Badge pill (`bg-white/20 text-white backdrop-blur-sm`), Headline `text-2xl md:text-3xl font-bold`, Subtitle `text-white/80`, White CTA button (`bg-white text-[var(--primary)] font-semibold rounded-xl px-5 py-2.5 shadow-md hover:bg-white/90`).
+  - Left Col: Badge pill (`bg-white/20 text-white backdrop-blur-sm`), Headline `text-2xl md:text-3xl font-bold`, Subtitle `text-white/80`, CTA using `CMP-01` `.btn .btn-inverse`.
   - Right Col: Real photo cutout / property thumbnail seamlessly aligned without harsh container borders.
 - **Media / Property Listing Card (`.card-property`)**:
   - Structure: `bg-white border border-[var(--border)] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group`.
@@ -407,7 +416,7 @@ M04 requires this section by name. A single spacing scale is what keeps a layout
 - **Mobile Table Reflow (<640px) (`.table-mobile-card`)**:
   - Strict Rule: On screens `<640px`, tables MUST unwrap into stacked key-value cards with distinct labels, never hidden horizontal scrollbars.
 - **Pagination Controls (`.pagination`)**:
-  - Centered row with Previous, active Page Pill (`rounded-lg px-3 py-1.5 text-sm bg-[var(--primary)] text-white`), and Next.
+  - Centered row composing `CMP-01` buttons: Previous & inactive pages use `.btn .btn-sm .btn-outline` (or `.btn-ghost` if registered in `CMP-01`), active page uses `.btn .btn-sm .btn-primary`, and Next uses `.btn .btn-sm .btn-outline`. Zero ad-hoc gray buttons.
 
 ### 7.8 Overlays, Modals & Dialogs (`.modal`)
 - **Modal Dialog (`.modal-dialog`)**:

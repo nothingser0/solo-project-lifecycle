@@ -574,10 +574,17 @@ PYCOLLAPSE
                 fi
             fi
             # 6g. Mechanical UI/UX Consistency Audit
-            uiux_audit_script="${SCRIPT_DIR:-scripts/gates}/../../scripts/design/uiux_audit.py"
-            if [ -n "$py" ] && [ -f "$uiux_audit_script" ]; then
-                uiux_out="$("$py" "$uiux_audit_script" docs/design/screens 2>&1)"
-                uiux_ec=$?
+            uiux_audit_script="${SCRIPT_DIR:-scripts/gates}/../design/uiux_audit.py"
+            if [ -z "${py:-}" ]; then
+                if python3 -c "import sys; sys.exit(0)" >/dev/null 2>&1; then
+                    py=python3
+                elif python -c "import sys; sys.exit(0)" >/dev/null 2>&1; then
+                    py=python
+                fi
+            fi
+            if [ -n "${py:-}" ] && [ -f "$uiux_audit_script" ]; then
+                uiux_ec=0
+                uiux_out="$("$py" "$uiux_audit_script" docs/design/screens 2>&1)" || uiux_ec=$?
                 if [ $uiux_ec -eq 0 ]; then
                     echo "  ✅ Mechanical UI/UX consistency audit PASSED"
                 else
@@ -632,6 +639,47 @@ PYCOLLAPSE
                 GATE_FAILED=1
             else
                 echo "  ✅ Component showcase present and substantive ($showcase)"
+            fi
+            # 9c. Component showcase primitive composition & style-drift check (BLOCKER).
+            #     Composites/organisms (CMP-10+) must compose CMP-01..09 classes verbatim
+            #     without inline <style>, off-token hexes, or ad-hoc button/input overrides.
+            comp_inline=$(grep -rliE '<style' docs/design/components 2>/dev/null | wc -l | tr -d ' ')
+            if [ "${comp_inline:-0}" -gt 0 ]; then
+                echo "  ❌ ${comp_inline} file(s) in docs/design/components/ carry a <style> block — component styles belong in docs/design/shared/css/styles.css."
+                GATE_FAILED=1
+            fi
+            comp_token_hexes=$( { grep -rhoiE "#[0-9a-f]{6}\b" "$design_file" 2>/dev/null
+                                  grep -rhoiE "#[0-9a-f]{6}\b" docs/design/shared 2>/dev/null; } \
+                                | tr '[:upper:]' '[:lower:]' | sort -u || true)
+            comp_allow_hexes=$(grep -iE "brand-colours-allowed|Brand colours allowed" "$design_file" 2>/dev/null \
+                               | grep -oiE "#[0-9a-f]{6}\b" | tr '[:upper:]' '[:lower:]' | sort -u || true)
+            comp_stray=""
+            for hx in $(grep -rhoiE "#[0-9a-f]{6}\b" docs/design/components 2>/dev/null | tr '[:upper:]' '[:lower:]' | sort -u); do
+                printf '%s\n' "$comp_token_hexes" | grep -qx "$hx" && continue
+                printf '%s\n' "$comp_allow_hexes" | grep -qx "$hx" && continue
+                comp_stray="$comp_stray $hx"
+            done
+            if [ -n "$comp_stray" ]; then
+                echo "  ❌ Colours used in docs/design/components/ but absent from DESIGN.md/shared tokens:$comp_stray"
+                GATE_FAILED=1
+            fi
+            if [ -z "${py:-}" ]; then
+                if python3 -c "import sys; sys.exit(0)" >/dev/null 2>&1; then
+                    py=python3
+                elif python -c "import sys; sys.exit(0)" >/dev/null 2>&1; then
+                    py=python
+                fi
+            fi
+            if [ -n "${py:-}" ] && [ -f "$uiux_audit_script" ]; then
+                comp_audit_ec=0
+                comp_audit_out="$("$py" "$uiux_audit_script" docs/design/components --mode components --controls-only 2>&1)" || comp_audit_ec=$?
+                if [ $comp_audit_ec -eq 0 ]; then
+                    echo "  ✅ Component showcase primitive composition audit PASSED"
+                else
+                    echo "  ❌ Component showcase primitive composition drift detected:"
+                    printf '%s\n' "$comp_audit_out" | grep -E "VIOLATION:" | head -5 | sed 's/^/     /'
+                    GATE_FAILED=1
+                fi
             fi
         else
             echo "  ❌ Component showcase missing — STEP 1.5 requires docs/design/components/index.html before screen assembly."

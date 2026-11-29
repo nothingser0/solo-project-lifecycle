@@ -231,10 +231,14 @@ Default standalone in-repo standard without external credentials, platform lock-
   3. **Master Component Showcase (Step 1B - Component-by-Component Build & Human ACC Protocol)**:
      - **Anti-Slop Law (Zero Bulk Dumping)**: Generating all components in a single monolithic file dump or hallucinating a cut-down 5–6 component subset while abandoning the rest of the inventory is STRICTLY FORBIDDEN as AI slop.
      - **Sequential CMP Identifiers**: Every component declared in `COMPONENT_REQUIREMENTS.md` receives an official sequential identifier (`CMP-01`, `CMP-02`, ... `CMP-NN`).
+     - **Primitive Composition Lock (Zero Ad-Hoc Re-Styling)**:
+       - Before implementing any Composite (`CMP-10..20`) or Organism (`CMP-21+`) in a new turn, the agent MUST re-read `docs/design/shared/css/styles.css` and the already-approved `CMP-01..09` blocks in `docs/design/components/index.html`.
+       - Composites and Organisms MUST strictly compose and reuse `CMP-01..09` classes and DOM structures verbatim (e.g., `Table` pagination/actions MUST use `CMP-01` `.btn .btn-outline` / `.btn-primary`, `ConfirmDialog` actions MUST use `CMP-01` `.btn-outline` + `.btn-destructive`, inputs/filters MUST use `CMP-02` `.input` and `CMP-04` `.select-popover`).
+       - Inventing ad-hoc button colors/paddings (e.g. a gray button in `CMP-12` when `CMP-01` only defines white/outline and primary) or custom input/select fills/borders inside `CMP-10..NN` is STRICTLY FORBIDDEN. If a composite genuinely needs a new variant, add and get human `ACC` for that variant in `CMP-01..09` (and `DESIGN.md` / `styles.css`) BEFORE composing it into `CMP-10+`.
      - **Turn-by-Turn Granularity (One CMP at a Time)**:
-       1. Agent selects the next sequential CMP from `COMPONENT_REQUIREMENTS.md`.
+       1. Agent selects the next sequential CMP from `COMPONENT_REQUIREMENTS.md` and re-reads `docs/design/shared/css/styles.css` + `CMP-01..09` primitives if building `CMP-10+`.
        2. Agent directly inspects the raw inspiration screenshots in `docs/design/inspiration/` for exact styling (shadows, border-radius, padding density, badge offsets, hover/active color changes).
-       3. Agent implements the component's full CSS rules in `docs/design/shared/css/styles.css` and its interactive showcase instance in `docs/design/components/index.html` (or modular `cmp-xx-[name].html`).
+       3. Agent implements the component's full CSS rules in `docs/design/shared/css/styles.css` and its interactive showcase instance in `docs/design/components/index.html` (or modular `cmp-xx-[name].html`), reusing `CMP-01..09` classes wherever primitives appear.
        4. The component MUST showcase all states: Default, Hover (subtle lift/shadow), Active (`scale(0.98)` tactile tap), Focus-Visible (`ring-2`), Disabled, and Loading spinner.
        5. **STOP & END TURN (Per-Component / Per-Batch ACC)**: Agent presents the finished component to the human with instructions to open it in the browser. Agent asks: *"CMP-xx [Component Name] completed. Please review interactive states in browser. Do you ACC to proceed to CMP-yy?"*
        6. Agent halts execution. Human tests in browser, provides feedback or types `ACC`. Only upon written ACC does the agent advance to the next CMP.
@@ -244,7 +248,7 @@ Default standalone in-repo standard without external credentials, platform lock-
      - Assemble screens strictly in role-by-role batches (Public -> Tenant/User -> Staff -> Admin) covering 100% of SITEMAP routes by copying markup directly from the pre-approved master components in `components/index.html`.
      - At each role batch, compare screens against inspiration design. **STOP & END TURN**: Present batch to human; wait for written ACC approval before proceeding to the next role.
   5. **Wireflow Interaction Runbooks (Step 2.5)**: Document state logic and exception handling in `docs/specs/wireflows/SCENARIOS_WFxx.md`.
-  6. **Automated Audit Pass (Step 4)**: Audit screens using `python3 scripts/design/uiux_audit.py docs/design/screens/ --fix` (Windows: `powershell -ExecutionPolicy Bypass -File scripts/design/uiux-audit.ps1 -Fix`).
+  6. **Automated Audit Pass (Step 4)**: Audit both `docs/design/components/` and `docs/design/screens/` using `python3 scripts/design/uiux_audit.py docs/design/components/ --mode components` and `python3 scripts/design/uiux_audit.py docs/design/screens/ --fix` (Windows: `powershell -ExecutionPolicy Bypass -File scripts/design/uiux-audit.ps1 -TargetDir docs/design/components -Mode components` and `-Fix` on `docs/design/screens/`).
   7. **Design Freeze (Step 5)**: Human reviews in browser and records Design Freeze signature in `DESIGN_SPEC.md`.
 - **Handoff to M06 (Direct-to-React Porting)**:
   - CSS tokens in `docs/design/shared/css/styles.css` and semantic markup structure are ported 1-to-1 directly into React/Next.js components (e.g. TSX + Tailwind / CSS Modules). Eliminates guesswork and ensures 100% visual parity.
@@ -670,6 +674,7 @@ INPUT: SCOPE_STATEMENT.md & Valid SOW (or M03 Waived for Solo SaaS)
  ▼ 1.5. Reusable Component Showcase First (MANDATORY STOP & ACC)
        Before assembling screen prototypes, the agent MUST author the reusable component library:
        - Scaffold `docs/design/components/index.html` linked to `docs/design/shared/css/styles.css` and `docs/design/shared/js/app.js`. Render working, tactile instances of all primitives, form fields, and composites from `COMPONENT_REQUIREMENTS.md`: Buttons, FormFields, Inputs, Popovers, Cards, Table Card Reflow, Badges, Modals, and Toasts.
+       - **Primitive Composition Lock**: Composites and organisms (`CMP-10+`) MUST compose `CMP-01..09` classes verbatim (`.btn .btn-*`, `.input`, `.textarea`, `.select-popover`, `.badge`). Never invent ad-hoc button colors or custom input/select fills inside a composite; add & ACC any new variant in `CMP-01..09` first.
        - **STOP & ACC**: Present the Component Showcase to the human. Once approved (ACC), proceed to screen assembly. This eliminates copy-paste drift and guarantees 100% component consistency across screens.
  ▼ 2. Author Interactive Prototype (Unified HTML/CSS/JS in Dedicated Role Subfolders)
         Build interactive HTML screens in `docs/design/screens/<role>/` linked to global shared CSS (`docs/design/shared/css/styles.css`) and global JS (`docs/design/shared/js/app.js`).
@@ -709,7 +714,7 @@ INPUT: SCOPE_STATEMENT.md & Valid SOW (or M03 Waived for Solo SaaS)
         - Concrete State Copy: Real human-grade microcopy (no "Lorem ipsum" or generic "Terjadi kesalahan").
         - Destructive Action Safety: Require confirmation dialog with explicit keyword typing and audit reason.
         - Mobile Virtual Keyboard Defense: `scroll-padding-bottom` (≥96px) to keep focused inputs visible above mobile keyboard and bottom nav.
- ▼ 4. Professional UI/UX Consistency Audit & Auto-Fix Pass — Execute `python3 scripts/design/uiux_audit.py docs/design/screens/ --fix` (Windows: `powershell -ExecutionPolicy Bypass -File scripts/design/uiux-audit.ps1 -Fix`). The agent audits every generated screen against the design system:
+ ▼ 4. Professional UI/UX Consistency Audit & Auto-Fix Pass — Execute `python3 scripts/design/uiux_audit.py docs/design/components/ --mode components` and `python3 scripts/design/uiux_audit.py docs/design/screens/ --fix` (Windows: `powershell -ExecutionPolicy Bypass -File scripts/design/uiux-audit.ps1 -TargetDir docs/design/components -Mode components` and `-Fix` on screens). The agent audits components and screens against the design system:
         - **Component Uniformity**: 100% button heights, card paddings, font scales, and badge styles conform to `.btn`, `.card`, `.badge`, `.form-input` across all screens.
         - **Animation & Motion Discipline**: Uniform transitions (`duration-150 ease-out`), active press compression (`active:scale-[0.98]`), modal/drawer choreographies, and `prefers-reduced-motion` compliance.
         - **Zero Emoticons**: Eliminates all raw unicode emojis in UI; ensures cohesive vector SVG icons are used everywhere.

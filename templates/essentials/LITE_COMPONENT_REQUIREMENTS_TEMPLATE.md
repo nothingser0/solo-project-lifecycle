@@ -5,20 +5,20 @@
 
 ## Primitives
 
-| Component | Variants | Notes |
+| Component | Canonical Class & Variants | Notes |
 | :--- | :--- | :--- |
-| Button | primary, secondary, destructive | ≥44px touch target |
-| Input | text, numeric, password | 16px font (iOS zoom guard) |
-| Select | — | native preferred |
-| Badge / status | success, warning, destructive | non-color indicator required |
+| Button | `.btn` + active variants (`.btn-primary`, `.btn-outline`, `.btn-secondary`, `.btn-ghost`, `.btn-destructive`) | ≥44px touch target; composites reuse ONLY variants listed here |
+| Input | `.input` (text, numeric, password) | 16px font (iOS zoom guard); zero per-composite bg/border overrides |
+| Select | `.select-popover` / `.form-select` | Consistent surface & border tokens |
+| Badge / status | `.badge` + `.badge-success`, `.badge-warning`, `.badge-destructive` | non-color indicator required |
 
 ## Composites
 
-| Component | Composed of | Used on |
+| Component | Composed of (Reuses Primitives) | Used on |
 | :--- | :--- | :--- |
-| DataTable | table + pagination + empty state | SCR-00X |
-| FormCard | inputs + submit + inline errors | SCR-00X |
-| Toast | status badge + message + dismiss | global |
+| DataTable | table + pagination (`Button .btn .btn-outline` / `.btn-primary`) + `EmptyState` | SCR-00X |
+| FormCard | `Input (.input)` + `Select` + `Button (.btn .btn-primary)` + inline errors | SCR-00X |
+| Toast | `Badge (.badge)` + message + dismiss (`Button .btn .btn-ghost`) | global |
 
 ## Accessibility (WCAG 2.2 AA)
 
@@ -36,6 +36,7 @@
 ## Rules (enforced)
 
 - States per interactive component: default, hover, focus, disabled, loading.
+- Primitive Composition Lock: Composites and screens MUST reuse Primitive classes (`.btn .btn-*`, `.input`, `.select-popover`, `.badge`) verbatim — never invent ad-hoc button colors or custom input/select fills inside a composite.
 - Monetary inputs: `inputmode="numeric"` + live thousand separators (never `<input type="number">`).
 - Icons: one family only; jangan pernah menggunakan emoticon/emoji, selalu gunakan icons (SVG).
 - No glassmorphism, shadows ≤4px.
