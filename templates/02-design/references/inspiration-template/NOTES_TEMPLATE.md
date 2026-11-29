@@ -36,12 +36,17 @@
 > A citation with no matching file is a fabricated benchmark and fails `validate-gate.sh M04`.
 
 **Observations**:
-- **Colors**: Primary #[HEX], Secondary #[HEX], Neutrals [gray scale] (Extract exact hex from image; zero raw neon hues like #FF5722)
-- **Typography**: [Font name], Weights [400/600/700], Sizes [14px body, 24px heading]
-- **Spacing**: Padding [Xpx], Gaps [Ypx], Margins [Zpx]
-- **Borders**: [Width] [Color], Radius [Xpx]
-- **Shadows**: [box-shadow values] or "None"
-- **Layout**: [Max width, grid columns, alignment]
+- **Pixel-Sampled Palette** (Run `python scripts/design/extract_palette.py docs/design/inspiration/[filename.png]`):
+  - Canvas Background: `#[HEX]` (Base surface, e.g. `#F7F8FA`)
+  - Card Surface: `#[HEX]` (Elevated cards, e.g. `#FFFFFF`)
+  - Primary Accent: `#[HEX]` (Brand CTA & highlights, e.g. `#FF9432`)
+  - Secondary Accent: `#[HEX]` (Gauges / secondary badge, e.g. `#F6B470`)
+  - Primary Text: `#[HEX]` (Headings & body, e.g. `#1E293B`)
+- **Typography**: [Font name, e.g. Inter], Weights [400/500/600/700], Sizes [14px body, 28px heading]
+- **Spacing**: Padding [e.g. 16px/24px], Gaps [16px], Margins [Zpx]
+- **Borders & Corners**: [Width 1px] [Color #E2E8F0], Radius [e.g. 8px buttons, 16px cards, 24px hero banner]
+- **Shadows**: [e.g. 0 4px 20px rgba(0,0,0,0.04) or "None"]
+- **Layout**: [Top-Nav bar height 64px, container max-width 1280px, 3-column property grid]
 - **Component DNA & Micro-Patterns**:
   - Hero Card Progress: [Segmented dashes / continuous bar / circular ring]
   - Timeline/Calendar Structure: [Column-aligned Gantt grid / multi-track schedule / card reflow] (No fake full-width table rows)
@@ -99,6 +104,25 @@
   - [ ] Retain winning benchmark's layout & density
   - [ ] Inherit or adjust primary accent to match logo core hue
   - [ ] Calibrate neutral undertone warmth (Warm Stone vs Cold Slate) to match logo temperature
+
+### 3. Layout Shell Architecture Contract (MANDATORY)
+- **Shell Archetype**: [Top-Navigation Bar | Left Sidebar | Split / Dual-Panel]
+- **Header Specifications**: Height [e.g., 64px], Max Container Width [e.g., 1280px / 1440px / Fluid], Background Tone [#[HEX]], Sticky [Yes/No]
+- **Canvas / Viewport Background**: #[HEX] (e.g., soft warm gray `#F4F5F7` / `#F8FAFC`, not harsh pure `#FFFFFF` everywhere)
+- **Hallucination Prevention Rule**: If the selected primary benchmark uses a **Top-Navigation Bar**, generating a left sidebar is STRICTLY FORBIDDEN as a visual hallucination. The prototype screens must reproduce the benchmark's exact shell layout.
+
+### 4. Benchmark Signature Components (MANDATORY PORTING CONTRACT)
+> Extract 4 to 6 specific, signature visual organisms observed directly in the winning benchmark (e.g., Featured Hero Card with media, Radial/Segmented Progress Gauges, Filter Nav Pill Tabs, Condition Slider, Photo Listing Card, Message Drawer).
+> **Mandatory Bridge**: Every component listed here MUST be ported verbatim to `docs/specs/COMPONENT_REQUIREMENTS.md` (§3.3) and implemented as a working instance in `docs/design/components/index.html`. Generic buttons and tables alone are STRICTLY FORBIDDEN as incomplete AI slop.
+
+| # | Signature Organism Name | Anatomy & Visual Traits Observed | Target Role / Screen |
+|:-:|:------------------------|:---------------------------------|:---------------------|
+| 1 | [e.g., HeroMetricBanner] | [e.g., Colored banner card with photo cutout, radial gauge, and primary metric value] | [e.g., Tenant / SCR-001] |
+| 2 | [e.g., RadialProgressGauge] | [e.g., Dashed circular SVG gauge with percentage center and condition status badge] | [e.g., Tenant / SCR-002] |
+| 3 | [e.g., NavPillFilterBar] | [e.g., Horizontal scrolling rounded-full pill tabs with active accent fill] | [e.g., Public / SCR-001] |
+| 4 | [e.g., MediaPropertyCard] | [e.g., 16:10 aspect photo card with status pill overlay, price/month, and specs row] | [e.g., Public & Tenant] |
+| 5 | [e.g., ConditionSlider] | [e.g., Readonly segmented step bar showing room quality / inspection score] | [e.g., Staff / SCR-003] |
+| 6 | [e.g., ChatBubbleWidget] | [e.g., Floating photo avatar message preview with online dot indicator] | [e.g., All Roles] |
 
 ---
 
@@ -362,7 +386,7 @@ Based on references, document how key components should look:
 
 ---
 
-### Card
+### Card (Standard)
 
 ```css
 .card {
@@ -371,6 +395,132 @@ Based on references, document how key components should look:
   border-radius: [value]px;
   padding: [value]px;
   box-shadow: [value or none];
+}
+```
+
+---
+
+### Top-Navigation Bar & Nav Pills
+
+```css
+.navbar-top {
+  height: 64px;
+  background: #[HEX];
+  border-bottom: 1px solid #[border HEX];
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-pill {
+  border-radius: 9999px;
+  padding: 6px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 150ms;
+}
+
+.nav-pill.active {
+  background: #[primary HEX];
+  color: #FFFFFF;
+}
+```
+
+---
+
+### Hero Featured Card (With Media / Photo Cutout)
+
+```css
+.card-hero {
+  background: #[primary HEX];
+  border-radius: [e.g. 24px];
+  padding: 32px;
+  color: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.card-hero-media img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+```
+
+---
+
+### Media / Property Listing Card (16:10 Photo)
+
+```css
+.card-property {
+  background: #FFFFFF;
+  border: 1px solid #[border HEX];
+  border-radius: [e.g. 16px];
+  overflow: hidden;
+  box-shadow: [soft shadow];
+}
+
+.card-property-media {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-property-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-property-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+```
+
+---
+
+### Radial Progress Gauge (Dashed Circular SVG)
+
+```css
+.radial-gauge {
+  width: 112px;
+  height: 112px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radial-gauge svg circle.track {
+  stroke: #[border/neutral HEX];
+  stroke-width: 8;
+  fill: transparent;
+}
+
+.radial-gauge svg circle.value {
+  stroke: #[primary HEX];
+  stroke-width: 8;
+  stroke-dasharray: 6, 4; /* Segmented/dashed */
+  stroke-linecap: round;
+  fill: transparent;
+}
+
+.radial-gauge-center {
+  position: absolute;
+  text-align: center;
 }
 ```
 

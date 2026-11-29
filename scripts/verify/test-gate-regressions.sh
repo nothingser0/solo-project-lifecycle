@@ -1227,6 +1227,70 @@ else
     echo -e "  ${YELLOW}-${NC} M04 visual regressions skipped: fixture missing"
 fi
 
+# M04 Component Showcase Primitive Composition Lock:
+# Composites/organisms (CMP-10+) must reuse CMP-01..09 classes and variants verbatim
+# without inline <style>, stray hexes, unapproved .btn-* variants, or ad-hoc bg/border overrides.
+expect_m04_component_drift() {
+    local name="$1" want="$2" kind="$3" want_msg="${4:-}"
+    local dir="$WORK/m04cmp"
+    rm -rf "$dir"; cp -r "$REPO/scripts/verify/fixtures/m04-design" "$dir"
+    local padding
+    padding="$(printf 'Master component showcase primitive composition verification text. %.0s' $(seq 1 40))"
+    local cmp12='<button class="btn btn-outline btn-sm">Prev</button><a href="scr-02.html" class="btn btn-primary btn-sm">1</a>'
+    local cmp15='<input class="input" type="search" placeholder="Search"><div class="select-popover"><button class="select-trigger">All</button></div><span class="badge badge-success">Active</span>'
+    local extra_head=""
+    case "$kind" in
+        clean)         : ;;
+        variant-drift) cmp12='<button class="btn btn-secondary btn-sm">Gray</button>' ;;
+        link-drift)    cmp12='<a href="scr-02.html" class="btn btn-secondary btn-sm">Gray Link</a>' ;;
+        raw-btn)       cmp12='<button class="bg-gray-200">Ad-hoc Gray</button>' ;;
+        input-drift)   cmp15='<input class="input bg-muted" type="search" placeholder="Search">' ;;
+        select-drift)  cmp15='<div class="select-popover"><button class="select-trigger bg-slate-100">All</button></div>' ;;
+        badge-drift)   cmp15='<span class="badge bg-gray-200">Active</span>' ;;
+        inline-style)  extra_head='<style>.cmp-custom{background:#e5e7eb}</style>' ;;
+        stray-hex)     cmp12='<p style="color:#ff00aa">Drift</p>' ;;
+    esac
+    cat > "$dir/docs/design/components/index.html" <<EOF
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../screens/style.css"><title>Components</title>${extra_head}</head><body><main>
+<section id="cmp-01"><h2>CMP-01: Button</h2><button class="btn btn-primary">Save</button><button class="btn btn-outline">Cancel</button></section>
+<section id="cmp-02"><h2>CMP-02: Input</h2><input class="input" type="text" placeholder="Name"></section>
+<section id="cmp-04"><h2>CMP-04: Select</h2><div class="select-popover"><button class="select-trigger">Choose</button></div></section>
+<section id="cmp-05"><h2>CMP-05: Badge</h2><span class="badge badge-success">OK</span></section>
+<section id="cmp-12"><h2>CMP-12: Table</h2>${cmp12}</section>
+<section id="cmp-15"><h2>CMP-15: Filter</h2>${cmp15}</section>
+<p>${padding}</p>
+</main></body></html>
+EOF
+    local out got="FAIL"
+    out="$(cd "$dir" && bash "$GATE" M04 2>&1 || true)"
+    echo "$out" | grep -q "Gate validation PASSED" && got="PASS"
+    local cause=1
+    if [ "$want" = "FAIL" ] && [ -n "$want_msg" ]; then
+        echo "$out" | grep -qE "$want_msg" || cause=0
+    fi
+    if [ "$got" = "$want" ] && [ "$cause" -eq 1 ]; then
+        echo -e "  ${GREEN}✓${NC} $name  (M04 -> $got)"
+        PASS=$((PASS + 1))
+    else
+        echo -e "  ${RED}✗${NC} $name  (M04 -> $got, expected $want)"
+        printf '%s\n' "$out" | grep -E "❌|VIOLATION:" | head -3 | sed 's/^/       /'
+        FAIL=$((FAIL + 1))
+    fi
+}
+if [ -d "$REPO/scripts/verify/fixtures/m04-design" ]; then
+    expect_m04_component_drift "clean component showcase reusing CMP-01..05 passes" PASS clean
+    expect_m04_component_drift "CMP-12 inventing un-ACC'd .btn-secondary blocks" FAIL variant-drift "was NOT defined/ACC'd in CMP-01"
+    expect_m04_component_drift "CMP-12 anchor button using un-ACC'd .btn-secondary blocks" FAIL link-drift "was NOT defined/ACC'd in CMP-01"
+    expect_m04_component_drift "CMP-12 ad-hoc bg-gray-200 button blocks" FAIL raw-btn "overrides CMP-01 primitive styling"
+    expect_m04_component_drift "CMP-15 input with ad-hoc bg-muted override blocks" FAIL input-drift "overrides CMP-02 primitive styling"
+    expect_m04_component_drift "CMP-15 select-trigger with ad-hoc bg-slate-100 blocks" FAIL select-drift "overrides CMP-04 primitive styling"
+    expect_m04_component_drift "CMP-15 badge with ad-hoc bg-gray-200 blocks" FAIL badge-drift "overrides CMP-05 primitive styling"
+    expect_m04_component_drift "component showcase with inline <style> block blocks" FAIL inline-style "carry a <style> block"
+    expect_m04_component_drift "component showcase with stray hex colour blocks" FAIL stray-hex "Colours used in docs/design/components/ but absent"
+else
+    echo -e "  ${YELLOW}-${NC} M04 component showcase regressions skipped: fixture missing"
+fi
+
 # expect_m02_scope <name> <PASS|FAIL> <scope-content>
 expect_m02_scope() {
     local name="$1" want="$2" scope="$3"

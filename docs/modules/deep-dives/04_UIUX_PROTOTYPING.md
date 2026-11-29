@@ -117,8 +117,9 @@ Group all components into three definitive tiers. Every component named in Step 
 - `EmptyState` (illustration + heading + description + CTA)
 - `SearchInput` (input + icon + clear action)
 
-**C. Domain-Specific Composites (Conditional Extensions)**:
-*(Include only if required by project domain)*
+**C. Benchmark Signature Organisms & Domain Composites (MANDATORY PORTING)**:
+*(Port 4-6 signature organisms from `notes.md` §4, plus any domain-specific composites)*
+- `[SignatureOrganism1..N]` (e.g., `HeroMetricBanner`, `RadialProgressGauge`, `NavPillFilterBar`, `MediaPropertyCard` extracted directly from winning benchmark)
 - `POSCartDock` (two-panel split on tablet/desktop, sticky bottom dock on mobile)
 - `ChangeCalculator` (cashier tender amount & quick cash chips)
 - `ThermalPrintView` (`@media print` 58mm/80mm receipt stylesheet)
@@ -126,10 +127,11 @@ Group all components into three definitive tiers. Every component named in Step 
 - `CurrencyInput` (live formatted monetary field)
 
 **Rules:**
-- ✅ 100% exact name match with Feature → UI Pattern Mapping.
-- ❌ Exclude generic "might need later" components (tabs, sliders, accordions if not in P0/P1 scope).
-- ✅ Right-sized inventory: typically 20–35 components total for MVP.
-- ✅ Document intentionally excluded components (e.g., No tabs/accordion/slider if not justified by scope).
+- **Benchmark Transfer Mandate**: Every Benchmark Signature Organism identified in `docs/design/inspiration/notes.md` (§4) MUST be explicitly defined here and rendered in the component showcase. Omitting benchmark organisms while keeping only generic form elements is strictly forbidden.
+- [Required] 100% exact name match with Feature → UI Pattern Mapping.
+- [Forbidden] Exclude generic "might need later" components (tabs, sliders, accordions if not in P0/P1 scope).
+- [Required] Right-sized inventory: typically 20–35 components total for MVP.
+- [Required] Document intentionally excluded components (e.g., No tabs/accordion/slider if not justified by scope).
 
 ---
 
@@ -148,7 +150,7 @@ Group all components into three definitive tiers. Every component named in Step 
   4. **Screen Error**: Full-screen or container alert card with retry CTA (network failure / 500 error)
   5. **Empty**: Empty state illustration + CTA
 
-> ⚠️ **ERROR SEPARATION RULE**:
+> **CRITICAL RULE: Error Separation**:
 > Field validation errors (inline red text, invalid inputs) belong strictly to component form states.
 > They MUST NEVER be conflated into screen-level error states.
 
@@ -220,40 +222,36 @@ docs/specs/COMPONENT_REQUIREMENTS.md
 
 ---
 
-## Prototyping Approach Selection (STEP 2) — Two Primary Pathways
+## Prototyping Standard (STEP 2) — Native HTML/CSS/JS Prototype (Code-First)
 
-Choose the most efficient pathway matching your workflow and tooling setup:
-
-| Need / Tooling | Chosen Pathway | When to Choose |
-|---|---|---|
-| **Low-dependency / In-Repo Code** | **OPTION 1: Native HTML/CSS/JS (Code-First)** | Fast solo projects, no third-party design tools, immediate local browser verification, and using markup directly for M06 scaffolding. |
-| **Visual Canvas / Figma Integration** | **OPTION 2: MCP Figcraft (Design-First)** | Visual exploration on Figma canvas, rigorous auto-layout, stakeholder presentation, followed by direct-to-code porting to React in M06. |
-| Rapid generated React/Tailwind screens | AI Visual Builder (v0 / Stitch) | Standard Next.js/Tailwind stacks requiring immediate drag-and-drop preview. |
-
----
-
-### OPTION 1: Native HTML/CSS/JS Prototype (Traditional Code-First Pathway)
-Default standalone in-repo standard without external credentials or design platform dependencies.
+Default standalone in-repo standard without external credentials, platform lock-in, or third-party design tool dependencies.
 - **Workflow**:
-  1. Define design tokens in `DESIGN.md` and inventory in `COMPONENT_REQUIREMENTS.md`.
-  2. Build fully interactive `docs/design/components/index.html`.
-  3. Assemble screens in `docs/design/screens/<role>/`.
-  4. Human reviews in browser and records Design Freeze signature in `DESIGN_SPEC.md`.
-- **Handoff to M06**: CSS tokens in `docs/design/shared/css/` and HTML structure are ported directly into React/Next.js components.
-
----
-
-### OPTION 2: MCP Figcraft Prototype (Modern Design-First Pathway)
-Integrated visual workflow utilizing Figma via MCP Figcraft.
-- **Workflow**:
-  1. **Token Synchronization**: Extract palette, typography scale, spacing, and radius tokens from `DESIGN.md` into Figma styles and variables using Figcraft.
-  2. **Component Crafting**: Figcraft generates atomic and composite components on the Figma canvas (Buttons, Inputs, Modals, Cards) complete with Auto-Layout and Variants (Default, Hover, Focus, Disabled, Loading).
-  3. **Screen Composition**: Figcraft crafts full screen frames per role (1:1 SITEMAP parity) populated with authentic domain data (strictly no placeholder personas or lorem ipsum).
-  4. **Visual Review & Design Freeze**: Human reviews layout directly on the Figma board, validates interactions, and executes Design Freeze by recording the Figma File/Node URL in `docs/specs/DESIGN_SPEC.md`.
-  5. **Anti-Triple-Work Principle**: Eliminate redundant development cycles. Never write complex throwaway static HTML after finalizing designs in Figma. Export screenshot previews or lightweight HTML frames into `docs/design/screens/` to satisfy automated gate checks (`M04.sh`).
-- **Handoff to M06 (Direct-to-React)**:
-  - Skip intermediate vanilla HTML templates.
-  - Directly translate Figma components and design tokens into production-ready framework components (e.g., Next.js App Router TSX with CSS Modules or Tailwind CSS) during M06, maintaining 1:1 visual fidelity with the Figma design.
+  1. **Token & Inventory Alignment (Stage 1)**: Define design tokens in `DESIGN.md` (locking `--layout-shell: top-nav | sidebar`), port benchmark signature organisms to `COMPONENT_REQUIREMENTS.md` §3.3. **STOP & END TURN (Checkpoint 1)**: Present benchmark winner, shell layout, and signature organisms table to human. Wait for confirmation.
+  2. **Asset & Icon Staging (Step 1A)**: Lock Lucide SVG icons and high-resolution domain photography before building components.
+  3. **Master Component Showcase (Step 1B - Component-by-Component Build & Human ACC Protocol)**:
+     - **Anti-Slop Law (Zero Bulk Dumping)**: Generating all components in a single monolithic file dump or hallucinating a cut-down 5–6 component subset while abandoning the rest of the inventory is STRICTLY FORBIDDEN as AI slop.
+     - **Sequential CMP Identifiers**: Every component declared in `COMPONENT_REQUIREMENTS.md` receives an official sequential identifier (`CMP-01`, `CMP-02`, ... `CMP-NN`).
+     - **Primitive Composition Lock (Zero Ad-Hoc Re-Styling)**:
+       - Before implementing any Composite (`CMP-10..20`) or Organism (`CMP-21+`) in a new turn, the agent MUST re-read `docs/design/shared/css/styles.css` and the already-approved `CMP-01..09` blocks in `docs/design/components/index.html`.
+       - Composites and Organisms MUST strictly compose and reuse `CMP-01..09` classes and DOM structures verbatim (e.g., `Table` pagination/actions MUST use `CMP-01` `.btn .btn-outline` / `.btn-primary`, `ConfirmDialog` actions MUST use `CMP-01` `.btn-outline` + `.btn-destructive`, inputs/filters MUST use `CMP-02` `.input` and `CMP-04` `.select-popover`).
+       - Inventing ad-hoc button colors/paddings (e.g. a gray button in `CMP-12` when `CMP-01` only defines white/outline and primary) or custom input/select fills/borders inside `CMP-10..NN` is STRICTLY FORBIDDEN. If a composite genuinely needs a new variant, add and get human `ACC` for that variant in `CMP-01..09` (and `DESIGN.md` / `styles.css`) BEFORE composing it into `CMP-10+`.
+     - **Turn-by-Turn Granularity (One CMP at a Time)**:
+       1. Agent selects the next sequential CMP from `COMPONENT_REQUIREMENTS.md` and re-reads `docs/design/shared/css/styles.css` + `CMP-01..09` primitives if building `CMP-10+`.
+       2. Agent directly inspects the raw inspiration screenshots in `docs/design/inspiration/` for exact styling (shadows, border-radius, padding density, badge offsets, hover/active color changes).
+       3. Agent implements the component's full CSS rules in `docs/design/shared/css/styles.css` and its interactive showcase instance in `docs/design/components/index.html` (or modular `cmp-xx-[name].html`), reusing `CMP-01..09` classes wherever primitives appear.
+       4. The component MUST showcase all states: Default, Hover (subtle lift/shadow), Active (`scale(0.98)` tactile tap), Focus-Visible (`ring-2`), Disabled, and Loading spinner.
+       5. **STOP & END TURN (Per-Component / Per-Batch ACC)**: Agent presents the finished component to the human with instructions to open it in the browser. Agent asks: *"CMP-xx [Component Name] completed. Please review interactive states in browser. Do you ACC to proceed to CMP-yy?"*
+       6. Agent halts execution. Human tests in browser, provides feedback or types `ACC`. Only upon written ACC does the agent advance to the next CMP.
+     - **Screen Assembly Blocking Rule**: Zero prototype screens (`docs/design/screens/`) may be authored until 100% of inventoried CMPs have passed written human ACC in Step 1B.
+  4. **High-Fidelity Screen Assembly (Step 2 - Layout Parity & Role-by-Role Visual Comparison)**:
+     - Layout Shell Parity: Screens must faithfully inherit the exact layout geometry from the inspiration benchmark (top-nav bar height, container max-width, grid gaps, canvas background tone), never inventing arbitrary sidebars or structures.
+     - Assemble screens strictly in role-by-role batches (Public -> Tenant/User -> Staff -> Admin) covering 100% of SITEMAP routes by copying markup directly from the pre-approved master components in `components/index.html`.
+     - At each role batch, compare screens against inspiration design. **STOP & END TURN**: Present batch to human; wait for written ACC approval before proceeding to the next role.
+  5. **Wireflow Interaction Runbooks (Step 2.5)**: Document state logic and exception handling in `docs/specs/wireflows/SCENARIOS_WFxx.md`.
+  6. **Automated Audit Pass (Step 4)**: Audit both `docs/design/components/` and `docs/design/screens/` using `python3 scripts/design/uiux_audit.py docs/design/components/ --mode components` and `python3 scripts/design/uiux_audit.py docs/design/screens/ --fix` (Windows: `powershell -ExecutionPolicy Bypass -File scripts/design/uiux-audit.ps1 -TargetDir docs/design/components -Mode components` and `-Fix` on `docs/design/screens/`).
+  7. **Design Freeze (Step 5)**: Human reviews in browser and records Design Freeze signature in `DESIGN_SPEC.md`.
+- **Handoff to M06 (Direct-to-React Porting)**:
+  - CSS tokens in `docs/design/shared/css/styles.css` and semantic markup structure are ported 1-to-1 directly into React/Next.js components (e.g. TSX + Tailwind / CSS Modules). Eliminates guesswork and ensures 100% visual parity.
 
 ---
 
@@ -280,7 +278,7 @@ Integrated visual workflow utilizing Figma via MCP Figcraft.
 **Pros**: Fast iteration, visual drag-and-drop, instant preview
 **Cons**: MCP tool dependency, proprietary platform
 
-> ⚠️ **PROTOTYPING TOOL TROUBLESHOOTING**:
+>  **PROTOTYPING TOOL TROUBLESHOOTING**:
 > If Prototype MCP tools fail (authentication/network):
 > - Check access token in configuration / `FIGMA_ACCESS_TOKEN`
 > - Report technical issues to user (don't skip Prototype unilaterally)
@@ -599,7 +597,7 @@ INPUT: SCOPE_STATEMENT.md & Valid SOW (or M03 Waived for Solo SaaS)
  ▼ 0.5 Inspiration Intake & Deep Extraction (Multiple References Allowed) — FIRST, BLOCKING, EVERY SCALE
        The human places >=1 reference in docs/design/inspiration/ (multiple screenshots, dashboard/table/mobile cards, brand board, short video clip, or links.md of URLs).
        Crucial: if providing static screenshots without live URLs, the human MUST specify desired dynamic effects directly (e.g. parallax scroll, 3D Spline canvas, video background, stagger text animation, hover micro-interactions).
-       ⛔ STOP 0.5: if that folder holds no human-supplied file → END TURN and ask. Do NOT create
+       STOP 0.5: if that folder holds no human-supplied file → END TURN and ask. Do NOT create
           LOGO_DESIGN_BRIEF.md, assets/logo/, SITEMAP.md, COMPONENT_REQUIREMENTS.md, or DESIGN.md first.
        Then: scaffold docs/design/inspiration/, analyze 2–5 references, extract and record:
        (1) Color temperature & brand accents (dominant hex, card backgrounds, muted borders).
@@ -608,12 +606,12 @@ INPUT: SCOPE_STATEMENT.md & Valid SOW (or M03 Waived for Solo SaaS)
        (4) Visual typography & hierarchy (font pairings, title sizing, tabular numeral usage).
        If the project archetype requires specific layout zones (e.g. Bookmark Manager, Notion-like Workspace, File Explorer), execute **`web_search`** against leading industry benchmarks (e.g. `Raindrop.io`, `Linear`, `Vercel`) to discover standard multi-zone layouts and prevent arbitrary omission.
        If references include live URLs (`links.md`), execute **Source-Aware CSS Inspection**: inspect the live DOM/computed CSS of the benchmark to extract exact CSS tokens (`background-color`, primary brand hex, `font-family`, button `border-radius`, and card shadow depth) instead of guessing values from memory.
-       **Record every token's provenance** in `DESIGN.md` §0 (Evidence & Inference Log): mark each value ✅ observed (computed CSS / SVG fill / font declaration) or 🔶 inferred (a decision no source states). Prefer official pages, press kits, and CSS over third-party galleries. If a page is blocked by CAPTCHA/login/paywall, record the limitation — never bypass the access control to extract a colour. An invented palette is a guess with hex codes, not a design system.
+       **Record every token's provenance** in `DESIGN.md` §0 (Evidence & Inference Log): mark each value [observed] (computed CSS / SVG fill / font declaration) or [inferred] (a decision no source states). Prefer official pages, press kits, and CSS over third-party galleries. If a page is blocked by CAPTCHA/login/paywall, record the limitation — never bypass the access control to extract a colour. An invented palette is a guess with hex codes, not a design system.
        Enforce **Code vs. Asset Splitting**: UI components (buttons, input fields, badges, cards, navigation shells) MUST be authored in semantic HTML/CSS code; only photographic imagery, standalone 3D illustrations, and brand vector marks may reside in asset files. Never export styled UI containers as flat background images.
        select exactly 1 primary benchmark, cross-check palette vs the logo brief (later) → docs/design/inspiration/notes.md
-       ⛔ FORBIDDEN: inventing a reference; notes.md is agent output, never the reference
+       FORBIDDEN: inventing a reference; notes.md is agent output, never the reference
  ▼ 0A. LOGO_DESIGN_BRIEF.md & Vector SVG Brand Assets
-       Define name, philosophy, vibe, and seed colors (≤2KB) → `docs/design/brand/LOGO_DESIGN_BRIEF.md` (or `docs/specs/`).
+       Define name, design philosophy & mark symbolism, geometric construction, and inspiration palette alignment (≤2KB) → `docs/design/brand/LOGO_DESIGN_BRIEF.md` (or `docs/specs/`).
        Generate clean, production-grade vector SVG assets in `docs/design/brand/` (and/or `assets/logo/`):
        - `docs/design/brand/logo.svg` (Primary brand logo lockup: mark + logotype)
        - `docs/design/brand/favicon.svg` or `logo-icon.svg` (1:1 square icon mark for favicon and app icons)
@@ -645,7 +643,7 @@ INPUT: SCOPE_STATEMENT.md & Valid SOW (or M03 Waived for Solo SaaS)
        3. Domain Composites: Tailored to project (e.g. `POSCartDock`, `ThermalPrintView`, `BlindOpnameInput`, `OfflineSyncBadge`).
  ▼ 1. DESIGN.md (Extracted Tokens & Full Typographic / Color Scale)
        Stored at `docs/harness-root/DESIGN.md` (staged for root in M06):
-       - **Section 0 (Provenance Log)**: Mark each token ✅ observed from benchmark or 🔶 inferred.
+       - **Section 0 (Provenance Log)**: Mark each token [observed] from benchmark or [inferred].
        - **Complete Typographic Hierarchy**:
          - Display / Hero (36–48px, leading-tight, bold)
          - H1 Page Title (28–32px, leading-snug, bold)
@@ -666,11 +664,18 @@ INPUT: SCOPE_STATEMENT.md & Valid SOW (or M03 Waived for Solo SaaS)
          - Z-Index hierarchy: Base (0), Sticky Nav (10), Bottom Bar (20), Modal Backdrop (40), Modal Content (50), Popover (55), Toast (60).
        - **Visual Craft**: Use a coherent icon set, visible keyboard focus, and intentional effects grounded in the reference and usability needs; avoid generic decoration that weakens hierarchy or readability.
 
+ ▼ 1A. Media Asset & Icon Staging (Zero-Search Handoff to M06)
+       Before building full screen prototypes, the agent MUST stage and lock all visual assets:
+       - **Unified SVG Iconography (Zero Emoticons)**: Select and lock one cohesive SVG icon family (e.g. Lucide Icons or Heroicons) with uniform stroke width (`stroke-[1.75]`), standard size scales (`16px/20px/24px`), and muted neutral colors. All icon names used here will be imported directly in M06 (e.g. from `lucide-react`). Unicode emojis and low-res raster icons are STRICTLY PROHIBITED.
+       - **Curated High-Res Photography & Media**: If the application displays rooms, properties, products, facilities, or users, stage authentic media assets in `assets/media/`, `public/images/`, or curated high-resolution URLs. Enforce matching aspect ratios (`aspect-video`, `aspect-[16/10]`, `aspect-[4/3]`, `aspect-square`), object-cover fitting, and subtle inner borders (`ring-1 ring-black/5`).
+       - **Avatars & Brand Marks**: Stage circular photo avatars with soft borders and status badges; reference the brand SVGs from `docs/design/brand/` (`logo.svg`, `favicon.svg`).
+       - **Zero-Search Guarantee**: In M06 frontend development, every image URL/path and Lucide icon name is ported directly from M04 artifacts without requiring the developer or agent to hunt for assets again.
+
  ▼ 1.5. Reusable Component Showcase First (MANDATORY STOP & ACC)
        Before assembling screen prototypes, the agent MUST author the reusable component library:
-       - Scaffold `docs/design/components/index.html` (or modular component files) linked to `docs/design/shared/css/styles.css` and `docs/design/shared/js/app.js`.
-       - Render working, tactile instances of all primitives and composites: Buttons, FormFields, Inputs, Popovers, Cards, Table Card Reflow, Badges, Modals, and Toasts.
-       - ⛔ **STOP & ACC**: Present the Component Showcase to the human. Once approved (ACC), proceed to screen assembly. This eliminates copy-paste drift and guarantees 100% component consistency across screens.
+       - Scaffold `docs/design/components/index.html` linked to `docs/design/shared/css/styles.css` and `docs/design/shared/js/app.js`. Render working, tactile instances of all primitives, form fields, and composites from `COMPONENT_REQUIREMENTS.md`: Buttons, FormFields, Inputs, Popovers, Cards, Table Card Reflow, Badges, Modals, and Toasts.
+       - **Primitive Composition Lock**: Composites and organisms (`CMP-10+`) MUST compose `CMP-01..09` classes verbatim (`.btn .btn-*`, `.input`, `.textarea`, `.select-popover`, `.badge`). Never invent ad-hoc button colors or custom input/select fills inside a composite; add & ACC any new variant in `CMP-01..09` first.
+       - **STOP & ACC**: Present the Component Showcase to the human. Once approved (ACC), proceed to screen assembly. This eliminates copy-paste drift and guarantees 100% component consistency across screens.
  ▼ 2. Author Interactive Prototype (Unified HTML/CSS/JS in Dedicated Role Subfolders)
         Build interactive HTML screens in `docs/design/screens/<role>/` linked to global shared CSS (`docs/design/shared/css/styles.css`) and global JS (`docs/design/shared/js/app.js`).
         **ZERO RUNTIME ROLE SWITCHER**:
@@ -680,8 +685,9 @@ INPUT: SCOPE_STATEMENT.md & Valid SOW (or M03 Waived for Solo SaaS)
           - `docs/design/screens/user/` (e.g. `dashboard.html`, `profile.html`, `resources.html`)
           - `docs/design/screens/staff/` (e.g. `workspace.html`, `queue.html`)
           - `docs/design/screens/admin/` (e.g. `dashboard.html`, `users.html`, `audit-logs.html`, `settings.html`)
-        - Reusable Component Assembly: Assemble screens using the pre-approved components from Step 1.5.
+        - Reusable Component Assembly: Assemble screens using the pre-approved components from Step 1.5 and staged assets from Step 1A.
         - Full Coverage: 100% of screens declared in `SITEMAP.md` (`SCR-01..SCR-NN`) must be visually prototyped.
+        - **Anti-Wireframe Slop (High-Fidelity Only)**: Wireframes, low-fidelity sketches, or gray-box drawings are STRICTLY PROHIBITED in M04. M04 produces high-fidelity interactive prototypes ONLY (native HTML/CSS/JS). Every screen must directly embed the staged real photography, circular photo avatars, Lucide SVG icons, and authentic localized domain data from Step 1A.
         **Visual Benchmark DNA & Anti-Slop Prototype Fidelity Rules (MANDATORY)**:
         - **Spatial & Timeline Grid Fidelity**: If the benchmark features a Gantt-style schedule or calendar timeline with date columns, the prototype MUST implement an authentic CSS Grid with column-aligned horizontal event spans. Creating flat, full-width `w-full` table rows that disregard the date columns above them is STRICTLY FORBIDDEN as Fake Timeline Slop.
         - **Micro-Indicator Fidelity**: If the benchmark utilizes segmented progress dashes (e.g. 5 segmented pill dashes), the prototype MUST implement segmented dashes instead of substituting a generic continuous progress line.
@@ -696,7 +702,7 @@ INPUT: SCOPE_STATEMENT.md & Valid SOW (or M03 Waived for Solo SaaS)
         - **Zero Spec Identifier Leaks**: Internal spec codes (`SCR-xx`, `REQ-xx`, `M06-FE-xx`, `FSD-xx`) are project management metadata. They MUST NEVER appear in user-facing UI badges, headings, cards, or microcopy.
         - **Modular & Reusable Component Architecture (Shared CSS & JS Standard)**: Prototype screens in `docs/design/screens/<role>/` MUST NOT be authored as isolated, monolithic HTML files containing duplicate inline `<style>` tags or arbitrary hardcoded styles that drift across pages. Each screen HTML (`index.html`, `dashboard.html`, etc.) MUST link to the single centralized stylesheet (`../../shared/css/styles.css`) and centralized script (`../../shared/js/app.js`). All design tokens from `DESIGN.md` (colors, typography, spacing, radius) and reusable component classes (`.btn`, `.card`, `.badge`, `.navbar`, `.sidebar`, `.form-input`) must reside in `shared/css/styles.css` so button sizes, card paddings, font scales, badges, navbars, and colors remain 100% consistent across every screen in `SITEMAP.md`.
   ▼ 2.5 Wireflow Scenarios & Interaction Runbooks (docs/specs/wireflows/SCENARIOS_WFxx.md)
-        Authored in tandem with screen prototype assembly (using `templates/02-design/SCENARIOS_WF_TEMPLATE.md`):
+        Authored in tandem with screen prototype assembly (using `templates/02-design/SCENARIOS_WF_TEMPLATE.md`). NOTE: Wireflows are behavioral interaction test runbooks, NOT low-fidelity sketches or wireframe drawings:
         - Every distinct wireflow screen (WF-01..WF-NN / SCR-01..SCR-NN) gets a companion testing runbook in `docs/specs/wireflows/`.
         - Documents: (1) Testing Baseline Fixture (USR-01..USR-NN with seed credentials & RBAC scopes);
                      (2) Exhaustive Happy Path with exact action sequences & dynamic redirection;
@@ -708,7 +714,7 @@ INPUT: SCOPE_STATEMENT.md & Valid SOW (or M03 Waived for Solo SaaS)
         - Concrete State Copy: Real human-grade microcopy (no "Lorem ipsum" or generic "Terjadi kesalahan").
         - Destructive Action Safety: Require confirmation dialog with explicit keyword typing and audit reason.
         - Mobile Virtual Keyboard Defense: `scroll-padding-bottom` (≥96px) to keep focused inputs visible above mobile keyboard and bottom nav.
- ▼ 4. Professional UI/UX Consistency Audit & Auto-Fix Pass — Execute `python3 scripts/design/uiux_audit.py docs/design/screens/ --fix` (Windows: `powershell -ExecutionPolicy Bypass -File scripts/design/uiux-audit.ps1 -Fix`). The agent audits every generated screen against the design system:
+ ▼ 4. Professional UI/UX Consistency Audit & Auto-Fix Pass — Execute `python3 scripts/design/uiux_audit.py docs/design/components/ --mode components` and `python3 scripts/design/uiux_audit.py docs/design/screens/ --fix` (Windows: `powershell -ExecutionPolicy Bypass -File scripts/design/uiux-audit.ps1 -TargetDir docs/design/components -Mode components` and `-Fix` on screens). The agent audits components and screens against the design system:
         - **Component Uniformity**: 100% button heights, card paddings, font scales, and badge styles conform to `.btn`, `.card`, `.badge`, `.form-input` across all screens.
         - **Animation & Motion Discipline**: Uniform transitions (`duration-150 ease-out`), active press compression (`active:scale-[0.98]`), modal/drawer choreographies, and `prefers-reduced-motion` compliance.
         - **Zero Emoticons**: Eliminates all raw unicode emojis in UI; ensures cohesive vector SVG icons are used everywhere.

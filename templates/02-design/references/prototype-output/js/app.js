@@ -160,11 +160,14 @@ window.showToast = function(message, type = 'info') {
 
   container.appendChild(toast);
 
-  setTimeout(() => {
-    toast.style.opacity = '0';
-    toast.style.transition = 'opacity 0.2s ease-out';
-    setTimeout(() => toast.remove(), 200);
-  }, 3000);
+  // WCAG 2.2.1: Error and offline toasts must not auto-dismiss
+  if (type !== 'destructive' && type !== 'error') {
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transition = 'opacity 0.2s ease-out';
+      setTimeout(() => toast.remove(), 200);
+    }, 5000);
+  }
 };
 
 /**

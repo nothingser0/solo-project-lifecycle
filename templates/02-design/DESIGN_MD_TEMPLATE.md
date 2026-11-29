@@ -128,9 +128,16 @@ Select exactly one pairing strategy matching project scale and context:
   - Currency / Integer inputs: Use `inputmode="numeric"` with live dot/comma thousands formatting. NEVER use `<input type="number">`.
   - Fractional quantities (Kg/Liter): Use `inputmode="decimal"`.
 
+### 3.4 Layout Shell Architecture Tokens (Inherited from notes.md §3)
+- `--layout-shell`: `[top-nav | sidebar | split]` (Strictly locked to the primary benchmark archetype)
+- `--shell-header-height`: `64px` (or benchmark height)
+- `--shell-canvas-bg`: `#[HEX]` (Benchmark neutral canvas tone, e.g. `#F4F5F7` / `#F8FAFC`)
+- `--shell-content-max-width`: `1280px` (or `1440px` / `fluid`)
+- **Shell Parity Contract**: Prototype screens and final production layouts MUST adhere strictly to `--layout-shell`. If `--layout-shell: top-nav`, inventing a left sidebar is STRICTLY FORBIDDEN as a visual hallucination.
+
 ---
 
-## 3.4 Spacing Scale
+## 3.5 Spacing Scale
 
 M04 requires this section by name. A single spacing scale is what keeps a layout from drifting into arbitrary values (`13px`, `27px`) that look almost-consistent and are not.
 
@@ -173,6 +180,7 @@ M04 requires this section by name. A single spacing scale is what keeps a layout
 
 ## 5. Anti-Slop Rules & Design Defenses
 - **Zero Emoticons / Emojis (Icons Only)**: Jangan pernah menggunakan emoticon atau karakter emoji OS (seperti 🚀, 💡, ⚙️, ❌) pada antarmuka; selalu gunakan icon SVG standar yang kohesif (e.g. Lucide, Heroicons).
+- **Tactile Motion & Micro-Interactions**: Seluruh komponen interaktif wajib memiliki feedback fisik yang jelas: tombol menyusut saat ditekan (`active:scale-[0.98] duration-150`), foto kartu membesar halus saat kursor melintas (`group-hover:scale-105 duration-300`), modal muncul dengan fade-in lembut + zoom-in-95.
 - **Effects by evidence**: Choose blur, transparency, and shadow from the inspected reference and test them for text contrast, visual hierarchy, and performance on target devices. Remove an effect when it obscures content or adds no useful hierarchy; do not reject it by name alone.
 - **Mobile Touch Defense**: All interactive form inputs must maintain `16px` base font size on mobile viewports to prevent iOS Safari auto-zoom; all buttons must satisfy `min-h-[44px]` touch targets.
 
@@ -242,6 +250,12 @@ M04 requires this section by name. A single spacing scale is what keeps a layout
     --z-modal-dropdown: 55;
     --z-toast: 60;
     --z-payment-gateway: 999999;
+
+    /* Motion & Interaction Timing Tokens */
+    --duration-fast: 150ms;
+    --duration-normal: 250ms;
+    --duration-slow: 350ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .dark {
@@ -295,7 +309,149 @@ M04 requires this section by name. A single spacing scale is what keeps a layout
 
 ---
 
-## 6. Automated Quality Validation Checklist (DESIGN.md Gate)
+## 7. Master Component Visual Specifications & Anatomy (Anti-Guessing Contract)
+
+*Every component implemented in `docs/design/components/index.html` and prototype screens MUST adhere to these exact styling structures and class standards. AI agents MUST NOT invent arbitrary styles or fall back to generic unstyled boxes.*
+
+> **Primitive Inheritance Contract**: Composites (§7.6–§7.10) and prototype screens MUST strictly compose the Primitive classes below (`.btn .btn-*`, `.input`, `.textarea`, `.select-popover`, `.badge`, `.avatar`) verbatim. Never introduce an ad-hoc button color (e.g. an unapproved gray button inside a Table/Modal when `CMP-01` only defines `.btn-primary` and `.btn-outline`) or override `input`/`select` background or border colors inside a composite. Only active variants listed in `CMP-01` may be rendered.
+
+### 7.1 Layout Shell & Navigation Bar (`.navbar`)
+- **Top-Navigation Bar (`.navbar-top`)**:
+  - Structure: Sticky header `h-16` (64px), `bg-white` (or `--card`), border-b `1px solid var(--border)`, `px-6 md:px-8`, `flex items-center justify-between`.
+  - Content Constraint: Centered `max-w-7xl mx-auto w-full`.
+  - Brand Logo: Placed on left (`h-9 w-auto`).
+  - Nav Pills (`.nav-pill`): Horizontal scrollable list on mobile, inline-flex on desktop.
+    - Base: `rounded-full px-4 py-1.5 text-sm font-medium transition-all`.
+    - Active: `bg-[var(--primary)] text-white shadow-sm`.
+    - Inactive: `text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--muted)]`.
+  - User Action Bar: Right-aligned notification bell with unread dot + circular photo avatar (`w-9 h-9 rounded-full ring-2 ring-white`).
+
+### 7.2 Button & Action System (`.btn`)
+*(Use ONLY the variants registered in `CMP-01` of `COMPONENT_REQUIREMENTS.md`. Never substitute an ad-hoc gray or off-token button inside later composites.)*
+- **Primary Button (`.btn-primary`)**:
+  - `h-11 px-5 rounded-xl bg-[var(--primary)] text-white font-medium text-sm inline-flex items-center justify-center gap-2 shadow-sm hover:brightness-105 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 transition-all`.
+- **Secondary Button (`.btn-secondary`)**:
+  - `h-11 px-5 rounded-xl bg-[var(--muted)] text-[var(--foreground)] font-medium text-sm inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-[0.98] transition-all`.
+- **Outline Button (`.btn-outline`)**:
+  - `h-11 px-5 rounded-xl border border-[var(--input)] bg-[var(--card)] text-[var(--foreground)] font-medium text-sm inline-flex items-center justify-center gap-2 hover:bg-[var(--muted)] active:scale-[0.98] transition-all`.
+- **Ghost Button (`.btn-ghost`)**:
+  - `h-11 px-4 rounded-xl text-[var(--muted-foreground)] font-medium text-sm inline-flex items-center justify-center gap-2 hover:bg-[var(--muted)] hover:text-[var(--foreground)] transition-all`.
+- **Destructive Button (`.btn-destructive`)**:
+  - `h-11 px-5 rounded-xl bg-[var(--destructive)] text-white font-medium text-sm inline-flex items-center justify-center gap-2 shadow-sm hover:brightness-105 active:scale-[0.98] transition-all`.
+- **Inverse Button (`.btn-inverse`)** *(for CTAs sitting on `--primary` / dark hero banners)*:
+  - `h-11 px-5 rounded-xl bg-[var(--card)] text-[var(--primary)] font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-md hover:brightness-95 active:scale-[0.98] transition-all`.
+- **Compact Modifier (`.btn-sm`)** *(for table pagination & inline row actions, keeping 44px touch area on mobile)*:
+  - `h-9 min-h-[44px] md:min-h-0 px-3 rounded-lg text-xs`.
+- **Button Loading State**:
+  - `disabled opacity-80 cursor-not-allowed inline-flex items-center justify-center gap-2` pairing a spinning SVG loader with text.
+
+### 7.3 Form Input & Data Entry System (`.form-field`)
+*(Embedded inputs inside composites such as Table toolbars, Modals, and SearchInput MUST use `.input` / `.textarea` unmodified — zero per-composite background or border overrides.)*
+- **Text & Search Input (`.input`)**:
+  - `h-11 px-4 rounded-xl border border-[var(--input)] bg-[var(--card)] text-base text-[var(--foreground)] placeholder:text-[var(--text-placeholder)] focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20 transition-all`.
+- **Textarea (`.textarea`)**:
+  - `min-h-[100px] p-4 rounded-xl border border-[var(--input)] bg-[var(--card)] text-base text-[var(--foreground)] placeholder:text-[var(--text-placeholder)] focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20 transition-all`.
+- **Currency & Numeric Input (`.currency-input`)**:
+  - `inputmode="numeric"` with live thousand-separator dot formatting, without browser spin arrows. Font: tabular numbers.
+- **Label (`.form-label`)**:
+  - `text-sm font-medium text-[var(--foreground)] mb-1.5 block`.
+- **Field Error (`.form-error`)**:
+  - `text-xs text-[var(--destructive)] mt-1.5 flex items-center gap-1 font-medium`.
+- **Checkbox & Radio**:
+  - `w-5 h-5 rounded-md border border-[var(--input)] text-[var(--primary)] focus:ring-[var(--primary)] focus:ring-2 transition-all`.
+- **Toggle Switch (`.switch`)**:
+  - Track: `w-11 h-6 bg-[var(--border)] rounded-full transition-colors relative cursor-pointer data-[checked=true]:bg-[var(--primary)]`.
+  - Thumb: `w-5 h-5 bg-[var(--card)] rounded-full shadow-md transition-transform transform translate-x-0.5 data-[checked=true]:translate-x-5.5`.
+
+### 7.4 Floating Controls, Select & Popovers
+*(Embedded select/filter controls inside composites MUST reuse `.select-popover` + `.select-trigger` verbatim — zero custom background fills or border styles per component.)*
+- **Custom Popover Select (`.select-popover`)**:
+  - Trigger (`.select-trigger`): `h-11 px-4 rounded-xl border border-[var(--input)] bg-[var(--card)] flex items-center justify-between text-base cursor-pointer`.
+  - Floating Menu: `z-55 mt-2 bg-[var(--popover)] rounded-2xl border border-[var(--border)] shadow-xl p-2 min-w-[200px] animate-in fade-in zoom-in-95`.
+  - Options (`.select-option`): `px-3 py-2 rounded-lg text-sm hover:bg-[var(--muted)] cursor-pointer flex items-center justify-between`.
+  - Strict Rule: Zero unstyled native `<select>`.
+- **Dropdown Menu (`.dropdown-menu`)**:
+  - Container: `z-30 bg-white rounded-2xl border border-[var(--border)] shadow-xl p-1.5 min-w-[180px]`.
+- **Tooltip (`.tooltip`)**:
+  - `z-30 px-2.5 py-1 text-xs bg-slate-900 text-white rounded-lg shadow-md`.
+
+### 7.5 Status Badges, Chips & Avatars
+- **Status Badges (`.badge`)**:
+  - Structure: `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold`.
+  - Success: `bg-[var(--success-bg)] text-[var(--success)] border border-[var(--success-border)]`.
+  - Warning: `bg-[var(--warning-bg)] text-[var(--warning)] border border-[var(--warning-border)]`.
+  - Destructive: `bg-[var(--destructive-bg)] text-[var(--destructive)] border border-[var(--destructive-border)]`.
+  - Info: `bg-[var(--info-bg)] text-[var(--info)] border border-[var(--info-border)]`.
+  - Neutral: `bg-slate-100 text-slate-700 border border-slate-200`.
+- **Avatar System (`.avatar`)**:
+  - Photo Avatar: `w-10 h-10 rounded-full object-cover ring-2 ring-white shadow-sm`.
+  - Online Dot: `w-2.5 h-2.5 bg-emerald-500 rounded-full absolute bottom-0 right-0 ring-2 ring-white`.
+  - Strict Rule: Zero raw monochrome initials circles.
+
+### 7.6 Card Archetypes (`.card`)
+- **Standard Content Card (`.card-standard`)**:
+  - `bg-white border border-[var(--border)] rounded-2xl p-6 shadow-sm (0 1px 3px rgba(0,0,0,0.04))`.
+  - Header: `flex items-center justify-between mb-4`.
+  - Title: `text-base font-semibold text-[var(--foreground)]`.
+- **Hero Featured Card (`.card-hero`)**:
+  - Structure: `bg-[var(--primary)] rounded-3xl p-8 text-white relative overflow-hidden grid grid-cols-1 md:grid-cols-2 gap-6 items-center`.
+  - Left Col: Badge pill (`bg-white/20 text-white backdrop-blur-sm`), Headline `text-2xl md:text-3xl font-bold`, Subtitle `text-white/80`, CTA using `CMP-01` `.btn .btn-inverse`.
+  - Right Col: Real photo cutout / property thumbnail seamlessly aligned without harsh container borders.
+- **Media / Property Listing Card (`.card-property`)**:
+  - Structure: `bg-white border border-[var(--border)] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group`.
+  - Media Container: `aspect-[16/10] w-full relative overflow-hidden bg-slate-100`. Image: `w-full h-full object-cover group-hover:scale-105 transition-transform duration-300`.
+  - Floating Badge: `absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full text-xs font-semibold text-[var(--foreground)] shadow-sm`.
+  - Body (`p-4`): Property title `font-semibold text-base mb-1`, facility chips row `flex gap-2 text-xs text-[var(--muted-foreground)] mb-3`, footer row with bold price `text-base font-bold text-[var(--primary)]` and detail link.
+- **Metric KPI Tile (`.card-metric`)**:
+  - Structure: `bg-white border border-[var(--border)] rounded-2xl p-5 shadow-sm`.
+  - Label: `text-xs text-[var(--muted-foreground)] uppercase tracking-wider mb-1 font-semibold`.
+  - Value: `text-2xl font-bold text-[var(--foreground)] tabular-nums`.
+
+### 7.7 Data Table & Mobile Card Reflow System (`.table`)
+- **Desktop Data Table (`.table-container`)**:
+  - Container: `w-full overflow-x-auto rounded-2xl border border-[var(--border)] bg-white shadow-sm`.
+  - Header: `bg-slate-50 border-b border-[var(--border)] text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider px-4 py-3 text-left`.
+  - Rows: `border-b border-[var(--border)] hover:bg-slate-50/70 transition-colors px-4 py-3.5 text-sm`.
+  - Numbers: Enforce `tabular-nums` on all currencies, dates, and counters.
+- **Mobile Table Reflow (<640px) (`.table-mobile-card`)**:
+  - Strict Rule: On screens `<640px`, tables MUST unwrap into stacked key-value cards with distinct labels, never hidden horizontal scrollbars.
+- **Pagination Controls (`.pagination`)**:
+  - Centered row composing `CMP-01` buttons: Previous & inactive pages use `.btn .btn-sm .btn-outline` (or `.btn-ghost` if registered in `CMP-01`), active page uses `.btn .btn-sm .btn-primary`, and Next uses `.btn .btn-sm .btn-outline`. Zero ad-hoc gray buttons.
+
+### 7.8 Overlays, Modals & Dialogs (`.modal`)
+- **Modal Dialog (`.modal-dialog`)**:
+  - Backdrop: `fixed inset-0 bg-black/40 backdrop-blur-sm z-40 flex items-center justify-center p-4`.
+  - Container: `bg-white rounded-2xl border border-[var(--border)] shadow-2xl max-w-lg w-full p-6 z-50 animate-in fade-in zoom-in-95`.
+  - Header: `flex items-center justify-between pb-4 border-b border-[var(--border)] mb-4`.
+  - Footer: `flex items-center justify-end gap-3 pt-4 border-t border-[var(--border)] mt-6`.
+- **Confirmation Dialog (`.confirm-dialog`)**:
+  - Alert icon badge + Clear destructive confirmation button requiring explicit intent.
+
+### 7.9 Feedback & State Displays
+- **Toast Notifications (`.toast`)**:
+  - Container: `fixed bottom-5 right-5 z-60 flex flex-col gap-2 max-w-sm w-full`.
+  - Toast Card: `bg-white rounded-xl border border-[var(--border)] shadow-lg p-4 flex items-start gap-3 animate-in slide-in-from-bottom-5`.
+  - Rule: Error toasts do NOT auto-dismiss.
+- **Empty State (`.empty-state`)**:
+  - Container: `text-center py-12 px-4 max-w-md mx-auto`.
+  - Elements: Centered SVG illustration/icon, Title `font-semibold text-lg text-[var(--foreground)] mb-1`, Description `text-sm text-[var(--muted-foreground)] mb-4`, Action Button CTA.
+- **Skeleton Loader (`.skeleton`)**:
+  - `bg-slate-200 animate-pulse rounded-xl`.
+
+### 7.10 Signature Domain Organisms
+- **Radial Dashed Progress Gauge (`.radial-gauge`)**:
+  - SVG circle container `w-28 h-28 relative flex items-center justify-center mx-auto`.
+  - Background track: `stroke-[#E2E8F0] stroke-width="8" fill="transparent"`.
+  - Active track: `stroke-[var(--primary)] stroke-width="8" stroke-dasharray="6,4" stroke-linecap="round" fill="transparent"`.
+  - Center Metric: `absolute inset-0 flex flex-col items-center justify-center text-center`. Value: `text-xl font-bold text-[var(--foreground)]`, Label: `text-[10px] text-[var(--muted-foreground)] uppercase tracking-wider`.
+- **Condition / Quality Slider (`.condition-slider`)**:
+  - Segmented horizontal track with colored milestone pills indicating room or property inspection quality.
+- **Split POS / Catalog Dock (`.pos-dock`)**:
+  - Split dual-panel on desktop, sticky floating bottom bar on mobile viewports.
+
+---
+
+## 8. Automated Quality Validation Checklist (DESIGN.md Gate)
 
 *Before finalizing `DESIGN.md`, verify:*
 
