@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="avatar-bagus-title">
+  <title id="avatar-bagus-title">Ilustrasi Potret Bagus Pratama</title>
+  <rect width="128" height="128" rx="64" fill="#D9D3C4"/>
+  <path d="M 24 128 C 26 98 44 88 64 88 C 84 88 102 98 104 128 Z" fill="#115E59"/>
+  <path d="M 48 88 L 64 102 L 80 88 Z" fill="#F6F3EC"/>
+  <rect x="55" y="72" width="18" height="20" rx="6" fill="#C98D68"/>
+  <ellipse cx="64" cy="54" rx="23" ry="26" fill="#D89B74"/>
+  <path d="M 40 50 C 40 31 51 22 65 22 C 80 22 88 32 88 49 C 82 40 72 37 61 38 C 51 39 44 44 40 50 Z" fill="#1E201D"/>
+  <circle cx="55" cy="54" r="2.6" fill="#151C1A"/>
+  <circle cx="73" cy="54" r="2.6" fill="#151C1A"/>
+  <path d="M 56 66 Q 64 71 72 66" fill="none" stroke="#854E35" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

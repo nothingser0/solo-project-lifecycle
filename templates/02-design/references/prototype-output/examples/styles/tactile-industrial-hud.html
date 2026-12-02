@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KINETIK-02 — Konsol Osilator Harmonik &amp; Telemetri CAD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;700&family=Barlow:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tactile-industrial-hud.css">
+</head>
+<body>
+  <!-- Full-Viewport Hardware Workbench Rack -->
+  <main class="cad-frame">
+    <header class="cad-topbar">
+      <div class="cad-serial">
+        <span class="screw-head" aria-hidden="true"></span>
+        <span>UNIT: KINETIK-02 HARMONIC SYNTH · SN 0482-BDG</span>
+      </div>
+      <div class="cad-top-tools">
+        <span class="cad-bus tabular-nums">BUS: 24-BIT / 96 KHZ</span>
+        <button id="cad-scope-run" type="button" class="cad-exit cad-run-btn" aria-pressed="true">
+          <span class="run-led" aria-hidden="true"></span>
+          <span id="cad-scope-run-label">Bekukan Gelombang</span>
+        </button>
+        <a href="index.html" class="cad-exit">Galeri Gaya</a>
+      </div>
+    </header>
+
+    <!-- Full-width Recessed Phosphor OLED Oscilloscope -->
+    <section class="oled-stage" aria-label="Layar osiloskop osilator">
+      <div class="oled-well">
+        <div class="oled-head">
+          <div>
+            <span id="oled-status" class="led-ok tabular-nums">3 CH ACTIVE · SINE</span>
+            <h1 class="oled-title">OSILATOR HARMONIK KINETIK-02</h1>
+          </div>
+          <div class="oled-readout-wrap">
+            <span class="oled-sub">FREKUENSI FOKUS</span>
+            <div id="oled-readout" class="oled-metric tabular-nums">440.0 Hz</div>
+          </div>
+        </div>
+
+        <div class="scope-screen">
+          <svg viewBox="0 0 460 96" class="scope-svg" role="img" aria-label="Gelombang osilator harmonik aktif">
+            <g stroke="rgba(94, 234, 212, 0.14)" stroke-width="1" stroke-dasharray="3 3">
+              <line x1="0" y1="24" x2="460" y2="24"/>
+              <line x1="0" y1="48" x2="460" y2="48"/>
+              <line x1="0" y1="72" x2="460" y2="72"/>
+              <line x1="115" y1="0" x2="115" y2="96"/>
+              <line x1="230" y1="0" x2="230" y2="96"/>
+              <line x1="345" y1="0" x2="345" y2="96"/>
+            </g>
+            <path id="oled-waveform-glow" d="M 0 48 L 460 48" fill="none" stroke="rgba(245, 158, 11, 0.25)" stroke-width="6" stroke-linejoin="round"/>
+            <path id="oled-waveform-path" d="M 0 48 L 460 48" fill="none" stroke="#F59E0B" stroke-width="2.25" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="oled-telemetry">
+          <div>LOWPASS CUTOFF<br><strong id="oled-cutoff" class="tabular-nums">1,840 Hz</strong></div>
+          <div>SATURASI DRIVE<br><strong id="oled-drive" class="tabular-nums">+4.0 dB</strong></div>
+          <div>MASTER CLOCK<br><strong id="oled-bpm" class="tabular-nums">124 BPM</strong></div>
+          <div>IMPEDANSI KELUAR<br><strong class="tabular-nums">150 Ohm</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Zone Bottom Mechanical Deck -->
+    <section class="hw-deck" aria-label="Dek kontrol mekanis 3 zona">
+      <div class="deck-zone">
+        <div class="zone-head">
+          <h2 class="deck-label">01 / SAKELAR KANAL</h2>
+          <span class="zone-unit">KAILH 45G</span>
+        </div>
+        <div class="hw-keycap-stack" role="group" aria-label="Sakelar kanal osilator">
+          <button type="button" class="hw-keycap" data-keycap data-hz="220" data-freq="220.0 Hz" aria-pressed="true">
+            <span class="keycap-led" aria-hidden="true"></span>
+            <span class="keycap-label">CH-1 · SUB 220 Hz</span>
+          </button>
+          <button type="button" class="hw-keycap" data-keycap data-hz="440" data-freq="440.0 Hz" aria-pressed="true">
+            <span class="keycap-led" aria-hidden="true"></span>
+            <span class="keycap-label">CH-2 · LEAD 440 Hz</span>
+          </button>
+          <button type="button" class="hw-keycap" data-keycap data-hz="880" data-freq="880.0 Hz" aria-pressed="true">
+            <span class="keycap-led" aria-hidden="true"></span>
+            <span class="keycap-label">CH-3 · AIR 880 Hz</span>
+          </button>
+        </div>
+
+        <div class="zone-subblock">
+          <span class="deck-label">BENTUK GELOMBANG</span>
+          <div class="wave-bank" role="group" aria-label="Pilih bentuk gelombang osilator">
+            <button type="button" class="step-btn" data-wave-mode="sine" aria-pressed="true">SINE</button>
+            <button type="button" class="step-btn" data-wave-mode="tri" aria-pressed="false">TRI</button>
+            <button type="button" class="step-btn" data-wave-mode="square" aria-pressed="false">SQUARE</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="deck-zone">
+        <div class="zone-head">
+          <h2 class="deck-label">02 / FILTER, DRIVE &amp; CLOCK</h2>
+          <span class="zone-unit">ANALOG STEP</span>
+        </div>
+        <div class="filter-bank" role="group" aria-label="Pemilihan batas frekuensi lowpass">
+          <button type="button" class="step-btn" data-filter-step="640 Hz" data-cutoff-num="640" aria-pressed="false">640 Hz</button>
+          <button type="button" class="step-btn" data-filter-step="1,840 Hz" data-cutoff-num="1840" aria-pressed="true">1,840 Hz</button>
+          <button type="button" class="step-btn" data-filter-step="4,200 Hz" data-cutoff-num="4200" aria-pressed="false">4,200 Hz</button>
+          <button type="button" class="step-btn" data-filter-step="9,600 Hz" data-cutoff-num="9600" aria-pressed="false">9,600 Hz</button>
+        </div>
+
+        <div class="knob-steppers">
+          <div class="knob-row">
+            <span class="deck-label">DRIVE (dB)</span>
+            <div class="hw-stepper">
+              <button id="cad-drive-minus" type="button" class="hw-mini-btn" aria-label="Kurangi saturasi drive">−</button>
+              <strong id="cad-drive-val" class="hw-mini-val tabular-nums">+4.0</strong>
+              <button id="cad-drive-plus" type="button" class="hw-mini-btn" aria-label="Tambah saturasi drive">+</button>
+            </div>
+          </div>
+          <div class="knob-row">
+            <span class="deck-label">CLOCK (BPM)</span>
+            <div class="hw-stepper">
+              <button id="cad-bpm-minus" type="button" class="hw-mini-btn" aria-label="Kurangi tempo BPM">−</button>
+              <strong id="cad-bpm-val" class="hw-mini-val tabular-nums">124</strong>
+              <button id="cad-bpm-plus" type="button" class="hw-mini-btn" aria-label="Tambah tempo BPM">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="zone-action-pair">
+          <button id="cad-calibrate-btn" type="button" class="hw-action">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <circle cx="8" cy="8" r="6"/>
+              <path d="M8 2v3M8 11v3M2 8h3M11 8h3"/>
+            </svg>
+            <span>Kalibrasi Nol DAC</span>
+          </button>
+          <button id="cad-open-diag" type="button" class="step-btn">Log Pabrik</button>
+        </div>
+        <p id="cad-status" class="cad-status" aria-live="polite">DAC siap — deviasi titik nol ±0.01 mV.</p>
+      </div>
+
+      <aside class="deck-zone">
+        <div class="zone-head">
+          <h2 class="deck-label">03 / MEMORI PATCH &amp; RANGKA</h2>
+          <span class="zone-unit">AL 6061</span>
+        </div>
+
+        <div class="zone-subblock">
+          <span class="deck-label">PANGGIL PRESET PATCH</span>
+          <div class="wave-bank" role="group" aria-label="Pilih preset osilator">
+            <button type="button" class="step-btn" data-cad-preset="sub" aria-pressed="false">P1 SUB</button>
+            <button type="button" class="step-btn" data-cad-preset="chord" aria-pressed="true">P2 CHORD</button>
+            <button type="button" class="step-btn" data-cad-preset="bell" aria-pressed="false">P3 BELL</button>
+          </div>
+        </div>
+
+        <table class="spec-table">
+          <tbody>
+            <tr><td>Dimensi Sasis</td><td class="tabular-nums">280 × 124 × 18 mm</td></tr>
+            <tr><td>Material Panel</td><td>Aluminium 6061 Anodized</td></tr>
+            <tr><td>Aktuasi Tombol</td><td>Kailh Low-Profile 45g</td></tr>
+            <tr><td>Suplai USB-C</td><td class="tabular-nums">5V · 380 mA</td></tr>
+          </tbody>
+        </table>
+      </aside>
+    </section>
+
+    <!-- Bottom Chassis Order & Finish Allocation Strip -->
+    <section class="cad-order-band" aria-label="Pemesanan unit produksi Kinetik-02">
+      <div class="cad-order-info">
+        <div class="cad-serial">
+          <span class="screw-head" aria-hidden="true"></span>
+          <span class="deck-label">BATCH PRODUKSI #04 · BENGKEL BANDUNG</span>
+        </div>
+        <h2 class="cad-order-title">Alokasi Unit Rak Kinetik-02</h2>
+        <p class="cad-order-sub">Dirakit dan dikalibrasi manual dengan garansi modul DAC 3 tahun. Harga studio <strong class="tabular-nums">Rp 3.450.000</strong>.</p>
+      </div>
+
+      <form id="cad-order-form" class="cad-order-form" novalidate>
+        <div class="cad-form-row">
+          <div class="cad-field">
+            <span id="cad-finish-label" class="deck-label">FINISHING PANEL</span>
+            <div class="cad-select-wrap" data-cad-select>
+              <button id="cad-finish-trigger" type="button" class="cad-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="cad-finish-label cad-finish-value">
+                <span id="cad-finish-value">Perak Anodized Natural</span>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 5l4 4 4-4"/></svg>
+              </button>
+              <ul class="cad-select-menu" role="listbox" hidden>
+                <li role="option" class="cad-select-option" tabindex="0" aria-selected="true" data-value="Perak Anodized Natural">Perak Anodized Natural</li>
+                <li role="option" class="cad-select-option" tabindex="0" aria-selected="false" data-value="Grafit Matte Anodized">Grafit Matte Anodized</li>
+                <li role="option" class="cad-select-option" tabindex="0" aria-selected="false" data-value="Aluminium Mentah Brushed">Aluminium Mentah Brushed</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cad-field">
+            <label for="cad-email" class="deck-label">EMAIL STUDIO / MUSISI</label>
+            <input id="cad-email" type="email" class="cad-input" placeholder="synth@studio.id" aria-describedby="cad-order-msg">
+          </div>
+        </div>
+
+        <div class="cad-form-foot">
+          <p id="cad-order-msg" class="cad-status" aria-live="polite"></p>
+          <button type="submit" class="hw-action">Catat Alokasi Unit</button>
+        </div>
+      </form>
+    </section>
+
+    <footer class="cad-bottombar">
+      <div class="cad-serial">
+        <span class="screw-head" aria-hidden="true"></span>
+        <span>REV 2.4 · SKEMATIK TERVERIFIKASI</span>
+      </div>
+      <span class="screw-head" aria-hidden="true"></span>
+    </footer>
+  </main>
+
+  <!-- Native CAD Diagnostic Log Dialog -->
+  <dialog id="cad-diag-dialog" class="cad-dialog" aria-labelledby="cad-diag-title">
+    <div class="cad-diag-head">
+      <span class="deck-label">LAPORAN KALIBRASI PABRIK · SN 0482-BDG</span>
+      <button id="cad-diag-close" type="button" class="hw-mini-btn" aria-label="Tutup log kalibrasi">×</button>
+    </div>
+    <h2 id="cad-diag-title" class="cad-order-title">Uji Toleransi DAC 24-Bit</h2>
+    <p class="cad-order-sub">Diukur pada suhu ruang 24°C dengan beban 150 Ohm. Seluruh kanal menjaga kestabilan fase di bawah 0.02% THD+N.</p>
+    <table class="spec-table">
+      <tbody>
+        <tr><td>CH-1 (220 Hz)</td><td class="tabular-nums">+0.004 mV · LOLOS</td></tr>
+        <tr><td>CH-2 (440 Hz)</td><td class="tabular-nums">-0.002 mV · LOLOS</td></tr>
+        <tr><td>CH-3 (880 Hz)</td><td class="tabular-nums">+0.001 mV · LOLOS</td></tr>
+      </tbody>
+    </table>
+    <div class="cad-diag-foot">
+      <button id="cad-diag-ok" type="button" class="hw-action">Tutup Laporan</button>
+    </div>
+  </dialog>
+
+  <!-- Hardware Telemetry Toast -->
+  <div id="cad-toast" class="cad-toast" role="status" aria-live="polite" hidden>
+    <span id="cad-toast-text">Kalibrasi dicatat.</span>
+    <button id="cad-toast-close" type="button" class="cad-toast-close" aria-label="Tutup notifikasi">×</button>
+  </div>
+
+  <script src="../shared/js/styles-demo.js"></script>
+</body>
+</html>

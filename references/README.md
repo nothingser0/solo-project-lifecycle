@@ -1,6 +1,6 @@
 # References Library Catalog
 
-Comprehensive index of the engineering guides, checklists, playbooks, stack quickstarts and pre-sales references in the `references/` directory — **65 files across 13 directories, this index included**. Recount before editing any count below; a catalog that drifts is worse than one that omits.
+Comprehensive index of the engineering guides, checklists, playbooks, stack quickstarts and pre-sales references in the `references/` directory — **67 files across 13 directories, this index included**. Recount before editing any count below; a catalog that drifts is worse than one that omits.
 
 ---
 
@@ -15,7 +15,7 @@ references/
 ├── playbooks/           (2 files)  - AI-assisted development, scale workflows
 ├── architecture/        (4 files)  - BOTEC sizing, quality attributes & risk, senior-architect assessment, production reality checklist (111 items)
 ├── ba/                  (2 files)  - Use case specification craft, requirements traceability & RTM
-├── design/              (8 files)  - AI writing tells, content quality, motion, logo craft, design-to-code fidelity
+├── design/              (10 files) - Style Movements Atlas (70+ web styles), Font Pairing Guide, AI writing tells, content quality, motion, logo craft, design-to-code fidelity
 ├── growth/              (2 files)  - Product growth patterns
 ├── pm/                 (14 files)  - Prioritization, analytics, communication, testing, tooling, stakeholder decoding, Kanban card craft, A/B test analysis
 ├── pre-sales/           (3 files)  - Discovery call checklists, proposals, quotation templates
@@ -121,5 +121,15 @@ references/
 | [`HYDRATION_FREE_RENDERING.md`](./technical/HYDRATION_FREE_RENDERING.md) | Server-first rendering: no-hydration decision ladder, deterministic date/number formatting, per-stack notes (Next/Nuxt/SvelteKit/Remix/Astro/MERN) | Module 06, 07 |
 | [`MOBILE_ARCHITECTURE_GUIDE.md`](./technical/MOBILE_ARCHITECTURE_GUIDE.md) | Mobile viewport responsiveness, touch ergonomics, PWA configuration, cross-platform layouts | Module 04 |
 | [`UI_COMPONENT_ANIMATION_LIBRARY.md`](./technical/UI_COMPONENT_ANIMATION_LIBRARY.md) | Production micro-interaction animation patterns, Framer Motion/CSS transitions | Module 04 |
+
+---
+
+## 9. Design & Brand Craft (`references/design/`)
+
+| File | Purpose | Referenced In |
+|---|---|---|
+| [`WEB_STYLE_MOVEMENTS_ATLAS.md`](./design/WEB_STYLE_MOVEMENTS_ATLAS.md) | 6 style families covering 70+ web movements (Swiss Grid, Neo-Brutalism, Glassmorphism, Dark Luxury, CAD/HUD, Pixel, Organic) + CSS physics & audit waivers | Module 04 |
+| [`FONT_PAIRING_GUIDE.md`](./design/FONT_PAIRING_GUIDE.md) | Curated webfont pairings per Style Family, verified weight tables, CDN/self-hosting snippets, and M04 typography checklist | Module 04 |
+| [`AI_DEFAULTS_REFERENCE.md`](./design/AI_DEFAULTS_REFERENCE.md) | Measured model defaults, calm-white slop checks, mobile-native tells, fix-cost ladder | Module 04, 06 |
 
 

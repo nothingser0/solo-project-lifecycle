@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-labelledby="horology-title">
+  <title id="horology-title">Ilustrasi Kaliber Mekanis KH-04 dengan Jembatan Tourbillon Perunggu</title>
+  <defs>
+    <radialGradient id="studio-spot" cx="42%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#2D231B"/>
+      <stop offset="55%" stop-color="#14110E"/>
+      <stop offset="100%" stop-color="#0A0908"/>
+    </radialGradient>
+    <linearGradient id="bronze-bevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E1B382"/>
+      <stop offset="45%" stop-color="#B87D4B"/>
+      <stop offset="100%" stop-color="#694325"/>
+    </linearGradient>
+    <radialGradient id="slate-dial" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#1F1C18"/>
+      <stop offset="100%" stop-color="#0E0D0B"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#studio-spot)"/>
+  <circle cx="300" cy="300" r="236" fill="#0B0A09" stroke="url(#bronze-bevel)" stroke-width="2"/>
+  <circle cx="300" cy="300" r="218" fill="url(#slate-dial)" stroke="#B87D4B" stroke-width="1" stroke-opacity="0.45"/>
+  <circle cx="300" cy="300" r="196" fill="none" stroke="#EAE4D7" stroke-width="0.75" stroke-opacity="0.22" stroke-dasharray="2 8.28"/>
+  <circle cx="300" cy="300" r="168" fill="none" stroke="#B87D4B" stroke-width="0.75" stroke-opacity="0.35"/>
+  <g stroke="url(#bronze-bevel)" stroke-width="2.5" stroke-linecap="butt">
+    <line x1="300" y1="92" x2="300" y2="118"/>
+    <line x1="300" y1="482" x2="300" y2="508"/>
+    <line x1="92" y1="300" x2="118" y2="300"/>
+    <line x1="482" y1="300" x2="508" y2="300"/>
+    <line x1="404" y1="120" x2="391" y2="142"/>
+    <line x1="480" y1="196" x2="458" y2="209"/>
+    <line x1="480" y1="404" x2="458" y2="391"/>
+    <line x1="404" y1="480" x2="391" y2="458"/>
+    <line x1="196" y1="480" x2="209" y2="458"/>
+    <line x1="120" y1="404" x2="142" y2="391"/>
+    <line x1="120" y1="196" x2="142" y2="209"/>
+    <line x1="196" y1="120" x2="209" y2="142"/>
+  </g>
+  <circle cx="300" cy="378" r="56" fill="#0B0A09" stroke="url(#bronze-bevel)" stroke-width="1.5"/>
+  <circle cx="300" cy="378" r="36" fill="none" stroke="#EAE4D7" stroke-width="0.8" stroke-opacity="0.45"/>
+  <path d="M 252 378 H 348 M 300 330 V 426 M 266 344 L 334 412 M 334 344 L 266 412" stroke="#B87D4B" stroke-width="1.2"/>
+  <circle cx="300" cy="378" r="8" fill="#EAE4D7"/>
+  <path d="M 294 306 L 298 164 L 302 164 L 306 306 Z" fill="#EAE4D7"/>
+  <path d="M 296 304 L 404 242 L 407 247 L 300 310 Z" fill="url(#bronze-bevel)"/>
+  <circle cx="300" cy="300" r="10" fill="#B87D4B" stroke="#0B0A09" stroke-width="2"/>
+  <rect x="526" y="274" width="24" height="52" rx="3" fill="url(#bronze-bevel)"/>
+</svg>

@@ -534,7 +534,10 @@
     },
     {
       "path": "references/design/AI_DEFAULTS_REFERENCE.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M04"
+      ]
     },
     {
       "path": "references/design/AI_WRITING_TELLS.md",
@@ -553,6 +556,13 @@
       "cataloged": false
     },
     {
+      "path": "references/design/FONT_PAIRING_GUIDE.md",
+      "cataloged": true,
+      "modules": [
+        "M04"
+      ]
+    },
+    {
       "path": "references/design/LOGO_DESIGN_CRAFT_GUIDE.md",
       "cataloged": false
     },
@@ -563,6 +573,13 @@
     {
       "path": "references/design/UI_MOTION_GUIDELINES.md",
       "cataloged": false
+    },
+    {
+      "path": "references/design/WEB_STYLE_MOVEMENTS_ATLAS.md",
+      "cataloged": true,
+      "modules": [
+        "M04"
+      ]
     },
     {
       "path": "references/growth/BEHAVIORAL_PSYCHOLOGY_FRAMEWORK.md",
@@ -1084,11 +1101,95 @@
       "cataloged": false
     },
     {
+      "path": "templates/02-design/references/prototype-output/examples/shared/assets/avatar-bagus.svg",
+      "cataloged": false
+    },
+    {
       "path": "templates/02-design/references/prototype-output/examples/shared/css/styles.css",
       "cataloged": false
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/shared/js/app.js",
+      "cataloged": false
+    },
+    {
+      "path": "templates/02-design/references/prototype-output/examples/shared/js/styles-demo.js",
+      "cataloged": false
+    },
+    {
+      "path": "templates/02-design/references/prototype-output/examples/styles/assets/banda-seascape.svg",
+      "cataloged": false
+    },
+    {
+      "path": "templates/02-design/references/prototype-output/examples/styles/assets/horology-caliber.svg",
+      "cataloged": false
+    },
+    {
+      "path": "templates/02-design/references/prototype-output/examples/styles/assets/riso-press-specimen.svg",
+      "cataloged": false
+    },
+    {
+      "path": "templates/02-design/references/prototype-output/examples/styles/assets/swiss-architectural-plate.svg",
+      "cataloged": false
+    },
+    {
+      "path": "templates/02-design/references/prototype-output/examples/styles/assets/takar-detail-macro.jpg",
+      "cataloged": false
+    },
+    {
+      "path": "templates/02-design/references/prototype-output/examples/styles/assets/takar-scale-hero.jpg",
+      "cataloged": false
+    },
+    {
+      "path": "templates/02-design/references/prototype-output/examples/styles/css/dark-luxury-chiaroscuro.css",
+      "cataloged": false
+    },
+    {
+      "path": "templates/02-design/references/prototype-output/examples/styles/css/glass-aurora.css",
+      "cataloged": false
+    },
+    {
+      "path": "templates/02-design/references/prototype-output/examples/styles/css/minimal-bento.css",
+      "cataloged": false
+    },
+    {
+      "path": "templates/02-design/references/prototype-output/examples/styles/css/neo-brutalism.css",
+      "cataloged": false
+    },
+    {
+      "path": "templates/02-design/references/prototype-output/examples/styles/css/swiss-editorial.css",
+      "cataloged": false
+    },
+    {
+      "path": "templates/02-design/references/prototype-output/examples/styles/css/tactile-industrial-hud.css",
+      "cataloged": false
+    },
+    {
+      "path": "templates/02-design/references/prototype-output/examples/styles/dark-luxury-chiaroscuro.html",
+      "cataloged": false
+    },
+    {
+      "path": "templates/02-design/references/prototype-output/examples/styles/glass-aurora.html",
+      "cataloged": false
+    },
+    {
+      "path": "templates/02-design/references/prototype-output/examples/styles/index.html",
+      "cataloged": false
+    },
+    {
+      "path": "templates/02-design/references/prototype-output/examples/styles/minimal-bento.html",
+      "cataloged": false
+    },
+    {
+      "path": "templates/02-design/references/prototype-output/examples/styles/neo-brutalism.html",
+      "cataloged": false
+    },
+    {
+      "path": "templates/02-design/references/prototype-output/examples/styles/swiss-editorial.html",
+      "cataloged": false
+    },
+    {
+      "path": "templates/02-design/references/prototype-output/examples/styles/tactile-industrial-hud.html",
       "cataloged": false
     },
     {

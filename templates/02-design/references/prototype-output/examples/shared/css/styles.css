@@ -4,6 +4,8 @@
  * <640px table-to-card reflow, custom CMP-04 popovers, and reduced-motion accessibility.
  */
 
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
 :root {
   --background: #F6F3EC;
   --foreground: #151C1A;

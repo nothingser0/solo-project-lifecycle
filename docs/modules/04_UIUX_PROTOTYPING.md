@@ -1,7 +1,7 @@
 # Module 04: UI/UX Design & Prototyping
 
 > **Templates to copy**: `templates/02-design/` (SITEMAP, COMPONENT_REQUIREMENTS, DESIGN_SPEC, SCREEN_PROMPT) · `templates/02-design/references/inspiration-template/NOTES_TEMPLATE.md` (→ `docs/design/inspiration/notes.md`) · Golden prototype bar: `templates/02-design/references/prototype-output/examples/`
-> **Optional refs** (do NOT preload): `references/design/LOGO_DESIGN_CRAFT_GUIDE.md` (mark types, SVG craft) · `references/design/DESIGN_TO_CODE_FIDELITY_GUIDE.md` (viewport vs capture pixels, `scripts/design/compare_png.py`) · `references/design/UI_MOTION_GUIDELINES.md` (durations, easing, reduced-motion). Copy/voice, scoring and motion-personality guides are in `references/design/` when a step needs them.
+> **Optional refs** (do NOT preload): `WEB_STYLE_MOVEMENTS_ATLAS.md` (70+ style movements -> `--style` audit), `FONT_PAIRING_GUIDE.md`, `LOGO_DESIGN_CRAFT_GUIDE.md`, `DESIGN_TO_CODE_FIDELITY_GUIDE.md`, `UI_MOTION_GUIDELINES.md` in `references/design/`.
 
 > **Pushback applies here**: if the human asks for a design flourish that breaks the reference DNA, accessibility or the approved inventory, say so before building it — protocol in `references/process/ANTI_YES_MAN.md`.
 
@@ -31,6 +31,8 @@ STAGE 1: INSPIRATION, BRAND IDENTITY & DESIGN TOKENS
        LOGO_DESIGN_BRIEF, assets/logo, SITEMAP, COMPONENT_REQUIREMENTS or DESIGN.md before it exists.
      Color Sampling: Run python3 scripts/design/extract_palette.py <ref_image> to sample exact canvas,
        card, primary accent, and text hex values into notes.md. Zero LLM guessing of hex codes.
+     Font Matching (Royalty-Free): Run python3 scripts/design/match_fonts.py --image <ref_image> (and
+       --like "<font>" or --style <style>) to lock SIL OFL / Apache 2.0 Google Fonts or Fontshare pairs.
      Extract grid zones, layout shell archetype (top-nav vs sidebar), and component anatomy.
      Provenance goes in DESIGN.md 0: OK observed or INFERRED; a CAPTCHA/paywall page is recorded as a
        limitation, never bypassed. Output: inspiration/notes.md + exactly one primary benchmark, locked
@@ -60,10 +62,11 @@ STAGE 1: INSPIRATION, BRAND IDENTITY & DESIGN TOKENS
 STAGE 2: ASSET STAGING & MASTER COMPONENTS SHOWCASE
 ================================================================================
 1A   MEDIA ASSET & ICON STAGING (Zero-Search Handoff to M06)
-     - Unified SVG Icons: Single cohesive family (Lucide Icons, stroke-1.75, 16px/20px). Zero emoji.
-     - Curated Photography: Collect and stage real high-res domain photos in assets/media/ or curated URLs
-       (e.g., room/property photos 16:10, building exterior, photo avatars, payment slip previews).
-       Raw blank boxes, text-only card slop, or placeholder initials circles are STRICTLY FORBIDDEN.
+     - 100% Royalty-Free License Gate: ALL fonts (SIL OFL/Apache/Fontshare ITF-FTL), images/video
+       (Unsplash/Pexels/CC0/owned), SVG icons (Lucide/Tabler/Heroicons/MIT/ISC), and music/audio SFX
+       (CC0/Mixkit/Web Audio) MUST be royalty-free for commercial use (match_fonts.py --list-sources).
+     - Unified SVG Icons: 1 cohesive SVG family matched to the locked Style Movement (1px sharp Swiss/Luxury, 2.5px Brutalist, or 1.75px Lucide). Zero emoji or stick-figure placeholders.
+     - Curated Domain Visuals: Stage real high-res photos or bespoke domain SVG plates/diagrams in assets/media/ (with aspect-ratio + object-fit). Blank boxes, text-only card walls, or initials/silhouette avatars are FORBIDDEN.
 1B   REUSABLE COMPONENT SHOWCASE (Component-by-Component Build & 100% ACC Mandate)
      Scaffold docs/design/components/index.html (or modular cmp-xx files) linked to shared styles.css
      and app.js. Build strictly COMPONENT-BY-COMPONENT matching CMP-01..CMP-NN in COMPONENT_REQUIREMENTS.md:
@@ -88,11 +91,11 @@ STAGE 3: HIGH-FIDELITY SCREEN ASSEMBLY & WIREFLOW SCENARIOS
      High-fidelity ONLY: M04 never produces low-fidelity sketches or gray wireframe drafts.
      Every screen embeds its staged real photos, circular photo avatars, Lucide SVG icons, and authentic
      domain data (strictly zero "Lorem ipsum", "John Doe", "Jane Doe", or "example.com").
-     Visual DNA: CSS Grid timelines (no flat rows); segmented progress dashes; benchmark hex only
-     (no neon/default orange); <=1 primary action per card; real media with aspect ratio & ring border;
-     one SVG icon set, zero emoji; photo avatars + counter badges; rounded-2xl shadow-xl popovers;
-     tactile micro-interactions (hover 150ms, active scale-[0.98], focus-visible ring-2); custom dialogs/
-     notices instead of alert/confirm/prompt; no SCR-/REQ-/M06-/FSD- codes or href="#" dead links.
+     Visual DNA: CSS Grid timelines; 60-30-10 tinted palette from DESIGN.md (zero zinc/rainbow cards);
+     imported webfonts (zero bare Inter/Segoe fallback); non-cloned spatial layout + textured/layered
+     backdrop; <=1 primary action per card; real media with aspect-ratio; style-matched SVG icons &
+     portrait avatars; tokens/radius/shadow/motion locked to DESIGN.md §0.1; zero meta-UI copy,
+     alert/confirm/prompt, SCR-/REQ-/M06-/FSD- codes, or href="#" dead links.
      Shared CSS/JS linkage; zero style drift. M06 ports approved screens as-is without inventing layouts.
 2.5  WIREFLOW INTERACTION RUNBOOKS -- docs/specs/wireflows/SCENARIOS_WFxx.md per wireflow screen.
      (NOTE: Wireflows are behavioral test runbooks, NOT wireframe drawings): baseline fixture,

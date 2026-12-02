@@ -8,6 +8,7 @@ Open [`examples/`](./examples/) directly in a browser or preview panel to calibr
 
 | Artifact | Path | What it proves |
 | :--- | :--- | :--- |
+| **Style Atlas Gallery** | [`examples/styles/index.html`](./examples/styles/index.html) | **6 distinct visual languages + 1 operational SaaS exemplar** side by side: Pure Swiss Grid, Neo-Brutalism Poster, Tactile Industrial CAD, Dark Luxury Chiaroscuro, Glassmorphism Aurora, Minimal Bento, and Operational SaaS |
 | **Shared Stylesheet** | [`examples/shared/css/styles.css`](./examples/shared/css/styles.css) | Warm editorial/operational tokens, 4px spacing scale, custom select popover, `<640px` mobile table card reflow, `prefers-reduced-motion`, zero `transition-all` |
 | **Shared Script** | [`examples/shared/js/app.js`](./examples/shared/js/app.js) | Custom `CMP-04` popover keyboard/click control, 5-state pill switcher (zero raw `<select>`), accessible modals, **Undo** toasts, and inline form validation |
 | **Component Showcase** | [`examples/components/index.html`](./examples/components/index.html) | Complete interactive `CMP-01..16` + signature organism showcase (`components/index.html`) |

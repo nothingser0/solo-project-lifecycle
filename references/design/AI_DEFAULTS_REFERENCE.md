@@ -70,7 +70,12 @@ Models that avoid purple gradients often fall into a second default: white cards
 
 | ID / Tell | What it looks like | Why it fails / Replacement |
 | :--- | :--- | :--- |
-| **Calm white default** | White cards, `border-zinc-200`, blue CTA, 2-col bento, badges on every row | Fails the **Cover-the-logo test** — indistinguishable from any template dashboard. Derive surface contrast, density, and signature organisms from `inspiration/notes.md`. |
+| **Calm white default** | White cards, `border-zinc-200`, blue CTA, 2-col bento, badges on every row | Fails the **Cover-the-logo test** — indistinguishable from any template dashboard. Derive 60-30-10 tinted surface contrast, spatial layout, and signature organisms from `inspiration/notes.md`. |
+| **Layout-skeleton cloning** | `[Navbar] -> [2-col Hero: text left + card right] -> [3-col equal cards]` on every product | Same wireframe dressed in different CSS. Pick a domain-fit architecture (broadsheet grid, full-viewport workbench, monograph + plate, spatial stage + dock, asymmetric zine). |
+| **Rainbow multi-accent spray** | 4+ competing saturated card colors (`yellow` + `mint` + `cobalt` + `pink`) in one view | Fake Neo-Brutalist/Bento energy that destroys visual hierarchy. Enforce 60% ground, 30% structural surface, 10% decisive accent. |
+| **System-font & `Plus Jakarta + Georgia` clone** | Relying on unimported `Inter`/`Segoe UI` or reusing `Plus Jakarta Sans + Georgia` across unrelated styles | Load explicit style-authentic webfonts (`@import`/`<link>`/`@font-face`) and calibrate display/body/mono proportions. |
+| **Asset-starved text boxes & stick-figure SVGs** | Text-only cards for physical/visual domains, bare CSS shapes as artwork, or `<circle><path>` stick-figure avatars | Ship real domain photography, technical schematics/diagrams, or curated visual plates (`aspect-ratio` + `object-fit`) + style-matched SVG icons. |
+| **Meta-UI CSS copy** | Copy talking about its own CSS (*"frosted glass without purple gradients"*, *"no SaaS boxes"*) | Replace self-referential design chatter with 100% authentic domain product copy. |
 | **`nested-cards`** | Card container inside another card container | Visual box clutter. Keep one container level; separate inner content with spacing or a hairline divider. |
 | **`icon-tile`** | Icon placed inside a tinted rounded square on every card/row | Generated boilerplate rhythm. Put the icon inline in text color, or drop decorative tiles. |
 | **`tracked-caps-label`** | Tiny `uppercase tracking-wider` eyebrow above every section | Repetitive micro-noise. Use sentence case one step down, or let the heading carry the section. |

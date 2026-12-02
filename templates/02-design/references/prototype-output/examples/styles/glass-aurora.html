@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PELAGIC FIELD 04 — Arsip Akustik Laut Banda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,wght@0,400;1,400&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/glass-aurora.css">
+</head>
+<body data-depth-tint="140">
+  <!-- Layered pelagic seabed visual backdrop behind frosted glass panels -->
+  <div class="ocean-backdrop" aria-hidden="true">
+    <img src="assets/banda-seascape.svg" alt="" class="ocean-backdrop-img">
+    <div class="ocean-depth-veil"></div>
+  </div>
+
+  <!-- Spatial Media-Stage + Floating Dock Layout -->
+  <div class="spatial-shell">
+    <header class="glass-bar">
+      <a href="glass-aurora.html" class="brand-lockup">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="10" cy="10" r="8"/>
+          <path d="M5 11c1.8-2.2 3.4-2.2 5 0s3.2 2.2 5 0"/>
+        </svg>
+        <span>PELAGIC FIELD 04</span>
+      </a>
+      <nav class="glass-links" aria-label="Navigasi arsip suara">
+        <a href="#stasiun">Stasiun Hidrofon</a>
+        <a href="#rekaman">Arsip Klip</a>
+        <a href="#ekspedisi">Log Ekspedisi</a>
+        <a href="index.html">Galeri Gaya</a>
+      </nav>
+    </header>
+
+    <main id="stasiun" class="spatial-stage">
+      <section class="glass-stage-card" aria-label="Pemutar dan telemetri hidrofon laut dalam">
+        <div class="stage-header">
+          <div>
+            <p id="pelagic-site" class="site-subtitle">Selat Banda Selatan · Palung Weber</p>
+            <h1 class="glass-h1">Rekaman Hidrofon Stereo Kedalaman Laut.</h1>
+          </div>
+          <div class="depth-pills" role="group" aria-label="Pilih kedalaman stasiun">
+            <button type="button" class="depth-pill" data-depth-btn data-depth-code="18" data-site="Karang Hatta · Terumbu Dangkal" data-depth="-18 m" data-coords="04°31'S 130°01'E" data-desc="Suara gemerisik udang pistol dan arus pasang surut di atas terumbu karang dangkal." aria-pressed="false">18m</button>
+            <button type="button" class="depth-pill" data-depth-btn data-depth-code="140" data-site="Selat Banda Selatan · Palung Weber" data-depth="-140 m" data-coords="05°12'S 130°48'E" data-desc="Direkam dengan sepasang hidrofon keramik omni di kedalaman tropis Indonesia tanpa kompresor dinamis." aria-pressed="true">140m</button>
+            <button type="button" class="depth-pill" data-depth-btn data-depth-code="420" data-site="Lereng Vulkanik Api · Zona Batipelagik" data-depth="-420 m" data-coords="04°32'S 129°52'E" data-desc="Resonansi frekuensi rendah arus dalam dan pantulan gema lereng gunung api bawah laut." aria-pressed="false">420m</button>
+          </div>
+        </div>
+
+        <p id="pelagic-desc" class="glass-lead">Direkam dengan sepasang hidrofon keramik omni di kedalaman tropis Indonesia tanpa kompresor dinamis, mempertahankan rentang suara arus laut dan gemerisik karang.</p>
+
+        <!-- Interactive Acoustic Waveform Strip -->
+        <div class="waveform-strip">
+          <div class="waveform-head">
+            <div class="filter-pills" role="group" aria-label="Mode filter spektrum audio">
+              <button type="button" class="glass-chip" data-pelagic-filter="full" aria-pressed="true">Spektrum Penuh</button>
+              <button type="button" class="glass-chip" data-pelagic-filter="low" aria-pressed="false">Arus Rendah</button>
+              <button type="button" class="glass-chip" data-pelagic-filter="bio" aria-pressed="false">Biota Karang</button>
+            </div>
+            <span id="pelagic-timer" class="tele-time tabular-nums">14:22 / 45:00</span>
+          </div>
+
+          <svg id="pelagic-wave-svg" viewBox="0 0 640 72" class="waveform-svg" role="img" aria-label="Visualisasi spektrum gelombang hidrofon">
+            <g id="pelagic-wave-bars" fill="#5EEAD4" fill-opacity="0.82"></g>
+          </svg>
+        </div>
+
+        <div class="telemetry-bar">
+          <div><span class="tele-label">KEDALAMAN</span><strong id="pelagic-depth" class="tabular-nums">-140 m</strong></div>
+          <div><span class="tele-label">KOORDINAT</span><strong id="pelagic-coords" class="tabular-nums">05°12'S 130°48'E</strong></div>
+          <div><span class="tele-label">SAMPLING</span><strong class="tabular-nums">48 kHz / 24-bit</strong></div>
+          <div class="tele-action-cell">
+            <button id="pelagic-open-log" type="button" class="glass-outline-btn">Catatan Lapangan</button>
+          </div>
+        </div>
+
+        <!-- Integrated Hairline Recorded Clips Archive (zero nested cards) -->
+        <div id="rekaman" class="clip-ledger">
+          <div class="clip-head">
+            <span class="tele-label">ARSIP REKAMAN STASIUN</span>
+            <span class="tele-label tabular-nums">03 BERKAS WAV</span>
+          </div>
+          <div class="clip-row" data-clip-row>
+            <div>
+              <strong class="clip-title">01 · Arus Palung Weber (140 m)</strong>
+              <span class="clip-meta tabular-nums">48 kHz · 14:22 · -24 dB ambien</span>
+            </div>
+            <button type="button" class="glass-chip" data-pelagic-clip="01 · Arus Palung Weber" data-clip-time="14:22 / 45:00" data-clip-depth="140" aria-pressed="true">Dimuat</button>
+          </div>
+          <div class="clip-row" data-clip-row>
+            <div>
+              <strong class="clip-title">02 · Biota Terumbu Karang Hatta (18 m)</strong>
+              <span class="clip-meta tabular-nums">96 kHz · 06:48 · -18 dB puncak</span>
+            </div>
+            <button type="button" class="glass-chip" data-pelagic-clip="02 · Biota Terumbu Hatta" data-clip-time="06:48 / 22:10" data-clip-depth="18" aria-pressed="false">Muat Klip</button>
+          </div>
+          <div class="clip-row" data-clip-row>
+            <div>
+              <strong class="clip-title">03 · Gema Lereng Gunung Api (420 m)</strong>
+              <span class="clip-meta tabular-nums">48 kHz · 28:15 · -31 dB sub</span>
+            </div>
+            <button type="button" class="glass-chip" data-pelagic-clip="03 · Gema Lereng Api" data-clip-time="28:15 / 60:00" data-clip-depth="420" aria-pressed="false">Muat Klip</button>
+          </div>
+        </div>
+
+        <!-- Research Dispatch Subscription Row -->
+        <form id="ekspedisi" class="dispatch-strip" novalidate>
+          <div class="dispatch-copy">
+            <label for="pelagic-email" class="tele-label">BULETIN ARSIP WAV BULANAN</label>
+            <p class="clip-meta">Terima tautan unduhan rekaman lapangan baru setiap rilis ekspedisi.</p>
+          </div>
+          <div class="dispatch-controls">
+            <input id="pelagic-email" type="email" class="glass-input" placeholder="peneliti@kelautan.id" aria-describedby="pelagic-dispatch-msg">
+            <button type="submit" class="frost-btn">Catat Email</button>
+          </div>
+          <p id="pelagic-dispatch-msg" class="dock-status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <!-- Floating Glass Transport Dock -->
+    <footer class="glass-dock">
+      <div class="dock-controls">
+        <button id="pelagic-play-btn" type="button" class="frost-btn" aria-pressed="false">
+          <svg id="pelagic-play-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <polygon points="4,2 14,8 4,14"/>
+          </svg>
+          <span id="pelagic-play-label">Putar Hidrofon</span>
+        </button>
+        <button id="pelagic-channel-btn" type="button" class="frost-btn frost-btn-ghost">Stereo L+R</button>
+        <a href="index.html" class="frost-btn frost-btn-ghost">Galeri Gaya</a>
+      </div>
+      <p id="frost-status" class="dock-status" aria-live="polite">Siap diputar · 01 · Arus Palung Weber</p>
+    </footer>
+  </div>
+
+  <!-- Frosted Field Log Modal Dialog -->
+  <dialog id="pelagic-log-dialog" class="glass-dialog" aria-labelledby="pelagic-log-title">
+    <div class="glass-dialog-head">
+      <span class="tele-label">CATATAN STASIUN BANDA</span>
+      <button id="pelagic-log-close" type="button" class="glass-chip" aria-label="Tutup catatan lapangan">Tutup</button>
+    </div>
+    <h2 id="pelagic-log-title" class="glass-dialog-title">Selat Banda Selatan · Palung Weber</h2>
+    <p id="pelagic-log-body" class="glass-lead">Hidrofon diturunkan menggunakan kabel Kevlar berpelindung ganda untuk menghindari dengung arus permukaan.</p>
+    <dl class="glass-dialog-specs">
+      <div><dt>Suhu Perairan</dt><dd id="pelagic-log-temp" class="tabular-nums">19.4 °C</dd></div>
+      <div><dt>Salinitas</dt><dd class="tabular-nums">34.6 PSU</dd></div>
+      <div><dt>Sensor</dt><dd>2× Hidrofon Keramik Omni</dd></div>
+    </dl>
+    <div class="glass-dialog-foot">
+      <button id="pelagic-log-ok" type="button" class="frost-btn">Mengerti</button>
+    </div>
+  </dialog>
+
+  <!-- Frosted Glass Toast -->
+  <div id="pelagic-toast" class="glass-toast" role="status" aria-live="polite" hidden>
+    <span id="pelagic-toast-text">Klip dimuat ke dek pemutar.</span>
+    <button id="pelagic-toast-close" type="button" class="glass-toast-close" aria-label="Tutup notifikasi">×</button>
+  </div>
+
+  <script src="../shared/js/styles-demo.js"></script>
+</body>
+</html>

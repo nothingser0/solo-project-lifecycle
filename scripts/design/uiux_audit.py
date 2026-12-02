@@ -665,6 +665,11 @@ APP_RULE_CATALOG = {
     "sparkle-icon": ("minor", "looks-generated", "universal", "Sparkle glyph/icon used as AI decoration.", "Name the actual capability or action; avoid decorative AI badges."),
     "default-lucide": ("minor", "looks-generated", "web", "Generic mood icons (Rocket/Sparkles/Zap/ShieldCheck/Wand2) imported from lucide-react.", "Choose action-specific icons and apply your global house stroke/size token."),
     "emoji-icon": ("minor", "looks-generated", "universal", "Raw OS emoji in UI text/markup.", "Use the single SVG icon family locked in DESIGN.md (e.g. Lucide)."),
+    "zinc-boilerplate": ("minor", "looks-generated", "web", "Raw Tailwind zinc/slate boilerplate classes used instead of DESIGN.md semantic tokens.", "Replace bg-zinc-*/border-zinc-*/bg-slate-* with calibrated var(--card)/var(--muted)/var(--border) tokens."),
+    "system-font-default": ("minor", "looks-generated", "web", "Primary font-family starts with bare Inter/Segoe UI/Arial without loaded webfont declaration.", "Import style-authentic webfonts via <link>/@import/@font-face or document an explicit Inter waiver in DESIGN.md §0.1."),
+    "three-orb-aurora": ("noticeable", "looks-generated", "web", "3+ stacked radial-gradient orbs used as shortcut background without visual media/texture.", "Use layered domain artwork, photographic scrim, or noise-grain texture behind surfaces."),
+    "placeholder-avatar-svg": ("noticeable", "looks-generated", "web", "Stick-figure user silhouette SVG used inside an avatar container.", "Use a real portrait photograph or bespoke illustrated avatar asset."),
+    "meta-ui-copy": ("noticeable", "truthfulness", "universal", "Self-referential CSS/anti-slop meta-commentary leaked into user-facing copy.", "Replace design-system self-talk with 100% authentic domain product copy."),
     "transition-all": ("minor", "motion", "web", "transition-all animates layout/paint properties indiscriminately.", "Specify transition-colors or transition-[transform,opacity]; never animate layout boxes."),
     "hover-scale": ("minor", "motion", "web", "Card/container scales up on hover.", "Indicate hover with subtle surface/border shift; reserve scale for button active press."),
     "decorative-pulse": ("minor", "motion", "web", "Pulsing/pinging animation on non-skeleton UI element.", "Animate only active loading skeletons or genuinely live indicators."),
@@ -720,23 +725,102 @@ APP_DEFAULT_LUCIDE_RE = re.compile(r"import\s*\{[^}]*\b(?:Rocket|Sparkles|Zap|Sh
 APP_UNVIRTUALIZED_SCROLL_RE = re.compile(r"(?:<ScrollView\b|overflow-y-auto|SingleChildScrollView\b)", re.IGNORECASE)
 APP_REDUCED_MOTION_RE = re.compile(r"@media\s*\(\s*prefers-reduced-motion", re.IGNORECASE)
 APP_KEYFRAMES_RE = re.compile(r"(?:@keyframes\b|animation\s*:)", re.IGNORECASE)
+APP_ZINC_BOILERPLATE_RE = re.compile(r"\b(?:bg|text|border)-(?:zinc|slate)-(?:50|100|200|300|400|500|600|700|800|900|950)\b")
+APP_BARE_SYSTEM_FONT_RE = re.compile(r"(?:--font-(?:sans|display)|font-family)\s*:\s*[\"']?(?:Inter|Segoe UI|Arial)\b", re.IGNORECASE)
+APP_WEBFONT_DECL_RE = re.compile(r"(?:fonts\.googleapis\.com|api\.fontshare\.com|@font-face|@import\s+url\()", re.IGNORECASE)
+APP_STICK_AVATAR_RE = re.compile(r'class=["\'][^"\']*\bavatar\b[^"\']*["\'][^>]*>[\s\S]{0,260}?<circle[^>]*cx=["\']12["\'][^>]*cy=["\']8["\'][^>]*r=["\']4["\']', re.IGNORECASE)
+APP_META_UI_COPY_RE = re.compile(
+    r"(?:tanpa\s+(?:kotak\s+kartu\s+saas|latar\s+ungu|animasi\s+mengambang)|without\s+purple\s+gradient|frosted\s+glass\s+without|card\s+slop\b)",
+    re.IGNORECASE,
+)
 APP_IGNORE_COMMENT_RE = re.compile(r"(?:uiux-audit-ignore|unslop-ignore)\s*:\s*([a-z0-9_,\s-]+)|(?:uiux-audit-ignore|unslop-ignore)\s+([a-z0-9_,-]+)", re.IGNORECASE)
 
 
+STYLE_FAMILY_WAIVERS = {
+    "default": set(),
+    "swiss-editorial": {"tracked-caps-label"},
+    "brutalist-expressive": {"tracked-caps-label", "hover-scale", "slop-gradient", "gradient-text"},
+    "atmospheric-dark": {"glass-everywhere", "slop-gradient", "gradient-text", "tracked-caps-label"},
+    "tactile-craft": {"tracked-caps-label", "icon-tile", "decorative-status-dot"},
+    "retro-speculative": {"tracked-caps-label", "glass-everywhere", "slop-gradient", "gradient-text", "decorative-pulse"},
+    "minimal-organic": set(),
+}
+
+STYLE_ALIASES = {
+    "swiss-grid": "swiss-editorial",
+    "editorial": "swiss-editorial",
+    "bauhaus": "swiss-editorial",
+    "constructivism": "swiss-editorial",
+    "art-deco": "swiss-editorial",
+    "neo-brutalism": "brutalist-expressive",
+    "anti-design": "brutalist-expressive",
+    "acid-graphics": "brutalist-expressive",
+    "kinetic-brutalism": "brutalist-expressive",
+    "pop-art": "brutalist-expressive",
+    "memphis": "brutalist-expressive",
+    "zine": "brutalist-expressive",
+    "glassmorphism": "atmospheric-dark",
+    "frost-ui": "atmospheric-dark",
+    "frutiger-aero": "atmospheric-dark",
+    "aurora-ui": "atmospheric-dark",
+    "holographic": "atmospheric-dark",
+    "dark-luxury": "atmospheric-dark",
+    "chiaroscuro": "atmospheric-dark",
+    "grainy-gradient": "atmospheric-dark",
+    "liquid": "atmospheric-dark",
+    "tactile-industrial": "tactile-craft",
+    "skeuomorphism": "tactile-craft",
+    "neumorphism": "tactile-craft",
+    "claymorphism": "tactile-craft",
+    "cad-blueprint": "tactile-craft",
+    "blueprint": "tactile-craft",
+    "papercraft": "tactile-craft",
+    "origami": "tactile-craft",
+    "hud-fui": "retro-speculative",
+    "cyberpunk": "retro-speculative",
+    "cyber-minimalism": "retro-speculative",
+    "pixel-art": "retro-speculative",
+    "retro-y2k": "retro-speculative",
+    "vaporwave": "retro-speculative",
+    "glitch": "retro-speculative",
+    "steampunk": "retro-speculative",
+    "groovy-70s": "retro-speculative",
+    "japandi": "minimal-organic",
+    "wabi-sabi": "minimal-organic",
+    "monochrome": "minimal-organic",
+    "biophilic": "minimal-organic",
+    "solarpunk": "minimal-organic",
+    "cottagecore": "minimal-organic",
+    "bento-grid": "minimal-organic",
+    "minimal-bento": "minimal-organic",
+    "minimalis": "minimal-organic",
+    "corporate-clean": "minimal-organic",
+    "flat-design": "minimal-organic",
+}
+
+
+def resolve_style_family(style_name):
+    key = (style_name or "default").strip().lower()
+    if key in STYLE_FAMILY_WAIVERS:
+        return key
+    return STYLE_ALIASES.get(key, "default")
+
+
 def load_audit_config(root_dir):
-    """Load optional ignoreRules/ignorePaths config from project root."""
+    """Load optional style, ignoreRules, and ignorePaths config from project root."""
     for rel in (".uiux-audit.json", ".solo-lifecycle/uiux-audit.json"):
         cfg_path = root_dir / rel
         if cfg_path.is_file():
             try:
                 data = json.loads(cfg_path.read_text(encoding="utf-8"))
                 return {
+                    "style": data.get("style", "default"),
                     "ignoreRules": set(data.get("ignoreRules", [])),
                     "ignorePaths": list(data.get("ignorePaths", [])),
                 }
             except Exception:
-                return {"ignoreRules": set(), "ignorePaths": []}
-    return {"ignoreRules": set(), "ignorePaths": []}
+                return {"style": "default", "ignoreRules": set(), "ignorePaths": []}
+    return {"style": "default", "ignoreRules": set(), "ignorePaths": []}
 
 
 def detect_platform(root_dir, requested_platform):
@@ -789,10 +873,14 @@ def find_project_root(target_dir):
 class AppAuditor:
     """Static UI/UX anti-slop, accessibility, motion, and truthfulness auditor for app source code."""
 
-    def __init__(self, target_dir, platform="auto", fail_on="noticeable", include_tests=False, json_output=False):
+    def __init__(self, target_dir, platform="auto", fail_on="noticeable", include_tests=False, json_output=False, style="auto"):
         self.target_dir = Path(target_dir)
         self.project_root = find_project_root(self.target_dir)
         self.config = load_audit_config(self.project_root)
+        chosen_style = self.config.get("style", "default") if style == "auto" else style
+        self.style_name = chosen_style
+        self.style_family = resolve_style_family(chosen_style)
+        self.style_waivers = STYLE_FAMILY_WAIVERS[self.style_family]
         self.platform = detect_platform(self.project_root, platform)
         self.fail_on = fail_on
         self.include_tests = include_tests
@@ -801,7 +889,7 @@ class AppAuditor:
         self.files_scanned = 0
 
     def _rule_enabled(self, rule_id):
-        if rule_id in self.config["ignoreRules"]:
+        if rule_id in self.config["ignoreRules"] or rule_id in self.style_waivers:
             return False
         _, _, rule_platform, _, _ = APP_RULE_CATALOG[rule_id]
         if rule_platform == "universal" or self.platform == "universal":
@@ -854,7 +942,7 @@ class AppAuditor:
                 self._add("nested-cards", file_path, idx, lines, line)
             depth = max(0, depth + opens - closes)
 
-    def _audit_file(self, file_path, has_global_reduced_motion):
+    def _audit_file(self, file_path, has_global_reduced_motion, has_global_webfont):
         try:
             text = file_path.read_text(encoding="utf-8")
         except Exception:
@@ -866,11 +954,24 @@ class AppAuditor:
         glass_count = 0
         entrance_count = 0
         has_local_reduced_motion = bool(APP_REDUCED_MOTION_RE.search(text)) or "motion-reduce:" in text or "useReducedMotion" in text
+        has_local_webfont = has_global_webfont or bool(APP_WEBFONT_DECL_RE.search(text))
         has_scroll_container = bool(APP_UNVIRTUALIZED_SCROLL_RE.search(text))
         has_virtualized_list = bool(re.search(r"\b(?:FlatList|FlashList|ListView\.builder|LazyColumn|useVirtualizer)\b", text))
 
         if ext in {".tsx", ".jsx"}:
             self._check_nested_cards(file_path, lines)
+
+        if ext in {".html", ".tsx", ".jsx", ".vue", ".svelte"}:
+            for m in APP_STICK_AVATAR_RE.finditer(text):
+                line_num = text[:m.start()].count("\n") + 1
+                self._add("placeholder-avatar-svg", file_path, line_num, lines, m.group(0))
+
+        if ext in {".css", ".scss"}:
+            for bg_block in re.finditer(r"background(?:-image)?\s*:([^;{}]+);", text, re.IGNORECASE):
+                val = bg_block.group(1)
+                if val.lower().count("radial-gradient(") >= 3 and "url(" not in val.lower():
+                    line_num = text[:bg_block.start()].count("\n") + 1
+                    self._add("three-orb-aurora", file_path, line_num, lines, bg_block.group(0))
 
         for idx, line in enumerate(lines, 1):
             stripped = line.strip()
@@ -921,6 +1022,12 @@ class AppAuditor:
                 self._add("default-lucide", file_path, idx, lines, line)
             if EMOJI_PATTERN.search(line):
                 self._add("emoji-icon", file_path, idx, lines, line)
+            if APP_ZINC_BOILERPLATE_RE.search(line):
+                self._add("zinc-boilerplate", file_path, idx, lines, line)
+            if ext in {".css", ".scss"} and APP_BARE_SYSTEM_FONT_RE.search(line) and not has_local_webfont:
+                self._add("system-font-default", file_path, idx, lines, line)
+            if APP_META_UI_COPY_RE.search(line):
+                self._add("meta-ui-copy", file_path, idx, lines, line)
 
             if APP_TRANSITION_ALL_RE.search(line):
                 self._add("transition-all", file_path, idx, lines, line)
@@ -966,8 +1073,12 @@ class AppAuditor:
             APP_REDUCED_MOTION_RE.search(f.read_text(encoding="utf-8", errors="ignore"))
             for f in css_files
         )
+        has_global_webfont = any(
+            APP_WEBFONT_DECL_RE.search(f.read_text(encoding="utf-8", errors="ignore"))
+            for f in files
+        )
         for f in files:
-            self._audit_file(f, has_global_reduced_motion)
+            self._audit_file(f, has_global_reduced_motion, has_global_webfont)
 
         threshold = SEVERITY_ORDER[self.fail_on]
         blocking = [f for f in self.findings if SEVERITY_ORDER[f["severity"]] >= threshold]
@@ -976,6 +1087,8 @@ class AppAuditor:
             print(json.dumps({
                 "mode": "app",
                 "platform": self.platform,
+                "style": self.style_name,
+                "styleFamily": self.style_family,
                 "filesScanned": self.files_scanned,
                 "failOn": self.fail_on,
                 "blockingCount": len(blocking),
@@ -984,7 +1097,7 @@ class AppAuditor:
             }, indent=2))
             return len(blocking) == 0
 
-        print(f"\n🔎 UI/UX App Source Audit (platform={self.platform}, fail-on={self.fail_on}) on {self.files_scanned} file(s)")
+        print(f"\n🔎 UI/UX App Source Audit (platform={self.platform}, style={self.style_name}->{self.style_family}, fail-on={self.fail_on}) on {self.files_scanned} file(s)")
         print("=" * 65)
         for item in self.findings:
             icon = "❌" if SEVERITY_ORDER[item["severity"]] >= threshold else "⚠️"
@@ -1037,6 +1150,7 @@ def main():
     parser.add_argument("--fix", action="store_true", help="Automatically fix missing links, viewport tags, etc. (prototype modes)")
     parser.add_argument("--report", help="Path to save markdown audit report (e.g. docs/specs/DESIGN_SYSTEM_AUDIT.md)")
     parser.add_argument("--platform", choices=["auto", "web", "mobile", "universal"], default="auto", help="Target platform for --mode app")
+    parser.add_argument("--style", default="auto", help="Style movement profile (e.g. swiss-grid, neo-brutalism, glassmorphism, dark-luxury, tactile-industrial, hud-fui)")
     parser.add_argument("--fail-on", choices=["critical", "noticeable", "minor"], default="noticeable", help="Severity threshold that exits non-zero in --mode app")
     parser.add_argument("--include-tests", action="store_true", help="Include test/fixture files in --mode app")
     parser.add_argument("--json", action="store_true", help="Emit JSON output in --mode app")
@@ -1068,6 +1182,7 @@ def main():
             fail_on=args.fail_on,
             include_tests=args.include_tests,
             json_output=args.json,
+            style=args.style,
         )
     else:
         auditor = DesignSystemAuditor(args.target_dir, auto_fix=args.fix, mode=resolved_mode, controls_only=args.controls_only)
