@@ -50,8 +50,9 @@ STAGE 1: INSPIRATION, BRAND IDENTITY & DESIGN TOKENS
      modal z-50, popover z-55 so it clears the modal, toast z-60 with error/offline toasts that stay until
      dismissed; search + filter pills toolbar; EmptyState with an actionable CTA.
 1    DESIGN.md at docs/harness-root/ -- provenance log, layout shell tokens (--layout-shell: top-nav | sidebar),
-     full type scale (display to caption, 16px mobile inputs, tabular-nums for money and counters), semantic triad
-     tokens (success/warning/destructive/info), 4px spacing scale, radius scale, z-index map, one icon set.
+     5-line Direction (Product/Use/Character without "clean/modern/premium", see AI_DEFAULTS_REFERENCE.md),
+     type scale (16px mobile inputs, tabular-nums), semantic triad, 4px spacing, z-index, one icon set,
+     plus Accepted Waivers for deliberate brand choices.
      STOP & END TURN (Checkpoint 1): Present the winning benchmark selection, locked layout shell
      (--layout-shell: top-nav vs sidebar), and 4-6 signature organisms table to human. Halt turn; wait for confirmation.
 

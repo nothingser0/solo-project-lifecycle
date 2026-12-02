@@ -47,6 +47,17 @@ notes:
 3. Where official brand rules restrict use (logo clearspace, forbidden pairings, licensed typefaces), quote the rule and link it.
 4. Third-party brand databases and inspiration galleries are **secondary** support only — never the sole source for a token.
 
+### 0.1 Direction, Accepted Waivers & Off-Limits
+
+- **5-Line Direction**: `Product`: [what it does] · `Use`: [who uses it & primary task] · `Character`: [concrete tone without "clean/modern/sleek/minimal/premium"] · `The bright spot`: [existing asset/page that works well] · `Signature`: [one ownable detail].
+- **Accepted Waivers** *(deliberate brand decisions also mirrored in `.uiux-audit.json` `ignoreRules`, never re-flagged)*:
+
+| Rule / Default | Scope | Owner & Date | Reason |
+| :--- | :--- | :--- | :--- |
+| e.g. `default-font` (`Inter`) | App UI | [Owner] · [YYYY-MM-DD] | Dense financial table legibility (`tnum` verified) |
+
+- **Off-Limits**: [routes, assets, or vendor embeds that agents must not alter without explicit approval].
+
 ---
 
 ## 1. Calibrated Color Palette & Contrast Verification
@@ -462,3 +473,4 @@ M04 requires this section by name. A single spacing scale is what keeps a layout
 - [ ] **5. Unified Stacking Scale**: All z-index contexts are declared via CSS variables from canvas (`0`) to modal dropdowns (`55`) and toasts (`60`).
 - [ ] **6. Zero Horizontal Overflow Gate**: Validated via browser inspection that `document.body.scrollWidth <= window.innerWidth` across 375px mobile and 1440px desktop viewports.
 - [ ] **7. Tabular Figure Compliance**: Financial, numeric, and currency data tables enforce `tabular-nums` (`font-feature-settings: "tnum" 1`).
+- [ ] **8. Anti-Calm-White-Slop & Container Discipline**: Passes *Cover-the-logo* and *Count-the-containers* (`AI_DEFAULTS_REFERENCE.md` §3.1) with zero nested cards or unjustified `icon-tile`/`tracked-caps-label` boilerplate.

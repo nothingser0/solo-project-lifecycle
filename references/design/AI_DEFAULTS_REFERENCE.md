@@ -64,6 +64,45 @@ Measured on 180 answers across 30 briefs (Claude Opus/Sonnet/Haiku, 2026-10). Th
 
 ---
 
+## 3.1 Second-generation UI defaults ("calm white" & mobile-native tells)
+
+Models that avoid purple gradients often fall into a second default: white cards, hairline gray borders, one blue accent, Inter/Geist, `zinc`/`slate` surfaces, an icon in a tinted rounded square (`icon-tile`), a tracked-caps eyebrow (`tracked-caps-label`), nested cards, and decorative status dots.
+
+| ID / Tell | What it looks like | Why it fails / Replacement |
+| :--- | :--- | :--- |
+| **Calm white default** | White cards, `border-zinc-200`, blue CTA, 2-col bento, badges on every row | Fails the **Cover-the-logo test** — indistinguishable from any template dashboard. Derive surface contrast, density, and signature organisms from `inspiration/notes.md`. |
+| **`nested-cards`** | Card container inside another card container | Visual box clutter. Keep one container level; separate inner content with spacing or a hairline divider. |
+| **`icon-tile`** | Icon placed inside a tinted rounded square on every card/row | Generated boilerplate rhythm. Put the icon inline in text color, or drop decorative tiles. |
+| **`tracked-caps-label`** | Tiny `uppercase tracking-wider` eyebrow above every section | Repetitive micro-noise. Use sentence case one step down, or let the heading carry the section. |
+| **`decorative-status-dot`** | Colored dot next to labels with no user action or text state | Decorative noise and color-only status. Attach an explicit status label/shape, or delete it. |
+| **`transition-all` / `hover-scale`** | `transition-all` on elements or cards scaling up on hover | Animates layout/paint boxes and adds bouncy fatigue. Name exact properties (`transition-colors`) and reserve scale for button press (`active:scale-[0.98]`). |
+
+**Three quick checks + two non-negotiable boundaries:**
+1. **Cover the logo** — cover the brand mark and name: could this screen belong to any other product in this sector? If yes, anchor it to the product's own nouns and primary workflow.
+2. **Count the containers** — inspect every card: is a card sitting inside another card? Collapse nested boxes into spacing or dividers.
+3. **The neighbor test** — place a newly edited screen beside an untouched sibling screen: do they look like the same product?
+4. **Never swap purple gradient for the calm white default** — replace generic gradients with the project's actual `DESIGN.md` tokens and benchmark DNA, not another default.
+5. **Do not touch healthy screens** — if a screen passes task path, truthfulness, contrast, and accessibility, leave it alone.
+
+### Mobile-native platform tells (React Native/Expo, Flutter, Ionic/Capacitor)
+
+| Stack | Common slop tell | Platform-native fix |
+| :--- | :--- | :--- |
+| **React Native / Expo** | `TouchableOpacity` without pressed state; `Alert.alert` for all notices; root `SafeAreaView` double-padding headers; Expo starter leftovers (`ParallaxScrollView`, `HelloWave`) | `Pressable` with real pressed state; custom toast/sheet; safe-area per screen; remove starter leftovers. |
+| **Flutter** | `Colors.deepPurple` seed default; deprecated `WillPopScope`; unvirtualized `ListView(children:)` for long lists; clamped `textScaleFactor` | Brand `ColorScheme`; `PopScope` for predictive back; `ListView.builder`; responsive wrapping instead of clamped scaling. |
+| **Ionic / Capacitor** | `mode="md"` forced on iOS (or `"ios"` on Android) without brand reason; missing `viewport-fit=cover` | Respect native platform `mode`, `env(safe-area-inset-*)`, and touch interactions (no hover-only controls). |
+
+---
+
+## 3.2 Direction, fix-cost ladder & reversible actions
+
+Before sketching M04 screens or refactoring UI in M06, lock two discipline checks:
+- **5-line Direction** (recorded in `DESIGN_SPEC.md` or task notes): `Product` · `Use` · `Character` *(forbid empty adjectives: clean, modern, sleek, minimal, premium)* · `The bright spot` · `Signature`.
+- **Fix-cost ladder** (apply in strict order from lowest cost to highest): `1. Delete redundant element` → `2. Native HTML/platform primitive (<dialog>.showModal(), <details>, popover, <input type="date">)` → `3. Existing token/component` → `4. Adjust token value` → `5. New wrapper/token (last resort)`.
+- **Undo over modal confirmation**: for reversible actions (archive, soft-delete, move), execute immediately with an **Undo** toast instead of interrupting flow with a confirmation dialog; reserve confirmation modals with typed intent for irreversible destructive operations.
+
+---
+
 ## 4. How to apply
 
 1. **Before drawing** — write down the sector's three or four obvious moves. Naming them is what makes the reflex test possible.

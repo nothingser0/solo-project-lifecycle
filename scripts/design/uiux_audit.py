@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """
 UI/UX Design Consistency Auditor & Auto-Fixer
-Performs mechanical verification across prototype screens (docs/design/screens/)
-and component showcases (docs/design/components/).
-Verifies token alignment, primitive composition lock (.btn, .input, .textarea,
-.select-popover, .card, .badge), animation discipline, zero emoticons, and
-cross-screen navigation parity.
+Performs mechanical verification across:
+  1. Prototype screens (docs/design/screens/) and component showcases (docs/design/components/)
+  2. Application source trees (--mode app) for accessibility, old/new AI visual slop,
+     motion discipline, copy/truthfulness, performance leads, and mobile native fit.
 
 Usage:
   python3 scripts/design/uiux_audit.py docs/design/screens/
   python3 scripts/design/uiux_audit.py docs/design/components/ --mode components
+  python3 scripts/design/uiux_audit.py src/ --mode app --platform web --fail-on noticeable
+  python3 scripts/design/uiux_audit.py --list-rules
   python3 scripts/design/uiux_audit.py docs/design/screens/ --fix
   python3 scripts/design/uiux_audit.py docs/design/screens/ --report docs/specs/DESIGN_SYSTEM_AUDIT.md
 """
@@ -17,6 +18,8 @@ Usage:
 import os
 import sys
 import re
+import json
+import fnmatch
 import argparse
 from pathlib import Path
 
@@ -622,18 +625,447 @@ class DesignSystemAuditor:
         print(f"📝 Full audit report saved to: {out_p.resolve()}")
 
 
+SEVERITY_ORDER = {"critical": 3, "noticeable": 2, "minor": 1}
+
+APP_SOURCE_EXTS = {
+    ".tsx", ".jsx", ".ts", ".js", ".mjs", ".cjs",
+    ".vue", ".svelte", ".astro", ".html", ".css", ".scss",
+    ".dart", ".swift", ".kt", ".xml",
+}
+
+DEFAULT_IGNORE_DIRS = {
+    "node_modules", ".next", ".nuxt", ".svelte-kit", "dist", "build",
+    "out", ".git", ".venv", "venv", "__pycache__", "coverage", "ios/Pods",
+}
+
+APP_RULE_CATALOG = {
+    "spec-leak": ("critical", "craft", "universal", "Internal spec/task ID (SCR-/M06-FE-/REQ-/FSD-) leaked in UI code.", "Replace internal identifiers with customer-facing domain copy."),
+    "placeholder-slop": ("critical", "craft", "universal", "Lorem ipsum or placeholder persona/domain left in UI.", "Replace with realistic domain data or mark gaps explicitly during drafting."),
+    "dead-href": ("noticeable", "craft", "web", "Anchor uses dead href='#' placeholder.", "Wire to a real route or use a <button type='button'> for in-page actions."),
+    "unstyled-select": ("noticeable", "craft", "web", "Unstyled native <select> without design-system wrapper.", "Use custom popover select or approved .form-select primitive."),
+    "clickable-div": ("noticeable", "accessibility", "web", "Click handler on non-interactive element (div/span/article/section).", "Use <button> for actions or <a href> for navigation so keyboard and screen readers work."),
+    "focus-removed": ("noticeable", "accessibility", "web", "Focus outline removed without a :focus-visible replacement.", "Keep a visible 2px focus-visible ring/outline with offset using theme tokens."),
+    "zoom-disabled": ("noticeable", "accessibility", "web", "Pinch-zoom disabled via user-scalable=no or maximum-scale=1.", "Remove zoom locks; set input font-size >= 16px to prevent iOS focus zoom."),
+    "img-no-alt": ("noticeable", "accessibility", "web", "Image element missing alt attribute.", "Add descriptive alt text or alt='' for purely decorative images."),
+    "placeholder-label": ("noticeable", "accessibility", "web", "Input relies on placeholder as its only label.", "Associate a real <label htmlFor>, wrap in <label>, or add aria-label."),
+    "slop-gradient": ("noticeable", "looks-generated", "universal", "Purple/indigo/pink default AI gradient surface.", "Use a flat surface from DESIGN.md unless brand identity explicitly waives it."),
+    "gradient-text": ("noticeable", "looks-generated", "web", "Gradient-clipped headline text (bg-clip-text + gradient).", "Use weight/size hierarchy in a solid contrast token from DESIGN.md."),
+    "nested-cards": ("noticeable", "looks-generated", "universal", "Card container nested inside another card container.", "Keep one container level; separate inner items with spacing or a hairline divider."),
+    "icon-tile": ("minor", "looks-generated", "universal", "Icon placed inside a tinted rounded square tile.", "Use inline icon in text color or drop decorative icon tiles when shape adds no meaning."),
+    "tracked-caps-label": ("minor", "looks-generated", "universal", "Tracked uppercase micro-eyebrow label above sections/cards.", "Use sentence case one step down or let the section heading carry the section."),
+    "decorative-status-dot": ("minor", "looks-generated", "universal", "Decorative tiny colored dot next to label without status context.", "Attach an explicit status label/shape users can act on, or remove it."),
+    "glass-everywhere": ("minor", "looks-generated", "universal", "Heavy backdrop-blur glass applied across 3+ surfaces in one file.", "Keep blur/glass reserved for overlays and bars; make content cards opaque."),
+    "sparkle-icon": ("minor", "looks-generated", "universal", "Sparkle glyph/icon used as AI decoration.", "Name the actual capability or action; avoid decorative AI badges."),
+    "default-lucide": ("minor", "looks-generated", "web", "Generic mood icons (Rocket/Sparkles/Zap/ShieldCheck/Wand2) imported from lucide-react.", "Choose action-specific icons and apply your global house stroke/size token."),
+    "emoji-icon": ("minor", "looks-generated", "universal", "Raw OS emoji in UI text/markup.", "Use the single SVG icon family locked in DESIGN.md (e.g. Lucide)."),
+    "transition-all": ("minor", "motion", "web", "transition-all animates layout/paint properties indiscriminately.", "Specify transition-colors or transition-[transform,opacity]; never animate layout boxes."),
+    "hover-scale": ("minor", "motion", "web", "Card/container scales up on hover.", "Indicate hover with subtle surface/border shift; reserve scale for button active press."),
+    "decorative-pulse": ("minor", "motion", "web", "Pulsing/pinging animation on non-skeleton UI element.", "Animate only active loading skeletons or genuinely live indicators."),
+    "entrance-everywhere": ("minor", "motion", "web", "3+ entrance fade/slide animations mounted in a single view.", "Let primary content render immediately; reserve entrances for dialogs/toasts/menus."),
+    "reduced-motion": ("minor", "motion", "web", "CSS keyframes/animations declared without prefers-reduced-motion fallback.", "Add @media (prefers-reduced-motion: reduce) or motion-reduce: guards."),
+    "oops-error": ("noticeable", "copy", "universal", "Vague 'Oops' or 'Something went wrong' error without cause or next step.", "State what failed in domain words and give a concrete recovery action (retry/check/support)."),
+    "vague-button": ("minor", "copy", "universal", "Button label is generic ('Submit', 'OK', 'Click here', 'Learn more').", "Use verb + object copy (e.g. 'Save invoice', 'Simpan alamat')."),
+    "welcome-back": ("minor", "copy", "universal", "'Welcome back' greeting consuming primary screen real estate.", "Lead with the returning user's top task or status summary."),
+    "unverified-claim": ("noticeable", "truthfulness", "universal", "Unverified social proof or superlative marketing claim hardcoded in UI.", "Replace with a sourced metric/entity or mark [NEED: proof] until verified."),
+    "invented-stat": ("minor", "truthfulness", "universal", "Hardcoded KPI percentage or stat literal inside metric markup.", "Bind metric tiles to real queries/state or mark explicitly as sample seed data."),
+    "unvirtualized-list": ("noticeable", "performance", "universal", ".map() rendered directly inside a plain scroll container.", "Use virtualized lists (FlatList/FlashList/ListView.builder/@tanstack/virtual) for unbounded lists."),
+    "drawer-nav": ("noticeable", "native-fit", "mobile", "Hamburger/drawer navigation hiding primary mobile destinations.", "Use native bottom tabs for 3-5 peer destinations unless many routes justify a drawer."),
+    "back-gesture": ("noticeable", "native-fit", "mobile", "Deprecated WillPopScope or disabled native swipe-back gesture.", "Preserve edge-swipe/predictive back; guard only unsaved data loss (PopScope/usePreventRemove)."),
+    "keyboard-cover": ("minor", "interaction", "mobile", "TextInput rendered without keyboard avoidance handling.", "Wrap screen in KeyboardAvoidingView / KeyboardAwareScrollView and check small viewports."),
+    "fixed-text-size": ("minor", "accessibility", "mobile", "Font scaling disabled or clamped (allowFontScaling={false} / textScaleFactor).", "Honor OS dynamic type/font scaling and fix wrapping instead of locking scale."),
+}
+
+APP_CLICKABLE_NON_INTERACTIVE_RE = re.compile(
+    r"<(?:div|span|article|section|li)\b(?=[^>]*\b(?:onClick|@click|onclick)\s*=)(?![^>]*\brole\s*=\s*[\"'](?:button|link|menuitem|option|tab)[\"'])(?![^>]*\btabIndex\b)[^>]*>",
+    re.IGNORECASE,
+)
+APP_FOCUS_REMOVED_RE = re.compile(r"(?:\boutline-none\b|outline\s*:\s*(?:none|0)\b)", re.IGNORECASE)
+APP_FOCUS_GUARD_RE = re.compile(r"(?:focus-visible:|focus:ring|ring-|:focus-visible)", re.IGNORECASE)
+APP_ZOOM_DISABLED_RE = re.compile(r"(?:user-scalable\s*=\s*[\"']?(?:no|0)|maximum-scale\s*=\s*[\"']?1(?:\.0+)?\b)", re.IGNORECASE)
+APP_IMG_TAG_RE = re.compile(r"<(?:img|Image)\b[^>]*>", re.IGNORECASE)
+APP_INPUT_PLACEHOLDER_RE = re.compile(r"<(?:input|Input)\b(?=[^>]*\bplaceholder\s*=)[^>]*>", re.IGNORECASE)
+APP_SLOP_GRADIENT_RE = re.compile(
+    r"(?:from-(?:purple|indigo|violet|fuchsia)-\d+\b[^\"'`\n]{0,80}\b(?:to|via)-(?:pink|purple|indigo|violet|fuchsia)-\d+|linear-gradient\([^)]*(?:#(?:7c3aed|8b5cf6|a855f7|ec4899)|purple|violet))",
+    re.IGNORECASE,
+)
+APP_GRADIENT_TEXT_RE = re.compile(r"(?=[^\"'\n]*\bbg-clip-text\b)(?=[^\"'\n]*\btext-transparent\b)[^\"'\n]*\bbg-gradient-", re.IGNORECASE)
+APP_ICON_TILE_RE = re.compile(
+    r"(?=[^\"'\n]*\b(?:w-(?:8|9|10|11|12)|size-(?:8|9|10|11|12))\b)(?=[^\"'\n]*\b(?:h-(?:8|9|10|11|12)|size-(?:8|9|10|11|12))\b)(?=[^\"'\n]*\brounded-(?:md|lg|xl|2xl)\b)[^\"'\n]*\bbg-[a-z0-9-]+(?:/\d+|-(?:50|100))\b",
+    re.IGNORECASE,
+)
+APP_TRACKED_CAPS_RE = re.compile(
+    r"(?=[^\"'\n]*\btext-(?:xs|\[10px\]|\[11px\])\b)(?=[^\"'\n]*\buppercase\b)[^\"'\n]*\btracking-(?:wide|wider|widest)\b",
+    re.IGNORECASE,
+)
+APP_STATUS_DOT_RE = re.compile(r"<(?:span|div)\b[^>]*\b(?:w-2\s+h-2|h-2\s+w-2|size-2)\b[^>]*\brounded-full\b[^>]*>", re.IGNORECASE)
+APP_TRANSITION_ALL_RE = re.compile(r"(?:\btransition-all\b|transition\s*:\s*all\b)", re.IGNORECASE)
+APP_HOVER_SCALE_RE = re.compile(r"\b(?:group-)?hover:scale-(?:105|110|125)\b", re.IGNORECASE)
+APP_DECORATIVE_PULSE_RE = re.compile(r"\banimate-(?:pulse|ping)\b", re.IGNORECASE)
+APP_OOPS_ERROR_RE = re.compile(r"[\"'>\s](?:Oops[!,.]?|Something went wrong[!.]?|Terjadi kesalahan[!.]?)(?:[\"'\s<]|$)", re.IGNORECASE)
+APP_OOPS_RECOVERY_RE = re.compile(r"(?:retry|try again|coba lagi|check|periksa|refresh|muat ulang|support|hubungi)", re.IGNORECASE)
+APP_VAGUE_BUTTON_RE = re.compile(r"<(?:button|Button)\b[^>]*>\s*(?:Submit|Click here|Learn more|Get started|OK|Go)\s*</(?:button|Button)>", re.IGNORECASE)
+APP_WELCOME_BACK_RE = re.compile(r"\b(?:Welcome back|Selamat datang kembali)\b", re.IGNORECASE)
+APP_UNVERIFIED_CLAIM_RE = re.compile(
+    r"\b(?:10,000\+\s*(?:users|teams|customers)|99\.9%\s*uptime|trusted by thousands|industry[- ]leading|#1\s+(?:platform|solution))\b",
+    re.IGNORECASE,
+)
+APP_DEFAULT_LUCIDE_RE = re.compile(r"import\s*\{[^}]*\b(?:Rocket|Sparkles|Zap|ShieldCheck|Wand2)\b[^}]*\}\s*from\s*[\"']lucide-react[\"']")
+APP_UNVIRTUALIZED_SCROLL_RE = re.compile(r"(?:<ScrollView\b|overflow-y-auto|SingleChildScrollView\b)", re.IGNORECASE)
+APP_REDUCED_MOTION_RE = re.compile(r"@media\s*\(\s*prefers-reduced-motion", re.IGNORECASE)
+APP_KEYFRAMES_RE = re.compile(r"(?:@keyframes\b|animation\s*:)", re.IGNORECASE)
+APP_IGNORE_COMMENT_RE = re.compile(r"(?:uiux-audit-ignore|unslop-ignore)\s*:\s*([a-z0-9_,\s-]+)|(?:uiux-audit-ignore|unslop-ignore)\s+([a-z0-9_,-]+)", re.IGNORECASE)
+
+
+def load_audit_config(root_dir):
+    """Load optional ignoreRules/ignorePaths config from project root."""
+    for rel in (".uiux-audit.json", ".solo-lifecycle/uiux-audit.json"):
+        cfg_path = root_dir / rel
+        if cfg_path.is_file():
+            try:
+                data = json.loads(cfg_path.read_text(encoding="utf-8"))
+                return {
+                    "ignoreRules": set(data.get("ignoreRules", [])),
+                    "ignorePaths": list(data.get("ignorePaths", [])),
+                }
+            except Exception:
+                return {"ignoreRules": set(), "ignorePaths": []}
+    return {"ignoreRules": set(), "ignorePaths": []}
+
+
+def detect_platform(root_dir, requested_platform):
+    """Infer web vs mobile vs universal from project manifests when platform='auto'."""
+    if requested_platform != "auto":
+        return requested_platform
+    has_web = (root_dir / "next.config.ts").exists() or (root_dir / "next.config.mjs").exists() or (root_dir / "vite.config.ts").exists() or (root_dir / "index.html").exists()
+    has_mobile = (root_dir / "pubspec.yaml").exists() or (root_dir / "app.json").exists() or (root_dir / "Package.swift").exists()
+    pkg_json = root_dir / "package.json"
+    if pkg_json.is_file():
+        try:
+            pkg_text = pkg_json.read_text(encoding="utf-8", errors="ignore")
+            if '"react-native"' in pkg_text or '"expo"' in pkg_text or '"@capacitor/core"' in pkg_text:
+                has_mobile = True
+            if '"next"' in pkg_text or '"react-dom"' in pkg_text or '"vue"' in pkg_text or '"svelte"' in pkg_text:
+                has_web = True
+        except Exception:
+            pass
+    if has_web and has_mobile:
+        return "universal"
+    if has_mobile:
+        return "mobile"
+    return "web"
+
+
+def is_ignored_line(lines, idx, rule_id):
+    """Check inline ignore directives on current line or previous line."""
+    for check_idx in (idx, idx - 1):
+        if 0 <= check_idx < len(lines):
+            m = APP_IGNORE_COMMENT_RE.search(lines[check_idx])
+            if m:
+                raw = m.group(1) or m.group(2) or ""
+                tokens = {t.strip().lower() for t in re.split(r"[\s,]+", raw) if t.strip()}
+                if "all" in tokens or rule_id in tokens:
+                    return True
+    return False
+
+
+def find_project_root(target_dir):
+    """Walk up from target_dir to locate config/manifest root, defaulting to cwd."""
+    start = target_dir.resolve()
+    if start.is_file():
+        start = start.parent
+    for cand in (start, *start.parents):
+        if any((cand / m).exists() for m in (".uiux-audit.json", ".solo-lifecycle/uiux-audit.json", "package.json", "pubspec.yaml")):
+            return cand
+    return Path.cwd()
+
+
+class AppAuditor:
+    """Static UI/UX anti-slop, accessibility, motion, and truthfulness auditor for app source code."""
+
+    def __init__(self, target_dir, platform="auto", fail_on="noticeable", include_tests=False, json_output=False):
+        self.target_dir = Path(target_dir)
+        self.project_root = find_project_root(self.target_dir)
+        self.config = load_audit_config(self.project_root)
+        self.platform = detect_platform(self.project_root, platform)
+        self.fail_on = fail_on
+        self.include_tests = include_tests
+        self.json_output = json_output
+        self.findings = []
+        self.files_scanned = 0
+
+    def _rule_enabled(self, rule_id):
+        if rule_id in self.config["ignoreRules"]:
+            return False
+        _, _, rule_platform, _, _ = APP_RULE_CATALOG[rule_id]
+        if rule_platform == "universal" or self.platform == "universal":
+            return True
+        return rule_platform == self.platform
+
+    def _add(self, rule_id, file_path, line_num, lines, snippet=""):
+        if not self._rule_enabled(rule_id):
+            return
+        if is_ignored_line(lines, line_num - 1, rule_id):
+            return
+        severity, category, _, desc, fix = APP_RULE_CATALOG[rule_id]
+        self.findings.append({
+            "rule": rule_id,
+            "severity": severity,
+            "category": category,
+            "file": str(file_path).replace("\\", "/"),
+            "line": line_num,
+            "message": desc,
+            "fix": fix,
+            "snippet": snippet.strip()[:120],
+        })
+
+    def _discover_files(self):
+        if self.target_dir.is_file():
+            return [self.target_dir]
+        if not self.target_dir.exists():
+            return []
+        files = []
+        for path in sorted(self.target_dir.rglob("*")):
+            if not path.is_file() or path.suffix.lower() not in APP_SOURCE_EXTS:
+                continue
+            rel_path = path.relative_to(self.target_dir)
+            rel_str = str(rel_path).replace("\\", "/")
+            if any(part in DEFAULT_IGNORE_DIRS for part in rel_path.parts):
+                continue
+            if not self.include_tests and re.search(r"(?:\.(?:test|spec)\.|(?:^|/)__tests__/|(?:^|/)fixtures/)", rel_str, re.IGNORECASE):
+                continue
+            if any(fnmatch.fnmatch(rel_str, pat) for pat in self.config["ignorePaths"]):
+                continue
+            files.append(path)
+        return files
+
+    def _check_nested_cards(self, file_path, lines):
+        depth = 0
+        for idx, line in enumerate(lines, 1):
+            opens = len(re.findall(r"<Card\b(?![^>]*/>)", line))
+            closes = len(re.findall(r"</Card>", line))
+            if opens > 0 and depth >= 1:
+                self._add("nested-cards", file_path, idx, lines, line)
+            depth = max(0, depth + opens - closes)
+
+    def _audit_file(self, file_path, has_global_reduced_motion):
+        try:
+            text = file_path.read_text(encoding="utf-8")
+        except Exception:
+            return
+        self.files_scanned += 1
+        lines = text.splitlines()
+        ext = file_path.suffix.lower()
+
+        glass_count = 0
+        entrance_count = 0
+        has_local_reduced_motion = bool(APP_REDUCED_MOTION_RE.search(text)) or "motion-reduce:" in text or "useReducedMotion" in text
+        has_scroll_container = bool(APP_UNVIRTUALIZED_SCROLL_RE.search(text))
+        has_virtualized_list = bool(re.search(r"\b(?:FlatList|FlashList|ListView\.builder|LazyColumn|useVirtualizer)\b", text))
+
+        if ext in {".tsx", ".jsx"}:
+            self._check_nested_cards(file_path, lines)
+
+        for idx, line in enumerate(lines, 1):
+            stripped = line.strip()
+            if stripped.startswith("//") or stripped.startswith("/*") or stripped.startswith("*"):
+                continue
+
+            if SPEC_LEAK_PATTERN.search(line):
+                self._add("spec-leak", file_path, idx, lines, line)
+            if PLACEHOLDER_SLOP_PATTERN.search(line):
+                self._add("placeholder-slop", file_path, idx, lines, line)
+            if DEAD_HREF_PATTERN.search(line):
+                self._add("dead-href", file_path, idx, lines, line)
+            if UNSTYLED_SELECT_PATTERN.search(line) and ext == ".html":
+                self._add("unstyled-select", file_path, idx, lines, line)
+
+            if APP_CLICKABLE_NON_INTERACTIVE_RE.search(line):
+                self._add("clickable-div", file_path, idx, lines, line)
+            if APP_FOCUS_REMOVED_RE.search(line) and not APP_FOCUS_GUARD_RE.search(line):
+                self._add("focus-removed", file_path, idx, lines, line)
+            if APP_ZOOM_DISABLED_RE.search(line):
+                self._add("zoom-disabled", file_path, idx, lines, line)
+            for img_tag in APP_IMG_TAG_RE.findall(line):
+                if not re.search(r"\balt\s*=", img_tag, re.IGNORECASE):
+                    self._add("img-no-alt", file_path, idx, lines, img_tag)
+            for inp_tag in APP_INPUT_PLACEHOLDER_RE.findall(line):
+                if not re.search(r"\b(?:aria-label|aria-labelledby|id)\s*=", inp_tag, re.IGNORECASE):
+                    context_window = "\n".join(lines[max(0, idx - 3):min(len(lines), idx + 2)])
+                    if "<label" not in context_window.lower():
+                        self._add("placeholder-label", file_path, idx, lines, inp_tag)
+
+            if APP_SLOP_GRADIENT_RE.search(line):
+                self._add("slop-gradient", file_path, idx, lines, line)
+            if APP_GRADIENT_TEXT_RE.search(line):
+                self._add("gradient-text", file_path, idx, lines, line)
+            if APP_ICON_TILE_RE.search(line):
+                self._add("icon-tile", file_path, idx, lines, line)
+            if APP_TRACKED_CAPS_RE.search(line):
+                self._add("tracked-caps-label", file_path, idx, lines, line)
+            if APP_STATUS_DOT_RE.search(line) and "animate-spin" not in line and "sr-only" not in line:
+                self._add("decorative-status-dot", file_path, idx, lines, line)
+            if "backdrop-blur" in line:
+                glass_count += 1
+                if glass_count == 3:
+                    self._add("glass-everywhere", file_path, idx, lines, line)
+            if "<Sparkles" in line or "<Sparkle" in line or "lucide-sparkles" in line:
+                self._add("sparkle-icon", file_path, idx, lines, line)
+            if APP_DEFAULT_LUCIDE_RE.search(line):
+                self._add("default-lucide", file_path, idx, lines, line)
+            if EMOJI_PATTERN.search(line):
+                self._add("emoji-icon", file_path, idx, lines, line)
+
+            if APP_TRANSITION_ALL_RE.search(line):
+                self._add("transition-all", file_path, idx, lines, line)
+            if APP_HOVER_SCALE_RE.search(line) and "card" in "\n".join(lines[max(0, idx - 2):idx + 1]).lower():
+                self._add("hover-scale", file_path, idx, lines, line)
+            if APP_DECORATIVE_PULSE_RE.search(line):
+                ctx = "\n".join(lines[max(0, idx - 2):min(len(lines), idx + 2)]).lower()
+                if not any(k in ctx for k in ("skeleton", "loading", "placeholder", "aria-busy")):
+                    self._add("decorative-pulse", file_path, idx, lines, line)
+            if "initial={{ opacity: 0" in line or "animate-in fade-in" in line:
+                entrance_count += 1
+                if entrance_count == 3:
+                    self._add("entrance-everywhere", file_path, idx, lines, line)
+            if ext in {".css", ".scss"} and APP_KEYFRAMES_RE.search(line) and not (has_local_reduced_motion or has_global_reduced_motion):
+                self._add("reduced-motion", file_path, idx, lines, line)
+
+            if APP_OOPS_ERROR_RE.search(line) and not APP_OOPS_RECOVERY_RE.search(line):
+                self._add("oops-error", file_path, idx, lines, line)
+            if APP_VAGUE_BUTTON_RE.search(line):
+                self._add("vague-button", file_path, idx, lines, line)
+            if APP_WELCOME_BACK_RE.search(line):
+                self._add("welcome-back", file_path, idx, lines, line)
+            if APP_UNVERIFIED_CLAIM_RE.search(line):
+                self._add("unverified-claim", file_path, idx, lines, line)
+
+            if has_scroll_container and not has_virtualized_list and ".map(" in line:
+                self._add("unvirtualized-list", file_path, idx, lines, line)
+            if re.search(r"\b(?:createDrawerNavigator|DrawerNavigator|Drawer\()\b", line):
+                self._add("drawer-nav", file_path, idx, lines, line)
+            if re.search(r"\b(?:WillPopScope|gestureEnabled\s*:\s*false)\b", line):
+                self._add("back-gesture", file_path, idx, lines, line)
+            if re.search(r"\b(?:allowFontScaling\s*=\s*\{?\s*false|textScaleFactor\s*:)\b", line):
+                self._add("fixed-text-size", file_path, idx, lines, line)
+
+        if "<TextInput" in text and not any(k in text for k in ("KeyboardAvoidingView", "KeyboardAwareScrollView", "automaticallyAdjustKeyboardInsets")):
+            line_num = next((i for i, l in enumerate(lines, 1) if "<TextInput" in l), 1)
+            self._add("keyboard-cover", file_path, line_num, lines, "<TextInput ...>")
+
+    def run(self):
+        files = self._discover_files()
+        css_files = [f for f in files if f.suffix.lower() in {".css", ".scss"}]
+        has_global_reduced_motion = any(
+            APP_REDUCED_MOTION_RE.search(f.read_text(encoding="utf-8", errors="ignore"))
+            for f in css_files
+        )
+        for f in files:
+            self._audit_file(f, has_global_reduced_motion)
+
+        threshold = SEVERITY_ORDER[self.fail_on]
+        blocking = [f for f in self.findings if SEVERITY_ORDER[f["severity"]] >= threshold]
+
+        if self.json_output:
+            print(json.dumps({
+                "mode": "app",
+                "platform": self.platform,
+                "filesScanned": self.files_scanned,
+                "failOn": self.fail_on,
+                "blockingCount": len(blocking),
+                "totalFindings": len(self.findings),
+                "findings": self.findings,
+            }, indent=2))
+            return len(blocking) == 0
+
+        print(f"\n🔎 UI/UX App Source Audit (platform={self.platform}, fail-on={self.fail_on}) on {self.files_scanned} file(s)")
+        print("=" * 65)
+        for item in self.findings:
+            icon = "❌" if SEVERITY_ORDER[item["severity"]] >= threshold else "⚠️"
+            print(f"  {icon} [{item['severity'].upper()}] {item['rule']} — {item['file']}:{item['line']}")
+            print(f"     {item['message']}")
+            print(f"     Fix: {item['fix']}")
+        print("=" * 65)
+        print(f"📊 Files: {self.files_scanned} | Total findings: {len(self.findings)} | Blocking (>={self.fail_on}): {len(blocking)}")
+        if blocking:
+            print("❌ App UI/UX Audit Verdict: FAILED.")
+            return False
+        print("✅ App UI/UX Audit Verdict: PASSED.")
+        return True
+
+    def generate_markdown_report(self, output_path):
+        out_p = Path(output_path)
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        threshold = SEVERITY_ORDER[self.fail_on]
+        blocking = [f for f in self.findings if SEVERITY_ORDER[f["severity"]] >= threshold]
+        lines = [
+            "# Application UI/UX & Anti-Slop Audit Report",
+            "",
+            f"**Status**: {'✅ PASSED' if not blocking else '❌ ACTION REQUIRED'}  ",
+            f"**Platform**: `{self.platform}`  ",
+            f"**Files Scanned**: {self.files_scanned}  ",
+            f"**Blocking Findings (>= {self.fail_on})**: {len(blocking)}  ",
+            f"**Total Findings**: {len(self.findings)}  ",
+            "",
+            "| Severity | Rule | Location | Message | Fix |",
+            "| :--- | :--- | :--- | :--- | :--- |",
+        ]
+        for item in self.findings:
+            lines.append(
+                f"| `{item['severity']}` | `{item['rule']}` | `{item['file']}:{item['line']}` | {item['message']} | {item['fix']} |"
+            )
+        out_p.write_text("\n".join(lines), encoding="utf-8")
+
+
+def print_rule_catalog():
+    for rule_id, (sev, cat, plat, desc, fix) in APP_RULE_CATALOG.items():
+        print(f"{rule_id:<22} {sev:<10} {cat:<16} [{plat}] {desc}")
+        print(f"{'':22} Fix: {fix}")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Professional UI/UX Consistency Auditor & Auto-Fixer")
-    parser.add_argument("target_dir", nargs="?", default="docs/design/screens", help="Path to prototype screens or components folder")
-    parser.add_argument("--mode", choices=["auto", "screens", "components"], default="auto", help="Audit mode (auto-detects components/ vs screens/)")
+    parser.add_argument("target_dir", nargs="?", default="docs/design/screens", help="Path to prototype screens, components, or app source folder")
+    parser.add_argument("--mode", choices=["auto", "screens", "components", "app"], default="auto", help="Audit mode (auto-detects components/ vs screens/ vs app/)")
     parser.add_argument("--controls-only", action="store_true", help="Audit only primitive composition, inline styles, and control overrides")
-    parser.add_argument("--fix", action="store_true", help="Automatically fix missing links, viewport tags, etc.")
+    parser.add_argument("--fix", action="store_true", help="Automatically fix missing links, viewport tags, etc. (prototype modes)")
     parser.add_argument("--report", help="Path to save markdown audit report (e.g. docs/specs/DESIGN_SYSTEM_AUDIT.md)")
+    parser.add_argument("--platform", choices=["auto", "web", "mobile", "universal"], default="auto", help="Target platform for --mode app")
+    parser.add_argument("--fail-on", choices=["critical", "noticeable", "minor"], default="noticeable", help="Severity threshold that exits non-zero in --mode app")
+    parser.add_argument("--include-tests", action="store_true", help="Include test/fixture files in --mode app")
+    parser.add_argument("--json", action="store_true", help="Emit JSON output in --mode app")
+    parser.add_argument("--list-rules", action="store_true", help="List all supported --mode app rules and exit")
 
     args = parser.parse_args()
-    auditor = DesignSystemAuditor(args.target_dir, auto_fix=args.fix, mode=args.mode, controls_only=args.controls_only)
-    success = auditor.run()
+    if args.list_rules:
+        print_rule_catalog()
+        sys.exit(0)
 
+    resolved_mode = args.mode
+    if resolved_mode == "auto":
+        target_p = Path(args.target_dir)
+        norm_target = str(target_p).replace("\\", "/").lower()
+        if "design/components" not in norm_target and "design/screens" not in norm_target and target_p.exists():
+            has_html = any(target_p.rglob("*.html")) if target_p.is_dir() else target_p.suffix.lower() == ".html"
+            has_app_src = any(
+                p.suffix.lower() in {".tsx", ".jsx", ".vue", ".svelte", ".dart", ".swift", ".kt"}
+                for p in (target_p.rglob("*") if target_p.is_dir() else [target_p])
+                if p.is_file()
+            )
+            if has_app_src and not has_html:
+                resolved_mode = "app"
+
+    if resolved_mode == "app":
+        auditor = AppAuditor(
+            args.target_dir,
+            platform=args.platform,
+            fail_on=args.fail_on,
+            include_tests=args.include_tests,
+            json_output=args.json,
+        )
+    else:
+        auditor = DesignSystemAuditor(args.target_dir, auto_fix=args.fix, mode=resolved_mode, controls_only=args.controls_only)
+
+    success = auditor.run()
     if args.report:
         auditor.generate_markdown_report(args.report)
 

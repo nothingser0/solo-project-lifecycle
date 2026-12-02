@@ -59,6 +59,10 @@
 | 30 | **Base64 bloat in database** | Uploaded media files use object storage/CDN URLs. Zero raw base64 data URLs stored in relational database columns. | | [ ] |
 | 31 | **Theme flashing (FOUC)** | Dark/Light mode toggle does not flash unstyled white background on page reload (inline `<script>` / `color-scheme` guard in `<head>`). | | [ ] |
 | 32 | **Unbounded rate limiting on auth/upload** | Auth login, OTP requests, and media uploads enforce visible rate limiting or cooldowns to protect against brute force and billing spikes. | | [ ] |
+| 33 | **Failed load disguised as empty state** | Force a 500/network failure on list/detail endpoints → shows concrete error copy + Retry action, never the "No data yet" empty state. | | [ ] |
+| 34 | **Page-scoped aggregate totals** | Summary counters/KPIs above paginated lists query full filtered totals from backend aggregates, never `.length` of the active page slice. | | [ ] |
+| 35 | **Calm-white slop & nested containers** | Passes *Cover-the-logo* & *Count-the-containers* (`AI_DEFAULTS_REFERENCE.md` §3.1): zero card-inside-card nesting, zero boilerplate `icon-tile`/`tracked-caps-label`, and URL holds filter/tab state on Back/refresh. | | [ ] |
+| 36 | **200% zoom, keyboard reach & reduced motion** | Tested across `375 / 768 / 1280 / 1920` and 200% browser zoom with no clipped actions; Tab reaches all controls (zero `clickable-div`); `prefers-reduced-motion` respected. | | [ ] |
 
 ---
 
@@ -84,18 +88,26 @@ awk '/UPDATE .*(stock|balance|qty|quantity|count|version)/ { if (!lock) print FI
      { if (/FOR UPDATE|version =|BEGIN/) lock=1; if (/COMMIT|ROLLBACK/) lock=0 }' \
      $(find . -name "*.sql" -o -name "*.ts" -o -name "*.py" -o -name "*.php" | grep -v node_modules)
 # No output = every mutation sits inside a locked transaction. Any printed line = investigate.
+
+# 6. Static UI/UX anti-slop, accessibility & motion scan (web/mobile source)
+python3 scripts/design/uiux_audit.py src/ --mode app --fail-on noticeable
 ```
 
 **Lighthouse budget (record actual)**: Performance ≥ 85 · Best Practices ≥ 95 · SEO ≥ 95 · no console errors.
 Actual: Perf [ ] · BP [ ] · SEO [ ]
 
+**Performance**: `Not profiled.` *(Default when only reading code/dev/simulator; simulator and debug builds are not speed evidence. When profiled, record device, release/profile build, tool, and numbers.)*
+
 ---
 
 ## D. Verdict
 
-- **Tells found**: [X] / 33
-- **Blocking tells (must fix before sign-off)**: 1, 2, 4, 5, 7, 11, 13, 14, 15, 19, 20 (broken experience / leaked placeholder), **22 (unprotected race condition)**, **23, 24, 24b, 25 (AI slop tells, including structural copy shape)**, **26, 27, 28 (spec leaks, emoji icons, layout deviation)**, and **29, 30, 31, 32 (media/3D layout shift, database base64 bloat, FOUC theme flash, unbounded rate limits)**.
-- **Non-blocking but logged**: 21 (slop comments) and the remaining polish rows.
+- **Tells found**: [X] / 37
+- **Rubric Score (`/24`, prefix `~` if estimated from code without runtime check)**:
+  `Task path [ ]/4` · `Truth [ ]/4` · `Platform fit [ ]/4` · `States & input [ ]/4` · `Access [ ]/4` · `Specificity [ ]/4`
+- **Blocking tells (must fix before sign-off)**: 1, 2, 4, 5, 7, 11, 13, 14, 15, 19, 20 (broken experience / leaked placeholder), **22 (unprotected race condition)**, **23, 24, 24b, 25 (AI slop tells, including structural copy shape)**, **26, 27, 28 (spec leaks, emoji icons, layout deviation)**, **29, 30, 31, 32 (media/3D layout shift, database base64 bloat, FOUC theme flash, unbounded rate limits)**, and **33, 34, 36 (error disguised as empty, page-only totals, keyboard/zoom traps)**.
+- **Non-blocking but logged**: 21 (slop comments), 35 (calm-white polish), and the remaining polish rows.
+- **Not checked (never mark skipped checks as PASS)**: [list untested viewports, devices, or flows]
 - **Non-blocking polish (fix before M10 or log as post-launch)**: the remainder.
 
 **Conclusion**: [ ] READY (0 blocking tells) · [ ] NOT READY ([X] blocking tells open)
