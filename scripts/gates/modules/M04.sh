@@ -594,7 +594,7 @@ PYCOLLAPSE
                 if [ $uiux_ec -eq 0 ]; then
                     echo "  ✅ Mechanical UI/UX consistency audit PASSED"
                 else
-                    echo "  ⚠️  UI/UX consistency audit found items to fix. Run: python3 scripts/design/uiux_audit.py docs/design/screens/ --fix"
+                    echo "  ⚠️  UI/UX consistency audit found items to fix. Run: python3 scripts/design/uiux_audit.py docs/design/screens/ --fix (and --mode app --style <profile>)"
                 fi
             fi
         else
