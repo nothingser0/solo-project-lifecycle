@@ -105,6 +105,9 @@ only its aggregate complexity benchmarks (`library-stats.json`).
 | Tool | Description |
 |:---|:---|
 | [`scripts/design/svg_audit.py`](./design/svg_audit.py) | Audits a logo SVG: live `<text>`, embedded rasters, `<foreignObject>`, missing `viewBox`, colour count, gradients, stroke usage, painted-white "fake holes", anchor-point complexity vs. the reference corpus, near-miss angles (0.3–3° off a clean angle), sub-shapes that vanish at small sizes, centring/overflow, and contrast against a background (`--bg`). `--json` for machine output. |
+| [`scripts/design/extract_palette.py`](./design/extract_palette.py) | Samples canvas, surface, primary/secondary accent, and dark neutral hex tokens from an inspiration screenshot using Pillow. |
+| [`scripts/design/match_fonts.py`](./design/match_fonts.py) | Maps screenshot mood (`--image`), commercial font names (`--like`), style movements (`--style`), or glyph traits (`--traits`) to 100% royalty-free Google Fonts / Fontshare alternatives, and lists approved royalty-free asset sources (`--list-sources`). |
+| [`scripts/design/uiux_audit.py`](./design/uiux_audit.py) | Static UI/UX anti-slop, accessibility, motion discipline, primitive compliance, and style-waiver auditor (`--mode screens\|components\|app`, `--style <profile>`). |
 | [`scripts/design/svglib.py`](./design/svglib.py) | Shared parser: path geometry, transforms, bounding boxes, colour normalisation, WCAG contrast. |
 | [`scripts/design/library-stats.json`](./design/library-stats.json) | Percentile benchmarks (anchors, colours) from a 1,432-logo corpus. |
 

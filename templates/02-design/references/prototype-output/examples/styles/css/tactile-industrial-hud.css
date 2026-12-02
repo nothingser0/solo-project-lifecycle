@@ -1,0 +1,426 @@
+/* Tactile Industrial / Hardware Workbench + Dual-Scale CAD Grid */
+:root {
+  --chassis: #DDDAD0;
+  --chassis-panel: #D2CEC2;
+  --oled: #0F1413;
+  --amber: #F59E0B;
+  --mint-led: #34D399;
+  --vermilion: #C2410C;
+  --ink: #1C2120;
+  --ink-dim: #4C5450;
+  --font-display: "Chakra Petch", "Segoe UI", sans-serif;
+  --font-sans: "Barlow", "Segoe UI", sans-serif;
+  --font-mono: "Azeret Mono", ui-monospace, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background-color: #CFCBC0;
+  background-image:
+    linear-gradient(to right, rgba(28, 33, 32, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 33, 32, 0.11) 1px, transparent 1px),
+    linear-gradient(to right, rgba(28, 33, 32, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 33, 32, 0.05) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.45;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  padding: 20px 16px 48px;
+}
+a { color: inherit; text-decoration: none; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+.cad-frame {
+  max-width: 1140px;
+  margin: 0 auto;
+  background: var(--chassis);
+  border: 2px solid var(--ink);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.8), 0 22px 44px rgba(15, 20, 19, 0.18);
+}
+
+.cad-topbar,
+.cad-bottombar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: var(--chassis-panel);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cad-topbar { border-bottom: 2px solid var(--ink); }
+.cad-bottombar { border-top: 2px solid var(--ink); }
+.cad-serial { display: flex; align-items: center; gap: 10px; }
+.cad-top-tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cad-bus { color: var(--ink-dim); }
+
+.screw-head {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--ink);
+  background: linear-gradient(135deg, #F0EDE5, #8D897E);
+  position: relative;
+  flex-shrink: 0;
+}
+.screw-head::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 50%;
+  height: 1.5px;
+  background: rgba(28, 33, 32, 0.72);
+  transform: translateY(-50%) rotate(-28deg);
+}
+
+.cad-exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--ink);
+  background: #ECEAE2;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 0 #8E8A80;
+  transition: transform 0.08s ease-out, box-shadow 0.08s ease-out, background-color 0.12s ease;
+}
+.cad-exit:hover { background: #F6F4EE; }
+.cad-exit:active { transform: translateY(2px); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2); }
+.cad-exit:focus-visible { outline: 3px solid var(--vermilion); outline-offset: 2px; }
+
+.run-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #8E8A80;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+.cad-run-btn[aria-pressed="true"] .run-led {
+  background: var(--mint-led);
+  box-shadow: 0 0 6px rgba(52, 211, 153, 0.8);
+}
+
+/* Recessed Phosphor OLED Well */
+.oled-stage { padding: 20px; border-bottom: 2px solid var(--ink); }
+.oled-well {
+  background: radial-gradient(circle at 50% 25%, #192220 0%, var(--oled) 75%);
+  color: #E5EAE8;
+  border-radius: 6px;
+  padding: 20px 24px;
+  border: 2px solid #070909;
+  box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.75);
+  font-family: var(--font-mono);
+}
+.oled-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.led-ok { font-size: 0.75rem; color: var(--mint-led); letter-spacing: 0.1em; display: block; margin-bottom: 4px; }
+.oled-title { font-family: var(--font-display); font-size: clamp(1.375rem, 2.8vw, 2rem); color: #F5F7F6; letter-spacing: 0.03em; }
+.oled-readout-wrap { text-align: right; }
+.oled-sub { font-size: 0.75rem; color: #90A09B; display: block; }
+.oled-metric { font-size: 2.25rem; font-weight: 700; color: var(--amber); line-height: 1.05; }
+
+.scope-screen {
+  margin: 16px 0;
+  padding: 10px 14px;
+  background: #080C0B;
+  border: 1px solid rgba(94, 234, 212, 0.22);
+  border-radius: 4px;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+.scope-svg { width: 100%; height: 96px; display: block; }
+
+.oled-telemetry {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.75rem;
+  color: #9EB0AA;
+}
+.oled-telemetry strong { color: #F4F7F6; font-size: 0.9375rem; }
+
+/* 3-Zone Mechanical Deck */
+.hw-deck {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 2px solid var(--ink);
+}
+.deck-zone {
+  padding: 20px;
+  border-right: 1px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.deck-zone:last-child { border-right: 0; }
+.zone-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.deck-label { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; color: var(--ink-dim); }
+.zone-unit { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-dim); padding: 2px 6px; border: 1px solid rgba(28, 33, 32, 0.35); }
+.zone-subblock { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+
+.hw-keycap-stack { display: flex; flex-direction: column; gap: 10px; }
+.hw-keycap {
+  min-height: 50px;
+  background: #F4F2EC;
+  border: 1px solid #8E8A80;
+  border-radius: 5px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  color: var(--ink);
+  font: inherit;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 0 #8E8A80;
+  transition: transform 0.08s ease-out, box-shadow 0.08s ease-out, background-color 0.12s ease-out;
+}
+.hw-keycap:hover { background: #FAF8F3; }
+.hw-keycap:active, .hw-keycap[aria-pressed="true"] {
+  transform: translateY(3px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2), 0 1px 0 #8E8A80;
+  background: #EAE5D9;
+}
+.keycap-led {
+  width: 10px;
+  height: 6px;
+  border-radius: 2px;
+  background: #A39F95;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease;
+}
+.hw-keycap[aria-pressed="true"] .keycap-led {
+  background: var(--vermilion);
+  box-shadow: 0 0 6px rgba(194, 65, 12, 0.6);
+}
+.hw-keycap:focus-visible { outline: 3px solid var(--vermilion); outline-offset: 2px; }
+.keycap-label { font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 700; }
+
+.wave-bank { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.filter-bank { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+.step-btn {
+  min-height: 44px;
+  padding: 0 10px;
+  background: #ECE9E0;
+  border: 1px solid #8E8A80;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 3px 0 #8E8A80;
+  transition: transform 0.08s ease-out, box-shadow 0.08s ease-out, background-color 0.12s ease, color 0.12s ease;
+}
+.step-btn:hover { background: #F5F2EA; }
+.step-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #8E8A80; }
+.step-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--amber);
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #8E8A80;
+}
+.step-btn:focus-visible { outline: 3px solid var(--vermilion); outline-offset: 2px; }
+
+.knob-steppers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.knob-row { display: flex; flex-direction: column; gap: 6px; }
+.hw-stepper { display: flex; align-items: center; border: 1px solid #8E8A80; border-radius: 4px; background: #ECE9E0; box-shadow: inset 0 1px 0 #FFFFFF; }
+.hw-mini-btn {
+  min-width: 38px;
+  height: 38px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.hw-mini-btn:hover { background: var(--ink); color: var(--amber); }
+.hw-mini-btn:focus-visible { outline: 2px solid var(--vermilion); outline-offset: -2px; }
+.hw-mini-val { flex: 1; text-align: center; font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 700; border-left: 1px solid #B8B3A7; border-right: 1px solid #B8B3A7; line-height: 38px; }
+
+.zone-action-pair { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+.hw-action {
+  min-height: 46px;
+  background: var(--vermilion);
+  color: #FFFFFF;
+  border: 1px solid #7C2D12;
+  border-radius: 5px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 4px 0 #7C2D12;
+  transition: transform 0.08s ease-out, box-shadow 0.08s ease-out, background-color 0.12s ease;
+}
+.hw-action:hover { background: #D44B14; }
+.hw-action:active { transform: translateY(3px); box-shadow: 0 1px 0 #7C2D12; }
+.hw-action:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.cad-status { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-dim); min-height: 1.5em; }
+
+.spec-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.8125rem; }
+.spec-table td { padding: 9px 0; border-bottom: 1px dashed rgba(28, 33, 32, 0.25); }
+.spec-table tr:last-child td { border-bottom: 0; }
+.spec-table td:last-child { text-align: right; font-weight: 700; }
+
+/* Bottom Chassis Batch Order Band */
+.cad-order-band {
+  padding: 24px 20px;
+  background: #D7D3C7;
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: 24px;
+  align-items: center;
+}
+.cad-order-title { font-family: var(--font-display); font-size: 1.375rem; margin: 6px 0; }
+.cad-order-sub { font-size: 0.9375rem; color: var(--ink-dim); max-width: 44ch; }
+.cad-order-form { display: flex; flex-direction: column; gap: 14px; }
+.cad-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.cad-field { display: flex; flex-direction: column; gap: 6px; }
+
+.cad-input {
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid #8E8A80;
+  border-radius: 4px;
+  background: #F7F5EE;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+.cad-input:focus-visible { outline: 3px solid var(--vermilion); outline-offset: 2px; border-color: var(--ink); }
+
+.cad-select-wrap { position: relative; }
+.cad-select-trigger {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid #8E8A80;
+  border-radius: 4px;
+  background: #ECE9E0;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 0 #8E8A80;
+}
+.cad-select-trigger svg { flex-shrink: 0; transition: transform 0.16s ease; }
+.cad-select-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
+.cad-select-trigger:focus-visible { outline: 3px solid var(--vermilion); outline-offset: 2px; }
+.cad-select-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 45;
+  list-style: none;
+  background: #F7F5EE;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 0 8px 18px rgba(15, 20, 19, 0.22);
+}
+.cad-select-option {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(28, 33, 32, 0.15);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.cad-select-option:last-child { border-bottom: 0; }
+.cad-select-option:hover,
+.cad-select-option[aria-selected="true"] { background: var(--ink); color: var(--amber); font-weight: 700; }
+.cad-select-option:focus-visible { outline: 2px solid var(--vermilion); outline-offset: -2px; }
+
+.cad-form-foot { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+/* CAD Diagnostic Dialog */
+.cad-dialog {
+  margin: auto;
+  max-width: 480px;
+  width: calc(100% - 32px);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--chassis);
+  color: var(--ink);
+  padding: 24px;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.85), 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+.cad-dialog[open] { animation: cad-pop 0.16s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes cad-pop {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.cad-dialog::backdrop { background: rgba(15, 20, 19, 0.65); }
+.cad-diag-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.cad-diag-foot { margin-top: 20px; display: flex; justify-content: flex-end; }
+
+/* Hardware Telemetry Toast */
+.cad-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  background: var(--oled);
+  color: var(--mint-led);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  animation: cad-toast-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes cad-toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.cad-toast[hidden] { display: none; }
+.cad-toast-close {
+  min-width: 32px;
+  min-height: 32px;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  background: transparent;
+  color: var(--mint-led);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.cad-toast-close:hover { background: rgba(52, 211, 153, 0.15); }
+.cad-toast-close:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+@media (max-width: 920px) {
+  .hw-deck, .cad-order-band, .cad-form-row { grid-template-columns: 1fr; }
+  .deck-zone { border-right: 0; border-bottom: 1px solid var(--ink); }
+  .oled-telemetry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

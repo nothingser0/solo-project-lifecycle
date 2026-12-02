@@ -237,7 +237,7 @@ gate_M06() {
         [ -f "docs/specs/SITEMAP.md" ] && sitemap_spec="docs/specs/SITEMAP.md"
         [ -z "$sitemap_spec" ] && [ -f "SITEMAP.md" ] && sitemap_spec="SITEMAP.md"
         if [ -n "$sitemap_spec" ]; then
-            sitemap_scr_count=$(grep -oE "SCR-[0-9]+" "$sitemap_spec" | sort -u | wc -l || true)
+            sitemap_scr_count=$(grep -oE "SCR-[A-Z]*-?[0-9]+" "$sitemap_spec" | sort -u | wc -l || true)
             sitemap_scr_count=$(echo "$sitemap_scr_count" | tr -d ' ')
             todo_fe_count=$(grep -cE "M06-FE-[0-9]+" "$target_todo" || true)
             todo_fe_count=$(echo "$todo_fe_count" | tr -d ' ')

@@ -119,7 +119,7 @@ The framework defines the following standard task categories across all project 
 - [ ] **M06-AUTH-02: Role-Based Access Control (RBAC) & Route Protection**
   - **Files**: `src/middleware.ts`, route guards
   - **Depends**: `M06-AUTH-01`
-  - **Action**: Implement route protection matrix per SITEMAP §4 (e.g. Owner vs Staff vs Public/Tenant).
+  - **Action**: Implement route protection matrix per SITEMAP §7 (e.g. Owner vs Staff vs Public/Tenant).
   - **Verify**: Unauthenticated access to protected routes redirects to `/login`; unauthorized roles receive 403 Forbidden.
   - **Expected**: 100% adherence to role protection matrix.
 

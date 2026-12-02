@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RISO/KILN 09 — Studio Cetak Zine &amp; Poster Kemang Selatan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/neo-brutalism.css">
+</head>
+<body>
+  <header class="nb-header">
+    <a href="neo-brutalism.html" class="nb-logo">RISO / KILN 09</a>
+    <nav class="nb-nav" aria-label="Navigasi Riso Kiln">
+      <a href="#spesimen">Spesimen</a>
+      <a href="#estimator">Kalkulator Cetak</a>
+      <a href="#katalog">Arsip Rak</a>
+      <a href="#reservasi">Reservasi</a>
+      <a href="index.html">Galeri Gaya</a>
+    </nav>
+    <a href="#reservasi" class="nb-header-pill tabular-nums">RAK #09 · SISA 27</a>
+  </header>
+
+  <div class="nb-ticker" aria-label="Jadwal cetak mingguan">
+    <div class="nb-ticker-track">
+      <span>SESI CETAK JUMAT: DRUM KOBALT + VERMILION READY · BUKA SLOT 120 EKSEMPLAR ZINE A5 · AMBIL LANGSUNG DI KEMANG SELATAN · </span>
+      <span aria-hidden="true">SESI CETAK JUMAT: DRUM KOBALT + VERMILION READY · BUKA SLOT 120 EKSEMPLAR ZINE A5 · AMBIL LANGSUNG DI KEMANG SELATAN · </span>
+    </div>
+  </div>
+
+  <!-- Asymmetric Poster Collage Layout (strictly 60-30-10 pigment: Manila ground, Paper/Ink structure, Cobalt + Vermilion ink drums) -->
+  <main class="nb-wrap">
+    <section class="nb-collage-stage" aria-label="Spesimen cetak risograph edisi 09">
+      <figure id="spesimen" class="nb-poster-plate">
+        <div class="nb-plate-top">
+          <span class="nb-stamp">EDISI TERBATAS · 140 GSM MUNKEN</span>
+          <div class="nb-drum-switch" role="group" aria-label="Uji lapisan tinta drum risograph">
+            <button type="button" class="nb-drum-btn" data-nb-drum="both" aria-pressed="true">2-Drum</button>
+            <button type="button" class="nb-drum-btn" data-nb-drum="cobalt" aria-pressed="false">Kobalt</button>
+            <button type="button" class="nb-drum-btn" data-nb-drum="vermilion" aria-pressed="false">Vermilion</button>
+            <button type="button" class="nb-drum-btn" data-nb-drum="offset" aria-pressed="false">Geser +3mm</button>
+          </div>
+        </div>
+
+        <div class="nb-plate-canvas">
+          <svg id="nb-riso-svg" viewBox="0 0 560 440" role="img" aria-labelledby="nb-riso-title">
+            <title id="nb-riso-title">Simulasi Silinder Risograph Dua Tinta Kobalt dan Vermilion</title>
+            <defs>
+              <pattern id="nb-halftone" width="10" height="10" patternUnits="userSpaceOnUse">
+                <circle cx="5" cy="5" r="2.2" fill="#1D4ED8" fill-opacity="0.28"/>
+              </pattern>
+            </defs>
+            <rect width="560" height="440" fill="#F4EFE0"/>
+            <rect x="28" y="28" width="504" height="384" fill="#FCFBF7" stroke="#121212" stroke-width="3"/>
+            <rect x="48" y="48" width="464" height="170" fill="url(#nb-halftone)" stroke="#121212" stroke-width="2"/>
+            <g class="nb-layer-cobalt">
+              <circle cx="218" cy="196" r="102" fill="#1D4ED8" fill-opacity="0.88" stroke="#121212" stroke-width="3"/>
+              <line x1="144" y1="342" x2="352" y2="342" stroke="#1D4ED8" stroke-width="6"/>
+              <circle cx="218" cy="196" r="24" fill="#FCFBF7" stroke="#121212" stroke-width="3"/>
+            </g>
+            <g class="nb-layer-vermilion">
+              <circle cx="318" cy="212" r="92" fill="#E11D48" fill-opacity="0.82" stroke="#121212" stroke-width="3"/>
+              <line x1="132" y1="364" x2="296" y2="364" stroke="#E11D48" stroke-width="6"/>
+              <circle cx="318" cy="212" r="20" fill="#121212"/>
+            </g>
+            <path d="M 140 288 L 420 288 L 452 384 L 108 384 Z" fill="none" stroke="#121212" stroke-width="3"/>
+            <line x1="156" y1="316" x2="404" y2="316" stroke="#121212" stroke-width="3"/>
+            <path d="M 52 396 H 68 M 60 388 V 404 M 492 396 H 508 M 500 388 V 404" stroke="#121212" stroke-width="2.5"/>
+          </svg>
+        </div>
+
+        <figcaption class="nb-plate-meta">
+          <span id="nb-drum-caption">PLAT #09 / OVERPRINT 2-DRUM (REGISTRASI 0 MM)</span>
+          <strong class="nb-price tabular-nums">Rp 185.000</strong>
+        </figcaption>
+      </figure>
+
+      <div class="nb-headline-column">
+        <div class="nb-title-slab">
+          <span class="nb-eyebrow">TERBITAN KEMANG SELATAN · MZ770 PRESS</span>
+          <h1 class="nb-title">ZINE ARSITEKTUR PASAR &amp; STASIUN LAMA.</h1>
+          <p class="nb-lead">Dicetak langsung dengan tinta kedelai pada mesin duplikator MZ770. Jilid jahit benang terbuka agar setiap bentangan peta dapat dibuka datar 180 derajat.</p>
+          <div class="nb-actions">
+            <a href="#reservasi" class="nb-btn">Ambil Nomor Cetak</a>
+            <button id="nb-open-archive" type="button" class="nb-btn nb-btn-paper">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true">
+                <rect x="3" y="3" width="14" height="14"/>
+                <path d="M7 7h6M7 11h6M7 15h3"/>
+              </svg>
+              <span>Lihat Arsip Studio</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Exposed Specification Ledger -->
+        <div class="nb-ledger">
+          <div class="ledger-head">
+            <span>SPESIFIKASI CETAK</span>
+            <span>NILAI PRODUKSI</span>
+          </div>
+          <div class="ledger-row">
+            <span>Ukuran Lipat</span>
+            <strong>148 × 210 mm (A5)</strong>
+          </div>
+          <div class="ledger-row">
+            <span>Lapisan Tinta</span>
+            <strong>Cobalt Blue + Fluorescent Rose</strong>
+          </div>
+          <div class="ledger-row">
+            <span>Kapasitas Sisa Rak</span>
+            <strong id="nb-stock-val" class="tabular-nums">27 / 120 eksemplar</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Interactive Riso Print Job Estimator -->
+    <section id="estimator" class="nb-estimator-slab" aria-label="Kalkulator estimasi cetak risograph">
+      <div class="nb-slab-head">
+        <div>
+          <span class="nb-eyebrow">02 / KALKULATOR PRODUKSI ZINE</span>
+          <h2 class="nb-h2">Hitung Ongkos Cetak &amp; Drum Tinta</h2>
+        </div>
+        <span class="nb-stamp nb-stamp-cobalt">MESIN MZ770 · MAKS A3</span>
+      </div>
+
+      <div class="nb-estimator-grid">
+        <div class="nb-est-controls">
+          <div class="nb-est-block">
+            <span class="nb-label">PILIH KERTAS STUDIO</span>
+            <div class="nb-seg-row" role="group" aria-label="Pilih jenis kertas">
+              <button type="button" class="nb-seg-btn" data-nb-paper="munken" data-paper-price="4200" aria-pressed="true">Munken 140g</button>
+              <button type="button" class="nb-seg-btn" data-nb-paper="manila" data-paper-price="3200" aria-pressed="false">Manila 120g</button>
+              <button type="button" class="nb-seg-btn" data-nb-paper="carton" data-paper-price="5600" aria-pressed="false">Art Carton 210g</button>
+            </div>
+          </div>
+
+          <div class="nb-est-block">
+            <span class="nb-label">JUMLAH DRUM WARNA</span>
+            <div class="nb-seg-row" role="group" aria-label="Pilih jumlah drum tinta">
+              <button type="button" class="nb-seg-btn" data-nb-ink="1" data-ink-cost="120000" aria-pressed="false">1 Drum</button>
+              <button type="button" class="nb-seg-btn" data-nb-ink="2" data-ink-cost="220000" aria-pressed="true">2 Drum</button>
+              <button type="button" class="nb-seg-btn" data-nb-ink="3" data-ink-cost="330000" aria-pressed="false">3 Drum</button>
+            </div>
+          </div>
+
+          <div class="nb-est-block">
+            <span class="nb-label">OPLAH EKSEMPLAR (A5 · 24 HAL)</span>
+            <div class="nb-qty-stepper">
+              <button id="nb-qty-minus" type="button" class="nb-qty-btn" aria-label="Kurangi 25 eksemplar">−25</button>
+              <strong id="nb-qty-val" class="nb-qty-val tabular-nums">100 eks</strong>
+              <button id="nb-qty-plus" type="button" class="nb-qty-btn" aria-label="Tambah 25 eksemplar">+25</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="nb-est-receipt">
+          <div class="nb-receipt-row">
+            <span>ESTIMASI TOTAL PRODUKSI</span>
+            <strong id="nb-est-total" class="nb-receipt-big tabular-nums">Rp 640.000</strong>
+          </div>
+          <div class="nb-receipt-row">
+            <span>BIAYA PER EKSEMPLAR</span>
+            <strong id="nb-est-unit" class="tabular-nums">Rp 6.400 / eks</strong>
+          </div>
+          <div class="nb-receipt-row">
+            <span>WAKTU PENGERINGAN TINTA</span>
+            <strong id="nb-est-time" class="tabular-nums">2 Hari Kerja</strong>
+          </div>
+          <button id="nb-quote-btn" type="button" class="nb-btn nb-btn-full">Salin Estimasi Cetak</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Back-Issue Zine Ledger with Filter & Search -->
+    <section id="katalog" class="nb-catalog-slab" aria-label="Daftar terbitan rak Riso Kiln">
+      <div class="nb-slab-head">
+        <div>
+          <span class="nb-eyebrow">03 / KATALOG TERBITAN #06–#09</span>
+          <h2 class="nb-h2">Daftar Rak &amp; Arsip Cetak</h2>
+        </div>
+        <div class="nb-catalog-tools">
+          <div class="nb-search-box">
+            <label for="nb-catalog-search" class="sr-only">Cari judul atau nomor terbitan</label>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>
+            </svg>
+            <input id="nb-catalog-search" type="search" class="nb-search-input" placeholder="Cari edisi / tinta...">
+          </div>
+          <div class="nb-seg-row" role="group" aria-label="Filter ketersediaan zine">
+            <button type="button" class="nb-seg-btn" data-nb-filter="all" aria-pressed="true">Semua</button>
+            <button type="button" class="nb-seg-btn" data-nb-filter="ready" aria-pressed="false">Tersedia</button>
+            <button type="button" class="nb-seg-btn" data-nb-filter="archive" aria-pressed="false">Arsip Baca</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="nb-catalog-list" class="nb-catalog-list">
+        <article class="nb-issue-row" data-status="ready" data-search="#09 zine arsitektur pasar stasiun lama kobalt vermilion">
+          <span class="nb-issue-num tabular-nums">#09</span>
+          <div class="nb-issue-info">
+            <h3>Zine Arsitektur Pasar &amp; Stasiun Lama</h3>
+            <p>48 hal · Munken 140g · Cobalt + Fluorescent Rose</p>
+          </div>
+          <span class="nb-status-tag nb-tag-ready">READY RAK · 27</span>
+          <strong class="nb-issue-price tabular-nums">Rp 185.000</strong>
+          <button type="button" class="nb-btn nb-btn-sm" data-nb-pick="Zine #09 Saja — Rp 185.000">Pilih Edisi</button>
+        </article>
+
+        <article class="nb-issue-row" data-status="ready" data-search="#08 tipografi pasar malam neon kuning hijau jakarta">
+          <span class="nb-issue-num tabular-nums">#08</span>
+          <div class="nb-issue-info">
+            <h3>Tipografi Spanduk Pecenongan 1998</h3>
+            <p>36 hal · Manila 120g · Cobalt + Carbon Black</p>
+          </div>
+          <span class="nb-status-tag nb-tag-warn">SISA 4 EKS</span>
+          <strong class="nb-issue-price tabular-nums">Rp 155.000</strong>
+          <button type="button" class="nb-btn nb-btn-sm" data-nb-pick="Bundel Kolektor (#08 + #09) — Rp 340.000">Pilih Bundel</button>
+        </article>
+
+        <article class="nb-issue-row" data-status="archive" data-search="#07 peta jalur trem batavia 1952 cetak ulang">
+          <span class="nb-issue-num tabular-nums">#07</span>
+          <div class="nb-issue-info">
+            <h3>Peta Jalur Trem Batavia 1952 (Lipat A2)</h3>
+            <p>Lipat 8 panel · Munken 140g · Merah Vermilion</p>
+          </div>
+          <span class="nb-status-tag nb-tag-archive">ARSIP STUDIO</span>
+          <strong class="nb-issue-price tabular-nums">Baca di Tempat</strong>
+          <button type="button" class="nb-btn nb-btn-paper nb-btn-sm" data-nb-toast="Arsip #07 tersedia di meja baca studio Kemang Selatan setiap Sel–Sab.">Cek Meja Baca</button>
+        </article>
+
+        <article class="nb-issue-row" data-status="archive" data-search="#06 monografi beton blok m terminal 1978">
+          <span class="nb-issue-num tabular-nums">#06</span>
+          <div class="nb-issue-info">
+            <h3>Monografi Beton &amp; Kanopi Blok M</h3>
+            <p>32 hal · Art Carton 210g · Tinta Hitam Kedelai</p>
+          </div>
+          <span class="nb-status-tag nb-tag-archive">ARSIP STUDIO</span>
+          <strong class="nb-issue-price tabular-nums">Baca di Tempat</strong>
+          <button type="button" class="nb-btn nb-btn-paper nb-btn-sm" data-nb-toast="Arsip #06 dapat dipinjam baca di studio atau dipesan ulang min. 50 eks.">Cek Meja Baca</button>
+        </article>
+      </div>
+      <p id="nb-catalog-empty" class="nb-empty-msg" hidden>Tidak ada terbitan yang cocok dengan kata kunci atau filter Anda.</p>
+    </section>
+
+    <!-- Section 04: Reservation Form with Custom Neo-Brutalist Select & Inline Validation -->
+    <section id="reservasi" class="nb-order-strip" aria-label="Formulir reservasi pengambilan studio">
+      <div class="nb-order-copy">
+        <span class="nb-eyebrow">04 / PENGAMBILAN KASIR KEMANG SELATAN</span>
+        <h2>Tahan Nomor Seri Edisi #09</h2>
+        <p>Tinggalkan email untuk menahan satu paket pilihan selama 48 jam di kasir studio sebelum diambil langsung.</p>
+      </div>
+      <form id="riso-order-form" class="nb-order-form" novalidate>
+        <div class="nb-form-field">
+          <span id="nb-pack-label" class="nb-label">PAKET PILIHAN</span>
+          <div class="nb-select-wrap" data-nb-select>
+            <button id="nb-pack-trigger" type="button" class="nb-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="nb-pack-label nb-pack-value">
+              <span id="nb-pack-value">Zine #09 Saja — Rp 185.000</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
+            </button>
+            <ul class="nb-select-menu" role="listbox" hidden>
+              <li role="option" class="nb-select-option" tabindex="0" aria-selected="true" data-value="Zine #09 Saja — Rp 185.000">Zine #09 Saja — Rp 185.000</li>
+              <li role="option" class="nb-select-option" tabindex="0" aria-selected="false" data-value="Bundel #09 + Poster A3 — Rp 260.000">Bundel #09 + Poster A3 — Rp 260.000</li>
+              <li role="option" class="nb-select-option" tabindex="0" aria-selected="false" data-value="Bundel Kolektor (#08 + #09) — Rp 340.000">Bundel Kolektor (#08 + #09) — Rp 340.000</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="nb-form-field">
+          <label for="nb-email" class="nb-label">EMAIL PEMBACA</label>
+          <div class="nb-form-row">
+            <input id="nb-email" type="email" class="nb-input" placeholder="pembaca@zine.id" aria-describedby="nb-status">
+            <button type="submit" class="nb-btn">Catat Nomor</button>
+          </div>
+          <p id="nb-status" class="nb-feedback" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Neo-Brutalist Archive Modal Dialog -->
+  <dialog id="nb-archive-dialog" class="nb-dialog" aria-labelledby="nb-dialog-title">
+    <div class="nb-dialog-head">
+      <span class="nb-stamp">MEJA BACA STUDIO · SEL–SAB</span>
+      <button id="nb-dialog-close" type="button" class="nb-qty-btn" aria-label="Tutup arsip studio">×</button>
+    </div>
+    <h2 id="nb-dialog-title" class="nb-h2">Arsip Terbitan #01–#08</h2>
+    <p class="nb-dialog-body">Seluruh cetakan uji drum, master stensil riso, dan zine edisi lampau tersimpan di rak kaca Jl. Kemang Selatan VIII No. 19. Pengunjung dapat membaca gratis tanpa janji temu pukul 11:00–19:00 WIB.</p>
+    <div class="nb-dialog-foot">
+      <button id="nb-dialog-ok" type="button" class="nb-btn">Mengerti</button>
+    </div>
+  </dialog>
+
+  <!-- Neo-Brutalist Toast with Undo -->
+  <div id="nb-toast" class="nb-toast" role="status" aria-live="polite" hidden>
+    <span id="nb-toast-text">Nomor antrean dicatat.</span>
+    <div class="nb-toast-actions">
+      <button id="nb-toast-undo" type="button" class="nb-toast-btn">Batalkan</button>
+      <button id="nb-toast-close" type="button" class="nb-toast-close" aria-label="Tutup notifikasi">×</button>
+    </div>
+  </div>
+
+  <script src="../shared/js/styles-demo.js"></script>
+</body>
+</html>

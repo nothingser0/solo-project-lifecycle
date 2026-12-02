@@ -116,6 +116,10 @@
   ✅ notes.md cites a reference filename that exists in docs/design/inspiration/
   ✅ docs/design/inspiration/notes.md (Benchmark selection verified)
   ✅ docs/specs/SITEMAP.md (1117B)
+  ❌ docs/specs/SITEMAP.md missing core section heading matching 'Navigation|Layout Shell'!
+  ❌ docs/specs/SITEMAP.md section 'Navigation|Layout Shell' is a heading with no content - a title is not a section.
+  ❌ docs/specs/SITEMAP.md missing core section heading matching 'RBAC|Role-Based|Access Matrix'!
+  ❌ docs/specs/SITEMAP.md section 'RBAC|Role-Based|Access Matrix' is a heading with no content - a title is not a section.
   ✅ docs/specs/COMPONENT_REQUIREMENTS.md (1126B)
   ✅ docs/specs/COMPONENT_REQUIREMENTS.md core section headings verified (3 headings present)
   ❌ docs/specs/COMPONENT_REQUIREMENTS.md section 'Primitives|Atomic' is a heading with no content - a title is not a section.

@@ -42,10 +42,12 @@
   - Primary Accent: `#[HEX]` (Brand CTA & highlights, e.g. `#FF9432`)
   - Secondary Accent: `#[HEX]` (Gauges / secondary badge, e.g. `#F6B470`)
   - Primary Text: `#[HEX]` (Headings & body, e.g. `#1E293B`)
-- **Typography**: [Font name, e.g. Inter], Weights [400/500/600/700], Sizes [14px body, 28px heading]
-- **Spacing**: Padding [e.g. 16px/24px], Gaps [16px], Margins [Zpx]
-- **Borders & Corners**: [Width 1px] [Color #E2E8F0], Radius [e.g. 8px buttons, 16px cards, 24px hero banner]
-- **Shadows**: [e.g. 0 4px 20px rgba(0,0,0,0.04) or "None"]
+- **Style Movement & 60-30-10 Pigment Split** *(from `references/design/WEB_STYLE_MOVEMENTS_ATLAS.md` — never assume generic rounded SaaS cards or rainbow card walls)*: [Primary Style Movement + optional Accent; 60% ground hex, 30% structural plane hex, 10% single accent hex]
+- **Loaded Webfont Pair (100% Royalty-Free)**: [Run `python scripts/design/match_fonts.py --image docs/design/inspiration/[filename.png]` or `--like "<detected font>"` to pick verified SIL OFL / Apache 2.0 Google Fonts or Fontshare pairs — NEVER pirated commercial fonts or bare `Inter`/`Segoe UI` fallback], Weights [400/500/600/700], Sizes [14–16px body, 40–76px display]
+- **Spatial Architecture & Background Depth**: [Non-slop layout grammar: Broadsheet Grid / Zine Collage / Hardware Workbench / Editorial Monograph / Spatial Stage + Floating Dock / Asymmetric Bento — plus material backdrop: paper grain, CAD grid, halftone, chiaroscuro lighting, or photo scrim]
+- **Spacing**: Padding [e.g. 16px/24px/48px editorial air], Gaps [16px/28px], Margins [Zpx]
+- **Borders & Corners**: [True style physics: e.g. 0px sharp Swiss rules (`1px solid #111`), 3px Neo-Brutalist ink, `clip-path` HUD bevels, OR 12–24px soft clay/frost radius]
+- **Shadows & Surface Material**: [True style physics: e.g. `none` hairline grid, `5px 5px 0 #111` hard offset, `backdrop-filter: blur(18px)` frost, hardware recessed bevel, OR soft elevation]
 - **Layout**: [Top-Nav bar height 64px, container max-width 1280px, 3-column property grid]
 - **Component DNA & Micro-Patterns**:
   - Hero Card Progress: [Segmented dashes / continuous bar / circular ring]

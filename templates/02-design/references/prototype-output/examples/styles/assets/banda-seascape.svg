@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="banda-title">
+  <title id="banda-title">Lapisan Kedalaman Laut Banda dan Biaskan Cahaya Bawah Air</title>
+  <defs>
+    <linearGradient id="ocean-depth" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0E4A5C"/>
+      <stop offset="42%" stop-color="#082836"/>
+      <stop offset="100%" stop-color="#041118"/>
+    </linearGradient>
+    <linearGradient id="sun-ray-a" x1="25%" y1="0%" x2="55%" y2="100%">
+      <stop offset="0%" stop-color="#99F6E4" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#99F6E4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sun-ray-b" x1="70%" y1="0%" x2="45%" y2="100%">
+      <stop offset="0%" stop-color="#E9C46A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#E9C46A" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="900" fill="url(#ocean-depth)"/>
+  <polygon points="180,0 440,0 760,900 320,900" fill="url(#sun-ray-a)"/>
+  <polygon points="820,0 1080,0 1240,900 680,900" fill="url(#sun-ray-b)"/>
+  <path d="M 0 540 Q 260 470 520 535 T 1040 500 T 1440 545 L 1440 900 L 0 900 Z" fill="#07222D" fill-opacity="0.72"/>
+  <path d="M 0 650 Q 340 580 680 650 T 1440 615 L 1440 900 L 0 900 Z" fill="#051821" fill-opacity="0.88"/>
+  <path d="M 0 760 Q 380 710 790 768 T 1440 738 L 1440 900 L 0 900 Z" fill="#030D13"/>
+  <g stroke="#5EEAD4" stroke-opacity="0.14" stroke-width="1" fill="none">
+    <line x1="0" y1="225" x2="1440" y2="225"/>
+    <line x1="0" y1="450" x2="1440" y2="450"/>
+    <line x1="0" y1="675" x2="1440" y2="675"/>
+    <circle cx="720" cy="450" r="240"/>
+    <circle cx="720" cy="450" r="390"/>
+  </g>
+</svg>

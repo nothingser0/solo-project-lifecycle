@@ -11,10 +11,10 @@
 - **Specification Version**: 1.0.0
 - **Design Status**: [DRAFT / IN_REVIEW / FROZEN]
 - **Target Scale**: [Small (MVP) / Medium (SaaS) / Large / Enterprise]
-- **Prototyping Workflow**: [A (AI prototype code — v0 / Bolt / Lovable) / B (design-tool export — Figma)] — must match the machine line in §11; pure markdown/text prototypes are not accepted
+- **Prototyping Standard**: Code-First Interactive HTML/CSS/JS (`docs/design/components/index.html` + `docs/design/screens/<role>/`, linked to shared `styles.css` & `app.js`; must match the machine line in Machine Validation Summary)
 - **Approval Date**: [YYYY-MM-DD]
-- **Low-Fidelity Wireframes**: [Link to Excalidraw / Whimsical / Paper Sketches in docs/design/wireframes/]
-- **High-Fidelity Prototype**: [Link to Figma / Penpot / Deployed HTML Dummy]
+- **Component Showcase**: `docs/design/components/index.html` (human-ACC'd before screen assembly)
+- **High-Fidelity Prototype**: `docs/design/screens/` (100% `SITEMAP.md` parity; low-fi wireframes are prohibited)
 - **Usability Testing Session**: [Link / Reference to docs/design/usability-testing.md]
 
 
@@ -68,16 +68,16 @@
 
 ## 3. Exhaustive Screen Inventory (100% SITEMAP Coverage)
 
-> **ABSOLUTE COVERAGE RULE**: Every single route and modal screen identified in `SITEMAP.md` MUST be registered below with a unique `SCR-xx` ID, feature reference, and access permissions. Truncation or sampling is strictly prohibited.
+> **ABSOLUTE COVERAGE RULE**: Every route screen (`SCR-*`) in `SITEMAP.md` MUST be registered below with its matching `SCR-` ID (`SCR-PUB-xx` / `SCR-USR-xx` / `SCR-STF-xx` / `SCR-MGR-xx` / `SCR-ADM-xx`), feature reference, and access permissions; non-URL modals/drawers/tabs map back to `SITEMAP.md` §9.1 (`OVL-xx`). Truncation or sampling is strictly prohibited.
 >
-> 🛡️ **ANTI-STUB SCREEN SPECIFICATION MANDATE**:
+> **ANTI-STUB SCREEN SPECIFICATION MANDATE**:
 > Dilarang mendeskripsikan layar hanya dengan satu kalimat umum (misal: *"Tampilan dashboard menampilkan metrik"*). Setiap entri layar wajib mencantumkan **Anatomi Seksi & Komponen Nyata** (misal: Hero, 3 Kartu KPI, Filter Toolbar, Tabel Data 6 Kolom, Modal Konfirmasi) agar layar tidak ter-generate kosong atau terlalu pendek!
 
 | Screen ID | Route URL | Screen Name | Feature ID | Required Section Anatomy (Anatomi Seksi Wajib) | Primary Role Access |
-| :--- : | :--- | :--- | :--- : | :--- | :--- |
-| `SCR-001` | `/` | Public Landing Page | F-01 | 1. Hero + CTA, 2. Problem/Pain Cards, 3. Feature Showcase, 4. Pricing Anchor | Public (Unauthenticated) |
-| `SCR-002` | `/login` | Authentication Portal | F-01 | 1. Logo Minimal, 2. Centered Card (Email/Pass + Remember), 3. Auth Help Links | Public (Unauthenticated) |
-| `SCR-003` | `/dashboard` | Main Operational Dashboard | F-02 | 1. Top KPI Summary (4 Cards), 2. Quick Action Bar, 3. Recent Activity Table, 4. Pending Approvals | All Authenticated Roles |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `SCR-PUB-01` | `/` | Public Landing Page | F-01 | 1. Hero + CTA, 2. Problem/Pain Cards, 3. Feature Showcase, 4. Pricing Anchor | Public (Unauthenticated) |
+| `SCR-PUB-08` | `/login` | Authentication Portal | F-01 | 1. Logo Minimal, 2. Centered Card (Email/Pass + Remember), 3. Auth Help Links | Public (Unauthenticated) |
+| `SCR-USR-01` | `/dashboard` | Main Operational Dashboard | F-02 | 1. Top KPI Summary (4 Cards), 2. Quick Action Bar, 3. Recent Activity Table, 4. Pending Approvals | All Authenticated Roles |
 | `SCR-004` | `/[primary-resource]` | Primary Resource Directory | F-03 | 1. Search & Filter Bar, 2. Data Table (Zebra, Status Badges), 3. Pagination Footer, 4. Bulk Actions | Staff, Manager, Owner |
 | `SCR-005` | `/[primary-resource]/new` | Create Resource Form | F-03 | 1. Form Stepper/Card, 2. Field Groups with Inline Validation, 3. Sticky Action Bar (Save/Cancel) | Staff, Manager, Owner |
 | `SCR-006` | `/[primary-resource]/:id` | Resource Detail & History | F-03 | 1. Header with Status & Actions, 2. Master Data Card, 3. Related Ledger, 4. Audit History Timeline | Staff, Manager, Owner |

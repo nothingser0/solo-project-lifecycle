@@ -104,6 +104,10 @@ heading_contract() {
 # these break, which is exactly the defect class that shipped three times.
 heading_contract "M04 contract: component template has Primitives/Composites/WCAG" \
     templates/essentials/LITE_COMPONENT_REQUIREMENTS_TEMPLATE.md "Primitives|Atomic" "Composites" "WCAG|Accessibility"
+heading_contract "M04 contract: SITEMAP template has Navigation and RBAC" \
+    templates/02-design/SITEMAP_TEMPLATE.md "Navigation|Layout Shell" "RBAC|Role-Based|Access Matrix"
+heading_contract "M04 contract: LITE SITEMAP template has Navigation" \
+    templates/essentials/LITE_SITEMAP_TEMPLATE.md "Navigation|Layout Shell"
 heading_contract "M12 contract: small warranty has Coverage/Exclusion/SLA" \
     templates/08-maintenance-ops/WARRANTY_POLICY_SMALL.md "Coverage" "Exclusion" "Service Level Agreement"
 # Typography/Spacing is DESIGN.md's contract (M04.sh:171-176), not the FSD's.
@@ -165,7 +169,7 @@ capacity_pair_case "Capacity acceptance human-filled template yields the overrid
 # the gate diffs their distinct SCR-IDs with zero tolerance at 3 screens
 # (tolerance = floor(3/10) = 0). Drifting ID sets between the two templates fail M04
 # on every fresh Small project — pin them equal here.
-lite_ids() { grep -oE 'SCR-[0-9]+' "$1" | sort -u; }
+lite_ids() { grep -oE 'SCR-[A-Z]*-?[0-9]+' "$1" | sort -u; }
 if diff <(lite_ids "$REPO/templates/essentials/LITE_SITEMAP_TEMPLATE.md") \
          <(lite_ids "$REPO/templates/essentials/LITE_DESIGN_SPEC_TEMPLATE.md") >/dev/null; then
     ok "M04 contract: LITE SITEMAP and DESIGN_SPEC ship the same screen IDs"

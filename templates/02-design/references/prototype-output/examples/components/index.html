@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Komponen UI SewaKarsa — Showcase Master</title>
+  <link rel="stylesheet" href="../shared/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="../screens/public/index.html" class="brand-lockup">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path>
+        </svg>
+        <span>SewaKarsa</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi contoh">
+        <a href="index.html" class="nav-link active">Komponen</a>
+        <a href="../screens/public/index.html" class="nav-link">Halaman Publik</a>
+        <a href="../screens/user/workspace.html" class="nav-link">Meja Tagihan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-container stack-lg">
+    <div>
+      <h1 class="display-title text-section mb-2">Showcase Komponen Master SewaKarsa</h1>
+      <p class="text-muted">Seluruh komponen primitif, komposit, dan organisme signature diuji interaksinya sebelum merakit layar.</p>
+    </div>
+
+    <section id="cmp-01" class="card">
+      <div class="card-header">
+        <h2 class="text-lg">CMP-01 Tombol & Aksi</h2>
+        <span class="badge badge-neutral">6 Varian Aktif</span>
+      </div>
+      <div class="card-body flex-row">
+        <button type="button" class="btn btn-primary" onclick="showToast('Tagihan siap dikirim via WhatsApp.', 'success')">Kirim Tagihan</button>
+        <button type="button" class="btn btn-secondary">Simpan Draf</button>
+        <button type="button" class="btn btn-outline">Unduh Kwitansi</button>
+        <button type="button" class="btn btn-ghost">Batal</button>
+        <button type="button" class="btn btn-destructive" onclick="showToast('Gagal menghapus: tagihan masih tertaut ke transaksi lunas.', 'destructive')">Hapus Unit</button>
+        <button type="button" class="btn btn-outline btn-sm">Filter</button>
+      </div>
+    </section>
+
+    <section id="cmp-02" class="card">
+      <div class="card-header">
+        <h2 class="text-lg">CMP-02..05 Kontrol Form, Popover & Status</h2>
+      </div>
+      <div class="card-body">
+        <form data-guardrail data-success-msg="Validasi form berhasil dijalankan." class="two-col-split">
+          <div class="stack-sm">
+            <div class="form-group">
+              <label for="demo-tenant" class="form-label">Nama Penghuni</label>
+              <input id="demo-tenant" type="text" class="input" data-required data-error-msg="Nama penghuni wajib diisi." aria-describedby="demo-tenant-err" placeholder="Mis. Ratna Dewi">
+              <span id="demo-tenant-err" class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="demo-amount" class="form-label">Nominal Sewa Bulanan (Rp)</label>
+              <input id="demo-amount" type="text" inputmode="numeric" class="input tabular-nums" data-required data-error-msg="Nominal sewa wajib diisi." aria-describedby="demo-amount-err" placeholder="1.850.000">
+              <span id="demo-amount-err" class="form-error"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Uji Validasi Inline</button>
+          </div>
+
+          <div class="stack-md">
+            <div class="form-group">
+              <span class="form-label">CMP-04 Popover Status Unit</span>
+              <div class="select-popover">
+                <button type="button" class="select-trigger" aria-expanded="false" aria-haspopup="listbox">
+                  <span data-select-value>Terisi — Lunas</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <div class="select-menu" role="listbox">
+                  <button type="button" class="select-option" data-value="paid">Terisi — Lunas</button>
+                  <button type="button" class="select-option" data-value="due">Terisi — Jatuh Tempo</button>
+                  <button type="button" class="select-option" data-value="vacant">Kosong Siap Huni</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex-row">
+              <span class="badge badge-success">Lunas</span>
+              <span class="badge badge-warning">Jatuh Tempo</span>
+              <span class="badge badge-destructive">Menunggak</span>
+              <span class="badge badge-info">Verifikasi Transfer</span>
+              <span class="badge badge-neutral">Arsip</span>
+            </div>
+
+            <label class="check-label">
+              <input type="checkbox" class="checkbox" checked>
+              <span>Kirim salinan kwitansi otomatis setelah verifikasi</span>
+            </label>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="cmp-13" class="card">
+      <div class="card-header">
+        <h2 class="text-lg">CMP-13 & CMP-15 Modal & Notifikasi Undo</h2>
+      </div>
+      <div class="card-body flex-row">
+        <button type="button" class="btn btn-outline" onclick="openModal('showcase-modal')">Buka Modal Catat Pembayaran</button>
+        <button type="button" class="btn btn-secondary" onclick="showToast('Kamar B-02 diarsipkan dari daftar aktif.', 'info', { undoLabel: 'Urungkan', onUndo: () => showToast('Kamar B-02 dipulihkan.', 'success') })">Simulasi Undo Toast</button>
+      </div>
+    </section>
+
+    <section id="cmp-21" class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="text-lg">CMP-21 Organisme Signature: Jadwal Okupansi Mingguan</h2>
+          <p class="text-sm text-muted">Menggunakan CSS Grid sejajar kolom tanggal — bukan baris tabel datar.</p>
+        </div>
+        <div class="dash-meter" aria-label="Okupansi 4 dari 5 blok">
+          <span class="dash-seg filled"></span>
+          <span class="dash-seg filled"></span>
+          <span class="dash-seg filled"></span>
+          <span class="dash-seg filled"></span>
+          <span class="dash-seg"></span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="timeline-grid">
+          <div class="timeline-head timeline-head-label">Unit</div>
+          <div class="timeline-head">Sen</div>
+          <div class="timeline-head">Sel</div>
+          <div class="timeline-head">Rab</div>
+          <div class="timeline-head">Kam</div>
+          <div class="timeline-head">Jum</div>
+          <div class="timeline-head">Sab</div>
+          <div class="timeline-head">Min</div>
+
+          <div class="timeline-room">A-101 · Ratna Dewi</div>
+          <div class="timeline-bar timeline-bar-paid span-2-6">Lunas · s/d 30 Nov</div>
+
+          <div class="timeline-room">A-104 · Bagus Pratama</div>
+          <div class="timeline-bar timeline-bar-due span-3-8">Jatuh Tempo 5 Des</div>
+
+          <div class="timeline-room">B-202 · Nadia Putri</div>
+          <div class="timeline-bar timeline-bar-paid span-2-5">Lunas · Titip Barang</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="showcase-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="showcase-modal-title">
+    <div class="modal-dialog">
+      <div class="flex-between mb-4">
+        <h2 id="showcase-modal-title" class="text-lg">Catat Pembayaran Tunai</h2>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('showcase-modal')">Tutup</button>
+      </div>
+      <form data-guardrail data-success-msg="Pembayaran tunai tercatat di buku kas.">
+        <div class="form-group">
+          <label for="modal-unit" class="form-label">Nomor Kamar</label>
+          <input id="modal-unit" type="text" class="input" data-required data-error-msg="Nomor kamar wajib diisi." aria-describedby="modal-unit-err" placeholder="Mis. A-104">
+          <span id="modal-unit-err" class="form-error"></span>
+        </div>
+        <div class="flex-row">
+          <button type="button" class="btn btn-outline" onclick="closeModal('showcase-modal')">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Pembayaran</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../shared/js/app.js"></script>
+</body>
+</html>

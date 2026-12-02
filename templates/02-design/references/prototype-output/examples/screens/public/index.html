@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SewaKarsa mencatat tagihan kamar kos, jadwal jatuh tempo, dan bukti transfer penghuni dalam satu buku kas yang rapi.">
+  <title>SewaKarsa — Pembukuan Tagihan & Hunian Kos</title>
+  <link rel="stylesheet" href="../../shared/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="brand-lockup">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path>
+        </svg>
+        <span>SewaKarsa</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi situs">
+        <a href="#alur-kerja" class="nav-link">Alur Kerja</a>
+        <a href="#paket-harga" class="nav-link">Biaya</a>
+        <a href="../../components/index.html" class="nav-link">Komponen</a>
+        <a href="../user/workspace.html" class="btn btn-primary btn-sm">Buka Meja Tagihan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="site-section hero-band">
+      <div class="hero-grid">
+        <div class="stack-md">
+          <h1 class="display-title text-hero">Tagih sewa kos tepat waktu tanpa mengejar bukti transfer satu per satu.</h1>
+          <p class="hero-lead">Catat masa sewa tiap kamar, kirim link kwitansi ke penghuni saat mendekati jatuh tempo, dan pantau kas masuk bulan berjalan di satu tempat.</p>
+          <div class="flex-row">
+            <a href="../user/workspace.html" class="btn btn-primary">Lihat Demo Meja Tagihan</a>
+            <a href="../../components/index.html" class="btn btn-outline">Tinjau Komponen UI</a>
+          </div>
+          <div class="proof-strip">
+            <div>
+              <p class="text-sm text-muted">Waktu rekap bulanan</p>
+              <p class="proof-value tabular-nums">8 menit</p>
+            </div>
+            <div>
+              <p class="text-sm text-muted">Format kwitansi</p>
+              <p class="proof-value tabular-nums">PDF + WA</p>
+            </div>
+            <div>
+              <p class="text-sm text-muted">Rekap per kamar</p>
+              <p class="proof-value tabular-nums">12–240 unit</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card" aria-label="Pratinjau papan tagihan SewaKarsa">
+          <div class="card-header">
+            <div>
+              <h2 class="text-lg">Kos Anggrek · Desember</h2>
+              <p class="text-sm text-muted">18 dari 20 kamar terisi lunas</p>
+            </div>
+            <span class="badge badge-success">Rekonsiliasi Otomatis</span>
+          </div>
+          <div class="card-body stack-md">
+            <div class="timeline-grid">
+              <div class="timeline-head timeline-head-label">Kamar</div>
+              <div class="timeline-head">1</div>
+              <div class="timeline-head">5</div>
+              <div class="timeline-head">10</div>
+              <div class="timeline-head">15</div>
+              <div class="timeline-head">20</div>
+              <div class="timeline-head">25</div>
+              <div class="timeline-head">30</div>
+
+              <div class="timeline-room">A-101 · Ratna</div>
+              <div class="timeline-bar timeline-bar-paid span-2-6">Lunas · Rp 1.850.000</div>
+
+              <div class="timeline-room">A-104 · Bagus</div>
+              <div class="timeline-bar timeline-bar-due span-3-8">Jatuh Tempo · Rp 1.600.000</div>
+            </div>
+            <hr class="divider">
+            <div class="flex-between">
+              <div class="flex-row">
+                <img src="../../shared/assets/avatar-bagus.svg" alt="Foto profil Bagus Pratama" class="avatar" width="40" height="40">
+                <div>
+                  <p class="text-sm font-semibold">Bagus Pratama — A-104</p>
+                  <p class="text-sm text-muted">Pengingat H-2 terkirim ke WhatsApp</p>
+                </div>
+              </div>
+              <span class="font-mono text-sm font-semibold tabular-nums">Rp 1.600.000</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="alur-kerja" class="site-section">
+      <h2 class="display-title text-section mb-6">Tiga hal yang biasanya bikin rekap kos berantakan</h2>
+      <div class="two-col-split">
+        <article class="card">
+          <div class="card-body stack-sm">
+            <h3 class="text-lg">Bukti transfer tercecer di chat pribadi</h3>
+            <p class="text-sm text-muted">Penghuni mengunggah struk lewat satu tautan kamar, sehingga admin tidak perlu mencocokkan tangkapan layar di grup keluarga atau WhatsApp pengelola.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body stack-sm">
+            <h3 class="text-lg">Biaya listrik tambahan dan denda sering lupa dicatat</h3>
+            <p class="text-sm text-muted">Item tambahan seperti token listrik atau parkir motor menempel pada invoice bulanan dengan tanda positif/negatif yang jelas sebelum kwitansi diterbitkan.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="paket-harga" class="site-section">
+      <h2 class="display-title text-section mb-6">Biaya transparan per properti</h2>
+      <div class="two-col-split">
+        <article class="card">
+          <div class="card-header">
+            <h3 class="text-lg">Satu Rumah Kos</h3>
+            <span class="font-mono font-semibold tabular-nums">Rp 149.000 / bln</span>
+          </div>
+          <div class="card-body stack-md">
+            <p class="text-sm text-muted">Hingga 40 kamar aktif, pengingat jatuh tempo otomatis, dan ekspor laporan kas bulanan Excel/PDF.</p>
+            <a href="../user/workspace.html" class="btn btn-outline">Coba Meja Tagihan</a>
+          </div>
+        </article>
+        <article class="card card-accent">
+          <div class="card-header">
+            <h3 class="text-lg">Pengelola Multi-Cabang</h3>
+            <span class="font-mono font-semibold tabular-nums">Rp 390.000 / bln</span>
+          </div>
+          <div class="card-body stack-md">
+            <p class="text-sm">Tak terbatas cabang kos, pemisahan akses penjaga dan pemilik, serta rekap setoran per rekening bank.</p>
+            <a href="../user/workspace.html" class="btn btn-inverse">Buka Demo Workspace</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer flex-between">
+    <p class="text-sm text-muted">© 2026 SewaKarsa — Contoh Halaman Publik M04 (Non-Slop Reference)</p>
+    <div class="flex-row">
+      <a href="../../components/index.html" class="nav-link">Showcase Komponen</a>
+      <a href="../user/workspace.html" class="nav-link">Workspace Pengelola</a>
+    </div>
+  </footer>
+
+  <script src="../../shared/js/app.js"></script>
+</body>
+</html>

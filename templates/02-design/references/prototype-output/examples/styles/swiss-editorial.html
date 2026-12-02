@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KUNSTHALLE 04 — Simposium Tipografi &amp; Arsitektur Cetak Jakarta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/swiss-editorial.css">
+</head>
+<body>
+  <!-- Exposed 12-Column Architectural Grid Overlay (Toggled by user) -->
+  <div id="swiss-grid-overlay" class="swiss-grid-overlay" aria-hidden="true" hidden>
+    <div class="swiss-grid-cols">
+      <span>01</span><span>02</span><span>03</span><span>04</span>
+      <span>05</span><span>06</span><span>07</span><span>08</span>
+      <span>09</span><span>10</span><span>11</span><span>12</span>
+    </div>
+  </div>
+
+  <header class="swiss-bar">
+    <a href="swiss-editorial.html" class="swiss-cell swiss-brand">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="18" height="18" stroke="currentColor" stroke-width="2"/>
+        <circle cx="10" cy="10" r="4.5" fill="#C83222"/>
+      </svg>
+      <strong>KUNSTHALLE 04</strong>
+    </a>
+    <nav class="swiss-cell swiss-nav" aria-label="Navigasi pameran">
+      <a href="#proporsi" class="swiss-link">01 Proporsi</a>
+      <a href="#program" class="swiss-link">02 Agenda</a>
+      <a href="#rsvp" class="swiss-link">03 Pendaftaran</a>
+      <a href="index.html" class="swiss-link">04 Galeri Gaya</a>
+    </nav>
+    <div class="swiss-cell swiss-meta-cell">
+      <button id="swiss-grid-toggle" type="button" class="swiss-grid-btn" aria-pressed="false">
+        <span class="swiss-grid-dot" aria-hidden="true"></span>
+        <span>Grid 12 Kol</span>
+      </button>
+      <span class="swiss-meta tabular-nums">14–28 DES · JKT</span>
+    </div>
+  </header>
+
+  <main class="swiss-sheet">
+    <!-- Broadsheet Asymmetric Grid: Left Vertical Index Rail + Giant Display Title + Interactive Specimen Plate -->
+    <section class="swiss-broadsheet" aria-label="Tajuk pameran dan plat proporsi">
+      <aside class="swiss-rail" aria-label="Informasi kuratorial">
+        <div class="rail-block">
+          <span class="index-num">KATALOG NO.</span>
+          <strong class="rail-big tabular-nums">04 / 26</strong>
+        </div>
+        <div class="rail-block">
+          <span class="index-num">KURATOR</span>
+          <p>Hendra Wijaya<br>Sari Puspita</p>
+        </div>
+        <div class="rail-block">
+          <span class="index-num">LOKASI &amp; JAM</span>
+          <p class="tabular-nums">Gedung Arsip Nasional<br>Sel–Min · 10:00–19:00</p>
+        </div>
+        <div class="rail-block">
+          <span class="index-num">RASIO PLAT</span>
+          <div class="rail-ratio-group" role="group" aria-label="Pilih plat proporsi arsitektur">
+            <button type="button" class="rail-ratio-btn" data-swiss-plate="01" aria-pressed="true">DIN 1:1.414</button>
+            <button type="button" class="rail-ratio-btn" data-swiss-plate="02" aria-pressed="false">PHI 1:1.618</button>
+            <button type="button" class="rail-ratio-btn" data-swiss-plate="03" aria-pressed="false">KUARTO 3:4</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="swiss-title-stage">
+        <span class="index-num">SIMPOSIUM ARSITEKTUR HURUF &amp; PROPORSI CETAK</span>
+        <h1 class="swiss-h1">PROPORSIONALITAS SEBELUM ORNAMEN.</h1>
+        <p class="swiss-lead">Pameran retrospektif tata letak majalah arsitektur Asia Tenggara 1958–1984 beserta lokakarya sistem grid 12 kolom untuk terbitan cetak dan antarmuka digital.</p>
+        <div class="swiss-cta-row">
+          <a href="#rsvp" class="swiss-btn">
+            <span>Daftar Simposium</span>
+            <span class="swiss-btn-num tabular-nums">04 SESI</span>
+          </a>
+          <button id="swiss-download-btn" type="button" class="swiss-btn swiss-btn-ghost">
+            <span>Unduh Jadwal A3</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
+              <path d="M8 2v9M4 8l4 4 4-4M2 14h12"/>
+            </svg>
+          </button>
+        </div>
+        <dl class="swiss-kpi-strip" aria-label="Ringkasan pameran">
+          <div>
+            <dt class="index-num">ARSIP CETAK</dt>
+            <dd class="tabular-nums">148 Nomor</dd>
+          </div>
+          <div>
+            <dt class="index-num">SISTEM GRID</dt>
+            <dd class="tabular-nums">12 Kolom</dd>
+          </div>
+          <div>
+            <dt class="index-num">TIKET MASUK</dt>
+            <dd>Gratis / RSVP</dd>
+          </div>
+        </dl>
+      </div>
+
+      <figure id="arsip" class="swiss-plate-cell">
+        <div class="plate-head">
+          <span id="swiss-plate-code" class="index-num tabular-nums">PLAT 01 / DIN A3</span>
+          <div class="plate-tabs" role="group" aria-label="Navigasi plat konstruktivis">
+            <button type="button" class="plate-tab" data-swiss-plate="01" aria-pressed="true">01</button>
+            <button type="button" class="plate-tab" data-swiss-plate="02" aria-pressed="false">02</button>
+            <button type="button" class="plate-tab" data-swiss-plate="03" aria-pressed="false">03</button>
+          </div>
+        </div>
+
+        <div class="plate-frame">
+          <img id="swiss-plate-img" src="assets/swiss-architectural-plate.svg" alt="Plat geometris proporsi grid 12 kolom dengan lingkaran merah vermilion dan blok hitam konstruktivis">
+          <!-- Interactive SVG overlay plates 02 & 03 rendered crisply in Bauhaus grammar -->
+          <svg id="swiss-plate-alt" class="plate-alt-svg" viewBox="0 0 640 480" role="img" aria-label="Plat proporsi arsitektur" hidden></svg>
+        </div>
+
+        <figcaption class="plate-caption">
+          <span id="swiss-plate-title">FIG. 01 — STUDI PROPORSI MODULAR 1:1.414</span>
+          <span id="swiss-plate-dim" class="tabular-nums">420 × 594 MM</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Section 01: Interactive Swiss Modular Type Scale Specimen -->
+    <section id="proporsi" class="swiss-specimen-band" aria-label="Spesimen skala tipografi modular">
+      <div class="specimen-rail">
+        <div>
+          <span class="index-num">01 / SPESIMEN SKALA</span>
+          <h2 class="swiss-h2">Anatomi Hierarki Cetak</h2>
+          <p class="specimen-desc">Pilih terbitan arsip untuk memeriksa rasio huruf, jarak baris, dan garis dasar antar-modul.</p>
+        </div>
+        <div class="specimen-presets" role="group" aria-label="Pilih arsip terbitan">
+          <button type="button" class="preset-btn" data-swiss-preset="arsitektur62" aria-pressed="true">
+            <span class="tabular-nums">1962</span>
+            <span>Majalah Arsitektur</span>
+          </button>
+          <button type="button" class="preset-btn" data-swiss-preset="stasiun74" aria-pressed="false">
+            <span class="tabular-nums">1974</span>
+            <span>Rambu Stasiun KA</span>
+          </button>
+          <button type="button" class="preset-btn" data-swiss-preset="poster81" aria-pressed="false">
+            <span class="tabular-nums">1981</span>
+            <span>Poster Trienale</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="specimen-stage">
+        <div class="specimen-meta-bar">
+          <span id="swiss-spec-source" class="index-num tabular-nums">ARSIP BANDUNG · NO. 14 / 1962</span>
+          <span id="swiss-spec-ratio" class="index-num tabular-nums">SKALA 1:1.414 · BASELINE 8 PX</span>
+        </div>
+
+        <div class="specimen-rows">
+          <div class="spec-row">
+            <div class="spec-code tabular-nums">H1 · 76/72</div>
+            <div id="swiss-spec-h1" class="spec-sample-h1">RUANG &amp; STRUKTUR</div>
+            <div id="swiss-spec-h1-meta" class="spec-meta tabular-nums">Syne 800 · -0.035em</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-code tabular-nums">H2 · 28/32</div>
+            <div id="swiss-spec-h2" class="spec-sample-h2">Keseimbangan kolom asimetris pada kertas HVS 90gsm</div>
+            <div id="swiss-spec-h2-meta" class="spec-meta tabular-nums">IBM Plex Sans 700 · -0.02em</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-code tabular-nums">BODY · 16/24</div>
+            <div id="swiss-spec-body" class="spec-sample-body">Garis pemisah 1px menggantikan kotak bayangan agar pembaca langsung membedakan tajuk kuratorial dan jadwal terstruktur.</div>
+            <div id="swiss-spec-body-meta" class="spec-meta tabular-nums">IBM Plex Sans 400 · 48ch</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-code tabular-nums">IDX · 12/16</div>
+            <div id="swiss-spec-idx" class="spec-sample-idx tabular-nums">FIG. 14 — CETAK OFFSET DUA TINTA (HITAM CARBON + MERAH VERMILION)</div>
+            <div class="spec-meta tabular-nums">IBM Plex Mono 700 · +0.12em</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Full-bleed Tabular Schedule with Search, Filter & Modal Synopsis -->
+    <section id="program" class="swiss-table-section" aria-label="Agenda pameran dan lokakarya">
+      <div class="table-head-band">
+        <div class="table-head-title">
+          <span class="index-num">02 / AGENDA PAMERAN &amp; DISKUSI PUBLIK</span>
+          <span id="swiss-session-count" class="index-num tabular-nums">04 SESI TERJADWAL</span>
+        </div>
+        <div class="table-controls">
+          <div class="swiss-search-cell">
+            <label for="swiss-schedule-search" class="sr-only">Cari sesi atau pembicara</label>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>
+            </svg>
+            <input id="swiss-schedule-search" type="search" class="swiss-search-input" placeholder="Cari sesi / kota...">
+          </div>
+          <div class="swiss-filter-strip" role="group" aria-label="Filter jenis agenda">
+            <button type="button" class="swiss-filter-btn" data-swiss-filter="all" aria-pressed="true">Semua</button>
+            <button type="button" class="swiss-filter-btn" data-swiss-filter="kuliah" aria-pressed="false">Kuliah</button>
+            <button type="button" class="swiss-filter-btn" data-swiss-filter="lokakarya" aria-pressed="false">Lokakarya</button>
+            <button type="button" class="swiss-filter-btn" data-swiss-filter="arsip" aria-pressed="false">Arsip</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="swiss-schedule-list">
+        <article class="schedule-row" data-type="kuliah" data-search="01 kuliah pembuka anatomi majalah arsitektur 1962 bandung surabaya hendra">
+          <div class="row-num tabular-nums">01</div>
+          <div class="row-main">
+            <div class="row-tags">
+              <span class="swiss-tag">KULIAH</span>
+              <span class="swiss-tag swiss-tag-open">TERSEDIA · 18 KURSI</span>
+            </div>
+            <h3>Kuliah Pembuka: Anatomi Majalah Arsitektur 1962</h3>
+            <p class="row-sub">Menelusuri cetakan letterpress awal dan modul kolom di Bandung dan Surabaya bersama Hendra Wijaya.</p>
+          </div>
+          <div class="row-time tabular-nums">
+            <span>14 DES · 10:00 WIB</span>
+            <small>Auditorium Sayap Timur</small>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="swiss-btn swiss-btn-ghost swiss-btn-sm" data-swiss-detail="01">Sinopsis</button>
+            <button type="button" class="swiss-btn swiss-btn-sm" data-swiss-reserve="01 · Kuliah Pembuka (14 Des)">Pesan Kursi</button>
+          </div>
+        </article>
+
+        <article class="schedule-row" data-type="lokakarya" data-search="02 lokakarya menurunkan proporsi buku layar kecil typographic scale sari puspita">
+          <div class="row-num tabular-nums">02</div>
+          <div class="row-main">
+            <div class="row-tags">
+              <span class="swiss-tag">LOKAKARYA</span>
+              <span class="swiss-tag swiss-tag-warn">SISA 4 KURSI</span>
+            </div>
+            <h3>Lokakarya: Menurunkan Proporsi Buku ke Layar Kecil</h3>
+            <p class="row-sub">Praktik langsung menyusun hierarki skala tipografi dan garis pemisah tanpa kotak kartu bersama Sari Puspita.</p>
+          </div>
+          <div class="row-time tabular-nums">
+            <span>16 DES · 13:30 WIB</span>
+            <small>Studio Cetak Lt. 2</small>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="swiss-btn swiss-btn-ghost swiss-btn-sm" data-swiss-detail="02">Sinopsis</button>
+            <button type="button" class="swiss-btn swiss-btn-sm" data-swiss-reserve="02 · Lokakarya Proporsi (16 Des)">Pesan Kursi</button>
+          </div>
+        </article>
+
+        <article class="schedule-row" data-type="arsip" data-search="03 pameran arsip sistem rambu stasiun kereta 1974 piksel mekanis jakarta">
+          <div class="row-num tabular-nums">03</div>
+          <div class="row-main">
+            <div class="row-tags">
+              <span class="swiss-tag">ARSIP</span>
+              <span class="swiss-tag swiss-tag-open">TERSEDIA · 26 KURSI</span>
+            </div>
+            <h3>Tur Arsip: Sistem Rambu Stasiun Kereta 1974</h3>
+            <p class="row-sub">Koleksi asli sketsa piksel mekanis, papan enamel, dan pelat penunjuk arah jalur Jawa–Sumatera.</p>
+          </div>
+          <div class="row-time tabular-nums">
+            <span>21 DES · 16:00 WIB</span>
+            <small>Galeri Utara</small>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="swiss-btn swiss-btn-ghost swiss-btn-sm" data-swiss-detail="03">Sinopsis</button>
+            <button type="button" class="swiss-btn swiss-btn-sm" data-swiss-reserve="03 · Tur Arsip Stasiun (21 Des)">Pesan Kursi</button>
+          </div>
+        </article>
+
+        <article class="schedule-row" data-type="lokakarya" data-search="04 diskusi penutup kritik grid kontemporer cetak riso dua warna">
+          <div class="row-num tabular-nums">04</div>
+          <div class="row-main">
+            <div class="row-tags">
+              <span class="swiss-tag">LOKAKARYA</span>
+              <span class="swiss-tag swiss-tag-open">TERSEDIA · 12 KURSI</span>
+            </div>
+            <h3>Klinik Tata Letak: Grid Asimetris &amp; Cetak Dua Tinta</h3>
+            <p class="row-sub">Bedah karya peserta dan penyusunan zine katalog A3 dengan rasio kertas DIN 1:1.414.</p>
+          </div>
+          <div class="row-time tabular-nums">
+            <span>27 DES · 14:00 WIB</span>
+            <small>Ruang Arsip Selatan</small>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="swiss-btn swiss-btn-ghost swiss-btn-sm" data-swiss-detail="04">Sinopsis</button>
+            <button type="button" class="swiss-btn swiss-btn-sm" data-swiss-reserve="04 · Klinik Grid A3 (27 Des)">Pesan Kursi</button>
+          </div>
+        </article>
+      </div>
+
+      <p id="swiss-schedule-empty" class="swiss-empty-row" hidden>Tidak ada sesi agenda yang cocok dengan kata kunci atau filter aktif.</p>
+    </section>
+
+    <!-- Section 03: Split RSVP & Curator Print Monograph -->
+    <section id="rsvp" class="swiss-rsvp-band" aria-label="Pendaftaran pengunjung simposium">
+      <div class="rsvp-note">
+        <span class="index-num">03 / CATATAN KURATOR &amp; EDISI CETAK</span>
+        <h2 class="swiss-h2">Katalog Lipat A3 Terbatas</h2>
+        <p>Setiap pengunjung terdaftar memperoleh satu eksemplar katalog lipat A3 cetak dua warna (Hitam Carbon + Merah Vermilion di atas kertas linen 120gsm) di meja resepsionis Sayap Timur.</p>
+        <div class="rsvp-specs tabular-nums">
+          <span>FORMAT: 297 × 420 MM</span>
+          <span>OPLAH: 400 EKSEMPLAR</span>
+        </div>
+      </div>
+
+      <form id="swiss-rsvp-form" class="rsvp-form" novalidate>
+        <div class="rsvp-form-grid">
+          <div class="rsvp-field">
+            <span id="swiss-session-label" class="index-num">PILIH SESI AGENDA</span>
+            <div class="swiss-select-wrap" data-swiss-select>
+              <button id="swiss-session-trigger" type="button" class="swiss-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="swiss-session-label swiss-session-value">
+                <span id="swiss-session-value">01 · Kuliah Pembuka (14 Des)</span>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 5l4 4 4-4"/></svg>
+              </button>
+              <ul class="swiss-select-menu" role="listbox" hidden>
+                <li role="option" class="swiss-select-option" tabindex="0" aria-selected="true" data-value="01 · Kuliah Pembuka (14 Des)">01 · Kuliah Pembuka (14 Des)</li>
+                <li role="option" class="swiss-select-option" tabindex="0" aria-selected="false" data-value="02 · Lokakarya Proporsi (16 Des)">02 · Lokakarya Proporsi (16 Des)</li>
+                <li role="option" class="swiss-select-option" tabindex="0" aria-selected="false" data-value="03 · Tur Arsip Stasiun (21 Des)">03 · Tur Arsip Stasiun (21 Des)</li>
+                <li role="option" class="swiss-select-option" tabindex="0" aria-selected="false" data-value="04 · Klinik Grid A3 (27 Des)">04 · Klinik Grid A3 (27 Des)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="rsvp-field">
+            <span class="index-num">JUMLAH KURSI</span>
+            <div class="swiss-stepper">
+              <button id="swiss-seat-minus" type="button" class="swiss-step-btn" aria-label="Kurangi jumlah kursi">−</button>
+              <strong id="swiss-seat-count" class="swiss-step-val tabular-nums">1 Kursi</strong>
+              <button id="swiss-seat-plus" type="button" class="swiss-step-btn" aria-label="Tambah jumlah kursi">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rsvp-email-row">
+          <label for="swiss-email" class="index-num">ALAMAT EMAIL PESERTA</label>
+          <div class="rsvp-controls">
+            <input id="swiss-email" type="email" class="rsvp-input" placeholder="nama@arsitektur.id" aria-describedby="swiss-rsvp-status">
+            <button type="submit" class="swiss-btn">Catat Kehadiran</button>
+          </div>
+          <p id="swiss-rsvp-status" class="rsvp-feedback" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="swiss-footer">
+    <span>KUNSTHALLE 04 · SAYAP TIMUR JL. GAJAH MADA 111 · JAKARTA</span>
+    <a href="index.html" class="swiss-link">Kembali ke Galeri Gaya</a>
+  </footer>
+
+  <!-- Accessible Swiss Dialog for Session Synopsis -->
+  <dialog id="swiss-detail-dialog" class="swiss-dialog" aria-labelledby="swiss-dialog-title">
+    <div class="swiss-dialog-head">
+      <span id="swiss-dialog-code" class="index-num tabular-nums">SESI 01</span>
+      <button id="swiss-dialog-close" type="button" class="swiss-step-btn" aria-label="Tutup sinopsis sesi">×</button>
+    </div>
+    <h2 id="swiss-dialog-title" class="swiss-h2">Anatomi Majalah Arsitektur 1962</h2>
+    <p id="swiss-dialog-body" class="swiss-dialog-body">Detail sesi akan tampil di sini.</p>
+    <div class="swiss-dialog-meta tabular-nums">
+      <span id="swiss-dialog-when">14 DES · 10:00 WIB</span>
+      <span id="swiss-dialog-where">Auditorium Sayap Timur</span>
+    </div>
+    <div class="swiss-dialog-foot">
+      <button id="swiss-dialog-reserve" type="button" class="swiss-btn">Pilih Sesi Ini</button>
+    </div>
+  </dialog>
+
+  <!-- Crisp Swiss Broadsheet Toast -->
+  <div id="swiss-toast" class="swiss-toast" role="status" aria-live="polite" hidden>
+    <span id="swiss-toast-text">Registrasi dicatat.</span>
+    <button id="swiss-toast-close" type="button" class="swiss-toast-close" aria-label="Tutup notifikasi">×</button>
+  </div>
+
+  <script src="../shared/js/styles-demo.js"></script>
+</body>
+</html>
