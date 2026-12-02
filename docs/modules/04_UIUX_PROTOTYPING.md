@@ -1,6 +1,6 @@
 # Module 04: UI/UX Design & Prototyping
 
-> **Templates to copy**: `templates/02-design/` (SITEMAP, COMPONENT_REQUIREMENTS, DESIGN_SPEC, SCREEN_PROMPT) · `templates/02-design/references/inspiration-template/NOTES_TEMPLATE.md` (benchmark notes → `docs/design/inspiration/notes.md`)
+> **Templates to copy**: `templates/02-design/` (SITEMAP, COMPONENT_REQUIREMENTS, DESIGN_SPEC, SCREEN_PROMPT) · `templates/02-design/references/inspiration-template/NOTES_TEMPLATE.md` (→ `docs/design/inspiration/notes.md`) · Golden prototype bar: `templates/02-design/references/prototype-output/examples/`
 > **Optional refs** (do NOT preload): `references/design/LOGO_DESIGN_CRAFT_GUIDE.md` (mark types, SVG craft) · `references/design/DESIGN_TO_CODE_FIDELITY_GUIDE.md` (viewport vs capture pixels, `scripts/design/compare_png.py`) · `references/design/UI_MOTION_GUIDELINES.md` (durations, easing, reduced-motion). Copy/voice, scoring and motion-personality guides are in `references/design/` when a step needs them.
 
 > **Pushback applies here**: if the human asks for a design flourish that breaks the reference DNA, accessibility or the approved inventory, say so before building it — protocol in `references/process/ANTI_YES_MAN.md`.

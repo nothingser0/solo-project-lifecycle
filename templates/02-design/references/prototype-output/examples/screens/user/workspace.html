@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meja Tagihan Sewa — SewaKarsa</title>
+  <link rel="stylesheet" href="../../shared/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Menu pengelola kos">
+      <div class="sidebar-header">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path>
+        </svg>
+        <span class="text-lg">SewaKarsa</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="workspace.html" class="sidebar-link active">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Meja Tagihan</span>
+        </a>
+        <a href="../../components/index.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+          </svg>
+          <span>Komponen Master</span>
+        </a>
+        <a href="../public/index.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M15 3h6v6"></path>
+            <path d="M10 14L21 3"></path>
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          </svg>
+          <span>Halaman Publik</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="navbar">
+        <div>
+          <h1 class="text-xl">Meja Tagihan · Kos Anggrek & Menteng</h1>
+          <p class="text-sm text-muted">Periode Desember 2026 — pantau jatuh tempo dan verifikasi bukti transfer masuk.</p>
+        </div>
+        <div class="flex-row">
+          <div class="state-tabs" role="group" aria-label="Simulasi lima kondisi layar">
+            <button type="button" class="btn btn-ghost btn-sm" data-state-trigger="ideal" aria-pressed="true">Default</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-state-trigger="loading" aria-pressed="false">Loading</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-state-trigger="empty" aria-pressed="false">Empty</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-state-trigger="error" aria-pressed="false">Error</button>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="openModal('invoice-modal')">Buat Tagihan Manual</button>
+        </div>
+      </header>
+
+      <div class="page-container">
+        <div data-state-panel="ideal" class="state-panel active stack-lg">
+          <section class="card" aria-label="Ringkasan agregat seluruh properti">
+            <div class="kpi-strip">
+              <div class="kpi-cell">
+                <p class="text-sm text-muted">Kas Terkumpul (Total 20 Kamar)</p>
+                <p class="kpi-value tabular-nums font-mono">Rp 34.200.000</p>
+              </div>
+              <div class="kpi-cell">
+                <p class="text-sm text-muted">Menunggu Verifikasi</p>
+                <p class="kpi-value tabular-nums font-mono">2 bukti transfer</p>
+              </div>
+              <div class="kpi-cell">
+                <p class="text-sm text-muted">Jatuh Tempo 7 Hari Ini</p>
+                <p class="kpi-value tabular-nums font-mono">Rp 3.450.000</p>
+              </div>
+            </div>
+            <div class="card-header">
+              <div>
+                <h2 class="text-lg">Daftar Tagihan Bulan Ini</h2>
+                <p class="text-sm text-muted">Menampilkan halaman 1 dari total 20 unit aktif.</p>
+              </div>
+              <div class="select-popover">
+                <button type="button" class="select-trigger" aria-expanded="false" aria-haspopup="listbox">
+                  <span data-select-value>Semua status</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <div class="select-menu" role="listbox">
+                  <button type="button" class="select-option" data-value="all">Semua status</button>
+                  <button type="button" class="select-option" data-value="due">Jatuh Tempo</button>
+                  <button type="button" class="select-option" data-value="review">Verifikasi Transfer</button>
+                  <button type="button" class="select-option" data-value="paid">Lunas</button>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="table-container">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Kamar & Penghuni</th>
+                      <th>Jatuh Tempo</th>
+                      <th>Tagihan</th>
+                      <th>Status</th>
+                      <th class="text-right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr id="row-a104" data-status="due">
+                      <td data-label="Kamar & Penghuni" class="font-semibold">A-104 · Bagus Pratama</td>
+                      <td data-label="Jatuh Tempo">5 Des 2026</td>
+                      <td data-label="Tagihan" class="tabular-nums font-mono">Rp 1.600.000</td>
+                      <td data-label="Status"><span class="badge badge-warning">Jatuh Tempo</span></td>
+                      <td data-label="Aksi" class="text-right">
+                        <div class="flex-row">
+                          <button type="button" class="btn btn-primary btn-sm" onclick="showToast('Pengingat tagihan A-104 dijadwalkan via WhatsApp.', 'success')">Kirim Pengingat</button>
+                          <button type="button" class="btn btn-outline btn-sm" onclick="archiveRowWithUndo('row-a104', 'A-104')">Arsipkan</button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr id="row-b201" data-status="review">
+                      <td data-label="Kamar & Penghuni" class="font-semibold">B-201 · Siti Rahmawati</td>
+                      <td data-label="Jatuh Tempo">3 Des 2026</td>
+                      <td data-label="Tagihan" class="tabular-nums font-mono">Rp 1.850.000</td>
+                      <td data-label="Status"><span class="badge badge-info">Verifikasi Transfer</span></td>
+                      <td data-label="Aksi" class="text-right">
+                        <div class="flex-row">
+                          <button type="button" class="btn btn-secondary btn-sm" onclick="showToast('Pembayaran B-201 ditandai lunas.', 'success')">Setujui Lunas</button>
+                          <button type="button" class="btn btn-outline btn-sm" onclick="archiveRowWithUndo('row-b201', 'B-201')">Arsipkan</button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr id="row-a101" data-status="paid">
+                      <td data-label="Kamar & Penghuni" class="font-semibold">A-101 · Ratna Dewi</td>
+                      <td data-label="Jatuh Tempo">1 Des 2026</td>
+                      <td data-label="Tagihan" class="tabular-nums font-mono">Rp 1.850.000</td>
+                      <td data-label="Status"><span class="badge badge-success">Lunas</span></td>
+                      <td data-label="Aksi" class="text-right">
+                        <button type="button" class="btn btn-outline btn-sm" onclick="showToast('Kwitansi A-101 dibuka di tab pratinjau.', 'info')">Unduh Kwitansi</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div data-state-panel="loading" class="state-panel">
+          <section class="card" aria-busy="true">
+            <div class="card-header">
+              <div class="skeleton"></div>
+            </div>
+            <div class="card-body stack-md">
+              <div class="skeleton skeleton-lg"></div>
+              <div class="skeleton skeleton-lg"></div>
+              <div class="skeleton skeleton-lg"></div>
+            </div>
+          </section>
+        </div>
+
+        <div data-state-panel="empty" class="state-panel">
+          <section class="card">
+            <div class="empty-state">
+              <svg class="empty-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <line x1="8" y1="11" x2="16" y2="11"></line>
+              </svg>
+              <h2 class="text-lg mb-2">Belum ada tagihan untuk periode ini</h2>
+              <p class="text-sm text-muted mb-6">Buat tagihan perdana untuk kamar aktif atau salin jadwal sewa dari bulan November.</p>
+              <button type="button" class="btn btn-primary" onclick="openModal('invoice-modal')">Buat Tagihan Pertama</button>
+            </div>
+          </section>
+        </div>
+
+        <div data-state-panel="error" class="state-panel">
+          <section class="card card-error">
+            <div class="empty-state">
+              <h2 class="text-lg text-danger mb-2">Gagal mengambil daftar tagihan</h2>
+              <p class="text-sm text-muted mb-6">Server tidak merespons dalam 8 detik. Data Anda tidak berubah — coba muat ulang permintaan ini.</p>
+              <button type="button" class="btn btn-primary" onclick="showToast('Memuat ulang tagihan...', 'info')">Muat Ulang</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="invoice-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="invoice-modal-title">
+    <div class="modal-dialog">
+      <div class="flex-between mb-4">
+        <h2 id="invoice-modal-title" class="text-lg">Buat Tagihan Kamar</h2>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('invoice-modal')">Tutup</button>
+      </div>
+      <form data-guardrail data-success-msg="Tagihan kamar baru berhasil dibuat.">
+        <div class="form-group">
+          <label for="inv-room" class="form-label">Nomor Kamar</label>
+          <input id="inv-room" type="text" class="input" data-required data-error-msg="Masukkan nomor kamar yang ditagih." aria-describedby="inv-room-err" placeholder="Mis. A-104">
+          <span id="inv-room-err" class="form-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="inv-total" class="form-label">Total Tagihan (Rp)</label>
+          <input id="inv-total" type="text" inputmode="numeric" class="input tabular-nums" data-required data-error-msg="Masukkan nominal tagihan dalam Rupiah." aria-describedby="inv-total-err" placeholder="1.600.000">
+          <span id="inv-total-err" class="form-error"></span>
+        </div>
+        <div class="flex-row">
+          <button type="button" class="btn btn-outline" onclick="closeModal('invoice-modal')">Batal</button>
+          <button type="submit" class="btn btn-primary">Terbitkan Tagihan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../../shared/js/app.js"></script>
+</body>
+</html>

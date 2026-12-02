@@ -335,11 +335,12 @@ class ScreenAudit:
             if brand_match:
                 self.brand_title = re.sub(r'<[^>]+>', '', brand_match.group(1)).strip()
 
-            # 10. Multi-Role RBAC Simulation Check
-            if re.search(r'id=["\']role-switcher["\']', self.content) or 'data-roles=' in self.content or 'data-role-mask=' in self.content:
-                self.passed.append("Interactive multi-role RBAC simulation supported (role switcher / role attributes present)")
+            # 10. Role Separation / RBAC Structure Check
+            role_dir = self.file_path.parent.name.lower()
+            if role_dir in {"public", "user", "tenant", "customer", "staff", "operator", "manager", "admin", "owner"} or 'data-roles=' in self.content:
+                self.passed.append(f"Role-isolated screen structure verified ({role_dir}/)")
             else:
-                self.warnings.append("Screen missing multi-role testing hooks (#role-switcher or data-roles attributes)")
+                self.warnings.append("Organize screens under dedicated screens/<role>/ subfolders (avoid flat dumps or #role-switcher)")
 
         # 11. Zero Placeholder Slop (Anti-Lorem Ipsum & Generic Fictional Data)
         placeholders_found = PLACEHOLDER_SLOP_PATTERN.findall(clean_content)
@@ -514,28 +515,34 @@ class DesignSystemAuditor:
         if len(self.screen_audits) < 2:
             return
 
-        # Compare navigation structures
-        baseline = self.screen_audits[0]
-        baseline_nav = set(baseline.nav_items)
-        baseline_brand = baseline.brand_title
+        groups = {}
+        for audit in self.screen_audits:
+            groups.setdefault(audit.file_path.parent, []).append(audit)
 
-        for other in self.screen_audits[1:]:
-            other_nav = set(other.nav_items)
-            if baseline_nav and other_nav:
-                missing = baseline_nav - other_nav
-                extra = other_nav - baseline_nav
-                if missing or extra:
-                    diff_desc = []
-                    if missing:
-                        diff_desc.append(f"missing [{', '.join(missing)}]")
-                    if extra:
-                        diff_desc.append(f"extra [{', '.join(extra)}]")
-                    other.warnings.append(f"Navigation menu drift vs {baseline.filename}: {'; '.join(diff_desc)}")
-                else:
-                    other.passed.append(f"Navigation menu in 100% parity with {baseline.filename}")
+        for _, group_audits in groups.items():
+            if len(group_audits) < 2:
+                continue
+            baseline = group_audits[0]
+            baseline_nav = set(baseline.nav_items)
+            baseline_brand = baseline.brand_title
 
-            if baseline_brand and other.brand_title and baseline_brand != other.brand_title:
-                other.violations.append(f"Brand title inconsistency: '{other.brand_title}' vs '{baseline_brand}' in {baseline.filename}")
+            for other in group_audits[1:]:
+                other_nav = set(other.nav_items)
+                if baseline_nav and other_nav:
+                    missing = baseline_nav - other_nav
+                    extra = other_nav - baseline_nav
+                    if missing or extra:
+                        diff_desc = []
+                        if missing:
+                            diff_desc.append(f"missing [{', '.join(missing)}]")
+                        if extra:
+                            diff_desc.append(f"extra [{', '.join(extra)}]")
+                        other.warnings.append(f"Navigation menu drift vs {baseline.filename}: {'; '.join(diff_desc)}")
+                    else:
+                        other.passed.append(f"Navigation menu in 100% parity with {baseline.filename}")
+
+                if baseline_brand and other.brand_title and baseline_brand != other.brand_title:
+                    other.violations.append(f"Brand title inconsistency: '{other.brand_title}' vs '{baseline_brand}' in {baseline.filename}")
 
     def report(self):
         total_violations = sum(len(a.violations) for a in self.screen_audits)

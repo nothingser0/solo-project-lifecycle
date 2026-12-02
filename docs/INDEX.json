@@ -1072,6 +1072,26 @@
       "cataloged": false
     },
     {
+      "path": "templates/02-design/references/prototype-output/examples/components/index.html",
+      "cataloged": false
+    },
+    {
+      "path": "templates/02-design/references/prototype-output/examples/screens/public/index.html",
+      "cataloged": false
+    },
+    {
+      "path": "templates/02-design/references/prototype-output/examples/screens/user/workspace.html",
+      "cataloged": false
+    },
+    {
+      "path": "templates/02-design/references/prototype-output/examples/shared/css/styles.css",
+      "cataloged": false
+    },
+    {
+      "path": "templates/02-design/references/prototype-output/examples/shared/js/app.js",
+      "cataloged": false
+    },
+    {
       "path": "templates/02-design/references/prototype-output/js/app.js",
       "cataloged": false
     },

@@ -1,197 +1,195 @@
 /**
  * Reusable Prototype Interactivity Script
- * Provides shared UI behaviors, 5-state matrix preview, and interactive multi-role RBAC simulation
- * across all prototype screens in docs/design/screens/
+ * Shared controls across components/index.html and screens/<role>/*.html:
+ * - Active navigation highlighting (no runtime #role-switcher)
+ * - 5-State Matrix pill switcher ([data-state-trigger])
+ * - Accessible CMP-04 custom select popover (.select-popover)
+ * - Form guardrail validation (anti-disabled pristine + inline focus)
+ * - Toast notifications with Undo support & persistent error toasts
+ * - Accessible modal dialogs
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   initActiveNav();
   initStateSwitcher();
-  initRoleSwitcher();
+  initSelectPopovers();
   initFormGuardrails();
 });
 
-/**
- * 1. Automatically highlight the active sidebar & navbar link
- * based on current window location filename
- */
 function initActiveNav() {
   const currentPath = window.location.pathname;
   const currentFile = currentPath.substring(currentPath.lastIndexOf('/') + 1) || 'index.html';
 
-  const navLinks = document.querySelectorAll('.sidebar-link, .nav-link');
-  navLinks.forEach(link => {
+  document.querySelectorAll('.sidebar-link, .nav-link').forEach((link) => {
     const href = link.getAttribute('href');
     if (href && (href === currentFile || href.endsWith('/' + currentFile))) {
       link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
     } else {
       link.classList.remove('active');
+      link.removeAttribute('aria-current');
     }
   });
 }
 
-/**
- * 2. 5-State Matrix Switcher
- * Allows the reviewer to test Default, Loading Skeleton, Empty, Error, and Success states
- */
 function initStateSwitcher() {
-  const switcher = document.getElementById('state-switcher');
-  if (!switcher) return;
+  const triggers = document.querySelectorAll('[data-state-trigger]');
+  if (!triggers.length) return;
 
-  switcher.addEventListener('change', (e) => {
-    const targetState = e.target.value;
-    const statePanels = document.querySelectorAll('[data-state-panel]');
-    
-    statePanels.forEach(panel => {
-      if (panel.getAttribute('data-state-panel') === targetState) {
-        panel.classList.add('active');
-      } else {
-        panel.classList.remove('active');
+  triggers.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetState = btn.getAttribute('data-state-trigger');
+      triggers.forEach((b) => {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('[data-state-panel]').forEach((panel) => {
+        panel.classList.toggle('active', panel.getAttribute('data-state-panel') === targetState);
+      });
+    });
+  });
+}
+
+function initSelectPopovers() {
+  document.querySelectorAll('.select-popover').forEach((wrapper) => {
+    const trigger = wrapper.querySelector('.select-trigger');
+    const menu = wrapper.querySelector('.select-menu');
+    const valueEl = wrapper.querySelector('[data-select-value]');
+    if (!trigger || !menu) return;
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = menu.classList.contains('open');
+      closeAllPopovers();
+      if (!isOpen) {
+        menu.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
       }
     });
 
-    showToast(`Viewing state: ${targetState}`, 'info');
-  });
-}
-
-/**
- * 3. Interactive Multi-Role Simulation (RBAC Simulator)
- * Allows reviewing the prototype as Guest, User/Tenant, Staff, Manager, or Owner.
- * Persists across page navigations via localStorage.
- */
-function initRoleSwitcher() {
-  const roleSelect = document.getElementById('role-switcher');
-  const savedRole = localStorage.getItem('proto_simulated_role') || 'all';
-
-  if (roleSelect) {
-    roleSelect.value = savedRole;
-    roleSelect.addEventListener('change', (e) => {
-      const selectedRole = e.target.value;
-      localStorage.setItem('proto_simulated_role', selectedRole);
-      applyRolePermissions(selectedRole);
-      showToast(`Simulating Role: ${selectedRole.toUpperCase()}`, 'info');
+    menu.querySelectorAll('.select-option').forEach((opt) => {
+      opt.addEventListener('click', () => {
+        if (valueEl) valueEl.textContent = opt.textContent.trim();
+        trigger.setAttribute('data-selected', opt.getAttribute('data-value') || opt.textContent.trim());
+        closeAllPopovers();
+      });
     });
-  }
-
-  applyRolePermissions(savedRole);
-}
-
-function applyRolePermissions(role) {
-  // 1. Role-restricted elements (data-roles="owner,manager")
-  const roleElements = document.querySelectorAll('[data-roles]');
-  roleElements.forEach(el => {
-    const allowedRoles = el.getAttribute('data-roles').split(',').map(r => r.trim().toLowerCase());
-    if (role === 'all' || allowedRoles.includes(role.toLowerCase())) {
-      el.style.display = '';
-    } else {
-      el.style.display = 'none';
-    }
   });
 
-  // 2. Sensitive data masking (e.g. data-role-mask="staff" hides revenue from staff)
-  const maskedElements = document.querySelectorAll('[data-role-mask]');
-  maskedElements.forEach(el => {
-    const maskedFor = el.getAttribute('data-role-mask').split(',').map(r => r.trim().toLowerCase());
-    if (!el.hasAttribute('data-original-val')) {
-      el.setAttribute('data-original-val', el.innerHTML);
-    }
-
-    if (role !== 'all' && maskedFor.includes(role.toLowerCase())) {
-      el.innerHTML = '<span class="text-muted" style="font-size: 0.8em; letter-spacing: 2px;">••••••••</span> <span class="badge badge-warning" style="font-size: 0.65rem; padding: 2px 4px;">Restricted</span>';
-    } else {
-      el.innerHTML = el.getAttribute('data-original-val');
-    }
-  });
-
-  // 3. Update active role badge if present
-  const roleBadge = document.getElementById('active-role-badge');
-  if (roleBadge) {
-    roleBadge.textContent = role === 'all' ? 'All Roles' : role.toUpperCase();
-  }
+  document.addEventListener('click', closeAllPopovers);
 }
 
-/**
- * 4. Form Submission Guardrail Simulation
- * Prevents double submissions and simulates pending state
- */
+function closeAllPopovers() {
+  document.querySelectorAll('.select-menu.open').forEach((menu) => menu.classList.remove('open'));
+  document.querySelectorAll('.select-trigger[aria-expanded="true"]').forEach((t) => t.setAttribute('aria-expanded', 'false'));
+}
+
 function initFormGuardrails() {
-  const forms = document.querySelectorAll('form[data-guardrail]');
-  forms.forEach(form => {
+  document.querySelectorAll('form[data-guardrail]').forEach((form) => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      let firstInvalid = null;
+
+      form.querySelectorAll('[data-required]').forEach((field) => {
+        const errId = field.getAttribute('aria-describedby');
+        const errEl = errId ? document.getElementById(errId) : null;
+        if (!field.value.trim()) {
+          field.classList.add('input-invalid');
+          if (errEl) errEl.textContent = field.getAttribute('data-error-msg') || 'Wajib diisi sebelum melanjutkan.';
+          if (!firstInvalid) firstInvalid = field;
+        } else {
+          field.classList.remove('input-invalid');
+          if (errEl) errEl.textContent = '';
+        }
+      });
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
       const submitBtn = form.querySelector('button[type="submit"]');
       if (!submitBtn || submitBtn.disabled) return;
-
-      const originalText = submitBtn.innerHTML;
+      const original = submitBtn.innerHTML;
       submitBtn.disabled = true;
-      submitBtn.innerHTML = `
-        <svg class="animate-spin" style="width: 16px; height: 16px; animation: spin 1s linear infinite;" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-          <circle cx="12" cy="12" r="10" stroke-width="4" stroke-dasharray="30 60"></circle>
-        </svg>
-        <span>Processing...</span>
-      `;
+      submitBtn.textContent = 'Menyimpan...';
 
       setTimeout(() => {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = originalText;
-        showToast('Action completed successfully!', 'success');
-      }, 1200);
+        submitBtn.innerHTML = original;
+        showToast(form.getAttribute('data-success-msg') || 'Perubahan disimpan.', 'success');
+      }, 650);
     });
   });
 }
 
-/**
- * 5. Shared Toast Notification System
- * @param {string} message
- * @param {'info' | 'success' | 'warning' | 'destructive'} type
- */
-window.showToast = function(message, type = 'info') {
+window.showToast = function showToast(message, type = 'info', options = {}) {
   let container = document.getElementById('toast-container');
   if (!container) {
     container = document.createElement('div');
     container.id = 'toast-container';
     container.className = 'toast-container';
+    container.setAttribute('aria-live', 'polite');
     document.body.appendChild(container);
   }
 
   const toast = document.createElement('div');
   toast.className = `toast toast-${type}`;
-  toast.innerHTML = `<span>${message}</span>`;
 
+  const text = document.createElement('span');
+  text.textContent = message;
+  toast.appendChild(text);
+
+  const actions = document.createElement('div');
+  actions.className = 'flex-row';
+
+  if (options.undoLabel && typeof options.onUndo === 'function') {
+    const undoBtn = document.createElement('button');
+    undoBtn.type = 'button';
+    undoBtn.className = 'btn btn-outline btn-sm';
+    undoBtn.textContent = options.undoLabel;
+    undoBtn.addEventListener('click', () => {
+      options.onUndo();
+      toast.remove();
+    });
+    actions.appendChild(undoBtn);
+  }
+
+  const closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
+  closeBtn.className = 'btn btn-ghost btn-sm';
+  closeBtn.textContent = 'Tutup';
+  closeBtn.addEventListener('click', () => toast.remove());
+  actions.appendChild(closeBtn);
+
+  toast.appendChild(actions);
   container.appendChild(toast);
 
-  // WCAG 2.2.1: Error and offline toasts must not auto-dismiss
   if (type !== 'destructive' && type !== 'error') {
     setTimeout(() => {
-      toast.style.opacity = '0';
-      toast.style.transition = 'opacity 0.2s ease-out';
-      setTimeout(() => toast.remove(), 200);
-    }, 5000);
+      if (toast.isConnected) toast.remove();
+    }, 5500);
   }
 };
 
-/**
- * 6. Accessible Modal Dialog System
- */
-window.openModal = function(modalId) {
+window.openModal = function openModal(modalId) {
   const modal = document.getElementById(modalId);
   if (!modal) return;
   modal.classList.add('active');
-  document.body.style.overflow = 'hidden';
+  document.body.classList.add('modal-open');
 };
 
-window.closeModal = function(modalId) {
+window.closeModal = function closeModal(modalId) {
   const modal = document.getElementById(modalId);
   if (!modal) return;
   modal.classList.remove('active');
-  document.body.style.overflow = '';
+  document.body.classList.remove('modal-open');
 };
 
-// Close modal on Escape
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    const activeModals = document.querySelectorAll('.modal-backdrop.active');
-    activeModals.forEach(m => m.classList.remove('active'));
-    document.body.style.overflow = '';
+    closeAllPopovers();
+    document.querySelectorAll('.modal-backdrop.active').forEach((m) => m.classList.remove('active'));
+    document.body.classList.remove('modal-open');
   }
 });

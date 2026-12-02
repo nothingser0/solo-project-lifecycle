@@ -19,15 +19,15 @@
 ## 2. Design System Tokens & Anti-Slop Guardrails
 *(Strictly adhere to semantic tokens from `DESIGN.md`; zero arbitrary unmapped colors)*
 
-- **Typography**:
-  - Primary UI Font: `Inter` (with `font-feature-settings: 'tnum'` / tabular numbers for financial and metric data).
-  - Monospace Font: `JetBrains Mono` for codes, hashes, currency units, and identifiers.
-- **Color Palette & Semantic Triad**:
-  - Background Canvas: `bg-background` (`#FFFFFF` in Light / `#09090B` in Dark)
-  - Card & Container Surface: `bg-card border border-border` (`#E4E4E7` subtle passive divider)
-  - Interactive Form Borders: `border-input` (strict ≥ 3.0:1 non-text contrast against card background)
-  - Text Hierarchy: `text-foreground` (primary high contrast ≥ 7:1) / `text-muted-foreground` (secondary ≥ 4.5:1)
-  - Status Indicators: Use semantic triads: `--success`, `--warning`, `--destructive`, `--info`.
+- **Typography** *(sourced from `DESIGN.md` — never default blindly to `Inter`)*:
+  - Primary Display & UI Font: `[PRIMARY_TYPEFACE from DESIGN.md]` (enforce `font-variant-numeric: tabular-nums` for currency, dates, and metrics).
+  - Monospace Font: `[MONO_TYPEFACE from DESIGN.md]` for invoice codes, hashes, and SKU identifiers.
+- **Color Palette & Semantic Triad** *(replace with calibrated hex tokens from `DESIGN.md`, NOT default `#FFFFFF`/`#09090B`/`#E4E4E7` zinc boilerplate)*:
+  - Background Canvas: `bg-[CANVAS_HEX]` / Surface Card: `bg-[SURFACE_HEX] border border-[BORDER_HEX]`
+  - Primary Brand Accent: `[ACCENT_HEX]` (verified ≥ 4.5:1 text contrast on canvas/button)
+  - Interactive Form Borders: `[INPUT_BORDER_HEX]` (strict ≥ 3.0:1 non-text contrast against card background)
+  - Text Hierarchy: `[INK_PRIMARY_HEX]` (≥ 7:1) / `[INK_MUTED_HEX]` (≥ 4.5:1)
+  - Status Indicators: Use semantic triads (`--success`, `--warning`, `--destructive`, `--info`) with text/icon labels, never color dots alone.
   - Transaction Convention: Normal business expenses/deductions use neutral badges with arithmetic signs (`-Rp` or `-$`), NEVER destructive red styling.
 - **Form Ergonomics & Anti-Zoom**:
   - All form inputs (`<input>`, `<select>`, `<textarea>`) MUST specify `text-base` (`16px`) universally across all viewports to prevent iOS Safari auto-zoom.
@@ -43,8 +43,9 @@
   - ZERO "Lorem ipsum", "John Doe", "Jane Doe", "Product 1/2", or `example.com` placeholder slop: generate authentic, domain-realistic localized copy and entities.
   - ZERO dead links (`href="#"`) or inert buttons: every interactive button, menu item, and trigger MUST be wired to an authentic modal, popover, or state transition.
 - **Reusable Prototype Architecture**:
-  - All screens MUST link to the shared stylesheet (`<link rel="stylesheet" href="css/styles.css">`) and shared script (`<script src="js/app.js"></script>`).
-  - DO NOT use inline `<style>` tags or divergent hardcoded styles. Use standardized shared classes (`.btn`, `.card`, `.badge`, `.navbar`, `.sidebar`, `.form-input`) so fonts, button sizes, card paddings, badges, and navbar layouts stay 100% consistent across every screen in the sitemap.
+  - Link every component/screen to shared `docs/design/shared/css/styles.css` (`../../shared/css/styles.css` from `screens/<role>/`) and `docs/design/shared/js/app.js`.
+  - Place each role in its dedicated folder (`docs/design/screens/public/`, `user/`, `staff/`, `admin/`) — zero `#role-switcher` DOM hacks, zero inline `<style>` or `style="..."` visual overrides, zero `transition-all`, zero nested cards.
+  - Match the craft bar demonstrated in `templates/02-design/references/prototype-output/examples/`.
 
 ---
 
