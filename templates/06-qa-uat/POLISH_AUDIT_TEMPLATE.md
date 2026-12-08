@@ -63,6 +63,12 @@
 | 34 | **Page-scoped aggregate totals** | Summary counters/KPIs above paginated lists query full filtered totals from backend aggregates, never `.length` of the active page slice. | | [ ] |
 | 35 | **Calm-white slop & nested containers** | Passes *Cover-the-logo* & *Count-the-containers* (`AI_DEFAULTS_REFERENCE.md` §3.1): zero card-inside-card nesting, zero boilerplate `icon-tile`/`tracked-caps-label`, and URL holds filter/tab state on Back/refresh. | | [ ] |
 | 36 | **200% zoom, keyboard reach & reduced motion** | Tested across `375 / 768 / 1280 / 1920` and 200% browser zoom with no clipped actions; Tab reaches all controls (zero `clickable-div`); `prefers-reduced-motion` respected. | | [ ] |
+| 37 | **Broken touch interaction** | Custom sliders, drag surfaces, and scrollable strips work under touch (not mouse-only handlers), set `touch-action` on pointer-drag surfaces so page scroll doesn't steal the gesture, and clear drag state on `pointercancel`/`lostpointercapture`/`blur`. Record evidence source (*emulated viewport / synthesized touch + engine / physical device*) — a rendered viewport proves layout, not the gesture. | | [ ] |
+
+### Conditional Surface Checks (mark `N/A` when not applicable)
+
+- **RTL (`dir="rtl"`)**: Flag physical directional CSS (`margin-left/right`, `padding-left/right`, `text-align: left/right`, `left`/`right`) **only** on pages declaring `dir="rtl"` on `<html>`/`<body>` (note: an RTL-script `lang` like `ar`/`he`/`fa`/`ur` does **not** set direction by itself — missing `dir="rtl"` is itself a signal). Verify rendered output rather than grepping blindly: a `[dir="rtl"]` override must clear the conflicting base property (`margin-left: 0`), keep `left: 50%; transform: translateX(-50%)` physical (switching `left` to `inset-inline-start` breaks centering because `translateX` does not mirror), and verify directional icons visually.
+- **Desktop WebView apps (Electron / WebView2 vs Tauri)**: Electron/WebView2 can be audited via local-only `--remote-debugging-port=9222` on `127.0.0.1` (keep the window visible on screen — hidden windows skip pixel contrast reads). Tauri on macOS (`WKWebView`) and Linux (`WebKitGTK`) exposes no CDP: audit from source and explicitly note that rendered checks did not run.
 
 ---
 
@@ -102,15 +108,15 @@ Actual: Perf [ ] · BP [ ] · SEO [ ]
 
 ## D. Verdict
 
-- **Tells found**: [X] / 37
+- **Tells found**: [X] / 38
 - **Rubric Score (`/24`, prefix `~` if estimated from code without runtime check)**:
   `Task path [ ]/4` · `Truth [ ]/4` · `Platform fit [ ]/4` · `States & input [ ]/4` · `Access [ ]/4` · `Specificity [ ]/4`
-- **Blocking tells (must fix before sign-off)**: 1, 2, 4, 5, 7, 11, 13, 14, 15, 19, 20 (broken experience / leaked placeholder), **22 (unprotected race condition)**, **23, 24, 24b, 25 (AI slop tells, including structural copy shape)**, **26, 27, 28 (spec leaks, emoji icons, layout deviation)**, **29, 30, 31, 32 (media/3D layout shift, database base64 bloat, FOUC theme flash, unbounded rate limits)**, and **33, 34, 36 (error disguised as empty, page-only totals, keyboard/zoom traps)**.
+- **Blocking tells (must fix before sign-off)**: 1, 2, 4, 5, 7, 11, 13, 14, 15, 19, 20 (broken experience / leaked placeholder), **22 (unprotected race condition)**, **23, 24, 24b, 25 (AI slop tells, including structural copy shape)**, **26, 27, 28 (spec leaks, emoji icons, layout deviation)**, **29, 30, 31, 32 (media/3D layout shift, database base64 bloat, FOUC theme flash, unbounded rate limits)**, and **33, 34, 36, 37 (error disguised as empty, page-only totals, keyboard/zoom traps, broken touch gestures)**.
 - **Non-blocking but logged**: 21 (slop comments), 35 (calm-white polish), and the remaining polish rows.
 - **Not checked (never mark skipped checks as PASS)**: [list untested viewports, devices, or flows]
 - **Non-blocking polish (fix before M10 or log as post-launch)**: the remainder.
 
-**Conclusion**: [ ] READY (0 blocking tells) · [ ] NOT READY ([X] blocking tells open)
+**Conclusion**: `[PENDING — replace with READY (0 blocking tells) once verified, or BLOCKED ([X] blocking tells open)]`
 
 **Signed off by**: [name] · **Date**: [YYYY-MM-DD]
 
@@ -153,4 +159,19 @@ Before adding a row, re-open every cited source and try to **disprove** your own
 
 **Cap the list at three findings.** Order by confidence, user impact, reach, and cost to fix. A short list of proven defects beats a long list of suspicions — and an audit that reports "no supported findings" is a valid, useful result.
 
-> Source: adapted from `ibelick/ui-skills` (MIT) — the three-proof gate from its read-only `improve-ui` audit.
+### Fix-Cost Ladder & Non-Negotiable Escalation Rules
+
+- **Prefer the cheaper fix** (pick the earliest tier that resolves the verified root cause): **(1) Delete** (redundant divider, unnecessary animation, redundant ARIA, unused color ramp) → **(2) Use the platform** (native `<button>`/`<dialog>`/browser focus ring) → **(3) Reuse existing tokens/components** → **(4) Correct the value** → **(5) Add** (new token/wrapper/ARIA — last resort only).
+- **Consolidate systemic root causes**: one shared token or component defect = **one** finding listing all affected locations, never N duplicate leaf rows. On PR/branch-scoped reviews, separate **`Introduced`/`Regression`** from **`Pre-existing`** findings so unrelated legacy debt does not falsely block a clean change.
+- **Additional instant-HIGH escalation triggers** (never averaged down on minor surfaces): truncated content with **no way to reach the full value**; content/controls hidden past a scroll edge or behind a disclosure with **no visible cue**; and a state change carried by **motion alone** (leaving no color, icon, or label behind when animation does not run).
+- **Runtime Input Latency & Focus-Ring Verification Caveats**:
+  - Measure interactive press responsiveness via the browser **Event Timing API** (`PerformanceObserver` on `event` entries, target `< 100ms`) — never claim fast input response from static screenshots.
+  - Verify keyboard focus rings visually via real `Tab` traversal + screenshot rather than trusting computed `outline` on the focused element alone (containers styled via `:has(:focus-visible)` leave the focused inner control reporting `outline: none`).
+  - Prioritize data-writing flows first, express each actionable defect as a concrete **failing-first verification check** (e.g., `"Pressing Enter in Email submits exactly 1 POST"`), and require explicit human sign-off before any change that removes or restructures accessibility semantics.
+- **Removal Test & Non-Dogmatic Audit Boundaries** *(adapted from `MengTo/Skills` `audit-ai-design-slop`, MIT)*:
+  - Separate every finding into **Quality defect** (usability, accessibility, responsive, runtime failure) vs **Slop pattern** (ornamental stacking of glow+glass+noise+beams doing the same job, repeated template shells, motion theater, or fake proof).
+  - Never guess whether AI built the UI, never invent a numeric "slop score", never reject a visual technique in isolation (gradients, serifs, glass, dark mode, or single-font systems can be intentional), and never prescribe an unsolicited redesign/new palette during an audit.
+  - Before recommending a restyle, run the **Removal Test**: state what info, state, action, hierarchy, or brand role the element serves → check if deleting/consolidating it improves clarity without losing that role → propose a replacement *only* when deletion causes a real loss, inheriting the product's existing visual system.
+  - List unobserved states/viewports explicitly under **Not checked** and conclude every audit by naming the **single removal or fix** that yields the largest improvement.
+
+> Source: adapted from `ibelick/ui-skills` (MIT) — the three-proof gate from its read-only `improve-ui` audit — with broken-touch gesture rules, RTL verification rules, and desktop WebView/CDP caveats from `pbakaus/impeccable` (`audit.md`, Apache-2.0), the cheaper-fix ladder, systemic consolidation, and escalation triggers from `jakubkrehel/skills` (`better-interface`, MIT), plus the non-dogmatic Removal Test and two-class taxonomy from `MengTo/Skills` (`audit-ai-design-slop`, MIT).

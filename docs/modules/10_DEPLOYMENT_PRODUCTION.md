@@ -46,7 +46,7 @@ Use the selected mobile platform deployment and signing workflow. Keep signing m
 
 ## 5. Scale Adaptation (one line each)
 
-Small → managed platform and documented prior-version rollback. Medium → choose rollout method based on downtime and data risk. Large → written rollout/rollback plan and human release approval. Enterprise → routed to A03/A00 for CAB, DR/BCP, and vendor runbook review. Do not impose patterns or recovery-time targets unsupported by the platform.
+Small → managed platform and documented prior-version rollback. Medium → choose rollout method based on downtime and data risk. Large & Enterprise (Phased Build) → written rollout/rollback plan per Release Wave and human release approval. Enterprise (Non-Delegable) → routed to `A03`/`A00` for CAB, DR/BCP, and vendor runbook review. Do not impose patterns or recovery-time targets unsupported by the platform.
 
 ## 6. Deliverables (`docs/pm/`)
 
@@ -65,7 +65,7 @@ Small → managed platform and documented prior-version rollback. Medium → cho
 ## 🛑 EXIT [GATE] PROTOCOL
 
 ### STEP 0 — File Existence (BLOCKING)
-`test -f docs/pm/GO_LIVE_REPORT.md`. Missing → **STOP**, report `CRITICAL ERROR: File GO_LIVE_REPORT.md was not created. Module 10 FAILED - cannot proceed to Module 11 (Handover & BAST).` END TURN.
+`test -f docs/pm/GO_LIVE_REPORT.md`. Missing → **STOP**, report `CRITICAL ERROR: File GO_LIVE_REPORT.md was not created. Module 10 FAILED - cannot proceed to the next phase (M11 Handover & BAST for Client, or M12 Warranty/Ops for Small & Solo SaaS).` END TURN.
 
 ### STEP 1 — Content Validation
 1. Follow M11 handover and any signed contractual payment gates before transferring repositories, root access, or credentials; do not infer a universal payment schedule.

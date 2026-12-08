@@ -230,10 +230,18 @@ This Agreement is executed in duplicate (2 copies), sufficiently stamped with le
 
 > ℹ️ **Legal Note**: Electronic signatures and electronic duty stamps (e-Meterai via official provider Pos Fin / Peruri) are recognized as legally binding under UU ITE No. 19/2016 Article 5 jo. PP 71/2019.
 
-| FIRST PARTY (Client) | SECOND PARTY (Developer) |
-| :---: | :---: |
-| [Client Company Name] | Independent Software Consultant |
-| *(e-Meterai / Duty Stamp Rp 10,000)* | *(e-Meterai / Duty Stamp Rp 10,000)* |
-| **Name**: [Client PIC Name] | **Name**: [Your Name] |
-| **Title**: [Client Title] | **Title**: Independent Lead Engineer |
-| Date: _____________________ | Date: _____________________ |
+#### CLIENT
+*(FIRST PARTY — e-Meterai / Duty Stamp Rp 10,000)*
+Name: [Client PIC Name]
+Title: [Client Title]
+Company: [Client Company Name]
+Date: [YYYY-MM-DD]
+Signature: [Client Signature / e-Meterai Reference]
+
+#### DEVELOPER
+*(SECOND PARTY — Independent Software Consultant, e-Meterai / Duty Stamp Rp 10,000)*
+Name: [Your Name]
+Title: Independent Lead Engineer
+Company: [Independent Software Consultant / Studio]
+Date: [YYYY-MM-DD]
+Signature: [Developer Signature / e-Meterai Reference]

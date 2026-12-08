@@ -31,7 +31,7 @@ graph TD
     Public --> Home["/ (Landing Page - SCR-PUB-01)"]
     Public --> Pricing["/pricing (SCR-PUB-03)"]
 
-    Auth --> Login["/login (SCR-PUB-07)"]
+    Auth --> Login["/login (SCR-PUB-08)"]
 
     App --> Member["/dashboard (Member - SCR-USR-01)"]
     App --> Staff["/ops/workspace (Staff - SCR-STF-01)"]

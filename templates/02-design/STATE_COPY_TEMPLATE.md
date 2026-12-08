@@ -4,7 +4,7 @@
 > **Purpose**: Every state a screen can be in needs words. This template writes them once, in the brand voice, instead of improvising during M06.
 > **Output Location**: `docs/specs/STATE_COPY.md` (referenced from `DESIGN_SPEC.md` §5)
 > **Rules**: `references/design/BRAND_VOICE_GUIDE.md` (voice, banned words) · `references/design/CONTENT_QUALITY_SCORECARD.md` (scoring; below 7 on any axis is a finding)
-> **Source**: Adapted from `content-designer/ux-writing-skill` (MIT) — the state structures and the first-use vs cleared distinction.
+> **Source**: Adapted from `content-designer/ux-writing-skill` (MIT) — the state structures and the first-use vs cleared distinction — with whole-string i18n, toggle ON-state, undo-vs-confirm, and anti-pattern copy rules curated from `jakubkrehel/skills` (`better-writing`, MIT), plus pre-submit requirements, non-speculative error honesty, and terminology consistency from `pbakaus/impeccable` (`clarify`, Apache-2.0).
 
 ---
 
@@ -38,6 +38,7 @@ No-results
 - Never say "No data" — it describes the database, not the situation.
 - The first-use CTA must be the **same action** the screen's primary button performs. Two different labels for one action is a defect.
 - A no-results state must never offer "Create" as the primary action — the user was looking for something that may already exist.
+- Never park persistent instructions or important metadata inside an empty state — it disappears the moment the first item exists.
 
 ---
 
@@ -79,6 +80,23 @@ Destructive confirmation
 - The cancel button names what is kept ("Keep project", "Go back") — "Cancel" is ambiguous about whether the action or the dialog is being cancelled.
 - State irreversibility explicitly. "This cannot be undone" is the sentence users actually read.
 - A toast is **never** the only evidence of a critical success (payment, data export) — pair it with a persistent record.
+- **Action-verb continuity**: buttons name the concrete outcome (`Save changes`, not `Submit`), and keep the same verb through the flow (`Publish` → `Published`).
+- **Undo beats confirmation**: for reversible, frequent actions (archive, move, soft-delete), act immediately and offer **Undo** in the result (`Project archived. Undo`). Reserve blocking confirm dialogs for irreversible, multi-item, or shared-impact actions — and require typing the object's name for accounts, workspaces, or repositories.
+- **Consistent capitalization**: pick one casing convention matching the platform (Title Case vs Sentence case) and never mix both on the same screen.
+
+---
+
+## 6. Cross-Cutting Microcopy & i18n Hygiene
+
+| Rule | Bad | Good |
+| :--- | :--- | :--- |
+| **Whole-string i18n & `Intl`** | `"You have " + n + " new " + (n === 1 ? "msg" : "msgs")` or `date.getMonth() + 1` | One complete message with placeholders + locale plural rules; format dates/numbers/lists with `Intl.DateTimeFormat` / `Intl.NumberFormat` |
+| **Toggles describe the ON state** | `Don't send read receipts`, `Disable notifications`, `Hide toolbar` | `Send read receipts`, `Notifications`, `Show toolbar` (no double negatives) |
+| **Placeholders show examples** | `Enter your email address here` | `name@example.com` or `DD/MM/YYYY` (realistic format example, never an instruction) |
+| **No filler, blame, or mixed perspective** | `Oops! Successfully saved!`, `Please click here`, `My account` beside `Your settings` | `Changes saved`, concrete link destination, consistent `you` (or omit possessives: `Account`, `Settings`) |
+| **Action-named icon labels** | `aria-label="Trash icon"` or `"X"` | `aria-label="Delete project"` or `"Close dialog"` |
+| **Pre-submit rules & say it once** | Hidden format rules revealed only after Submit, or intro restating the heading | State format/eligibility rules and *why* sensitive data is asked upfront; drop redundant intros that repeat the heading |
+| **Non-speculative honesty & terminology lock** | Guessing an unknown failure cause, joking on payment/deletion errors, or rotating synonyms (`Workspace`/`Space`/`Hub`) | State only verified failure causes, keep serious tone on high-stakes flows (warmth yes, jokes never), and lock one consistent term per concept across UI and accessible names |
 
 ---
 

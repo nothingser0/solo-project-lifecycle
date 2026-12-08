@@ -24,16 +24,15 @@ git init
 #   - docs/pm/           (PM documents: state, scope, plans, reports)
 #   - docs/specs/        (PRD, FSD, SITEMAP, DESIGN_SPEC - the build contract)
 #   - docs/design/       (inspiration/, screens/<role>/, shared/)
-#   - docs/harness-root/ (9 AI control files - STAGED, not in root yet)
-#   - docs/qa/ docs/governance/ docs/security/ docs/ops/ docs/architecture/
+#   - docs/harness-root/ (Small: 3 AI control files — AGENTS.md, TODO.md, DESIGN.md — STAGED, not in root yet; Medium+ uses 9 files)
+#   - docs/qa/ (UAT_SIGNOFF_SMALL.md, SECURITY_CHECKLIST_SMALL.md)
 #   - contracts/ (only for client delivery)
 
 # Step 4: After scaffold (npx create-next-app, etc.)
 # STRICT ORDER (scaffold MUST finish first, verify BEFORE deleting):
-cp docs/harness-root/* ./ && cp docs/harness-root/.env.example ./
-ls -1 | grep -E '^(AGENTS|CONTEXT|ARCHITECTURE|DESIGN|CONVENTIONS|TODO|RUNBOOK_LOCAL|VERIFY_LOCAL)\.md$'
-ls -1 .env.example
-# Only after all 9 files are verified in root:
+cp docs/harness-root/* ./
+ls -1 | grep -E '^(AGENTS|TODO|DESIGN)\.md$'
+# Only after all 3 Small harness files are verified in root (Medium+ verifies all 9 incl. .env.example):
 rm -rf docs/harness-root/
 ```
 
@@ -71,7 +70,7 @@ This guide follows the canonical **Small path** (same as `SKILL.md` and `SCALE_W
 Intake → M04-LITE → M05 → [STOP] → M06 (+security) → M09-LITE → [STOP] → M10 → M12-LITE
 ```
 
-Duration: **<4 weeks**. Both [STOP]s are the only pauses on this path.
+Duration: **<4 weeks**. The two phase `[STOP]`s (after M05, before M10) sit alongside the Core Rule 3 ask-first stops (Intake, M04 Step 0.5 & Component Showcase, M05 stack lock, M06 TODO review & 1-task-per-turn).
 
 ```
 Week 1: Idea → Specs (2 days)
@@ -84,7 +83,7 @@ Week 4: Deploy (2 days)
 - ❌ M01 (Feasibility) → Just build it *(the 4D brief is waived; the solo-capacity/High-Water-Mark classifier still runs, so a `Scale: small` claim must match your Intake answers)*
 - ❌ M02 (Scope) → Keep it in your head or 1-page doc
 - ❌ M03 (Legal/SOW) → No client = no contract
-- ❌ Full DESIGN.md token system → Use Tailwind defaults (M04-LITE: 1 benchmark + tokens only)
+- ❌ Full DESIGN.md exhaustive spec → Use compact `M04-LITE` (`docs/modules/variants/04_UIUX_LITE.md`: human reference in `docs/design/inspiration/` + SVG logo/favicon + compact `DESIGN.md`, `SITEMAP.md`, `COMPONENT_REQUIREMENTS.md`, `DESIGN_SPEC.md`, and interactive HTML screens for key flows)
 - ⛔ **Not skippable at any scale**: place ≥1 design reference in `docs/design/inspiration/` **before** M04-LITE produces anything visual (logo, SITEMAP, components, `DESIGN.md`). No human reference → the agent stops and asks; it never invents one.
 - ❌ Full architecture topology (M05 STEP 3-4) → Single server is fine
 - ❌ Analytics instrumentation → Add post-launch (M13)
@@ -101,7 +100,7 @@ Week 4: Deploy (2 days)
 - ✅ M06 (Development + security checklist) → 10 days coding
 - ✅ M09-LITE (1 recorded tester in `docs/qa/UAT_SIGNOFF_SMALL.md`; self-tester for solo)
 - ✅ M10 (Deployment) → 1 day launch
-- ✅ M12-LITE (Ops) → Self-maintain via `templates/08-maintenance-ops/RUNBOOK_OPS.md`
+- ✅ M12-LITE (Ops) → Self-maintain via `docs/pm/RUNBOOK_OPS.md` (copied from `templates/08-maintenance-ops/RUNBOOK_OPS.md`)
 
 > 💡 **For Solo SaaS with Multiple Features (6-15 P0)**:
 > Do NOT skip market validation completely. Use the **Solo SaaS Path** defined in `SKILL.md`:
@@ -112,23 +111,22 @@ Week 4: Deploy (2 days)
 
 ## Day-by-Day Execution
 
-### Day 1: Idea → Specs (4 hours)
+### Day 1: Intake & Specs (4 hours)
 
-**Output**: 2 files total
-1. `PROJECT_LITE.md` (or `PROJECT.md` — core specs)
-2. `docs/harness-root/DESIGN.md` (UI tokens - staged)
+**Output**:
+1. `docs/pm/PROJECT_STATE.md` (9 Intake fields — mandatory at every scale; stop and confirm before drafting specs)
+2. `./PROJECT_LITE.md` (core specs: Problem, Solution, 1–5 P0 features, Stack Lock with 8 answers + human `Stack-Locked-by:`, DDL, API list, security blueprint, Module 04 handoff, and human Section 6 sign-off)
 
 **Agent workflow**:
 ```bash
-# Read template from skill repo, write to user's project directory
-# 1. Read: skill://solo-project-lifecycle/templates/03-architecture-specs/PROJECT_LITE_TEMPLATE.md
-# 2. Write: ./PROJECT_LITE.md (or ./PROJECT.md in project root)
-# 3. Fill sections (20 min each):
-# 1. Problem (3 sentences)
-# 2. Solution (5 bullet points)
-# 3. Core features (3 max)
-# 4. Tech stack (pick from Boring Tech ladder)
-# 5. Database schema (3-5 tables max)
+# Read templates from skill repo, write to user's project directory
+# 1. Intake: copy templates/essentials/INTAKE_GATE.md -> docs/pm/PROJECT_STATE.md (ask 9 fields, END TURN)
+# 2. Specs:  copy templates/03-architecture-specs/PROJECT_LITE_TEMPLATE.md -> ./PROJECT_LITE.md
+# 3. Fill sections:
+#    1. Problem (3 sentences)
+#    2. Solution & scope (1-5 P0 features max)
+#    3. Tech stack (ask 8 M05 questions -> human locks stack)
+#    4. Database schema (3-5 tables max) + API list + security blueprint
 ```
 
 **MVP Problem Statement** (3 sentences):
@@ -182,16 +180,24 @@ CREATE TABLE todos (
 
 ---
 
-### Day 2: Design (4 hours)
+### Day 2: Design — M04-LITE (4 hours)
 
-**Output**: `docs/harness-root/DESIGN.md` (design tokens only, no mockups - staged)
+**Prerequisite (BLOCKER)**: Human places ≥1 design reference in `docs/design/inspiration/` before any design file is generated (`docs/modules/variants/04_UIUX_LITE.md`).
+
+**Outputs** (staged/saved under `docs/design/`, `docs/specs/`, and `docs/harness-root/`):
+- `docs/design/inspiration/notes.md` (Visual DNA analysis citing the human reference)
+- `docs/design/brand/logo.svg` & `docs/design/brand/favicon.svg` (crisp vector SVG)
+- `docs/harness-root/DESIGN.md` (concrete token scale with `px` units — staged for root)
+- `docs/specs/SITEMAP.md`, `docs/specs/COMPONENT_REQUIREMENTS.md`, `docs/specs/DESIGN_SPEC.md` (with human Design Freeze sign-off)
+- `docs/design/components/index.html` & key interactive HTML screens in `docs/design/screens/<role>/`
 
 **Agent workflow**:
 ```bash
-# Read template from skill repo, write to user's project directory
-# 1. Read: skill://solo-project-lifecycle/templates/02-design/DESIGN_MD_TEMPLATE.md
-# 2. Write: docs/harness-root/DESIGN.md (staged for deployment after scaffold)
-# 3. If Next.js: suggest running `npx shadcn@latest init` (Zinc palette, default radius)
+# Follow docs/modules/variants/04_UIUX_LITE.md step-by-step:
+# 1. Wait for human reference in docs/design/inspiration/
+# 2. Extract Visual DNA into docs/design/inspiration/notes.md + docs/harness-root/DESIGN.md
+# 3. Generate SVG logo + favicon, Component Showcase, and key HTML screens
+# 4. Obtain human Design Freeze sign-off before entering M05 / M06
 ```
 
 **MVP Design Tokens** (15 min):
@@ -216,10 +222,10 @@ CREATE TABLE todos (
 ```
 
 **Skip**:
-- ❌ Figma mockups (waste 2 days)
-- ❌ Logo design tooling (a monogram SVG is fine — but the human's reference is still required first)
-- ❌ Custom illustrations (use Lucide icons)
-- ❌ Responsive mobile design (desktop-first, mobile acceptable)
+- ❌ Heavy Figma production decks (build lightweight interactive HTML screens directly in `docs/design/screens/`)
+- ❌ Elaborate brand books (a clean monogram SVG in `docs/design/brand/logo.svg` + `favicon.svg` is enough — after human reference Step 0.5)
+- ❌ Custom illustrations (use semantic Lucide/Heroicons SVGs — never unicode emoji in shipped UI)
+- ❌ Exhaustive secondary edge screens beyond the 1–5 P0 core journeys
 
 ---
 
@@ -239,21 +245,20 @@ CREATE TABLE todos (
    poetry init && django-admin startproject myproject .
    ```
 
-2. **Deploy AI harness files**:
+2. **Deploy AI harness files (Small = 3 files; Medium+ = 9 files)**:
    ```bash
    # STRICT ORDER (scaffold must be complete first):
    # 1. Copy staged files to root (overwrites framework boilerplate if exists)
-   cp docs/harness-root/* ./ && cp docs/harness-root/.env.example ./
-   # 2. Verify all 9 files exist in root (see Step 3 below)
+   cp docs/harness-root/* ./
+   # 2. Verify all 3 Small harness files exist in root (Medium+ also copies .env.example and verifies all 9)
    # 3. ONLY after verification passes, clean up staging:
    rm -rf docs/harness-root/
    ```
 
-3. **Verify harness installed**:
+3. **Verify harness installed (Small)**:
    ```bash
-   ls -1 | grep -E '^(AGENTS|CONTEXT|ARCHITECTURE|DESIGN|CONVENTIONS|TODO|RUNBOOK_LOCAL|VERIFY_LOCAL)\.md$'
-   ls -1 .env.example
-   # Expected: 9 files total
+   ls -1 | grep -E '^(AGENTS|TODO|DESIGN)\.md$'
+   # Expected: 3 files total on Small (Medium+ expects 9 files including .env.example)
    ```
 
 **Week 1 (Day 3-7): Backend + Auth**
@@ -300,18 +305,19 @@ Testing (1 day):
 ```
 
 **MVP Engineering Rules**:
-1. **No abstractions**: Copy-paste code, DRY later during refactoring
-2. **No tests**: Manual testing only (automated tests post-launch)
-3. **No optimization**: Premature optimization = wasted time
-4. **Hardcode OK**: Magic numbers, inline styles → fine for MVP
-5. **Ship bugs**: Non-critical bugs = post-launch fix
+1. **No premature abstractions**: Keep modules flat and readable; refactor only after traction
+2. **Focused verification**: Run typecheck, build, and real HTTP/DB probes per task (`M06` 1-task-per-turn); defer exhaustive E2E suites until post-launch
+3. **No premature optimization**: Avoid caching layers or microservices before real bottlenecks appear
+4. **Design tokens still apply**: Use `DESIGN.md` tokens and Tailwind classes — no arbitrary inline styles, no `: any`, no `console.log`, no `window.alert`/`confirm`, no broken P0 flows
+5. **Security baseline stays non-negotiable**: Hash passwords (Argon2/bcrypt), enforce server-side authorization checks, validate inputs (Zod), and complete `docs/qa/SECURITY_CHECKLIST_SMALL.md`
 
 ---
 
 ### Day 13-14: Deploy (2 days)
 
-**Day 13: Staging Deploy**
+**Day 13: Staging & Production Deploy (`HUMAN-ONLY` — AI agents never run deploy commands)**
 ```bash
+# HUMAN-ONLY: run from your own terminal after M09-LITE sign-off
 # Next.js → Vercel (5 min)
 vercel --prod
 
@@ -349,7 +355,7 @@ vercel --prod
 2. Build user settings page (hardcode defaults)
 3. Build email verification (skip for MVP, add later)
 4. Build password reset (users can re-register)
-5. Build roles/permissions (everyone admin for MVP)
+5. Build complex multi-tier RBAC matrices (keep it to single user role or basic `user`/`admin` separation with real ownership checks — never make every user an admin)
 6. Build notifications (email users manually)
 7. Build export CSV (users can screenshot)
 8. Build dark mode (pick one, usually light)
@@ -402,15 +408,19 @@ If number flat/declining → MVP failing → pivot or stop.
 # Agent instructions (not shell commands):
 # 1. Core specs - Read from skill, write to user project root
 #    Source: skill://solo-project-lifecycle/templates/03-architecture-specs/PROJECT_LITE_TEMPLATE.md
-#    Target: ./PROJECT_LITE.md (or ./PROJECT.md)
+#    Target: ./PROJECT_LITE.md
 
 # 2. Design tokens - Read from skill, write to harness staging
 #    Source: skill://solo-project-lifecycle/templates/02-design/DESIGN_MD_TEMPLATE.md
 #    Target: docs/harness-root/DESIGN.md
 
-# 3. Deployment checklist - Read from skill, write to user project root
+# 3. Deployment checklist - Read from skill, write to docs/pm/
 #    Source: skill://solo-project-lifecycle/templates/07-release-handover/DEPLOYMENT_PROTOCOL_TEMPLATE.md
-#    Target: ./DEPLOY.md
+#    Target: docs/pm/DEPLOYMENT_PROTOCOL.md
+
+# 4. Ops runbook (M12-LITE) - Read from skill, write to docs/pm/
+#    Source: skill://solo-project-lifecycle/templates/08-maintenance-ops/RUNBOOK_OPS.md
+#    Target: docs/pm/RUNBOOK_OPS.md
 ```
 
 Total documentation: 3 files, <5 pages.  
@@ -426,7 +436,7 @@ Upgrade when:
 - ✅ Raising funding or signing first client
 - ✅ Hiring second developer (need proper docs)
 - ✅ Compliance required (banking, healthcare)
-- ✅ Scope exceeds 7 P0 features, adds payment/health data, or requires client contract gates
+- ✅ Scope reaches **6+ P0 features**, adds payment webhooks / sensitive PII, or requires client contract gates (High-Water Mark upgrades to **Medium / Solo SaaS**)
 
 Then read:
 - `docs/modules/02_DISCOVERY_SCOPE.md` (scope protection)
@@ -448,7 +458,7 @@ A: Yes if truly no-code. But if you write ANY custom code, use proper framework 
 A: No. Use free tier (Vercel/Railway/Supabase). Buy domain only after 10 users.
 
 **Q: What if I need payments?**  
-A: Stripe Checkout (pre-built UI). Don't build custom payment form for MVP.
+A: Adding a payment gateway / financial webhooks triggers the **High-Water Mark** rule — reclassify from Small to **Solo SaaS** or **Client (Medium)** (`SKILL.md`). Use hosted checkout (Stripe Checkout / Midtrans Snap / Xendit Invoice) instead of custom card forms.
 
 **Q: What if I need authentication?**  
 A: Supabase Auth or NextAuth. Don't build custom auth for MVP.

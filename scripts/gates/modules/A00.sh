@@ -39,7 +39,7 @@ gate_A00() {
         # line naming a model is rejected.
         a00_sig_area=$(awk '/^#+[[:space:]]/ { sec = ($0 ~ /Execution|Signature|Duty Stamp|Signatories/) ? 1 : 0 } sec { print }' "$target")
         [ -z "$a00_sig_area" ] && a00_sig_area=$(grep -iE "for and on behalf|signed by|signature" "$target")
-        if printf '%s\n' "$a00_sig_area" | grep -qiE "(claude|chatgpt|gpt[0-9._-]*|openai|anthropic|copilot|gemini|llama|assistant|agent|bot|llm|ai assistant)"; then
+        if printf '%s\n' "$a00_sig_area" | grep -qiE "$AI_MODEL_NAME_RE"; then
             echo "  ❌ $target names a model in the signature block - the agent may draft the agreement, never sign it."
             GATE_FAILED=1
         fi

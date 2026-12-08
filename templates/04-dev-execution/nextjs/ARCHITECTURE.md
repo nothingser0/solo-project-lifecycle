@@ -184,7 +184,7 @@ export async function POST(req: Request) {
     .update(rawBody)
     .digest('hex');
 
-  if (signature !== expectedSignature) {
+  if (!signature || signature.length !== expectedSignature.length || !crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expectedSignature))) {
     return NextResponse.json({ error: 'Invalid signature' }, { status: 401 });
   }
 
@@ -224,3 +224,19 @@ export async function POST(req: Request) {
 - [ ] **3. Collision-Free Device Sequencing**: Multi-device offline identifiers use isolated branch and device prefixes.
 - [ ] **4. Webhook Security & Bypass**: Webhook endpoints are excluded from session guards and verify cryptographic payload signatures.
 - [ ] **5. Measurable NFR Budgets**: Latency (p95 ≤ 250ms), bundle budget (≤ 250KB gzipped), and RPO/RTO metrics are explicitly defined.
+
+---
+
+## Key Architecture Decisions (ADR-lite)
+
+Every architectural boundary choice records its context, decision, and at least one rejected alternative.
+
+### D-01: Single Deployable Application Monolith
+- **Context**: Solo or lean team delivery targeting fast iteration with minimal operational overhead.
+- **Decision**: Ship a single modular application matching the locked M05 stack before splitting services.
+- **Rejected**: Premature microservices — multiplies deployment surface, network hops, and maintenance cost without traffic justification.
+
+### D-02: Managed Primary Database
+- **Context**: No dedicated DBA or 24/7 on-call rotation; needs automated backups and point-in-time recovery.
+- **Decision**: Use a managed database matching the local development engine (same schema and migrations).
+- **Rejected**: Self-managed raw DB on an unmanaged VM — shifts failover, patching, and backup drills onto solo capacity.

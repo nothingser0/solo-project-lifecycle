@@ -1,13 +1,13 @@
 # DESIGN.md — design tokens (copied from Module 04)
 
-> **Source of truth**: `docs/design/DESIGN.md` written and frozen in Module 04. Copy the token
-> tables here verbatim; do not invent values during implementation. Every colour, size and
-> spacing used in `src/` must exist below.
+> **Source of truth**: `docs/harness-root/DESIGN.md` written and frozen in Module 04 (copied to
+> root after M06 scaffold). Copy the token tables here verbatim; do not invent values during
+> implementation. Every colour, size and spacing used in `src/` must exist below.
 
 ## 1. Colour tokens
 | Token | Value | Contrast on `--bg` | Provenance |
 |---|---|---|---|
-| `--bg` | [from docs/design/DESIGN.md] | — | observed from the winning benchmark |
+| `--bg` | [from M04 DESIGN.md] | — | observed from the winning benchmark |
 | `--fg` | [..] | [e.g. 12.6:1] | |
 | `--primary` | [..] | [>= 4.5:1 against --bg] | |
 
@@ -17,12 +17,12 @@
 ## 2. Typography scale
 | Token | Size / line-height | Weight | Use |
 |---|---|---|---|
-| `--text-xs` | 12 / 16 | 400 | meta, table captions |
-| `--text-sm` | 14 / 20 | 400 | body, table cells |
-| `--text-base` | 16 / 24 | 400 | default body |
-| `--text-lg` | 18 / 28 | 600 | card titles |
-| `--text-xl` | 20 / 28 | 600 | section headings |
-| `--text-2xl` | 24 / 32 | 700 | page headings |
+| `--text-xs` | `12px` / `16px` | 400 | meta, table captions |
+| `--text-sm` | `14px` / `20px` | 400 | body, table cells |
+| `--text-base` | `16px` / `24px` | 400 | default body, mobile inputs |
+| `--text-lg` | `18px` / `28px` | 600 | card titles |
+| `--text-xl` | `20px` / `28px` | 600 | section headings |
+| `--text-2xl` | `24px` / `32px` | 700 | page headings |
 
 ## 3. Spacing scale (4px base)
 `--space-1` 4 · `--space-2` 8 · `--space-3` 12 · `--space-4` 16 · `--space-6` 24 · `--space-8` 32

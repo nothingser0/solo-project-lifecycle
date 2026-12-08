@@ -63,3 +63,14 @@ When increasing prices on an existing product, never flip a global switch overni
    - Roll out the new price to **5%–10% of existing customers first**. Monitor churn and feedback before expanding to 100%.
 4. **Value-Add Justification**:
    - Announce price adjustments 60 days in advance by highlighting new features shipped over the past year, paired with an incentive to lock in the old rate via an annual prepayment.
+
+---
+
+## 5. Pricing Page UX, Product Proof & AEO Conversion Checklist
+
+A pricing page's job is to **reduce buyer uncertainty**, not merely list numbers:
+
+- **Pick 1 Layout Archetype**: *Classic 3-card* (1 subtle *Recommended* tier), *Value-metric slider* (obvious math + median customer default), *Persona split* (e.g. Individuals vs Teams), or *Self-serve + Enterprise procurement reassurance*.
+- **Above-the-Fold & Matrix Clarity**: Include a visible Monthly/Annual toggle (`Save X%`), 3–6 outcome-written bullets and 3–6 explicit limits per tier (never switch value metrics mid-page), and consistent CTA verbs across plans (`Start free trial` / `Buy Pro` / `Contact sales`). Group full comparison tables into *Core / Collaboration / Admin & Security / Support*, stack cleanly into cards on mobile (zero horizontal-scroll traps), and preserve billing cadence + selection on browser Back.
+- **Objection Handling & Search/AEO**: Deep-link ambiguous usage, seat, overage, refund, and cancellation terms straight to plain Q&A FAQ entries (add FAQ schema where supported) so both human buyers and answer engines get unambiguous terms.
+- **Honest Product Proof**: Show real workflow state transitions (*input -> processing -> draft -> approval/publish*) alongside claims — clearly label non-live demos as `Sample workflow` (see `templates/ui/interactive-html-demo.tsx`), and never ship fake typing speed, fake dashboards, or invented customer logos/metrics.

@@ -113,11 +113,13 @@ git clone https://github.com/nothingser0/solo-project-lifecycle.git ~/.agents/sk
 The framework calibrates governance overhead based on project complexity:
 
 ```text
-  [Spike / PoC] ──► 1-3 Days    ──► Feasibility tests / throwaway code (Zero gate scripts)
-  [Small / MVP] ──► <4 Weeks    ──► 1-5 P0s, 1 decision maker, waived M01/M02, 2 human stops
-  [Solo SaaS]   ──► 3-6 Weeks   ──► 6-15 P0s, Stripe/Midtrans billing, Solo SaaS Charter
-  [Client]      ──► 6-15 P0s    ──► Contractual SOW, DP milestones, UAT workbook, signed BAST
-  [Enterprise]  ──► 16+ P0s     ──► Capacity Risk Gate exit 5, or A00-A04 Enterprise Advisory
+  [Spike / PoC]                ──► 1-3 Days   ──► Feasibility tests / throwaway code (Zero gate scripts)
+  [Small / MVP]                ──► <4 Weeks   ──► 1-5 P0s, auth-only ok, 3-file harness, waived M01/M02, 2 phase stops (+ ask-first stops)
+  [Solo SaaS]                  ──► 3-6 Weeks  ──► 6-15 P0s, Stripe/Midtrans billing, 9-file harness, Solo SaaS Charter
+  [Client (Medium)]            ──► 6-15 P0s   ──► Contractual SOW, DP milestones, 9-file harness, UAT workbook, signed BAST
+  [Large]                      ──► 16-25 P0s  ──► Phased M00-M13; solo risk acceptance (exit 5) or Team-Size 2+ w/ Team-Confirmed-By (exit 0)
+  [Enterprise (Phased Build)]  ──► >25 P0s    ──► Capacity-only; Release Waves (≤15 P0/wave) along M00-M13 (exit 5 solo / exit 0 human-confirmed team)
+  [Enterprise (Non-Delegable)] ──► Any Size   ──► Formal assurance (OJK/BI/ISO/PCI/HIPAA/audit) or legacy-core → ⛔ A00-A04 Advisory Only (exit 2)
 ```
 
 ---
@@ -132,7 +134,7 @@ The framework calibrates governance overhead based on project complexity:
 | **Commercial** | `M03` Legal & Charter | Client SOW/SPK contracts, down-payment gates, Solo SaaS Charter |
 | **Design** | `M04` UI/UX Prototyping | Reference intake, vector SVG logos, Reusable Component Showcase, interactive role-scoped HTML screens, Visual DNA |
 | **Specs** | `M05` Architecture & Specs | PRD synthesis, Technical FSD, schema locking, tech stack lock |
-| **Build** | `M06` Dev Execution | 9-file agent harness, atomic TODO decomposition, zero broken build |
+| **Build** | `M06` Dev Execution | 9-file agent harness (Medium+; 3-file on Small), atomic TODO decomposition, zero broken build |
 | | `M07` QA & SIT | System integration test workbook, security audits, OWASP baselines |
 | | `M08` Data Migration | Zero-downtime cutover plan, seeder idempotency, data reconciliation |
 | **Delivery** | `M09` UAT & Client Sign-Off | Client acceptance workbook, structured defect triage, human sign-off |

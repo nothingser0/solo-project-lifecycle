@@ -4,12 +4,13 @@
 
 ---
 
-### 🔴 Enterprise Scale: Routed to Non-Solo Capacity Advisory (Phase A04)
+### 🔴 Enterprise (Non-Delegable): Routed to Advisory Series (Phase A04 Governance Handover)
 
-> ⚠️ **SOLO CAPACITY LIMITATION ENFORCEMENT**:  
-> Projects classified as **Enterprise Scale** (≥ 26 P0 features, legacy core migrations, or strict regulatory statutory mandates) **EXCEED SOLO DEVELOPER CAPACITY**.  
-> Solo developers MUST NOT perform enterprise-scale manual QA, multi-tenant penetration testing, or independent SOC 2 audits single-handedly.  
-> Instead, the solo consultant executes **Phase A04 (Security Review, Threat Modeling, & Audit Readiness)** to produce security governance specifications, review vendor test reports, and coordinate certified third-party audit firms.
+> ⚠️ **NON-DELEGABLE CAPACITY ENFORCEMENT**:  
+> Projects carrying a **non-delegable** obligation (legacy core replacement or explicit formal external audit/certification/sector approval such as OJK/BI/ISO 27001/PCI-DSS/HIPAA) **cannot be coded or audited solo** (`exit 2`).  
+> *(Capacity-only `Enterprise Phased Build` scopes >25 P0 without non-delegable obligations execute standard M07 per Release Wave under signed `SOLO-CAPACITY-RISK-ACCEPTANCE.md` or human-confirmed `Team-Size: 2+`.)*  
+> On non-delegable scopes, solo developers MUST NOT perform enterprise-scale manual QA, multi-tenant penetration testing, or independent SOC 2 audits single-handedly.  
+> Instead, the solo consultant coordinates **Phase A02 (Threat Modeling & Quality Scenarios)** and **Phase A04 (Governance Handover)** to produce governance specifications, review vendor test reports, and scope certified third-party audit firms.
 
 **Compliance Audit Preparation**:
 - `templates/03-governance/SOC2_ISO27001_COMPLIANCE.md` - Trust Service Criteria, evidence collection (6-12 month audit prep)

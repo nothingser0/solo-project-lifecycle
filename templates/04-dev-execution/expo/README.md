@@ -28,6 +28,26 @@ version gate currently supports Expo projects using npm and a committed
 - For CI, adapt the commented Expo section in
   `templates/04-dev-execution/PROJECT_CI_TEMPLATE.yml` and use `npm ci`.
 
+## Motion, Gestures & Haptics Guardrails (Expo / React Native)
+
+*(Adapted from `emilkowalski/skills` `animate-expo`, MIT — applies whenever an Expo screen adds animation, gestures, sheets, or haptics.)*
+
+- **Frequency & Purpose Gate**: High-frequency actions (100+/day: tab switches, keyboard open/close, settings toggles) get **no animation** (`animation: 'none'` on tabs — peers never slide); tens/day (press feedback, row select) stay `<= 150ms`; occasional (sheets, modals) use a ~300ms spring; delight lives only in rare/first-time moments. Every animation must serve one clear purpose (*feedback*, *spatial consistency*, *state indication*, *preventing jarring change*, *explanation*, or rare *delight*).
+- **Cheapest Native-First Tool Ladder**: Prefer native primitives (`expo-router` native stack transitions, `presentation: 'formSheet'`, `NativeTabs`, `RefreshControl`, `headerLargeTitleEnabled`, `react-native-keyboard-controller`) over JS re-implementations. For custom UI motion: Reanimated CSS transitions/animations for discrete state/loops -> Layout animations (`entering`/`exiting`, never `entering` on virtualized list rows) -> `useSharedValue` + `Gesture` + `useAnimatedStyle` **only** for continuous finger-driven or scroll-derived motion. Install motion packages with `npx expo install` to match the locked SDK.
+- **Keep Motion Off the JS Thread (Reanimated 4 + Worklets)**:
+  - Use `react-native-reanimated` + `react-native-gesture-handler` wrapped in `GestureHandlerRootView` (never `PanResponder` or core `Animated` for gesture-driven UI).
+  - Never call React `setState` inside gesture or scroll handlers; drive styles from shared values via `useAnimatedStyle`.
+  - Use `scheduleOnRN` (from `react-native-worklets`, replacing deprecated `runOnJS`) only in `onEnd` or threshold `useAnimatedReaction`, never per frame.
+  - Use React-Compiler-safe `.get()` / `.set()` on shared values inside worklets/handlers/effects — never read or write shared values during render; mark worklet helpers with `'worklet'`.
+- **Properties, Springs & Press (No Hover on Mobile)**:
+  - Animate `transform` and `opacity` only (never `width`/`height`/`margin`/`flex`, Android `elevation`, or `BlurView` intensity — crossfade static layers instead). Never start from `scale(0)` (use `scale(0.9-0.97)` + `opacity: 0`).
+  - Use springs (`{ duration, dampingRatio, velocity }`, adding `overshootClamping: true` at hard edges) for finger drag/fling/release, velocity-or-distance dismissal, and rubber-band resistance at boundaries. Use `Easing.bezier(0.23, 1, 0.32, 1)` (never `Easing.in` on UI).
+  - Redesign web hover into press-in feedback (`scale: 0.97` in 100–150ms, commit on press-out), `44pt`/`48dp` targets via `hitSlop`, and `pressRetentionOffset`.
+- **Haptics, Reduced Motion & Release Verification**:
+  - Fire `expo-haptics` (`selectionAsync`, `impactAsync`, `notificationAsync`) on the **exact causal frame**, max once per semantic commit, never per frame, and never as the sole feedback.
+  - Ship `useReducedMotion()` / `ReduceMotion.System` alongside the animation (drop translation/scale/overshoot, keep opacity/color state cues, use `animation: 'fade'` on screen transitions), and never animate to hardcoded heights (`allowFontScaling` changes text height — measure with `onLayout` or use transforms).
+  - Verify `CADisableMinimumFrameDurationOnPhone: true` in iOS `infoPlist` for 120Hz (8ms frame budget), and **judge feel only on a release build on the slowest supported physical device** — Expo Go and simulators are not performance evidence.
+
 ## Optional EAS Build
 
 EAS cloud builds are opt-in. Before enabling them, the project must select the

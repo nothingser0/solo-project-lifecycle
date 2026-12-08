@@ -66,7 +66,7 @@ A commit SHA identifies the *source*, not the *artifact*. Record what actually r
 
 | Screen | Brand Color Used | Typography Scale | Shadow Style | Border Style | Result |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Dashboard / Home** | Primary (not neutral) | Per DESIGN.md section 3 | Flat (shadow-sm) | 1px border | [ ] PASS |
+| **Dashboard / Home** | Primary (not neutral) | Per DESIGN.md section 2 | Flat (shadow-sm) | 1px border | [ ] PASS |
 | **Login / Auth** | Primary brand | Correct weights | Flat | 1px border | [ ] PASS |
 | **[Primary Screen]** | Primary brand | Correct | Flat | 1px border | [ ] PASS |
 
@@ -120,7 +120,7 @@ npm run dev
 - [ ] No "Hydration failed" warnings in console
 - [ ] No "Text content did not match" errors
 - [ ] No "Extra attributes from server" warnings
-- [ ] Zero `suppressHydrationWarning` attributes added to silence a mismatch (grep the diff)
+- [ ] Zero `suppressHydrationWarning` attributes added without an inline `// hydration-exempt: <reason>` marker (grep the diff)
 
 **Non-deterministic render sources (must not run during the initial render):**
 - ❌ `Date.now()`, `new Date()`, `performance.now()` in render
@@ -147,7 +147,7 @@ npm run dev
 3. Isolate interactivity to the smallest leaf component.
 4. Read the value after mount (`useEffect`) with an explicit default render.
 5. Opt the block out of SSR (`next/dynamic` `{ ssr: false }`, a client-only island).
-6. `suppressHydrationWarning` — one known-unknowable node only, never a subtree.
+6. `suppressHydrationWarning` — one known-unknowable node only with `// hydration-exempt: <reason>`, never a subtree.
 
 ---
 
@@ -196,6 +196,8 @@ Declare what this pass must capture — one entry per viewport/state that the ch
 
 ```bash
 python3 scripts/verify/check_evidence.py . --manifest artifacts/evidence.json
+# Also verify consolidated M06 evidence report:
+python3 scripts/verify/check_evidence.py . --report artifacts/final-evidence.md
 ```
 
 | Check | Status | Evidence |
@@ -221,7 +223,7 @@ Pass/fail hides the two states that cause the most damage: a check nobody ran, a
 | **BLOCKED** | Could not run (no device, no runtime, no access) | **No** — it is an explicit gap |
 | **NOT RUN** | Nobody attempted it | **No** — and it must be visible, not omitted |
 
-**Rule**: a section with any FAILED, BLOCKED or NOT RUN row cannot be marked LOCAL PASS. Report the counts, not just a verdict: `24 passed / 2 failed / 1 blocked / 3 not run`.
+**Rule**: a section with any FAILED, BLOCKED or NOT RUN row cannot receive a passing local verdict. Report the counts, not just a verdict: `24 passed / 2 failed / 1 blocked / 3 not run`.
 
 ### 6A.1 What evidence actually proves
 
@@ -252,7 +254,7 @@ On a solo project there is usually no separate tester. That is fine. What is not
 
 ## 7. Final Local Verification Decision
 
-- [ ] **LOCAL PASS**: All checklist items above are fulfilled. Code is ready to be pushed to the `staging` branch for integration testing in **Module 07: QA & SIT**.
-- [ ] **FAIL**: Critical bugs or compilation failures found. Resolve before pushing.
+- [ ] **VERDICT: PENDING** *(replace this line with the Module 06 passing verdict token — see `docs/modules/06_DEVELOPMENT_EXECUTION.md` — ONLY after every check above is verified with zero FAILED/BLOCKED/NOT RUN rows; code is then ready for the human developer to commit/push to `staging` for **Module 07: QA & SIT**).*
+- [ ] **FAIL**: Critical bugs or compilation failures found. Resolve before handoff.
 
 **Waivers**: if a criterion is knowingly not met and the project proceeds, record who approved it, when, and what the consequence is. A waiver is a decision with a name attached — not a missing checkbox. Blocked and never-run required checks are **not** waivers; they are gaps.

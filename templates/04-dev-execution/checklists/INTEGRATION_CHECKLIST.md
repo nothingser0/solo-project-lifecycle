@@ -163,4 +163,4 @@ Before merging to staging:
 - `templates/04-dev-execution/checklists/FRONTEND_CHECKLIST.md` - Frontend development
 - M06 Development Execution - Core module documentation
 
-> Generic engineering patterns (validation, auth, caching) were archived to `archive/patterns/` — implement from stack knowledge or consult the archive on demand.
+> Generic syntax-only tutorials were retired to git history; active security and architecture decision patterns live in `patterns/`.

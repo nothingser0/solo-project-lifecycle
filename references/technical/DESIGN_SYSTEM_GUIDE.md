@@ -258,6 +258,16 @@ Common ratios:
 
 **Tool**: Use https://type-scale.com/ for visual preview.
 
+### 3.5 Spatial Layout Diagnosis & Rhythm Protocol
+
+Diagnose structural hierarchy before moving boxes or adding wrapper cards:
+
+1. **Two-pass assessment (keep qualitative & mechanical separate)**:
+   - *Qualitative pass*: check **reading order** (squint test — primary, secondary, and major groups remain obvious when blurred), **grouping** (proximity before borders/cards), **rhythm** (deliberate contrast between tight and generous intervals rather than monotonous uniform spacing), **topology fit** (cards/columns reflect equal data rather than framework defaults), **density** (matched to task frequency and visitor mode), **reflow adaptation** (DOM and keyboard focus order stay aligned with visual order across breakpoints/zoom/locales), and **content extremes** (long strings, empty states, sticky headers, safe areas).
+   - *Mechanical scan*: run token/overflow/lint checks separately, then synthesize both passes before editing — a clean automated scan never proves visual hierarchy or rhythm.
+2. **State a spatial thesis before editing CSS**: name the primary reading/task path, what groups together vs separates, which element leads vs supports, the target spacing cadence (prefer a **4-unit base** over an 8-only scale so useful mid-steps exist), and how regions collapse or reorder at narrow widths.
+3. **Structural implementation rules**: express sibling rhythm with `gap` rather than child margins, build container-aware components where the same widget appears in different columns, keep hit targets usable even when visible marks are compact, and apply optical nudges only after inspecting the rendered result.
+
 ---
 
 ## 4. Component Library Patterns

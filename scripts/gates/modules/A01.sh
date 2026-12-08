@@ -32,7 +32,7 @@ gate_A01() {
         done
 
         # Sign-off is a commitment to a phasing plan; a model cannot commit on the client's behalf.
-        if grep -iE "(sign-off|signed by|signed)[[:space:]]*:" "$target" | grep -qiE "(claude|chatgpt|gpt[0-9._-]*|openai|anthropic|copilot|gemini|llama|assistant|agent|bot|llm|ai assistant)"; then
+        if grep -iE "(sign-off|signed by|signed)[[:space:]]*:" "$target" | grep -qiE "$AI_MODEL_NAME_RE"; then
             echo "  ❌ $target names a model in the Sign-Off - the agent may draft the phasing plan, never sign it."
             GATE_FAILED=1
         fi

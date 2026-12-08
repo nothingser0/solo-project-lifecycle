@@ -17,7 +17,7 @@ A clear and concise description of what you want to add or change.
 A description of any alternative solutions or features you've considered.
 
 ### Applicable Scale / Target
-- [ ] Solo Fast-Track MVP (1-3 features)
+- [ ] Small / Fast-Track MVP (1–5 P0 features)
 - [ ] Solo SaaS (Self-initiated product)
 - [ ] Client Commercial Project
 - [ ] Enterprise / Scaled Platform

@@ -302,3 +302,19 @@ end
 **For complete schema**: See `docs/specs/FSD.md`  
 **For API contracts**: See `docs/specs/FSD.md` endpoint specifications  
 **For security requirements**: See `docs/specs/FSD.md` security specifications
+
+---
+
+## Key Architecture Decisions (ADR-lite)
+
+Every architectural boundary choice records its context, decision, and at least one rejected alternative.
+
+### D-01: Single Deployable Application Monolith
+- **Context**: Solo or lean team delivery targeting fast iteration with minimal operational overhead.
+- **Decision**: Ship a single modular application matching the locked M05 stack before splitting services.
+- **Rejected**: Premature microservices — multiplies deployment surface, network hops, and maintenance cost without traffic justification.
+
+### D-02: Managed Primary Database
+- **Context**: No dedicated DBA or 24/7 on-call rotation; needs automated backups and point-in-time recovery.
+- **Decision**: Use a managed database matching the local development engine (same schema and migrations).
+- **Rejected**: Self-managed raw DB on an unmanaged VM — shifts failover, patching, and backup drills onto solo capacity.

@@ -12,7 +12,8 @@
 **Scale Routing**:
 - **Spike / PoC**: **SKIPPED** — technical feasibility or throwaway prototype, direct build without formal specs.
 - **Small (Fast-Track)**: NO `PRD.md`/`FSD.md` — stack lock, DDL, API list, security blueprint, Module 04 handoff pinned into **Section 5 of `PROJECT_LITE.md`**.
-- **Enterprise**: routed to **A-Series Phase A02** + mandatory `docs/governance/ADR.md` and `docs/governance/AUDIT_TRAIL_REQUIREMENTS.md`; solo coding prohibited.
+- **Enterprise (Phased Build, >25 P0 capacity-only)**: executes `M05` per Release Wave (`≤15 P0/wave`) under signed `SOLO-CAPACITY-RISK-ACCEPTANCE.md` (`exit 5`) or human-confirmed `Team-Size: 2+` (`Team-Confirmed-By:`, `exit 0`), plus `M05B` templates below as needed.
+- **Enterprise (Non-Delegable — formal assurance / legacy-core at any size)**: routed to **A-Series Phase A02** + mandatory `docs/governance/ADR.md` and `docs/governance/AUDIT_TRAIL_REQUIREMENTS.md`; solo coding prohibited (`exit 2`).
 - **Large (optional) / Enterprise path**: `M05B` in `references/playbooks/SCALE_WORKFLOWS.md` produces `SYSTEM_DESIGN_DOC.md`, `CAPACITY_PLANNING.md`, `DISASTER_RECOVERY_PLAN.md` from the templates in `templates/03-architecture-specs/`. M05B is a playbook work package, **not** a separate `validate-gate.sh` gate — the M05 gate itself verifies the stack lock, blueprint, handoff, and the High-Water-Mark/solo-capacity classifier.
 
 ---
@@ -92,7 +93,7 @@ Justify the chosen stack, name the **alternatives rejected with reasons**, and a
 
 Before sign-off, review the FSD (or Section 5 of `PROJECT_LITE.md` for Small) against approved requirements/scope, any PRD, and the M04 handoff: confirm traceability, consistent decisions and diagrams, explicit assumptions/open items, and enough data/API/security/failure behavior for implementation without guessing. Resolve blockers or record an owner and decision point for non-blocking items. For existing repositories, verify the proposed changes account for the observed codebase constraints.
 
-The **human** signs (Client Single PIC, or on solo work the developer); an AI agent is never a valid approver. The gate **fails** on residual `____` / `[YYYY-MM-DD]` / `[Your Name]` fields — a real name + date is required (same false-green the M04 Design Freeze guard closes). M05 is **not** a stop point: after sign-off, chain to M06 for Small/Solo SaaS; on Client work pause for explicit "Proceed to Module 06". Changes requested → revise and re-run.
+The **human** signs (Client Single PIC, or on solo work the developer); an AI agent is never a valid approver. The gate **fails** on residual `____` / `[YYYY-MM-DD]` / `[Your Name]` fields — a real name + date is required (same false-green the M04 Design Freeze guard closes). After human sign-off and a passing gate, **STOP AND END TURN** for explicit approval before M06 (`SKILL.md` Rule 3: Small's first `[STOP]` is after M05; Solo SaaS and Client projects also confirm stack/spec lock before coding). Changes requested → revise and re-run.
 
 ---
 
@@ -128,7 +129,7 @@ or Windows:
 .\scripts\gates\validate-gate.ps1 M05
 ```
 
-If it exits FAILED: fix artifacts and re-run — never declare completion on failure. Only after `✅ Gate validation PASSED` present the handoff prompt (deep dive) and END TURN for approval.
+If it exits `1` (FAILED) or `2` (HARD BLOCK — non-delegable Enterprise scope or unconfirmed `Team-Size >= 2`): fix artifacts/routing and re-run — never declare completion on failure. Exit `5` = `CAPACITY_OVERRIDE` accepted (capacity-only `Large` / `Enterprise Phased Build` with human-signed risk acceptance). Only after `✅ Gate validation PASSED` (exit `0` or `5`) present the handoff prompt (deep dive) and **END TURN** for explicit approval before M06.
 
 The live gate is the source of truth (`scripts/gates/modules/M05.sh` + M05 helpers in `lib/checks.sh`); where prose and script disagree, the script wins.
 

@@ -202,7 +202,7 @@ Original text verbatim, so no clause is lost when a condensed step is ambiguous.
   - Supported platforms (e.g. Chrome/Safari evergreen versions; legacy browser optimization is explicitly Out-of-Scope).
 - Segment audit: if MVP excludes a capability a persona needs for core value (e.g., BOM for cafes), **drop the segment or upgrade the feature**.
 - Dependency contradiction: deferred expense tracking ⇒ "Gross Profit (Laba Kotor)" only.
-- MoSCoW P0 limits: Small 1–5 · Medium 6–15 · Large 16–25 (solo allowed with a signed `SOLO-CAPACITY-RISK-ACCEPTANCE.md`; a non-delegable obligation routes to A-Series) · >25 → A-Series advisory.
+- MoSCoW P0 limits: Small 1–5 · Medium 6–15 · Large 16–25 (solo with signed `SOLO-CAPACITY-RISK-ACCEPTANCE.md`, or human-confirmed `Team-Size: 2+`) · Enterprise >25 P0 (**Phased Build** in Release Waves `≤15 P0/wave` along `M00–M13`; any non-delegable obligation routes to `A00–A04` advisory).
 - **Mandatory SaaS revenue P0s** (except internal tools): billing & basic subscription/access check. Thermal receipt printing and complex admin overrides demote to P1/P2 unless explicitly required by the core business model.
 
 ### Step 3 — RBAC Matrix & Approval Tree
@@ -239,9 +239,9 @@ Register inputs: sandbox keys, email credentials, master data CSV/Excel, ≤3-bu
 
 | Aspect | Small | Medium | Large | Enterprise |
 |---|---|---|---|---|
-| Path | SKIPPED (`PROJECT_LITE.md`) | Full M02 mandatory | Full M02, solo under a signed risk acceptance | A01 (WBS) — non-delegable |
-| RBAC | 1–2 roles | 3–5 roles + matrix | Corporate catalog |
-| Stakeholder docs | Waived | MAP + PLAN (client/internal) | Corporate RACI |
+| Path | SKIPPED (`PROJECT_LITE.md`) | Full M02 mandatory | Full M02, solo under signed risk acceptance (exit 5) or human-confirmed `Team-Size: 2+` (exit 0) | **Phased Build** (>25 P0 in waves ≤15 P0/wave along `M00–M13`) **or** `A01` WBS Advisory (if non-delegable, exit 2) |
+| RBAC | 1–2 roles | 3–5 roles + matrix | Multi-tenant / multi-branch matrix | Wave RBAC catalog (Phased Build) or Corporate catalog (`A01`) |
+| Stakeholder docs | Waived | MAP + PLAN (client/internal) | Full MAP + PLAN + `docs/governance/RACI_MATRIX.md` | Wave RACI (Phased Build) or Corporate RACI (`A01`/`A04`) |
 
 ---
 

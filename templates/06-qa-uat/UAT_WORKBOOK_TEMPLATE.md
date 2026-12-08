@@ -21,7 +21,7 @@
 
 ---
 
-### 2. UAT Scenario Matrix
+### 2. UAT Scenario Matrix (Requirement / AC ID Traceability & Evidence)
 
 Create at least one scenario for every in-scope PRD acceptance criterion. Use plain business language. Include preconditions, exact actions, observable expected results, actual result, tester, status, and evidence. Use Given/When/Then where useful. Remove out-of-scope or non-applicable scenarios with a reason; never copy example outcomes as evidence.
 

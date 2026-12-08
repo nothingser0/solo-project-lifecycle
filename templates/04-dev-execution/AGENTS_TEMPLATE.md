@@ -50,6 +50,15 @@ You are a Senior Software Engineer responsible for building this system determin
 - **Framework**: Next.js (App Router) / Node.js (or Laravel / Go / Django as locked in M05)
 - **Language**: TypeScript (Strict Mode) / PHP / Go / Python
 - **Styling**: Tailwind CSS + Shadcn UI / Interactive Prototype-based components
+
+- **The prototype is the UI source of truth**: every screen lives at
+  `docs/design/screens/<role>/SCR-xx.html` (frozen in Module 04, mapped per `SCR-xx` in
+  `docs/specs/SITEMAP.md`). Port its layout, hierarchy, spacing, colour and micro-interactions
+  into components; never invent a card, filter or layout from memory. Record `SCR-xx` port
+  traceability in component tests (`src/__tests__/screens.spec.ts`) or `src/screen-map.json` —
+  never leak `SCR-xx`, `REQ-xx`, or `M06-xx` codes into user-facing UI markup or rendered copy.
+- **Design tokens**: take every colour and size from `DESIGN.md` at the project root (deployed from
+  `docs/harness-root/DESIGN.md` after M06 scaffold). A hex value that is not a token is a defect, not a choice.
 - **Database & ORM**: PostgreSQL 16 + Prisma ORM / Drizzle ORM (or Eloquent / GORM / Django ORM)
 - **Data Validation**: Zod (Parse, don't validate) / Form Requests / Pydantic
 - **File Storage**: S3-compatible (Cloudflare R2 / AWS S3) encrypted with AES-256-GCM
@@ -59,7 +68,7 @@ You are a Senior Software Engineer responsible for building this system determin
 # Run local development server
 npm run dev
 
-# Validate TypeScript types (Must pass before commit)
+# Validate TypeScript types (Must pass before human commit)
 npm run type-check # or npx tsc --noEmit
 
 # Database migrations
@@ -100,9 +109,9 @@ npm run test:smoke
 2. **Context Integrity**:
    - BEFORE creating new API endpoints or new database tables, you MUST read `ARCHITECTURE.md` and `CONTEXT.md`.
    - BEFORE creating or editing UI component styling, you MUST read `DESIGN.md`.
-3. **Sequential Execution via TODO**:
-   - Execute tasks in `TODO.md` sequentially (one by one).
-   - Check off tasks with `[x]` IMMEDIATELY after they are verified completed.
+3. **Sequential Execution via TODO (1-Task-Per-Turn, Human-Approved)**:
+   - Execute tasks in `TODO.md` sequentially (one task per turn; never batch unless the human explicitly names task IDs).
+   - After running `Verify` and reporting raw `Evidence`, **END TURN** and wait for explicit human approval. Mark `- [x]` ONLY after human approval, appending `Approved: YYYY-MM-DD by <Human Name>` (never self-tick or self-approve).
 4. **Zod Validation at API Boundaries**:
    - All `POST`/`PUT` request payloads must be validated using Zod schemas. Reject invalid input with `400 Bad Request` status.
 5. **Security by Design**:
@@ -115,15 +124,15 @@ npm run test:smoke
    - Indexes must be added to foreign keys and status lookup columns.
    - Use streaming for large file processing to keep RAM consumption low (< 256 MB).
 7. **Observability & Data Durability**:
-   - Bare `console.log()` calls in production API handlers are PROHIBITED. Use structured JSON logging.
+   - Bare `console.log()` calls in production source files (frontend or backend) are PROHIBITED. Use structured JSON logging on the server.
    - Using `DELETE FROM` on transactional/legal documents is PROHIBITED. Use soft deletes (`deleted_at`).
    - Multi-table mutations and state changes on finite resources (balances, stock, counters) MUST be wrapped in atomic transactions (`db.$transaction` or row-level locks `FOR UPDATE`) or atomic SQL expressions (`SET count = count - 1 WHERE count > 0`). In-memory read-modify-write is strictly forbidden to prevent race conditions.
    - Database errors must never leak raw constraint messages (e.g. `P2002`) to the UI; map to user-friendly domain error messages.
    - Error notifications must not auto-dismiss; success notifications allow auto-dismiss after ≥ 4000ms.
-8. **Git Branching & Commit Standards**:
+8. **Git Branching & Commit Standards (HUMAN-ONLY Commits & Pushes)**:
    - Work on feature branches: `feat/[feature-name]` or `fix/[bug-name]`.
    - Use Conventional Commits format: `feat(module): description`, `fix(module): description`, `perf(module): description`.
-   - Always run `npm run type-check` before committing.
+   - Always run `npm run type-check` before handing off for the human developer to commit (agents NEVER run `git commit`, `git push`, or `git tag`).
 
 ---
 

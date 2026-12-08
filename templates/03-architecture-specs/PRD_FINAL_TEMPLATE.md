@@ -19,12 +19,12 @@
 ### 1.1 Scale-Adaptive PRD Sizing Framework
 *Adapt PRD depth and complexity based on project scale:*
 
-| Scale Tier | Feature Count (P0/P1) | Target Document Depth | State Architecture | Security & Data Model |
+| Scale Tier | Feature Count (P0) | Target Document Depth | State Architecture | Security & Data Model |
 | :--- | :---: | :---: | :--- | :--- |
-| **Small (MVP / Internal)** | 3–7 features | Concise (3–5 pages) | Standard transactional tables with `created_at`/`updated_at`; simple audit log | Single-tenant or basic RLS; standard password hashing |
-| **Medium (B2B SaaS / Agency)**| 8–15 features | Structured (10–20 pages) | State machine / event journal for core workflows; mutation idempotency | Multi-tenant `org_id` RLS; database view isolation; subscription billing |
-| **Large (Scale-Up / Multi-System)**| 16–25 features | Comprehensive (20–35 pages)| Full append-only movement ledger / event sourcing; decoupled background workers | Location & role-scoped RLS; rate limiting; KMS encryption |
-| **Enterprise (Corporate / Regulated)**| 26–40 features | Formal Enterprise (40+ pages)| Immutable audit vault; high-concurrency partitions; DR runbooks | SOC2 / ISO 27001 / UU PDP compliance; HSM keys; multi-tier CAB sign-off |
+| **Small (MVP / Internal)** | 1–5 P0 | Uses `PROJECT_LITE.md` (3–5 pages) | Standard transactional tables with `created_at`/`updated_at`; simple audit log | Single-tenant or basic `auth-only`; standard password hashing |
+| **Medium (Solo SaaS / Client)**| 6–15 P0 | Structured (10–20 pages) | State machine / event journal for core workflows; mutation idempotency | Multi-tenant `org_id` RLS; database view isolation; subscription billing |
+| **Large (Scale-Up / Multi-System)**| 16–25 P0 | Comprehensive (20–35 pages)| Full append-only movement ledger / event sourcing; decoupled background workers | Location & role-scoped RLS; rate limiting; KMS encryption |
+| **Enterprise (Phased Build / Non-Delegable)**| >25 P0 | Phased per Release Wave (≤15 P0/wave) OR `A00–A04` Advisory (if non-delegable) | Immutable audit vault; high-concurrency partitions; DR runbooks | Formal assurance (OJK/BI/ISO 27001/PCI-DSS/HIPAA) routes to `A00–A04` |
 
 ---
 
@@ -240,9 +240,9 @@ Display persistent in-app disclaimers:
 
 *Every core functional module must specify testable BDD acceptance scenarios and boundary conditions:*
 
-### 8.1 Scenario: Primary Entity Creation & Validation
+### 8.1 Scenario: Primary Entity Creation & Validation (`REQ-01`)
 ```gherkin
-Scenario: Operator creates new resource with valid inputs
+Scenario: [REQ-01] Operator creates new resource with valid inputs
   Given the authenticated user has "Editor" permissions
   And is on the creation screen "/[resource]/new"
   When the user inputs valid data and submits
@@ -251,15 +251,19 @@ Scenario: Operator creates new resource with valid inputs
   And the user is redirected to the detail view with a success toast notification
 ```
 
-### 8.2 Scenario: State Mutation with Idempotency
+### 8.2 Scenario: State Mutation with Idempotency (`REQ-02`)
 ```gherkin
-Scenario: Client submits mutation with network retry
+Scenario: [REQ-02] Client submits mutation with network retry
   Given an initial mutation request was dispatched with idempotency key "550e8400-e29b-41d4-a716-446655440000"
   And the server successfully processed the balance deduction
   When the client network times out and resends the exact same request with identical idempotency key
   Then the server returns the cached HTTP 200 response
   And zero duplicate balance deductions or records are created
 ```
+
+### 8.3 Testing Seams & Spec Durability *(adapted from `mattpocock/skills` `to-spec`, MIT)*
+- **Highest-seam testing**: before coding, sketch the **highest testing seam** for each feature (prefer existing seams over inventing new ones; ideally one seam per feature) and confirm it with the human reviewer. Document **what makes a good test** (assert external observable behavior, never internal implementation details), which modules are exercised, and existing test prior art in the codebase.
+- **Keep specs durable (no volatile paths/snippets)**: avoid embedding ephemeral file paths or full code dumps in `PRD.md` — they rot as soon as files move. **Exception**: when a prototype encodes a decision more precisely than prose (state machine, reducer, schema, or type shape), inline only the decision-rich snippet and note that it came from the prototype.
 
 ---
 

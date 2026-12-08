@@ -322,6 +322,14 @@ npm install d3
 
 **When to use**: Custom visualizations (network graphs, force-directed layouts, geographical maps)
 
+#### Chart Craft, Data Honesty & Accessibility Standards *(adapted from `flornkm/skills` `charts`, MIT)*
+Whether using Recharts, Chart.js, D3, or custom SVG charts, enforce these rules so charts explain data honestly and stay legible at `320px`:
+- **Data Honesty**: Treat missing/future points as `null` (line stops at today, never crashes to `0`); use monotone curves so splines never overshoot into fake dips; **bars must always start at `0`** (lines may zoom, bars may not); compute axis domain from data plus every target/budget reference line with headroom (never hardcoded caps); treat dates as UTC calendar days.
+- **Responsive Label Ladder (Never Rotate or Scale `viewBox`)**: For narrow widths (`260–390px`), adapt in order: shorter human formats (`$400`, `10M`, `Nov 4`) -> fewer round ticks (`1, 2, 5 × 10^n`) -> fewer gridlines -> values inside plot with halo -> drop secondary text -> legend row fallback -> less data. Never rotate axis labels, never scale an SVG `viewBox` (shrinks text below `11px`), anchor edge labels inward, and keep geometry calculation pure so unit tests can assert zero label collisions across `260/320/390/768/1040px`.
+- **Visual Restraint**: Cap palettes at **<= 3 hues** (fold the rest into grey "Other"); label series directly at their end (4.5:1 contrast or swatch fallback — legend box only when inline labels won't fit); make gridlines the quietest ink; omit dots on every point, bar borders, and shadows; add a `2px` gap on stacked segments; highlight a series by dimming others to ~15%; run one single-shot entrance skipped under `prefers-reduced-motion`.
+- **Accessibility & Touch**: Mark decorative `<svg aria-hidden="true">` and state the chart's name + 1-sentence takeaway in real text; ship the full dataset as a visually hidden (or "View as table") semantic `<table>` (`null` -> `"Not tracked"`, never `0`); provide a single tab stop (`tabIndex={0}`) with `role="slider"`, `aria-roledescription="interactive chart"`, human-sentence `aria-valuetext`, Arrow/Home/End/Escape scrubbing, visible `:focus-visible` ring + active marker, `touch-action: pan-y` (so vertical page scroll never traps fingers), and `@media (forced-colors: active)` dashed/dotted series strokes so Windows High Contrast keeps series distinguishable.
+- **Zero-dependency starter assets**: `templates/ui/charts-core.tsx` (pure layout solver, `monotonePath`, `splitLineRuns`, `ChartDataTable`, `AccessibleChartFrame`) + `templates/ui/charts.css`.
+
 ---
 
 ### 1.5 Rich Text Editor
@@ -664,14 +672,14 @@ export function PageTransition({ children }) {
 }
 ```
 
-**Example** (Card hover):
+**Example** (Subtle interactive card feedback using `DESIGN.md` tokens — avoid heavy uncalibrated shadows or jarring scale jumps):
 ```tsx
 <motion.div
-  whileHover={{ scale: 1.02, boxShadow: '0 10px 40px rgba(0,0,0,0.1)' }}
-  whileTap={{ scale: 0.98 }}
-  transition={{ type: 'spring', stiffness: 300 }}
+  whileHover={{ y: -1 }}
+  whileTap={{ scale: 0.99 }}
+  transition={{ duration: 0.15, ease: 'easeOut' }}
 >
-  <Card />
+  <Card className="bg-card border border-border" />
 </motion.div>
 ```
 
@@ -688,7 +696,7 @@ export function PageTransition({ children }) {
 **Use Case**: Timeline-based animations, complex sequences, scroll-triggered narratives
 
 ```bash
-npm install gsap
+npm install gsap @gsap/react
 ```
 
 **Features**:
@@ -697,16 +705,17 @@ npm install gsap
 - ✅ Morphing (shape tweening)
 - ✅ Best performance (60fps guaranteed)
 
-**Example** (Scroll-triggered reveal):
+**Example** (Scroll-triggered reveal in React):
 ```tsx
+import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(useGSAP, ScrollTrigger); // register once at app/module level
 
 export function FeatureSection() {
-  const ref = useRef(null);
+  const ref = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
     gsap.from('.feature-card', {
@@ -733,6 +742,13 @@ export function FeatureSection() {
   );
 }
 ```
+
+**Framework Lifecycle & Cleanup Guardrails** *(adapted from `greensock/gsap-skills` `gsap-react` & `gsap-frameworks`, MIT)*:
+- **Always scope selectors & revert on unmount**: Never run unscoped global selectors (`.box`) inside components. Always pass the component root ref/element as the `scope` argument so animations and `ScrollTrigger` instances stay isolated and revert cleanly on unmount.
+- **React / Next.js**: Prefer `useGSAP(cb, { scope: containerRef, dependencies, revertOnUpdate })` from `@gsap/react`. Wrap animations created *after* hook execution (e.g. click/pointer event handlers or `onComplete`) in `contextSafe()` so they revert on unmount, and remove manual DOM event listeners in the cleanup return. If using plain `useEffect`, wrap everything in `const ctx = gsap.context(..., containerRef)` and return `() => ctx.revert()`. Never invoke `gsap.*` or `ScrollTrigger.*` during SSR.
+- **Vue 3 / Nuxt**: Create tweens and ScrollTriggers inside `onMounted` via `ctx = gsap.context(..., container.value)` and call `ctx?.revert()` in `onUnmounted`. In Nuxt, lazy-load rarely used plugins (`SplitText`, `MorphSVG`, `Draggable`) via dynamic `import()` inside a composable to keep the initial bundle small.
+- **Svelte / SvelteKit**: Bind the root with `bind:this={container}`, create `gsap.context(..., container)` inside `onMount`, and `return () => ctx.revert()`.
+- **ScrollTrigger + Async Layout**: Create ScrollTriggers inside the same `gsap.context()` so `ctx.revert()` kills them automatically; call `ScrollTrigger.refresh()` after async data/DOM height changes (`nextTick` in Vue, `tick` in Svelte). Register plugins once at app/module level, never inside a render body.
 
 **When to use**: Marketing landing pages, scroll-driven storytelling, complex timeline animations
 
@@ -790,34 +806,47 @@ export function HeroSection() {
 
 ---
 
-### 2.4 Lottie (JSON Animations)
+### 2.4 Lottie & Live HTML Product Demos
 
-**Use Case**: Designer-created animations, micro-interactions, empty states
+**Use Case**: Designer-created vector illustrations, onboarding/empty states, scroll-driven vector playback, and crisp live-HTML product walkthroughs.
+
+#### Option A: dotLottie (`.lottie` — Preferred for AE / Bodymovin Exports)
+Prefer zipped `.lottie` bundles (60–80% smaller than raw `.json`) with `@lottiefiles/dotlottie-web` / `@lottiefiles/dotlottie-react` (canvas + WASM); keep legacy `lottie-web` only when SVG DOM styling by CSS class is required.
 
 ```bash
-npm install lottie-react
+npm install @lottiefiles/dotlottie-react
 ```
 
-**Features**:
-- ✅ After Effects → JSON export
-- ✅ Small file size (vector-based)
-- ✅ Retina-ready
-
-**Example**:
 ```tsx
-import Lottie from 'lottie-react';
-import loadingAnimation from './loading.json';
+import { useState } from 'react';
+import { DotLottieReact } from '@lottiefiles/dotlottie-react';
+import type { DotLottie } from '@lottiefiles/dotlottie-react';
 
-export function LoadingState() {
-  return <Lottie animationData={loadingAnimation} loop style={{ width: 200 }} />;
+export function OnboardingIllustration() {
+  const [player, setPlayer] = useState<DotLottie | null>(null);
+  return (
+    <DotLottieReact
+      src="/animations/onboarding.lottie"
+      loop
+      autoplay
+      dotLottieRefCallback={setPlayer}
+      style={{ width: 320, height: 240 }}
+    />
+  );
 }
 ```
 
-**When to use**: Loading states, empty states, success confirmations
+**Production & Accessibility Guardrails**:
+- **Playback, Segments & Theming**: Drive state machines via `setSegment(start, end)` + `load`/`complete` events; scrub scroll-driven Lottie with `autoplay: false` and a `{ passive: true }` scroll listener calling `setFrame(progress * (totalFrames - 1))`; switch dark/light palettes at runtime via `setTheme('dark')` rather than exporting duplicate brand files.
+- **Performance**: Lazy-load offscreen players and pause/play via `IntersectionObserver`; keep AE compositions lean (file size tracks keyframe/path complexity, not duration; avoid large embedded rasters).
+- **Reduced Motion**: Under `prefers-reduced-motion: reduce`, disable `autoplay` and hold a clean static end-frame or expose an explicit Play/Pause control.
+
+#### Option B: Deterministic Live HTML Product Demos (Zero-Video)
+When showcasing an app UI on a landing page instead of a heavy/blurry GIF or MP4, render a pure time-driven `View(t)` component on a fixed `1200×750` uniformly scaled stage (no `setTimeout` drift, pauses offscreen, supports `?t=N` screenshot freezing and static reduced-motion end-frames). **Starter**: `templates/ui/interactive-html-demo.tsx`.
 
 **Resources**:
+- dotLottie Docs: https://developers.lottiefiles.com
 - Free animations: https://lottiefiles.com
-- Docs: https://airbnb.io/lottie
 
 ---
 
@@ -1131,15 +1160,28 @@ export function Providers({ children }) {
   );
 }
 
-// components/theme-toggle.tsx
+// components/theme-toggle.tsx ('use client' leaf; mount-guarded to avoid SSR hydration mismatch, semantic SVG icons only — never unicode emoji)
+'use client';
+import { useEffect, useState } from 'react';
+import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
 
+  useEffect(() => setMounted(true), []);
+  if (!mounted) return <div className="h-9 w-9" aria-hidden="true" />;
+
+  const isDark = resolvedTheme === 'dark';
   return (
-    <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
-      {theme === 'dark' ? '☀️' : '🌙'}
+    <button
+      type="button"
+      aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+      onClick={() => setTheme(isDark ? 'light' : 'dark')}
+      className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-card text-foreground transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
     </button>
   );
 }

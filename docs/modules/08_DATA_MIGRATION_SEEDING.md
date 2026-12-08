@@ -11,16 +11,16 @@ Transfers client legacy data (CSV/Excel/SQL) into the new FSD schema — **Stagi
 
 1. **Source data audit** — Inspect structure, date/number formats, FK integrity.
    **Clean-In / Clean-Out**: the **client owns data hygiene**. The developer only writes automated ETL. Manual cleaning of client rows (dedup, cell repair, orphan fixes) = **separate Change Request (CR)**, never free work.
-2. **Column mapping matrix** — Map every legacy column → target column (types, defaults, date/Rupiah/enum transforms) into `docs/pm/DATA_MIGRATION_PLAN.md` via `templates/05-data-migration/DATA_MIGRATION_PLAN_TEMPLATE.md`. Get client agreement on this document before writing the ETL.
+2. **Column mapping matrix** — Map every legacy column → target column (types, defaults, date/Rupiah/enum transforms) into `docs/pm/DATA_MIGRATION_PLAN.md` via `templates/05-data-migration/DATA_MIGRATION_PLAN_TEMPLATE.md`. 🛑 **END TURN**: get explicit client agreement on this document before writing the ETL.
 3. **Mask PII on staging** — NIK, personal phone numbers, and legacy passwords must be masked/faked before any non-production load, per **UU PDP No. 27/2022**. **Production dumps are NEVER restored to staging unmasked.**
 4. **ETL script & Dry-Run Mode** — Extract (stream parser: `csv-parse`/`exceljs`) → Transform (Zod validation, UUIDv7 PKs, Argon2id for temp passwords) → Load (batch insert 500–1,000 rows inside one atomic transaction).
    - **Mandatory Dry-Run Pre-Flight**: ETL scripts MUST support a `--dry-run` flag that validates schemas, FK constraints, and type parsers without committing transactions to the database.
    - **Rollback Safety & Point-in-Time Snapshot**: A clean database snapshot MUST be taken immediately prior to migration execution to allow instant single-command rollback (`DROP/RESTORE`) if migration integrity fails.
    - A bad row goes to `rejected-rows.csv` with its row number and error reason — **never abort the whole run**.
 5. **Reconcile** — Count `N_source` / `N_imported` / `N_rejected`; they must add up. Deliver `rejected-rows.csv` to the client's operations team to fix and resubmit.
-6. **Report & sign-off** — Produce `docs/pm/MIGRATION_RECONCILIATION_REPORT.md` via `templates/05-data-migration/RECONCILIATION_REPORT_TEMPLATE.md`; demonstrate sanitized staging data (real shape, masked PII — not Lorem Ipsum) and obtain the client Single PIC **Data Sign-Off**.
+6. **Report & sign-off** — Produce `docs/pm/MIGRATION_RECONCILIATION_REPORT.md` via `templates/05-data-migration/RECONCILIATION_REPORT_TEMPLATE.md`; demonstrate sanitized staging data (real shape, masked PII — not Lorem Ipsum). 🛑 **END TURN**: obtain the client Single PIC **Data Sign-Off** on the report **before** running the final M08 gate (`M08.sh` requires the signed block to pass).
 
-**Scale routing (one line)**: Small = M08 waived, seed data only · Greenfield (any scale, no legacy data) = M08 waived · Medium/Large with legacy data = full M08 below (legacy data from a Small client escalates to Large); Enterprise → Series A Phase A02 (Data Governance).
+**Scale routing (one line)**: Small = M08 waived, seed data only (legacy data is NEVER "Small + M08" — High-Water Mark reclassifies upward to Medium/Large) · Greenfield (any scale, no legacy data) = M08 waived · Medium / Large / Enterprise (Phased Build) with legacy data = full M08 below · Enterprise (Non-Delegable — legacy-core replacement / formal assurance) → Series A Phase A02 (Data Governance).
 
 ## Outputs
 
@@ -49,4 +49,4 @@ M08 is **PASS** when all of the following hold:
 
 (PowerShell equivalent: `.\scripts\gates\validate-gate.ps1 M08`.)
 
-**Sign-off wait**: After the gate passes, wait for the client's Data Sign-Off before starting Module 09 (UAT); the sign-off is the acceptance evidence M09's gate checks.
+**Sign-off prerequisite**: Obtain the client Single PIC's **Data Sign-Off** on `docs/pm/MIGRATION_RECONCILIATION_REPORT.md` **before** running `validate-gate.sh M08` (the gate rejects unsigned reports). Once signed and `validate-gate.sh M08` exits `0` (or `5` on capacity-only Large/Enterprise Phased Build), present the summary and wait for explicit approval to start Module 09 (UAT).

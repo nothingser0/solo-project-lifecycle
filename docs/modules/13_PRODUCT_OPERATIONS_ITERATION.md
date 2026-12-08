@@ -18,7 +18,7 @@ Post-launch stage after M12: shift from "building" to "optimizing & growing" on 
   → STEP 2: Feedback loop — NPS (Day 7/30/Quarterly); in-app widget; tickets → FAQ
   → STEP 3: Cohorts — Day 1/7/30/90 retention; Power/Casual/At-Risk/Churned segments; churn signals
   → STEP 4: RICE prioritization — Reach × Impact × Confidence / Effort; ROI; opportunity cost
-  → STEP 5: Experiments backlog — hypothesis format (M04); lift × ease queue; 2–4/month; learning repo
+  → STEP 5: Experiments backlog — hypothesis format (M01/M02); lift × ease queue; 2–4/month; learning repo
   → STEP 6: Health monitoring — weekly standup; monthly OKR vs North Star (M00); quarterly roadmap; annual refresh
   → STEP 7: Scaling signals — P95 > 500ms; query > 100ms/N+1; cost per active user; solo overload > 60 h/wk
   → OUTPUT: 4 ops documents + 1 reference guide
@@ -49,7 +49,7 @@ Pick the smallest method that can answer the product question. With low traffic 
 
 ## 4. Scale & Termination Rules
 
-Small → **M13 WAIVED** (ends M12). Client/Freelance/Internal → **WAIVED** (ends M11/M12). Solo SaaS → **mandatory continuous loop**. Large → mandatory + RICE backlog (daily dashboards, 2–4 experiments). Enterprise → A00/A04. The gate validator enforces this automatically.
+Small → **M13 WAIVED** (ends M12). Client/Freelance/Internal → **WAIVED** (ends M11/M12). Solo SaaS → **mandatory continuous loop**. Large & Enterprise (Phased Build) → mandatory + RICE backlog (daily dashboards, 2–4 experiments). Enterprise (Non-Delegable) → `A00`/`A04` advisory. The gate validator enforces this automatically.
 
 ## 5. Deliverables
 
@@ -70,7 +70,7 @@ Small → **M13 WAIVED** (ends M12). Client/Freelance/Internal → **WAIVED** (e
 
 ## 7. Module Integration
 
-M00 North Star anchors OKRs & prioritization · M01 OKRs reviewed monthly · M04 hypothesis format reused · M06 §6A analytics feed cohorts · M10 performance metrics feed scaling · M12 incidents feed improvements.
+M00 North Star anchors OKRs & prioritization · M01/M02 hypothesis & OKRs reviewed monthly · M06 §6A analytics feed cohorts · M10 performance metrics feed scaling · M12 incidents feed improvements.
 
 ---
 

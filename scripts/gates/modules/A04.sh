@@ -98,7 +98,7 @@ gate_A04() {
         fi
 
         # Same signing rule as M09/M10/M11/A00.
-        if grep -iE "(signed by|signed|approved by)[[:space:]]*:" "$target" | grep -qiE "(claude|chatgpt|gpt[0-9._-]*|openai|anthropic|copilot|gemini|llama|assistant|agent|bot|llm|ai assistant)"; then
+        if grep -iE "(signed by|signed|approved by)[[:space:]]*:" "$target" | grep -qiE "$AI_MODEL_NAME_RE"; then
             echo "  ❌ $target names a model as the signing party - the agent may draft the handover pack, never sign it."
             GATE_FAILED=1
         fi

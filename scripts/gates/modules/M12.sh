@@ -127,7 +127,7 @@ gate_M12() {
                 echo "  ❌ $ir_file defers incident handling instead of defining it."
                 GATE_FAILED=1
             fi
-            if grep -qiE "(signed by|approved by|owner)[[:space:]]*:" "$ir_file" | grep -qiE "(claude|chatgpt|gpt[0-9._-]*|openai|anthropic|copilot|gemini|llama|assistant|agent|bot|llm|ai assistant)"; then
+            if grep -qiE "(signed by|approved by|owner)[[:space:]]*:" "$ir_file" | grep -qiE "$AI_MODEL_NAME_RE"; then
                 echo "  ❌ $ir_file names a model as its owner - the agent may draft it, never own incident response."
                 GATE_FAILED=1
             fi

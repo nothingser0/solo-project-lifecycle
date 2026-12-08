@@ -110,7 +110,7 @@ gate_M09() {
         fi
         if [ "$has_sign_block" -eq 1 ]; then
             sig_lines=$(grep -iE "Client Single PIC|Approved by Client|Signature" "$target_uat")
-            if printf '%s\n' "$sig_lines" | grep -qiE "claude|chatgpt|gpt-|copilot|assistant|ai agent|chatbot|llm|anthropic|openai"; then
+            if is_ai_model_name "$sig_lines"; then
                 echo "  ❌ $target_uat names a model as the client signatory — the agent may prepare the pack, never sign it."
                 GATE_FAILED=1
             fi

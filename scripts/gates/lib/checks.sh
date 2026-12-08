@@ -16,6 +16,23 @@ get_field() {
         | tr -d '\r'
 }
 
+# Shared AI model/agent denylist used across human sign-off checks.
+AI_MODEL_NAME_RE='(claude|chatgpt|gpt[-_.0-9]*|openai|anthropic|copilot|gemini|codex|cursor|windsurf|antigravity|deepseek|llama|bard|ai[[:space:]]*agent|ai[[:space:]]*assistant|aiagent|chatbot|\bllm\b|\bagent\b|\bassistant\b|\bbot\b)'
+
+is_ai_model_name() {
+    printf '%s\n' "${1:-}" | grep -qiE "$AI_MODEL_NAME_RE"
+}
+
+normalize_declared_scale() {
+    local raw
+    raw=$(printf '%s' "${1:-}" | tr '[:upper:]' '[:lower:]' | tr -d ' \r')
+    case "$raw" in
+        *solo-saas*|*solosaas*|*independent*|*bespoke*|*freelance*) echo "medium" ;;
+        *open-source*|*opensource*) echo "small" ;;
+        *) printf '%s' "$raw" | grep -oiE "small|medium|large|enterprise" | head -1 ;;
+    esac
+}
+
 # Small-scale detection: the declared Scale field, or the PROJECT_LITE fallback.
 # NOTE: the fallback only decides which WAIVER MESSAGE a project sees — it can
 # never produce a passing run, because PROJECT_STATE.md is mandatory for every
@@ -147,7 +164,7 @@ check_scale_feasibility() {
         local evaluated declared_s declared_n
         evaluated=$(echo "$classify_output" | sed -n 's/^Evaluated Scale[[:space:]]*:[[:space:]]*//p' | head -1 | tr -d ' \r')
         declared_s=$(get_field Scale docs/pm/PROJECT_STATE.md | tr '[:upper:]' '[:lower:]' | tr -d ' \r')
-        declared_n=$(echo "$declared_s" | grep -oiE "small|medium|large|enterprise" | head -1)
+        declared_n=$(normalize_declared_scale "$declared_s")
         if [ -n "$evaluated" ] && [ -n "$declared_n" ] && [ "$evaluated" != "$declared_n" ]; then
             echo "  ❌ Scale mismatch: declared 'Scale: $declared_s' but the Intake fields evaluate to '$evaluated'."
             echo "     The HIGH-WATER MARK rule says the highest tier wins. Re-classify the project (and re-run the matching lifecycle path) or correct the Intake answers."
@@ -160,7 +177,7 @@ check_scale_feasibility() {
         # Capacity-only override, accepted in writing by a named human. The scale
         # still must match the evaluated tier (a Large project cannot keep the Small
         # path), so run the same declared-vs-evaluated comparison as the rc=0 branch.
-        echo "  ⚠️  SOLO CAPACITY OVERRIDE ACCEPTED (capacity-only): proceeding under a recorded risk acceptance."
+        echo "  ⚠️  SOLO CAPACITY OVERRIDE ACCEPTED (capacity-only): proceeding in phased delivery under a recorded risk acceptance."
         echo "     Formal external assurance / legacy-core obligations remain hard-blocked — none were declared."
         # The dispatcher turns this into exit 5. A later real failure (GATE_FAILED=1)
         # still wins, so the override can never paint a broken gate green.
@@ -168,7 +185,7 @@ check_scale_feasibility() {
         local evaluated declared_s declared_n
         evaluated=$(echo "$classify_output" | sed -n 's/^Evaluated Scale[[:space:]]*:[[:space:]]*//p' | head -1 | tr -d ' \r')
         declared_s=$(get_field Scale docs/pm/PROJECT_STATE.md | tr '[:upper:]' '[:lower:]' | tr -d ' \r')
-        declared_n=$(echo "$declared_s" | grep -oiE "small|medium|large|enterprise" | head -1)
+        declared_n=$(normalize_declared_scale "$declared_s")
         if [ -n "$evaluated" ] && [ -n "$declared_n" ] && [ "$evaluated" != "$declared_n" ]; then
             echo "  ❌ Scale mismatch: declared 'Scale: $declared_s' but the Intake fields evaluate to '$evaluated'."
             echo "     The override may accept the CAPACITY risk, never a wrong lifecycle path. Re-classify the project."
@@ -269,7 +286,7 @@ check_task_approval() {
             sub(/^[ \t]*-[ \t]*\[[^]]*\][ \t]*/, "", cur_id)
             sub(/\*+[ \t]*$/, "", cur_id)
             sub(/^\*{0,2}/, "", cur_id)
-            cur_done = ($0 ~ /\[x\]/)
+            cur_done = ($0 ~ /\[[xX]\]/)
             cur_appr = ($0 ~ /Approved|Disetujui/)
             next
         }
@@ -285,12 +302,16 @@ check_task_approval() {
             cur_id = $0
             sub(/^[ \t]*-[ \t]*\[[^]]*\][ \t]*/, "", cur_id)
             sub(/\*+[ \t]*$/, "", cur_id)
-            cur_done = ($0 ~ /\[x\]/)
+            cur_done = ($0 ~ /\[[xX]\]/)
+            if (cur_done && /(Approved|Disetujui)/) {
+                line = tolower($0)
+                if (line ~ /claude|chatgpt|gpt[-_.0-9]*|openai|anthropic|copilot|gemini|codex|cursor|windsurf|antigravity|deepseek|llama|bard|assistant|ai agent|aiagent|chatbot|(^|[^a-z])(llm|agent|bot)([^a-z]|$)/) print cur_id
+            }
             next
         }
         cur_done && /(Approved|Disetujui)/ {
             line = tolower($0)
-            if (line ~ /claude|chatgpt|gpt-|copilot|assistant|ai agent|chatbot|llm/) print cur_id
+            if (line ~ /claude|chatgpt|gpt[-_.0-9]*|openai|anthropic|copilot|gemini|codex|cursor|windsurf|antigravity|deepseek|llama|bard|assistant|ai agent|aiagent|chatbot|(^|[^a-z])(llm|agent|bot)([^a-z]|$)/) print cur_id
         }
     ' "$todo" 2>/dev/null || true)
 
@@ -404,13 +425,13 @@ check_design_freeze() {
     #     approver", and the check above accepts any name - including the model's own.
     if grep -qiE "^\s*[-*]?\s*\**\s*(Approved by|Signed by|Design-Freeze: Signed by)\**:?[[:space:]]*[A-Za-z]" "$spec" 2>/dev/null; then
         approver=$(grep -iE "^\s*[-*]?\s*\**\s*(Approved by|Signed by|Design-Freeze: Signed by)\**:?[[:space:]]*[A-Za-z]" "$spec" \
-            | head -1 | sed -E 's/^[^:]*:[[:space:]]*//' | tr -d '*' | tr -d ' ' | tr '[:upper:]' '[:lower:]')
-        case "$approver" in
-            *aiagent*|*agent*|*claude*|*gpt*|*assistant*|*chatbot*|*copilot*|*llm*)
-                echo "  ❌ Design Freeze approver is not a human ('$approver') - the agent may present options, never approve."
-                bad=1 ;;
-            *) echo "  ✅ Design Freeze approver is a named human" ;;
-        esac
+            | head -1 | sed -E 's/^[^:]*:[[:space:]]*//' | tr -d '*\r' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
+        if is_ai_model_name "$approver"; then
+            echo "  ❌ Design Freeze approver is not a human ('$approver') - the agent may present options, never approve."
+            bad=1
+        else
+            echo "  ✅ Design Freeze approver is a named human"
+        fi
     fi
 
     # 2c. Approval channel: where did the sign-off happen? A name and a date with no channel
@@ -704,8 +725,7 @@ check_tech_signoff() {
         approver_placeholder=1
     fi
     approver_agent=""
-    if printf '%s' "$approver" | tr 'A-Z' 'a-z' \
-        | grep -qE 'claude|chatgpt|\bgpt\b|openai|anthropic|copilot|gemini|\bllm\b|\bagent\b|assistant|chatbot'; then
+    if is_ai_model_name "$approver"; then
         approver_agent=1
     fi
     if [ -n "$approver_placeholder" ]; then

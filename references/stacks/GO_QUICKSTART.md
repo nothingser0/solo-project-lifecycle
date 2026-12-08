@@ -611,4 +611,4 @@ Check `DATABASE_URL` in `.env` and ensure PostgreSQL is running.
 - [Fiber Docs](https://docs.gofiber.io/)
 - [GORM Docs](https://gorm.io/)
 
-> Generic engineering patterns (validation, auth, caching) were archived to `archive/patterns/` — implement from stack knowledge or consult the archive on demand.
+> Generic syntax-only tutorials were retired to git history; active security and architecture decision patterns live in `patterns/`.

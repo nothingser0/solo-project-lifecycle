@@ -4,7 +4,7 @@
 
 - [Root Causes of Design Failure (Why Step 0 Exists)](#root-causes-of-design-failure-why-step-0-exists)
 - [Step 0 Process](#step-0-process)
-- [Prototyping Standard (Stage 2–3) — Native HTML/CSS/JS Prototype](#prototyping-standard-step-2--native-htmlcssjs-prototype-code-first)
+- [Prototyping Standard (Stage 2–3) — Native HTML/CSS/JS Prototype](#prototyping-standard-stage-23--native-htmlcssjs-prototype-code-first)
 - [Content Moved From the Runbook (Condensed M04 Rewrite)](#content-moved-from-the-runbook-condensed-m04-rewrite)
 
 
@@ -222,7 +222,7 @@ docs/specs/COMPONENT_REQUIREMENTS.md
 
 ---
 
-## Prototyping Standard (STEP 2) — Native HTML/CSS/JS Prototype (Code-First)
+## Prototyping Standard (Stage 2–3) — Native HTML/CSS/JS Prototype (Code-First)
 
 Default standalone in-repo standard without external credentials, platform lock-in, or third-party design tool dependencies.
 - **Workflow**:
@@ -278,13 +278,12 @@ Default standalone in-repo standard without external credentials, platform lock-
 - ✅ UI prototype URL
 
 **Pros**: Fast iteration, visual drag-and-drop, instant preview
-**Cons**: MCP tool dependency, proprietary platform
+**Cons**: External SaaS tool dependency, proprietary platform
 
->  **PROTOTYPING TOOL TROUBLESHOOTING**:
-> If Prototype MCP tools fail (authentication/network):
-> - Check access token in configuration / `FIGMA_ACCESS_TOKEN`
-> - Report technical issues to user (don't skip Prototype unilaterally)
-> - Fallback to Option C (AI prototype) only if Prototype unavailable
+> **PROTOTYPING TOOL FALLBACK**:
+> If an external visual builder (v0.dev / Google Stitch) is unavailable or hits network/auth limits:
+> - Report the limitation to the user (never skip visual prototyping unilaterally)
+> - Default to the framework's primary **Interactive Code Prototype** workflow (`docs/design/components/index.html` + `docs/design/screens/<role>/` linked to `docs/design/shared/css/styles.css` & `shared/js/app.js`)
 
 ---
 
@@ -705,7 +704,7 @@ INPUT: SCOPE_STATEMENT.md & Valid SOW (or M03 Waived for Solo SaaS)
         - **Card Photos & Rich Media Asset Preservation**: If the benchmark displays photographic media, cover images, room/product preview cards, banners, or photo avatars, the prototype MUST include authentic image assets (curated high-resolution Unsplash URLs with semantic keywords or local image assets in `public/images/`) with matching aspect ratios (`aspect-video`, `aspect-[4/3]`, `aspect-square`), object-cover fitting (`object-cover rounded-xl`), and subtle inner border (`ring-1 ring-black/5`). Stripping away card imagery into flat text-only boxes or raw monochrome initial circles is STRICTLY FORBIDDEN as Card Slop.
         - **Unified SVG Iconography (Zero Emoticons)**: Jangan pernah menggunakan emoticon atau emoji; selalu gunakan icons (SVG). Prototypes and prompts must use a single cohesive SVG icon system (e.g. Lucide icons or Heroicons) with matching stroke width (e.g. `stroke-[1.75]`), consistent size scales (`h-4 w-4` / `h-5 w-5`), and subtle muted colors (`text-slate-400 group-hover:text-slate-600`). Raw emoticons/emojis, mismatched icon styles, or low-res raster icon snippets are STRICTLY PROHIBITED.
         - **Avatar & Search Bar Craft**: Avatars must use high-fidelity circular representations with soft borders and clean counter badges (`+8`); avoid harsh monochrome text circles (`PK`, `BS`). Search bars must feature concise, realistic placeholders (`Find your Task, Projects ...`) rather than explanatory tutorials.
-        - **Select Controls**: Use native `<select>` when its platform behavior improves accessibility or mobile usability. Use a custom popover only when the interaction needs richer behavior; preserve keyboard operation, focus management, and screen-reader semantics.
+        - **Select Controls**: Raw unstyled native `<select>` elements are PROHIBITED for filter pills, dropdown menus, and rich selectors (`SKILL.md` Core Rule 5 & `CONVENTIONS.md` §6 #11). Implement custom styled Popover/DropdownMenu components (`.select-popover` in M04; Radix/Headless UI in M06) with full keyboard operation, focus management, and screen-reader semantics.
         - **Purposeful Feedback and Motion**: Interactive controls need clear hover, active, focus, pending, and result feedback. Add animation only when it clarifies a state change or supports the chosen design direction; honor `prefers-reduced-motion` and keep controls usable without motion. Use dialogs and in-page notifications for meaningful prototype flows instead of raw `alert()`, `confirm()`, or `prompt()`. For reversible actions (archive, soft-delete, move), prefer an **Undo** toast over a blocking confirmation dialog; reserve typed confirmation dialogs for irreversible destructive actions.
         - **Anti-Calm-White-Slop & Fix-Cost Ladder**: Never swap a purple gradient for the "calm white default" (white cards, gray borders, one blue accent, `icon-tile`, `tracked-caps-label`, nested cards). Pass the *Cover-the-logo*, *Count-the-containers*, and *Neighbor* tests in `references/design/AI_DEFAULTS_REFERENCE.md` §3.1, and follow the Fix-Cost Ladder (`delete -> native platform element -> existing token -> fix value -> new wrapper`) without altering healthy screens.
         - **Full-Screen Prototype Coverage (Zero Single-Screen Cop-Out)**: Dedicated screens in `docs/design/screens/<role>/` covering 100% of all screens defined in `SITEMAP.md` (`SCR-01..SCR-NN`) without relying on runtime role switcher hacks. Creating only `index.html` (Dashboard) while leaving the rest of the application to be invented from scratch in M06 is STRICTLY PROHIBITED. M06 FE development is an exact 1-to-1 conversion of approved prototype HTML into React/Next.js components.

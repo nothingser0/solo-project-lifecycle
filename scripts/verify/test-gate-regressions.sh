@@ -106,6 +106,7 @@ DB_PROBES='migrate up\nmigrate down\nmigrate up\nseeder COUNT(*) before 0 after 
 expect_db "stubbed DB task blocked"        "BLOCKED" "$DB_TODO" 'Evidence: vitest 12 passed\n'
 expect_db "probed DB task allowed"         "ALLOWED" "$DB_TODO" "$DB_PROBES"
 expect_db "partial probes blocked"         "BLOCKED" "$DB_TODO" 'migrate down ok\nEXPLAIN ok\n'
+expect_db "word 'dropdown/download' does not satisfy migrate-down" "BLOCKED" "$DB_TODO" 'Checked dropdown and download button\nCOUNT(*)=5\nEXPLAIN ok\n'
 expect_db "UI task unaffected by DB rule"  "ALLOWED" '- [x] **M06-FE-01: Page**\n  - **Evidence**: route 200 | Approved: 2026-10-12 by S. Rahma\n' 'route /invoices 200\n'
 
 echo "Per-task human approval gate: M06 must reject self-approved tasks."
@@ -866,6 +867,8 @@ setup_m04() {
     printf '# Sitemap\n\n## Navigation & Layout Shell\n- Topbar + Sidebar (`SHELL-APP`)\n\n## Role-Based Access (RBAC)\n- Admin (`SCR-003` -> `/admin/invoices`)\n\n%s\n' "$(printf 'sitemap detail row. %.0s' $(seq 1 120))" > "$dir/docs/specs/SITEMAP.md"
     printf '# DESIGN_SPEC\n\nPrototyping: Interactive Code Prototype\nDefault Loading Empty Error Success\n\n## Motion & Interaction\ntransition 150ms, active scale 0.98\n%s\n' \
         "$(printf 'screen rows and state matrix detail. %.0s' $(seq 1 100))" > "$dir/docs/specs/DESIGN_SPEC.md"
+    printf '# STATE_COPY\n\n## Empty States\nFirst-use, user-cleared, and no-results copy.\n## Error & Success\n%s\n' \
+        "$(printf 'state copy detail and recovery messages. %.0s' $(seq 1 20))" > "$dir/docs/specs/STATE_COPY.md"
     mkdir -p "$dir/docs/design/shared/css"
     printf 'body{margin:0;font-family:system-ui}\n' > "$dir/docs/design/shared/css/styles.css"
     printf '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#3b82f6"/></svg>\n' > "$dir/docs/design/brand/favicon.svg"
@@ -933,6 +936,7 @@ expect_m04_freeze() {
     fi
 }
 expect_m04_freeze "agent cannot approve the design freeze" FAIL '- Approved by: Claude Agent\n- Approved on: 2026-11-05\n- Approved via: chat\n'
+expect_m04_freeze "Gemini cannot approve the design freeze" FAIL '- Approved by: Gemini\n- Approved on: 2026-11-05\n- Approved via: chat\n'
 expect_m04_freeze "sign-off without a channel is rejected" FAIL '- Approved by: Prita Handayani\n- Approved on: 2026-11-05\n'
 expect_m04_freeze "human with name, date and channel passes" PASS '- Approved by: Prita Handayani\n- Approved on: 2026-11-05\n- Approved via: WhatsApp\n'
 
@@ -2390,6 +2394,22 @@ MED_LEGACY="${INTAKE_MEDIUM/Intake-Legacy-Core: no/Intake-Legacy-Core: yes}"
 expect_capacity "Medium legacy-core is non-delegable at ANY tier" BLOCKED "$MED_LEGACY" "$CAP_ACCEPTED"
 expect_capacity "Medium legacy-core, no acceptance file either" BLOCKED "$MED_LEGACY" "EMPTY"
 expect_capacity "Medium scope stays solo-viable (no override needed)" SOLO_VIABLE "$INTAKE_MEDIUM" "EMPTY"
+# Standard login (auth-only) stays Small-compatible; >25 P0 without non-delegable is Enterprise Phased Build.
+SMALL_AUTH='- **Scale**: small\n- Delivery: portfolio\n- Intake-Success-Metric: demo\n- Intake-P0-Features: 4 (login, list, detail, profile)\n- Intake-Time-Capacity: 15 hrs/week x 2 weeks\n- Intake-Sensitive-Data: auth-only\n- Intake-Integrations: none\n- Intake-Branch-Hierarchy: no\n- Intake-Compliance: none\n- Intake-Legacy-Core: no\n- Intake-Status: ANSWERED\n'
+CAP_ENT_PHASED='- **Scale**: enterprise\n- Delivery: solo\n- Intake-Success-Metric: full SaaS suite\n- Intake-P0-Features: 30 (suite)\n- Intake-Time-Capacity: 40 hrs/week x 30 weeks\n- Intake-Sensitive-Data: yes\n- Intake-Integrations: none\n- Intake-Branch-Hierarchy: no\n- Intake-Compliance: none\n- Intake-Legacy-Core: no\n- Intake-Status: ANSWERED\n'
+CAP_ENT_TEAM_UNCONFIRMED="${CAP_ENT_PHASED}- Team-Size: 3\n"
+CAP_ENT_TEAM_AI="${CAP_ENT_PHASED}- Team-Size: 3\n- Team-Confirmed-By: Gemini\n"
+CAP_ENT_TEAM="${CAP_ENT_PHASED}- Team-Size: 3\n- Team-Confirmed-By: S. Rahma\n"
+CAP_ENT_NONDEG="${CAP_COMPLIANCE}- Team-Size: 3\n- Team-Confirmed-By: S. Rahma\n"
+CAP_ACCEPTED_AI='- Accepted-By: Gemini\n- Accepted-On: 2026-10-12\n- Scope-Version: v1\n'
+expect_capacity "Small + auth-only login stays solo-viable" SOLO_VIABLE "$SMALL_AUTH" "EMPTY"
+expect_capacity "Enterprise >25 P0 solo without acceptance blocks" BLOCKED "$CAP_ENT_PHASED" "EMPTY"
+expect_capacity "Enterprise >25 P0 solo with AI model acceptance blocks" BLOCKED "$CAP_ENT_PHASED" "$CAP_ACCEPTED_AI"
+expect_capacity "Enterprise >25 P0 solo with acceptance allows Phased Build" OVERRIDDEN "$CAP_ENT_PHASED" "$CAP_ACCEPTED"
+expect_capacity "Enterprise >25 P0 with unconfirmed Team-Size: 3 blocks" BLOCKED "$CAP_ENT_TEAM_UNCONFIRMED" "EMPTY"
+expect_capacity "Enterprise >25 P0 with AI-confirmed Team-Size: 3 blocks" BLOCKED "$CAP_ENT_TEAM_AI" "EMPTY"
+expect_capacity "Enterprise >25 P0 with human-confirmed Team-Size: 3 clears capacity gate" SOLO_VIABLE "$CAP_ENT_TEAM" "EMPTY"
+expect_capacity "Non-delegable OJK blocks even with confirmed Team-Size: 3 + acceptance" BLOCKED "$CAP_ENT_NONDEG" "$CAP_ACCEPTED"
 
 # The classifier's exit 5 used to die inside check_scale_feasibility: it printed a
 # warning and returned 0, so validate-gate.sh exited 0 — a clean green, which every

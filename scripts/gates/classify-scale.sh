@@ -8,10 +8,12 @@
 #   NON-DELEGABLE  -> explicit formal external assurance obligation or legacy-core replacement. A licensed
 #                     third party is legally required, so no amount of solo
 #                     capacity substitutes. Hard block AT ANY TIER -> exit 2 (A00-A04).
-#   CAPACITY-ONLY  -> 16-25 P0 / multi-service with no non-delegable obligation.
-#                     That is a schedule/quality risk the human may accept in
-#                     writing (docs/pm/SOLO-CAPACITY-RISK-ACCEPTANCE.md) -> exit 5.
-# Exit codes: 0 solo-viable | 2 blocked | 5 capacity override accepted.
+#   CAPACITY-ONLY  -> 16-25 P0 / multi-service (Large) or >25 P0 with no non-delegable
+#                     obligation (Enterprise Phased Build). That is a schedule/quality
+#                     risk the human may accept in writing
+#                     (docs/pm/SOLO-CAPACITY-RISK-ACCEPTANCE.md -> exit 5), or satisfy
+#                     with a multi-dev team (Team-Size >= 2 -> exit 0).
+# Exit codes: 0 solo/team-viable | 2 blocked | 5 capacity override accepted.
 
 set -e
 
@@ -42,6 +44,16 @@ REASON="1-5 P0 features, isolated DB, best-effort SLA"
 
 # --- Structured fields only (free text is NEVER scanned) ---
 DELIVERY=$(get_field "Delivery" "$PROJECT_STATE")
+TEAM_SIZE_RAW=$(get_field "Team-Size" "$PROJECT_STATE")
+[ -n "$TEAM_SIZE_RAW" ] || TEAM_SIZE_RAW=$(get_field "Intake-Team-Size" "$PROJECT_STATE")
+TEAM_SIZE=$(echo "$TEAM_SIZE_RAW" | grep -oE "[0-9]+" | head -1)
+[ -n "$TEAM_SIZE" ] || TEAM_SIZE=1
+TEAM_CONFIRMED_BY=$(get_field "Team-Confirmed-By" "$PROJECT_STATE")
+[ -n "$TEAM_CONFIRMED_BY" ] || TEAM_CONFIRMED_BY=$(get_field "Team-Roster" "$PROJECT_STATE")
+if [ -z "$TEAM_CONFIRMED_BY" ] && echo "$TEAM_SIZE_RAW" | grep -qiE "confirmed[[:space:]]+by[[:space:]]*:?[[:space:]]*[A-Za-z]"; then
+    TEAM_CONFIRMED_BY=$(echo "$TEAM_SIZE_RAW" | sed -E 's/.*[Cc]onfirmed[[:space:]]+[Bb]y[[:space:]]*:?[[:space:]]*//; s/\).*$//; s/[[:space:]]*$//')
+fi
+AI_MODEL_RE="(claude|chatgpt|gpt[0-9._-]*|openai|anthropic|copilot|gemini|codex|cursor|windsurf|antigravity|deepseek|llama|bard|ai[[:space:]]*agent|ai[[:space:]]*assistant|aiagent|chatbot|\bllm\b|\bagent\b|\bassistant\b|\bbot\b)"
 P0_FIELD=$(get_field "Intake-P0-Features" "$PROJECT_STATE")
 NON_FEATURES=$(get_field "Intake-Non-Features" "$PROJECT_STATE")
 SENSITIVE=$(get_field "Intake-Sensitive-Data" "$PROJECT_STATE")
@@ -90,7 +102,8 @@ elif [ "$P0_COUNT" -ge 6 ] && [ $TIER -lt 2 ]; then
     TIER=2; REASON="6-15 P0 features (Medium Scale)"
 fi
 
-# Sensitive data: structured yes/no only (no free-text matching).
+# Sensitive data: structured yes/auth-only/no (no free-text matching).
+# Standard login/session (auth-only) stays Small-compatible; sensitive PII/financial/medical (yes) elevates to Medium.
 if echo "$SENSITIVE" | grep -qiE "^\s*(yes|ya|true)" 2>/dev/null; then
     if [ $TIER -lt 2 ]; then
         TIER=2; REASON="High-Water Mark: Personal/sensitive data requires privacy and security safeguards"
@@ -168,18 +181,42 @@ if [ -n "$NON_DELEGABLE" ]; then
     exit 2
 fi
 
-# Predicate 2 — CAPACITY-ONLY, Large tier and above. 16-25 P0 / multi-service with no
-# non-delegable obligation. This is a schedule and quality risk that runs in YOUR name,
-# so the human may accept it in writing. The override must name a real person and date:
-# a placeholder is not an acceptance.
+# Predicate 2 — CAPACITY-ONLY, Large tier and above. 16-25 P0 / multi-service (Large) or
+# >25 P0 with no non-delegable obligation (Enterprise Phased Build). This is a schedule and
+# quality risk: a multi-dev team (Team-Size >= 2) clears it directly (exit 0), or a solo
+# developer may accept it in writing (exit 5) with a real person and date.
 ACCEPTANCE_FILE="docs/pm/SOLO-CAPACITY-RISK-ACCEPTANCE.md"
 [ -f "$ACCEPTANCE_FILE" ] || ACCEPTANCE_FILE="docs/pm/SOLO_CAPACITY_RISK_ACCEPTANCE.md"
 if [ "$TIER" -ge 3 ]; then
+    if [ "$TEAM_SIZE" -ge 2 ] 2>/dev/null; then
+        team_conf_clean=$(echo "${TEAM_CONFIRMED_BY:-}" | tr -d '*\r' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
+        if [ -z "$team_conf_clean" ] \
+            || echo "$team_conf_clean" | grep -qiE "^\[.*\]|\[.*\]|your name|<.*>|^tbd$|^tba$|^name$|_\{3,\}|^$" \
+            || echo "$team_conf_clean" | grep -qiE "$AI_MODEL_RE"; then
+            echo "------------------------------------------------------"
+            echo "⛔ SOLO CAPACITY GATE: Team-Size: $TEAM_SIZE declared without valid human confirmation."
+            echo "   Team-Confirmed-By found: '${team_conf_clean:-<empty>}'."
+            echo "   Add 'Team-Confirmed-By: <real human name>' (or 'Team-Roster: <names>') in $PROJECT_STATE."
+            echo "   An AI agent may never self-declare a multi-dev team to bypass capacity limits."
+            echo "   Exit code: 2 (blocked pending human confirmation of Team-Size)."
+            exit 2
+        fi
+        echo "------------------------------------------------------"
+        echo "✅ Multi-dev team declared (Team-Size: $TEAM_SIZE, confirmed by: $team_conf_clean) — capacity gate cleared for $FINAL_SCALE."
+        if [ "$TIER" -eq 4 ]; then
+            echo "   Recommended: decompose >25 P0 into phased Release Waves (<=15 P0/wave) along M00-M13."
+        fi
+        exit 0
+    fi
     if [ ! -f "$ACCEPTANCE_FILE" ]; then
         echo "------------------------------------------------------"
         echo "⛔ SOLO CAPACITY GATE: $FINAL_SCALE EXCEEDS SOLO DEVELOPER CAPACITY."
         echo "   No non-delegable obligation was declared, so this is a CAPACITY risk —"
-        echo "   which the human may accept in writing. Required: $ACCEPTANCE_FILE"
+        echo "   which the human may accept in writing (or declare Team-Size >= 2). Required: $ACCEPTANCE_FILE"
+        if [ "$TIER" -eq 4 ]; then
+            echo "   For >25 P0 without external assurance/legacy-core: split into Phased Release Waves (<=15 P0/wave)"
+            echo "   to build along M00-M13, OR route to A00-A04 if acting strictly as Enterprise Advisor."
+        fi
         echo "   Copy templates/essentials/SOLO_CAPACITY_RISK_ACCEPTANCE.md to $ACCEPTANCE_FILE and complete"
         echo "   Accepted-By (a real human) + Accepted-On (YYYY-MM-DD)."
         echo "   Exit code: 2 (blocked pending a written risk acceptance)."
@@ -187,7 +224,8 @@ if [ "$TIER" -ge 3 ]; then
     fi
     acc_by=$(grep -m1 -iE "^[[:space:]]*-?[[:space:]]*\**Accepted-By\**:" "$ACCEPTANCE_FILE" 2>/dev/null | sed 's/.*:[[:space:]]*//' | tr -d '*\r')
     acc_on=$(grep -m1 -iE "^[[:space:]]*-?[[:space:]]*\**Accepted-On\**:" "$ACCEPTANCE_FILE" 2>/dev/null | sed 's/.*:[[:space:]]*//' | tr -d '*\r')
-    if [ -z "$acc_by" ] || echo "$acc_by" | grep -qiE "^\[.*\]|\[.*\]|your name|<.*>|^tbd|^name$|_\{3,\}|^$" \
+    if [ -z "$acc_by" ] || echo "$acc_by" | grep -qiE "^\[.*\]|\[.*\]|your name|<.*>|^tbd$|^tba$|^name$|_\{3,\}|^$" \
+        || echo "$acc_by" | grep -qiE "$AI_MODEL_RE" \
         || ! echo "$acc_on" | grep -qE "[0-9]{4}-[0-9]{2}-[0-9]{2}"; then
         echo "------------------------------------------------------"
         echo "⛔ SOLO CAPACITY GATE: risk-acceptance is incomplete or holds placeholders."
@@ -200,8 +238,11 @@ if [ "$TIER" -ge 3 ]; then
     echo "------------------------------------------------------"
     echo "⚠️  SOLO CAPACITY OVERRIDE: $FINAL_SCALE — capacity risk accepted in writing."
     echo "   Accepted-By: $acc_by · Accepted-On: $acc_on"
-    echo "   Advisory (A00-A04) is still required for the governance layers; the coding"
-    echo "   itself proceeds solo under the recognised risk."
+    if [ "$TIER" -eq 4 ]; then
+        echo "   Phased Build (>25 P0, capacity-only): deliver along M00-M13 in Release Waves (<=15 P0/wave)."
+    else
+        echo "   Phased coding proceeds solo under the recognised schedule/quality risk."
+    fi
     echo "   Exit code: 5 (override accepted — gate continues, override is recorded)."
     exit 5
 fi

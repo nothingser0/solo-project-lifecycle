@@ -29,7 +29,7 @@ Stacks with complete scaffold, AI harness templates in `templates/04-dev-executi
 | **FastAPI** | `fastapi dev` / `uvicorn app.main:app` | `fastapi/` (AGENTS, ARCHITECTURE, CONVENTIONS) | PyPI API: `pypi.org/pypi/fastapi/json` → requirements.txt → `check-package-versions.sh fastapi`| **PRODUCTION** |
 | **Ruby on Rails** | `rails new project-name --database=postgresql` | `rails/` (AGENTS, ARCHITECTURE, CONVENTIONS, .env.example) | RubyGems API: `rubygems.org/api/v1/gems/rails.json` → Gemfile.lock → `check-package-versions.sh rails`| **ROADMAP / BETA** |
 | **Remix** | `npx create-remix@latest` | `remix/` (AGENTS, README) | npm Registry: `npm view @remix-run/dev version` → lockfile → `check-package-versions.sh remix`| **ROADMAP / BETA** |
-| **MERN Stack** | `express-generator` + `create-react-app`/`vite` | `mern/` (AGENTS) | npm Registry: `npm view express version` → package-lock.json → `check-package-versions.sh mern`| **ROADMAP / BETA** |
+| **MERN Stack** | `express-generator` + `npm create vite@latest` | `mern/` (AGENTS) | npm Registry: `npm view express version` → package-lock.json → `check-package-versions.sh mern`| **ROADMAP / BETA** |
 | **ASP.NET Core** | `dotnet new webapi -n ProjectName` | `aspnet/` (AGENTS) | NuGet API: `api.nuget.org` → .csproj target → `check-package-versions.sh aspnet`| **ROADMAP / BETA** |
 | **Spring Boot** | `spring init --dependencies=web,data-jpa` | `spring/` (AGENTS) | Maven Central / `start.spring.io` → pom.xml / build.gradle → `check-package-versions.sh spring`| **ROADMAP / BETA** |
 | **JAMstack** | `npm create astro@latest` | `jamstack/` (AGENTS) · `astro/` (AGENTS, README — scaffold pending) | npm Registry: `npm view astro version` → package-lock.json → `check-package-versions.sh astro`| **ROADMAP / BETA** |
@@ -37,7 +37,7 @@ Stacks with complete scaffold, AI harness templates in `templates/04-dev-executi
 | **Expo / React Native** | `npx create-expo-app@latest` | `expo/` (README only — harness pending) | npm Registry: `npm view expo version` → package-lock.json → `check-package-versions.sh expo` | **ROADMAP / BETA** |
 | **Flutter** | `flutter create project_name` | `flutter/` (AGENTS) | Pub.dev API: `pub.dev/api/packages/flutter_lints` → pubspec.lock → `check-package-versions.sh flutter`| **ROADMAP / BETA** |
 | **SvelteKit** | `npm create svelte@latest` | `sveltekit/` (AGENTS, ARCHITECTURE, CONVENTIONS, README) | npm Registry: `npm view @sveltejs/kit version` → package-lock.json → `check-package-versions.sh sveltekit`| **ROADMAP / BETA** |
-| **Nuxt** | `npx nuxi@latest init` | `nuxt/` (README) | npm Registry: `npm view nuxt version` → package-lock.json → `check-package-versions.sh nuxt`| **ROADMAP / PLANNED** |
+| **Nuxt** | `npx nuxi@latest init` | `nuxt/` (AGENTS, README) | npm Registry: `npm view nuxt version` → package-lock.json → `check-package-versions.sh nuxt`| **ROADMAP / BETA** |
 
 ---
 
@@ -264,11 +264,11 @@ Solo developers must adhere to the principle: **Never use a cannon to kill an an
 ### Web Applications (SaaS, Dashboards, CRMs)
 - **Rapid Prototyping**: Next.js (React + TypeScript) - check latest stable in M05
 - **API-Heavy Backend**: Laravel or Django - check latest stable in M05
-- **Microservices**: Go - check latest stable in M05
+- **High-Concurrency Modular Monolith / Backend API**: Go (Fiber / Chi) - check latest stable in M05 *(avoid microservices for solo delivery per Anti-Overkill rules)*
 
 ### Mobile Applications
-- **Status**: Not yet supported by skill
-- **Workaround**: Use Next.js + PWA for cross-platform web apps
+- **Status**: **Expo / React Native** is supported with active M05/M06 version verification (`check-package-versions.sh expo` + `verify-framework-version.sh`, npm + `package-lock.json`); **Flutter** is tracked at Beta/Roadmap (`flutter/AGENTS.md`)
+- **Web-first alternative**: Use Next.js / SvelteKit + responsive PWA when native device APIs are unnecessary
 
 ### Enterprise/Legacy
 - **PHP**: Use Laravel (modern PHP framework, check latest in M05)
@@ -349,8 +349,7 @@ bundle exec rspec && bundle audit
 
 ## Implementation Status
 
-**Current Coverage**: 16 stacks tracked (5 Production, 9 Beta / Roadmap, 2 Planned — `astro/` and `nuxt/` are README-only stubs)
-**Tracked Stacks**: Next.js, Laravel, Django, Go, FastAPI, Rails, Remix, MERN, ASP.NET Core, Spring Boot, JAMstack, Serverless, Flutter, SvelteKit, Astro, Nuxt.
+**Current Coverage**: 17 stacks tracked across `templates/04-dev-execution/` and M05/M06 version checks (Next.js, Laravel, Django, FastAPI, Go, Expo, Rails, SvelteKit, Nuxt, Remix, Astro, MERN, ASP.NET Core, Spring Boot, JAMstack, Serverless, Flutter — active M06 lockfile comparators cover 9 stacks: Next.js, Laravel, Django, FastAPI, Go, SvelteKit, Nuxt, Rails, and Expo).
 **Maintenance Strategy**: Continuous real-time package checking via M05 version gates.
 
 **Expansion Strategy**: Demand-driven

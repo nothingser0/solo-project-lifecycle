@@ -68,7 +68,7 @@ gate_M10() {
         # 4b. The model may prepare the go-live report, never sign it. "Lead Engineer: Claude
         # Agent" was accepted as "attestation verified" - and this is the production cutover.
         if printf '%s\n' "$report_content" | grep -iE "^(Lead Engineer|Verification performed by|Release owner / human operator|Decision maker)[[:space:]]*:|Lead Engineer:" \
-                | grep -qiE "(claude|chatgpt|gpt[0-9._-]*|openai|anthropic|copilot|gemini|llama|assistant|agent|bot|llm|ai assistant|AI-assisted)"; then
+                | grep -qiE "${AI_MODEL_NAME_RE}|AI-assisted"; then
             echo "  ❌ $live_report names a model as Lead Engineer - the agent may prepare this report, never sign it."
             echo "     The human who ran the cutover signs, with their own name and the date."
             GATE_FAILED=1

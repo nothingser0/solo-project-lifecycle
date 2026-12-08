@@ -94,3 +94,10 @@
 - Report: task ID · files touched · raw output · blockers. Then 🛑 **END TURN**.
 
 **Escalate, never guess silently**: if the spec is ambiguous, a business rule would break, or you cannot justify a file/route, stop and ask.
+
+---
+
+## Prototype & Design Token Fidelity (M04 -> M06)
+
+- **Prototype source of truth**: Every screen frozen in M04 lives under `docs/design/screens/<role>/` (mapped in `docs/specs/SITEMAP.md` and `docs/specs/DESIGN_SPEC.md`). Port its layout, hierarchy, spacing, colors, and micro-interactions verbatim — never invent layouts from memory.
+- **Design tokens**: Take every color, font size, radius, and spacing value from root `DESIGN.md` (deployed from `docs/harness-root/DESIGN.md`). Record `SCR-xx` port traceability in component tests or a screen manifest; never leak `SCR-xx`, `REQ-xx`, or `M06-xx` codes into user-facing UI markup.

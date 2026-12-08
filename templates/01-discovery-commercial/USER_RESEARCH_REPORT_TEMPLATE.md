@@ -693,5 +693,6 @@ Connect the Desired Business Outcome to Discovered Opportunities and Compare Can
 ## 11. Machine Validation Outcome
 
 Gate-Decision: PENDING
+Validated-by: [Your Name] on [YYYY-MM-DD]
 
-*(Options: PASS | PENDING | FAIL. Machine validator strictly rejects M00 until this line declares Gate-Decision: PASS and Intent-to-buy >= 30%).*
+*(Options: PASS | PENDING | FAIL. Machine validator strictly rejects M00 until this line declares Gate-Decision: PASS, Intent-to-buy >= 30% or equivalent M00 §1b PASS signal, and Validated-by carries a real human name and ISO date.)*

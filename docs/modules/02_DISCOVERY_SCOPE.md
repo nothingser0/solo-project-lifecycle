@@ -2,7 +2,7 @@
 
 > **Templates**: `templates/01-discovery-commercial/SCOPE_STATEMENT_TEMPLATE.md` · `USE_CASE_SPECIFICATION_TEMPLATE.md` (scope first: coffee-break test + goal level, then the 14 fields, then the 20-point check) · `STAKEHOLDER_MAP_TEMPLATE.md` (client/Medium+ → `docs/pm/STAKEHOLDER_MAP.md`) · `MEETING_NOTES_TEMPLATE.md` (→ `docs/pm/meetings/YYYY-MM-DD_<topic>.md`; decisions, action items and open questions kept separate, never fabricated) · companion registers when needed: `BUSINESS_RULES_REGISTER` · `ASSUMPTIONS_CONSTRAINTS` · `REQUIREMENTS_REGISTER` (→ `docs/pm/`, same base name).
 > **Pushback applies here**: scope creep and vanity P0s are pushed back on, not absorbed — protocol in `references/process/ANTI_YES_MAN.md`.
-> **Decision ledger**: `templates/03-governance/DECISION_LOG_TEMPLATE.md` (→ `docs/DECISION_LOG.md`) — every decision, every phase, appended and superseded, never rewritten.
+> **Decision ledger**: `templates/03-governance/DECISION_LOG_TEMPLATE.md` (→ `docs/governance/DECISION_LOG.md`) — every decision, every phase, appended and superseded, never rewritten.
 > **Optional refs** (do NOT preload): `references/checklists/MODULE_02_EVALUATION_CHECKLIST.md` · `references/ba/USE_CASE_SPECIFICATION_CRAFT_GUIDE.md` · `references/ba/REQUIREMENTS_TRACEABILITY_AND_RTM_GUIDE.md` · `references/pm/EPIC_BREAKDOWN_PATTERNS.md` (only when an epic is too large to slice) · `patterns/product/BUSINESS_ANALYSIS_DISCOVERY_PATTERN.md` (elicitation mix, ambiguity classes, review passes).
 
 **Purpose**: extract real requirements, define technical boundaries, and lock **In/Out-of-Scope** into `SCOPE_STATEMENT.md` **before** contracts or design.
@@ -34,7 +34,7 @@
 - **NFR baseline** (quantitative): max concurrent sessions for MVP (e.g. 50–100), latency SLA (API p95 ≤500ms, page TTI ≤3s on 4G), supported platforms (evergreen Chrome/Safari; legacy browser optimisation explicitly Out-of-Scope).
 - Segment audit: if the MVP withholds a capability a persona needs for core value (e.g. BOM for cafés), **drop the segment or upgrade the feature**.
 - Dependency contradiction: deferring expense tracking ⇒ "Gross Profit (Laba Kotor)" only.
-- MoSCoW P0 limits: Small 1–5 · Medium 6–15 · Large 16–25 (solo only with a signed `SOLO-CAPACITY-RISK-ACCEPTANCE.md`; a non-delegable obligation routes to A-Series) · >25 → A-Series advisory.
+- MoSCoW P0 limits: Small 1–5 · Medium 6–15 · Large 16–25 (solo with signed `SOLO-CAPACITY-RISK-ACCEPTANCE.md`, or `Team-Size: 2+` with human `Team-Confirmed-By:`) · Enterprise >25 P0 (**Phased Build** along `M00–M13` in Release Waves `≤15 P0/wave` + risk acceptance or human-confirmed `Team-Size: 2+`; a **non-delegable** obligation at any size routes to `A00–A04` advisory).
 - **Mandatory SaaS revenue P0s** (internal tools excepted): billing and basic subscription/access check. Thermal receipt printing and complex admin overrides stay P1/P2 unless the business model demands them.
 
 ### Step 3 — RBAC Matrix & Approval Tree
@@ -71,9 +71,9 @@ Register the client inputs — sandbox keys, email credentials, master data CSV/
 
 | Aspect | Spike / PoC & Small | Medium (Solo SaaS / Client) | Large | Enterprise |
 |---|---|---|---|---|
-| Path | SKIPPED (`PROJECT_LITE.md` / direct build) | Full M02 mandatory | Full M02, solo under a signed risk acceptance | A01 (WBS) — non-delegable |
-| RBAC | 1–2 roles | 3–5 roles + matrix | Corporate catalog |
-| Stakeholder docs | Waived | MAP + PLAN (client/internal) | Corporate RACI |
+| Path | SKIPPED (`PROJECT_LITE.md` / direct build) | Full M02 mandatory | Full M02, solo under signed risk acceptance (exit 5) or human-confirmed `Team-Size: 2+` (`Team-Confirmed-By:`, exit 0) | **Phased Build** (>25 P0 in waves ≤15 P0/wave along `M00–M13`) **or** `A01` WBS Advisory (if non-delegable, exit 2) |
+| RBAC | 1–2 roles | 3–5 roles + matrix | Multi-tenant / multi-branch matrix | Wave RBAC catalog (Phased Build) or Corporate catalog (`A01`) |
+| Stakeholder docs | Waived | MAP + PLAN (client/internal; 1-page for Solo SaaS) | Full MAP + PLAN + `docs/governance/RACI_MATRIX.md` | Wave RACI (Phased Build) or Corporate RACI (`A01`/`A04`) |
 
 ---
 
@@ -83,7 +83,7 @@ Register the client inputs — sandbox keys, email credentials, master data CSV/
 
 All in **`docs/pm/`**:
 1. **`SCOPE_STATEMENT.md`** (mandatory): objectives, outcome hypotheses for strategic epics, MoSCoW, stories, RBAC, In/Out-of-Scope, dependencies, SLA, red-team dispositions. Stub-checked only (<40B fails); quality is judged by the Gate Exit Protocol below, not byte count.
-2. **`STAKEHOLDER_MAP.md`**, **`COMMUNICATION_PLAN.md`**, **`RACI_MATRIX.md`** — client/internal; one page for solo.
+2. **`STAKEHOLDER_MAP.md`**, **`COMMUNICATION_PLAN.md`** (in `docs/pm/`) and **`docs/governance/RACI_MATRIX.md`** — client/internal; one page for solo.
 3. Conditional: `RISK_REGISTER.md`, `REQUIREMENT_MATRIX.md`, `BACKLOG.md`, `OKR.md`.
 4. **Use cases** where actor-level detail is needed: `docs/pm/use-cases/UC-<MODULE>-<NN>_<name>.md`, one file per use case, each UC ID cited from `REQUIREMENTS_REGISTER.md`.
 5. **Type-separated registers**, only when needed (rules in `BUSINESS_ANALYSIS_DISCOVERY_PATTERN.md` §4): `BUSINESS_RULES_REGISTER.md` (each rule cites source + enforcement point — a rule enforced by nothing is an **orphan rule**) · `ASSUMPTIONS_CONSTRAINTS.md` (each assumption owned and testable; each constraint hard/soft with its design impact) · `REQUIREMENTS_REGISTER.md` (`FR-`/`NFR-`/`BR-`/`CON-` separated, each with source and acceptance criterion).
@@ -117,7 +117,7 @@ All in **`docs/pm/`**:
 [PASTE RAW OUTPUT OF: ./scripts/gates/validate-gate.sh M02 (or .\scripts\gates\validate-gate.ps1 M02)]
 ```
 
-**MANDATORY**: execute `./scripts/gates/validate-gate.sh M02` (or `.ps1`). Exit 1 = incomplete — fix and re-run before declaring completion.
+**MANDATORY**: execute `./scripts/gates/validate-gate.sh M02` (or `.ps1`). Exit `0` = passed · `1` = incomplete (fix and re-run) · `2` = hard block (non-delegable Enterprise scope or unconfirmed `Team-Size >= 2`) · `5` = `CAPACITY_OVERRIDE` accepted (capacity-only `Large` / `Enterprise Phased Build` with signed risk acceptance).
 
 ### STEP 3 — Report & Continue
-Present the scope summary. Client projects pause for approval before M03 (a [GATE]); Solo SaaS / Small continue to M04 once the gate passes.
+Present the scope summary. On Client projects, confirm scope lock before M03 (a `[GATE]`); on Solo SaaS (once the human scope owner confirms `Scope-Lock-Decision: LOCKED` and M02 exits `0`/`5`), continue to M04.

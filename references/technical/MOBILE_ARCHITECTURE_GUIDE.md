@@ -39,7 +39,7 @@
 
 **Backend Setup** (Node.js example):
 ```bash
-pnpm add firebase-admin
+npm install firebase-admin # Note: Expo projects use npm + committed package-lock.json for M06 version gate parity
 ```
 
 ```typescript
@@ -122,7 +122,7 @@ export function usePushNotifications() {
     
     // Handle notification received while app foregrounded
     const subscription = Notifications.addNotificationReceivedListener(notification => {
-      console.log('Notification received:', notification);
+      onForegroundNotification(notification);
     });
     
     // Handle notification tapped
@@ -141,9 +141,9 @@ export function usePushNotifications() {
   }, []);
 }
 
-async function registerForPushNotificationsAsync() {
+async function registerForPushNotificationsAsync(onNotice: (msg: string) => void) {
   if (!Device.isDevice) {
-    alert('Push notifications only work on physical devices');
+    onNotice('Push notifications only work on physical devices.');
     return;
   }
   
@@ -156,7 +156,7 @@ async function registerForPushNotificationsAsync() {
   }
   
   if (finalStatus !== 'granted') {
-    alert('Failed to get push token for push notification!');
+    onNotice('Push notification permission was not granted.');
     return;
   }
   
@@ -517,33 +517,32 @@ export async function GET() {
 ```
 
 ```typescript
-// App: Check on launch
-import { Alert, Linking } from 'react-native';
+// App: Check on launch (use proper numeric semver comparison — string `<` fails on "1.10.0" < "1.9.0")
+import { Linking, Platform } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 
-async function checkAppVersion() {
-  const currentVersion = DeviceInfo.getVersion(); // '1.1.0'
+function isSemverLessThan(current: string, minimum: string): boolean {
+  const a = current.split('.').map(Number);
+  const b = minimum.split('.').map(Number);
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    const diff = (a[i] ?? 0) - (b[i] ?? 0);
+    if (diff !== 0) return diff < 0;
+  }
+  return false;
+}
+
+async function checkAppVersion(openForceUpdateModal: (msg: string, storeUrl: string) => void) {
+  const currentVersion = DeviceInfo.getVersion(); // e.g. '1.10.0'
   const response = await fetch('https://api.yourapp.com/version/check');
   const { minimumVersion, forceUpdate, updateMessage } = await response.json();
-  
-  if (forceUpdate && currentVersion < minimumVersion) {
-    Alert.alert(
-      'Update Required',
-      updateMessage,
-      [
-        {
-          text: 'Update Now',
-          onPress: () => {
-            const storeUrl = Platform.select({
-              ios: 'https://apps.apple.com/app/id123456',
-              android: 'https://play.google.com/store/apps/details?id=com.yourapp',
-            });
-            Linking.openURL(storeUrl);
-          },
-        },
-      ],
-      { cancelable: false }, // Cannot dismiss
-    );
+
+  if (forceUpdate && isSemverLessThan(currentVersion, minimumVersion)) {
+    const storeUrl = Platform.select({
+      ios: 'https://apps.apple.com/app/id123456',
+      android: 'https://play.google.com/store/apps/details?id=com.yourapp',
+    }) ?? '';
+    // Render a non-dismissible design-system modal rather than OS Alert.alert()
+    openForceUpdateModal(updateMessage, storeUrl);
   }
 }
 ```
@@ -560,7 +559,7 @@ async function checkAppVersion() {
 
 **React Native**:
 ```bash
-pnpm add react-native-ssl-pinning
+npm install react-native-ssl-pinning
 ```
 
 ```typescript
@@ -583,7 +582,7 @@ await sslFetch('https://api.yourapp.com/data', {
 **Use Keychain (iOS) / Keystore (Android)**:
 
 ```bash
-pnpm add react-native-keychain
+npm install react-native-keychain
 ```
 
 ```typescript
@@ -607,15 +606,15 @@ if (credentials) {
 ### Jailbreak/Root Detection
 
 ```bash
-pnpm add jail-monkey
+npm install jail-monkey
 ```
 
 ```typescript
 import JailMonkey from 'jail-monkey';
 
 if (JailMonkey.isJailBroken()) {
-  Alert.alert('Security Warning', 'This app cannot run on jailbroken devices');
-  // Disable sensitive features or exit
+  // Show a design-system security block screen/modal (avoid bare Alert.alert) and disable sensitive features
+  setSecurityBlocked('This app cannot run on jailbroken or rooted devices.');
 }
 ```
 

@@ -2,7 +2,7 @@
 
 Automation, verification, scaffold, and template tooling for the **solo-project-lifecycle** framework.
 
-Scripts are categorized into 6 functional modules. Each tool is available in both **Bash** (macOS/Linux/WSL) and **PowerShell** (Windows) implementations.
+Scripts are categorized into 8 functional modules. Core gate, scaffold, and verification tools are available in both **Bash** (macOS/Linux/WSL/Git Bash) and **PowerShell** (Windows) implementations.
 
 ---
 
@@ -28,7 +28,8 @@ Validates blocking criteria and mandatory artifacts before progressing between S
 
 | Tool (Bash) | Tool (PowerShell) | Description |
 |:---|:---|:---|
-| [`scripts/gates/validate-gate.sh`](./gates/validate-gate.sh) | [`scripts/gates/validate-gate.ps1`](./gates/validate-gate.ps1) | Validates gate checkpoints for M00 through M13 |
+| [`scripts/gates/validate-gate.sh`](./gates/validate-gate.sh) | [`scripts/gates/validate-gate.ps1`](./gates/validate-gate.ps1) | Validates gate checkpoints for `M00`–`M13` and Enterprise Advisory `A00`–`A04` |
+| [`scripts/gates/classify-scale.sh`](./gates/classify-scale.sh) | — | High-Water-Mark & Solo Capacity Gate classifier (`exit 0` viable · `exit 2` non-delegable/unconfirmed block · `exit 5` capacity override) |
 
 ```bash
 # Bash:
@@ -49,7 +50,7 @@ Deterministic tools for project initialization and template extraction:
 
 | Tool (Bash) | Tool (PowerShell) | Description |
 |:---|:---|:---|
-| [`scripts/scaffold/init-project.sh`](./scaffold/init-project.sh) | [`scripts/scaffold/init-project.ps1`](./scaffold/init-project.ps1) | Bootstraps project directory tree per scale (`small`, `solo-saas`, `medium`, `large`) |
+| [`scripts/scaffold/init-project.sh`](./scaffold/init-project.sh) | [`scripts/scaffold/init-project.ps1`](./scaffold/init-project.ps1) | Bootstraps project directory tree per scale (`small`, `solo-saas`, `medium`, `large`, `enterprise`) |
 | [`scripts/scaffold/template-picker.sh`](./scaffold/template-picker.sh) | [`scripts/scaffold/template-picker.ps1`](./scaffold/template-picker.ps1) | Interactive CLI selector to scaffold specific templates |
 | [`scripts/scaffold/generate-fsd.sh`](./scaffold/generate-fsd.sh) | [`scripts/scaffold/generate-fsd.ps1`](./scaffold/generate-fsd.ps1) | Generates initial FSD.md skeleton with pinned package registry versions |
 | [`scripts/scaffold/generate-todo.sh`](./scaffold/generate-todo.sh) | [`scripts/scaffold/generate-todo.ps1`](./scaffold/generate-todo.ps1) | Decomposes SITEMAP, FSD, and design specs into atomic 1-to-1 TODO tasks |
@@ -71,8 +72,8 @@ Sanity checks, link validators, and ecosystem compatibility tools:
 | [`scripts/verify/verify-all.sh`](./verify/verify-all.sh) | [`scripts/verify/verify-all.ps1`](./verify/verify-all.ps1) | Comprehensive repository integrity checker (scripts, modules, patterns, links) |
 | [`scripts/verify/verify-links.js`](./verify/verify-links.js) | — | Scans all Markdown files for broken local relative links (0 broken links) |
 | [`scripts/verify/verify-skill-frontmatter.js`](./verify/verify-skill-frontmatter.js) | — | Validates SKILL.md YAML frontmatter against agent specifications |
-| [`scripts/verify/check-package-versions.sh`](./verify/check-package-versions.sh) | [`scripts/verify/check-package-versions.ps1`](./verify/check-package-versions.ps1) | Real-time registry queries (npm, Packagist, PyPI, Go proxy, RubyGems, NuGet, Maven) across 15 stacks, incl. FastAPI |
-| [`scripts/verify/verify-framework-version.sh`](./verify/verify-framework-version.sh) | [`scripts/verify/verify-framework-version.ps1`](./verify/verify-framework-version.ps1) | Validates installed project lockfiles against versions pinned in FSD.md `Framework Versions (Pinned):` — comparators for Next.js, Laravel, Django, FastAPI, Go, SvelteKit, Nuxt, Rails; any other stack exits 1 as UNVERIFIED rather than passing silently |
+| [`scripts/verify/check-package-versions.sh`](./verify/check-package-versions.sh) | [`scripts/verify/check-package-versions.ps1`](./verify/check-package-versions.ps1) | Real-time registry queries (npm, Packagist, PyPI, Go proxy, RubyGems, NuGet, Maven) across 16 stacks, incl. FastAPI & Expo |
+| [`scripts/verify/verify-framework-version.sh`](./verify/verify-framework-version.sh) | [`scripts/verify/verify-framework-version.ps1`](./verify/verify-framework-version.ps1) | Validates installed project lockfiles against versions pinned in FSD.md `Framework Versions (Pinned):` — comparators for Next.js, Laravel, Django, FastAPI, Go, SvelteKit, Nuxt, Rails, and Expo; any other stack exits 1 as UNVERIFIED rather than passing silently |
 | [`scripts/verify/lint-template.sh`](./verify/lint-template.sh) | [`scripts/verify/lint-template.ps1`](./verify/lint-template.ps1) | Lints filled project documents and raw template structures |
 | [`scripts/verify/fixtures/m00-lite-pass.md`](./verify/fixtures/m00-lite-pass.md) | — | Test fixture for validating M00 gate behavior without executing full discovery cycles |
 | [`scripts/verify/check_evidence.py`](./verify/check_evidence.py) | — | Verifies that evidence cited in a completion report actually exists, is not a stub, and belongs to this run. `--manifest` = strict coverage + freshness; `--report` = lenient existence only. Guide: `references/technical/EVIDENCE_MANIFEST_GUIDE.md` |
@@ -107,7 +108,10 @@ only its aggregate complexity benchmarks (`library-stats.json`).
 | [`scripts/design/svg_audit.py`](./design/svg_audit.py) | Audits a logo SVG: live `<text>`, embedded rasters, `<foreignObject>`, missing `viewBox`, colour count, gradients, stroke usage, painted-white "fake holes", anchor-point complexity vs. the reference corpus, near-miss angles (0.3–3° off a clean angle), sub-shapes that vanish at small sizes, centring/overflow, and contrast against a background (`--bg`). `--json` for machine output. |
 | [`scripts/design/extract_palette.py`](./design/extract_palette.py) | Samples canvas, surface, primary/secondary accent, and dark neutral hex tokens from an inspiration screenshot using Pillow. |
 | [`scripts/design/match_fonts.py`](./design/match_fonts.py) | Maps screenshot mood (`--image`), commercial font names (`--like`), style movements (`--style`), or glyph traits (`--traits`) to 100% royalty-free Google Fonts / Fontshare alternatives, and lists approved royalty-free asset sources (`--list-sources`). |
-| [`scripts/design/uiux_audit.py`](./design/uiux_audit.py) | Static UI/UX anti-slop, accessibility, motion discipline, primitive compliance, and style-waiver auditor (`--mode screens\|components\|app`, `--style <profile>`). |
+| [`scripts/design/uiux_audit.py`](./design/uiux_audit.py) | Static UI/UX anti-slop, accessibility, motion discipline, primitive compliance, and style-waiver auditor (`--mode screens\|components\|app`, `--style <profile>`). Windows wrapper: [`scripts/design/uiux-audit.ps1`](./design/uiux-audit.ps1). |
+| [`scripts/design/compare_png.py`](./design/compare_png.py) | Region-by-region visual diff comparator between frozen design screenshots and deployed builds (`references/design/DESIGN_TO_CODE_FIDELITY_GUIDE.md`). |
+| [`scripts/design/audit_tokens.py`](./design/audit_tokens.py) | Zero-dependency CSS/JSON design token auditor: WCAG 2.1 contrast ratios (light & dark), circular/unresolved `var()` chains, token shadowing, and generic default hex leaks (`--json`, `--min-contrast`). |
+| [`scripts/design/capture_states.mjs`](./design/capture_states.mjs) | Multi-state Playwright screenshot & overflow/motion verifier across `375x812` & `1280x800` viewports (`default`, `dark`, `reduced-motion`, `forced-colors`, optional `--freeze-time` & `--dry-run`). |
 | [`scripts/design/svglib.py`](./design/svglib.py) | Shared parser: path geometry, transforms, bounding boxes, colour normalisation, WCAG contrast. |
 | [`scripts/design/library-stats.json`](./design/library-stats.json) | Percentile benchmarks (anchors, colours) from a 1,432-logo corpus. |
 

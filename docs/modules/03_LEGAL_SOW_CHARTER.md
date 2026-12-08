@@ -47,7 +47,7 @@ Only when the client or vendor supplies its own contract, NDA or terms. Otherwis
 1. **IP**: source code, credentials, licenses remain the Developer's property until 100% of milestones are paid.
 2. **Limitation of Liability**: no indirect damages / lost profit / breach-from-client-negligence liability; capped at total contract value actually paid.
 3. **CR Mechanism**: any feature outside `SCOPE_STATEMENT.md` → CR sheet: `Fee = Estimated Hours × Hourly Rate` + release extended by X days.
-4. **Deemed Acceptance**: no client feedback for 7 calendar days post-demo = milestone accepted (anti-ghosting).
+4. **Deemed Acceptance**: no client feedback for 7 calendar days post-demo = milestone accepted (anti-ghosting; **HUMAN-ONLY** — only the human developer may invoke or assert Deemed Acceptance per `docs/AUTHORITY.md` §3 #10, and never when active unresolved P0/P1 defects remain).
 5. **Revision Limits**: cap design revisions and UAT cycles (max 2 UAT rounds per contract).
 6. **Third-Party Accounts**: hosting, WhatsApp APIs, gateway accounts registered under the **Client**, never on developer credit cards.
 7. **Project Suspension & Kill Fee**: Overdue dependency or payment >10 calendar days suspends development and staging access; resuming requires a 5% administrative restart fee. Client termination without Developer default renders DP strictly non-refundable and completed TODO tasks billable prorata.
@@ -57,18 +57,18 @@ Only when the client or vendor supplies its own contract, NDA or terms. Otherwis
 
 ## 2. Scale & Document Hierarchy
 
-| Aspect | Spike / PoC & Small (Fast-Track) | Medium (B2B/Agency) | Large (Phased) | Enterprise (Non-Solo) |
+| Aspect | Spike / PoC & Small (Fast-Track) | Medium (B2B/Agency) | Large & Enterprise (Phased Build) | Enterprise (Non-Delegable / Advisory) |
 |---|---|---|---|---|
-| Format | Waived / `SOW_SMB.md` | Consolidated SOW | MSA + phased SOW | Consulting Agreement (A00) |
+| Format | Waived / `SOW_SMB.md` | Consolidated SOW | MSA + phased SOW per wave (`SOLO-CAPACITY-RISK-ACCEPTANCE.md` or human-confirmed `Team-Size: 2+`) | Consulting Agreement (`A00`) |
 | Legality | None / e-signature | e-Meterai Rp 10k / wet ink | Legal review + e-Meterai | Procurement + Net 30 |
-| Payment | None / 50/50 | 30/40/30 | 30/40/30 per pkg | Retainer / Net 30 |
+| Payment | None / 50/50 | 30/40/30 | 30/40/30 per pkg / wave | Retainer / Net 30 |
 | NDA | None / Clause suffices | **MANDATORY** | Mutual NDA + UU PDP | Mutual NDA + DPA |
 
-**Delivery routing (the gate reads only this field)**: `solo` / `portfolio` / `internal` in `docs/pm/PROJECT_STATE.md` → gate **WAIVED** (record `WAIVED (Self-Initiated)`; complete the Solo SaaS Charter — no SOW, no DP, never a fabricated client). `client` → **always enforced**. Undeclared → fail-closed.
+**Delivery routing (the gate reads only this field)**: `solo` / `portfolio` / `internal` in `docs/pm/PROJECT_STATE.md` → gate **WAIVED** (record `WAIVED (Self-Initiated)`; complete the Solo SaaS Charter — no SOW, no DP, never a fabricated client). `client` → **always enforced** (never use `BYPASS` on `Delivery: client`). Undeclared → fail-closed.
 
 Hierarchy on conflict: **MSA** (enduring principles) > **SOW** (deliverables, milestones, payments) > **DPA** (UU PDP roles, breach notice) > **NDA**.
 
-**Enterprise routing**: >25 P0 features, a legacy-core replacement, or an explicit formal external audit/certification/sector approval obligation that cannot be discharged by the developer is **non-delegable**. Baseline privacy duties, including UU PDP, still require appropriate delivery safeguards but are not by themselves a reason to route to A00. A **Large (16–25 P0) scope with no non-delegable obligation** may stay solo and still take a development SOW, provided `docs/pm/SOLO-CAPACITY-RISK-ACCEPTANCE.md` is signed and the classifier returns exit 5.
+**Enterprise routing**: a **legacy-core replacement** or an **explicit formal external audit/certification/sector approval obligation** (OJK/BI/ISO 27001/PCI-DSS/HIPAA/external audit) at any size is **non-delegable** → hard block (`exit 2`), route to `A00` Consulting Agreement (no solo coding). Baseline privacy duties, including UU PDP, still require appropriate delivery safeguards but do not by themselves trigger `A00`. A **capacity-only `Large` (16–25 P0) or `Enterprise (Phased Build)` (>25 P0 in Release Waves ≤15 P0/wave) scope with no non-delegable obligation** may take a phased development SOW, provided `docs/pm/SOLO-CAPACITY-RISK-ACCEPTANCE.md` is human-signed (`exit 5`) or `Team-Size: 2+` is confirmed via `Team-Confirmed-By:` (`exit 0`).
 
 ---
 
@@ -137,10 +137,10 @@ Reply: "DP RECEIVED" / "SUDAH TRANSFER" / "PAID" to proceed to Module 04 (UI/UX 
       (Explicit payment receipt confirmation required; casual "ok" is not accepted as payment proof)
 Reply: BELUM / NO / NOT YET if still awaiting transfer
 
-(Self-initiated product / Solo SaaS: reply BYPASS to record commercial gate as WAIVED)
+(Self-initiated product / Solo SaaS — NEVER for `Delivery: client`: reply BYPASS to record commercial gate as WAIVED)
 ```
 
-**Payment matching**: CONFIRMED = "dp received", "sudah transfer", "paid", "lunas dp" · WAITING = "belum", "no", "waiting" · BYPASS = "bypass", "skip", "solo saas". Casual filler ("ok", "lanjut") never counts as DP confirmation.
+**Payment matching**: CONFIRMED = "dp received", "sudah transfer", "paid", "lunas dp" · WAITING = "belum", "no", "waiting" · BYPASS = "bypass", "skip", "solo saas" (only valid when `Delivery:` is `solo`/`portfolio`/`internal`; `Delivery: client` can NEVER use `BYPASS`). Casual filler ("ok", "lanjut") never counts as DP confirmation.
 
 After confirmation, log it in the `SOW_CONTRACT.md` footer:
 ```markdown

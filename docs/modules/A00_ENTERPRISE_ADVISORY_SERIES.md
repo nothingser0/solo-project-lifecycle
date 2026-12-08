@@ -1,9 +1,9 @@
-# Enterprise Advisory Series (A00 - A04): Non-Solo Capacity Lifecycle
+# Enterprise Advisory Series (A00 - A04): Non-Delegable / Advisory Lifecycle
 
 > **Naming note**: `A00`–`A04` here are **Enterprise Advisory phases**, NOT OWASP Top 10 categories. If you see `A01`–`A10` labels like "Broken Access Control" or "Injection", that is the OWASP checklist in `templates/06-qa-uat/SECURITY_AUDIT_TEMPLATE.md` — a different namespace.
 
-> **Target**: Projects classified **BEYOND_SOLO_CAPACITY** — >25 P0 features, or an explicit non-delegable formal external audit/certification/sector approval obligation or core legacy integration at any size. Baseline privacy duties (including UU PDP) are handled in the delivery plan and do not alone trigger this route. A Large (16–25 P0) scope with no non-delegable obligation is *not* routed here by default: it may run solo under a signed `docs/pm/SOLO-CAPACITY-RISK-ACCEPTANCE.md`.
-> **Premise**: Solo developer acts as **Lead Enterprise Architect / Technical Advisor**. Hands-on solo coding is strictly prohibited. The output is a verified **Enterprise Architecture & Procurement Readiness Package**.
+> **Target**: Projects carrying a **Non-Delegable** obligation (explicit formal external audit/certification/sector approval or core legacy replacement at any size) or corporate architecture-only advisory engagements. Baseline privacy duties (including UU PDP) and standard login (`auth-only`) do not trigger this route. Both **Large (16–25 P0)** and **Enterprise Phased Build (>25 P0)** scopes *without* non-delegable obligations are **not** barred from coding: they may execute `M00–M13` in phased Release Waves (`≤15 P0/wave` for >25 P0) under a signed `docs/pm/SOLO-CAPACITY-RISK-ACCEPTANCE.md` (exit 5) or `Team-Size: 2+` with human `Team-Confirmed-By:` (exit 0).
+> **Premise (when routed to A00–A04)**: Solo developer acts as **Lead Enterprise Architect / Technical Advisor**. Hands-on solo coding on non-delegable scopes is strictly prohibited. The output is a verified **Enterprise Architecture & Procurement Readiness Package**.
 
 ---
 
@@ -20,16 +20,16 @@
                      │
                      ▼
 [ PHASE A01: Work Breakdown Structure & Phased Decomposition ]
-  • Scope Razor: Decompose >25 P0 features into autonomous Medium-scale sub-projects (Phases 1-3) — each sub-package is coded solo under the recognised risk; a non-delegable obligation cannot be decomposed away
-  • Legacy Integration Isolation: Isolate core banking/ERP legacy into a standalone spike
-  • Verification: Every sub-package must pass classify-scale.sh as Scale: medium
+  • Scope Razor: Decompose >25 P0 features into bounded implementation work packages (Phases 1-3, <=15 P0 each) for vendor/client-team procurement & phased delivery — a non-delegable obligation cannot be decomposed away and is NEVER coded solo by the advisor
+  • Legacy Integration Isolation: Isolate core banking/ERP legacy into a standalone vendor/client spike
+  • Verification: Document package boundaries, dependencies, and risk ownership per phase
   • Output: WBS_PHASING_PLAN.md
                      │
                      ▼
 [ PHASE A02: C4 Architecture, Threat Modeling & Quality Scenarios ] ──► 🛑 STOP 2 (Arch Sign-off)
   • C4 Model + ADR Suite; STRIDE per container; ATAM scenarios (latency, TPS, RPO <15m, RTO <1h)
   • Data Residency: local region lock via ADR; Controls: UU PDP 27/2022, POJK/BI, ISO 27001
-  • Output: ENTERPRISE_ARCHITECTURE_BLUEPRINT.md, ADR_SUITE.md, THREAT_MODEL_STRIDE.md
+  • Output: ENTERPRISE_ARCHITECTURE_BLUEPRINT.md, docs/governance/ADR.md, THREAT_MODEL_STRIDE.md
                      │
                      ▼
 [ PHASE A03: Vendor Procurement & Build-vs-Buy Evaluation ]
@@ -55,11 +55,11 @@
    > *"DRAFT TEKNIS — WAJIB DITINJAU OLEH LEGAL COUNSEL / PAKAR KEPATUHAN TERSERTIFIKASI SEBELUM EKSEKUSI HUKUM."*
 
 ### Phase A01: Work Breakdown Structure (WBS) & Phasing
-1. **Decomposition Before Architecture**: Never model a monolith for 25 features. Split into:
+1. **Decomposition Before Architecture**: Never model a monolith for >25 P0 features. Split into bounded work packages for vendor / client-team delivery:
    - *Phase 1 (Core Backbone)*: 8–10 P0 features, basic RBAC, foundational ledger.
    - *Phase 2 (Ecosystem Integrations)*: Secondary modules, reporting, branch synchronization.
    - *Phase 3 (Legacy Bridge & Advanced Automation)*: High-risk legacy connectors, ETL, automated reconciliation.
-2. **Gate Validation**: Run `./scripts/gates/classify-scale.sh` against each phase specification. Each phase **MUST resolve to `Scale: medium`**.
+2. **Gate Validation & Non-Delegable Guard**: Verify each work package has clear boundaries, acceptance criteria, and owner assignment in `docs/pm/WBS_PHASING_PLAN.md` (`validate-gate.sh A01`). Decomposing a non-delegable scope into smaller packages **never** turns it into solo coding — implementation belongs to the client's team or procured vendors (A03 Anti-Conflict Rule).
 
 ### Phase A02: C4 Modeling, STRIDE & Quality Scenarios
 1. **C4 Hierarchy**: Context → Containers (Web, API, DB, Queue) → Components (Domain engines).
@@ -73,7 +73,7 @@
 3. **Vendor Exit Strategy**: Define open schema contracts so the client can swap implementation vendors without rewriting the database.
 
 ### Phase A04: Governance Handover
-1. **Templates as Client Deliverables**: `CAB_PROCESS.md` and `DISASTER_RECOVERY_PLAN.md` are deliverables for the client IT operations team, not runtime obligations of the advisor.
+1. **Templates as Client Deliverables**: `docs/governance/CAB_APPROVAL.md`, `docs/governance/GOVERNANCE_HANDOVER_PACK.md`, and `docs/ops/DISASTER_RECOVERY_PLAN.md` are deliverables for the client IT operations team, not runtime obligations of the advisor.
 2. **Architecture Conformance Review**: Transition into a monthly retainer to inspect vendor pull requests and architecture compliance at each sprint milestone.
 
 ---

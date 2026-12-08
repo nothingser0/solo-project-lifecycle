@@ -50,7 +50,7 @@ gate_M11() {
             for party in "CLIENT PIC NAME" "DEVELOPER NAME" "FIRST PARTY" "SECOND PARTY"; do
                 # The label can sit anywhere on the line: "Signed by FIRST PARTY: Claude Agent" is the
                 # shipped form, so anchoring at the start of the line silently stopped catching it.
-                party_line=$(echo "$bast_content" | grep -iE "$party[^:]*:" | grep -iE "(claude|chatgpt|gpt[0-9._-]*|openai|anthropic|copilot|gemini|llama|assistant|agent|bot|llm|ai assistant)" | head -1)
+                party_line=$(echo "$bast_content" | grep -iE "$party[^:]*:" | grep -iE "$AI_MODEL_NAME_RE" | head -1)
                 if [ -n "$party_line" ]; then
                     echo "  ❌ $target_bast names a model as $party - the agent may draft the BAST, never sign it."
                     GATE_FAILED=1
@@ -92,7 +92,7 @@ gate_M11() {
                 if echo "$bast_content" | grep -qiE "_{5,}"; then
                     echo "  ❌ $target_bast has unfulfilled blank signature lines (______ / unassigned PIC)!"
                     GATE_FAILED=1
-                elif echo "$bast_content" | grep -iE "(FIRST|SECOND) PARTY[^:]*:" | grep -qiE "(claude|chatgpt|gpt[0-9._-]*|openai|anthropic|copilot|gemini|llama|assistant|agent|bot|llm|ai assistant)"; then
+                elif echo "$bast_content" | grep -iE "(FIRST|SECOND) PARTY[^:]*:" | grep -qiE "$AI_MODEL_NAME_RE"; then
                     # Do not print a pass next to the model-signature failure above: a gate that
                     # says "signed by both parties" and "a model signed" in the same report is
                     # the same contradiction the harness sections were fixed for.

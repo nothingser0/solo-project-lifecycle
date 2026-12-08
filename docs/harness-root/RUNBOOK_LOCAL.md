@@ -13,11 +13,11 @@ Ensure your local environment has the following installed:
 
 ---
 
-## 2. Environment Variables (.env Setup)
+## 2. Environment Variables (`.env.local` Setup)
 
-Copy the configuration template file to `.env`:
+Copy the configuration template file to `.env.local` (never commit `.env` or `.env.local`):
 ```bash
-cp .env.example .env
+cp .env.example .env.local
 ```
 
 > 💡 **Detailed Acquisition Guide**: Every variable in `.env.example` includes a dedicated step-by-step header explaining **how and where to acquire or generate** the value (console URLs, terminal one-liners for encryption keys, and callback endpoints).
@@ -105,7 +105,7 @@ npm run test:concurrency # (runs configured load/concurrency suite, e.g. tests/d
 | `Cannot find module 'x'` right after `git pull` | stale `node_modules` against a changed lockfile | `rm -rf node_modules && npm ci` (never `npm install` on CI parity) |
 | Migration fails halfway, schema in an unknown state | dirty migration history | `npm run db:reset` — drops the schema, re-runs migrations in order, re-seeds |
 | `Prisma Client not generated` | `postinstall` skipped (e.g. copied `node_modules`) | `npx prisma generate` |
-| App boots but every page shows a DB error | missing/incorrect `DATABASE_URL` in `.env` | `cp .env.example .env`, then fill the real value; confirm with `psql "$DATABASE_URL" -c 'select 1'` |
+| App boots but every page shows a DB error | missing/incorrect `DATABASE_URL` in `.env.local` | `cp .env.example .env.local`, then fill the real value; confirm with `psql "$DATABASE_URL" -c 'select 1'` |
 | Login works locally but not for a teammate | different seed data or stale cookie domain | `npm run db:reset`, then clear cookies for `localhost` |
 | `hydration failed` / `Text content does not match` | using `Date.now()`/`Math.random()`/`localStorage` during render | move it into `useEffect` or a server action — see `CONVENTIONS.md` |
 | Port 5432 already allocated | a local Postgres is already running | `docker compose stop db` or stop the local service, then restart |

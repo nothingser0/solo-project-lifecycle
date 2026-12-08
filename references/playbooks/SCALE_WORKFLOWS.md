@@ -5,7 +5,7 @@
 - [📊 Scale Classification (Engineering Risk & High-Water Mark)](#-scale-classification-engineering-risk-high-water-mark)
 - [🔵 SKALA KECIL (Fast-Track MVP / Solo Project)](#-skala-kecil-fast-track-mvp-solo-project)
 - [🟢 SKALA MENENGAH (Medium / Mid-Tier / Agency)](#-skala-menengah-medium-mid-tier-agency)
-- [🟡 Kapasitas Besar (Large: solo + advisor, wajib risk-acceptance)](#-kapasitas-besar-large--solo--advisor)
+- [🟡 Kapasitas Besar & Enterprise Phased Build](#-kapasitas-besar--enterprise-phased-build)
 - [🔴 NON-DELEGABLE (Enterprise / kewajiban berlisensi — A-Series Advisory)](#-non-delegable-enterprise--kewajiban-berlisensi--a-series-advisory)
 - [📋 Module Routing Table](#-module-routing-table)
 - [🚨 Payment Gate Enforcement](#-payment-gate-enforcement)
@@ -25,19 +25,21 @@
 
 | Scale | P0 Must-Have Features | Blast Radius & Data | External Integrations | SLA & Uptime | Governance / Team | Timeline |
 |:------|:----------------------|:--------------------|:----------------------|:-------------|:------------------|:---------|
-| **Kecil (Fast-Track MVP)** | **3–7 P0** | Rendah (tidak ada mutasi finansial/rekam medis) | DB terisolasi (tanpa webhook eksternal) | Best-effort | 1 founder / dev | <4 minggu |
-| **Menengah (Solo SaaS / Agency)** | **6–15 P0** | Sedang (transaksi langganan, billing pengguna) | Webhook Payment Gateway / SMS / Mailer | 99.0% SLA | 1 founder atau 1 Client PIC | 1–3 bulan |
-| **Besar (Platform / Scaled)** | **16–25 P0** | Tinggi (multi-cabang, mutasi finansial massal) | Integrasi multi-vendor, ETL migrasi DB | 99.5% SLA | Tim vendor / multi-divisi | 3–6 bulan |
-| **Enterprise (Mission-Critical)** | **>25 P0** | Kritis (perbankan, kesehatan, regulasi ketat) | Core banking, ERP legacy, SSO/SAML | 99.9% 24/7 SLA | Multi-stakeholder, CAB, audit berkala | 6–12+ bulan |
+| **Small / Kecil (Fast-Track MVP / Portfolio)** | **1–5 P0** | Rendah (`auth-only` login standar ok; tanpa mutasi finansial/rekam medis/PII berisiko tinggi) | DB terisolasi (tanpa webhook/payment eksternal) | Best-effort | 1 founder / dev | <4 minggu |
+| **Medium / Menengah (Solo SaaS / Agency — Standar Industri)** | **6–15 P0** | Sedang (transaksi langganan, billing, PII terkelola) | 1–3 integrasi bisnis (Payment Gateway / WhatsApp / Mailer) | 99.0% SLA | 1 founder atau 1 Client PIC | 1–3 bulan |
+| **Large / Besar (Full Platform — Standar Platform Industri)** | **16–25 P0** | Tinggi (multi-cabang, multi-tenant, mutasi finansial) | 4+ integrasi multi-vendor atau ETL migrasi DB (`M08`) | 99.5% SLA | Solo (+ signed risk acceptance) atau tim (`Team-Size: 2+`) | 3–6 bulan |
+| **Enterprise — Phased Build (`>25 P0`, capacity-only)** | **>25 P0** | Kompleksitas fitur luas **tanpa** kewajiban regulasi/audit eksternal berlisensi | Multi-service terstruktur | 99.5–99.9% SLA | Solo (Release Waves `≤15 P0/wave` + risk acceptance) atau tim (`Team-Size: 2+`) | 6–12+ bulan (per wave) |
+| **Enterprise — Non-Delegable (Advisory Only)** | **Berapa pun P0** (jika ada regulasi/legacy) | Kritis (perbankan/OJK, kesehatan, audit eksternal wajib, legacy core vendor) | Core banking, ERP legacy, SSO/SAML berlisensi | 99.9% 24/7 SLA | Multi-stakeholder, CAB, auditor berlisensi (**A00–A04 Advisory Only**) | 6–12+ bulan |
 
 ---
 
 ### Module Path by Scale:
-- **Kecil (Fast-Track MVP)**: `Intake → M04-LITE → M05 → [STOP] → M06 (+security) → M09-LITE → [STOP] → M10 → M12-LITE` (via `PROJECT_LITE.md`; durasi <4 minggu)
-- **Solo SaaS (Self-Initiated)**: `M00-lite → M01 → M02 → M04 → M05 → M06 → M07 → M10 → M12 → M13` (10 modul, skip gate klien M03/M11)
-- **Menengah (Client Commercial)**: `M01 → M02 → M03 → M04 → M05 → M06 → M07 → M09 → M10 → M11 → M12` (11 modul + gate legal)
-- **Besar (Platform)**: `M00 → M01 → M02 → M04 → M05 → M06 → M07 → M08 → M09 → M10 → M12 → M13` (12 modul termasuk M08 migrasi data)
-- **Enterprise**: Full `M00 → M13` (14 modul tanpa skip + ekstensi tata kelola RACI, ADR, CAB)
+- **Small / Kecil (Fast-Track MVP)**: `Intake → M04-LITE → M05 → [STOP] → M06 (+security) → M09-LITE → [STOP] → M10 → M12-LITE` (via `PROJECT_LITE.md`; durasi <4 minggu)
+- **Solo SaaS (Medium)**: `M00-lite → M01 → M02 → M04 → M05 → M06 → M07 → M10 → M12 → M13` (10 modul, skip gate klien M03/M11)
+- **Medium / Menengah (Client Commercial)**: `M01 → M02 → M03 → M04 → M05 → M06 → M07 → M09 → M10 → M11 → M12` (11 modul + gate legal)
+- **Large / Besar (Platform)**: `M00 → M01 → M02 → M04 → M05 → M06 → M07 → M08 → M09 → M10 → M12 → M13` (12 modul termasuk M08 migrasi data; solo wajib risk acceptance `exit 5`, atau `Team-Size: 2+` `exit 0`)
+- **Enterprise — Phased Build (`>25 P0`, tanpa Non-Delegable)**: Pecah scope ke Release Waves (`Wave 1 ≤ 15 P0`, dst.) dan jalankan `M00 → M13` per wave (+ ekstensi tata kelola `M04B`/`M05B`/`M06B` bila relevan)
+- **Enterprise — Non-Delegable (Regulasi Berlisensi / Legacy Core)**: `A00 → A04` Advisory Only (arsitektur & procurement; **tanpa solo coding**)
 
 ---
 
@@ -48,15 +50,15 @@
 **Characteristics**:
 - Solo developer / 1 developer + 1 stakeholder
 - Timeline: <4 minggu (<1 bulan)
-- Fitur: 3–7 P0 Must-Have (scope terkunci)
-- Database terisolasi, low blast radius (tanpa mutasi finansial rumit / rekam medis)
+- Fitur: 1–5 P0 Must-Have (scope terkunci; login standar `auth-only` diperbolehkan)
+- Database terisolasi, low blast radius (tanpa mutasi finansial rumit / rekam medis / high-risk PII)
 - Jalur pengiriman default: Solo / Portfolio / Internal Tool
 
 > ⚖️ **LEGACY DATA RE-CLASSIFICATION RULE**:
 > Skala Kecil berasumsi *greenfield* (data kosong). Jika proyek membutuhkan migrasi data lama (ETL relasional), proyek **otomatis naik kelas ke Skala Besar** via High-Water Mark rule dan wajib menjalankan M08 penuh.
 
 **Alur 6 Langkah Inti**:
-1. **Intake Gate** (5 pertanyaan wajib di `docs/pm/PROJECT_STATE.md`) → Klasifikasi skala otomatis.
+1. **Intake Gate** (9 field wajib di `docs/pm/PROJECT_STATE.md`) → Klasifikasi skala otomatis.
 2. **M04-LITE** (**Step 0.5: manusia menaruh referensi di `docs/design/inspiration/` — tidak bisa di-skip**, lalu logo inisial SVG ≥50B boleh, 1 benchmark visual, token anti-slop di `DESIGN.md`).
 3. **M05** (Dokumen terpadu `PROJECT_LITE.md` mencakup skema, API, dan Riskiest Assumption Test).
    🛑 **STOP 1**: Tinjau desain & spek sebelum coding.
@@ -73,7 +75,7 @@
 
 #### **Week 1: Intake + Specs (M04-LITE + M05)**
 
-**Intake Gate (hari 1)**: 5 pertanyaan wajib di `docs/pm/PROJECT_STATE.md` → klasifikasi skala.
+**Intake Gate (hari 1)**: 9 field wajib di `docs/pm/PROJECT_STATE.md` → klasifikasi skala.
 
 **M04-LITE (hari 1-2)**: **Step 0.5 dulu — manusia menaruh ≥1 referensi di `docs/design/inspiration/` (screenshot, brand board, atau `links.md` berisi URL).** Folder kosong → agent berhenti dan bertanya; tanpa itu logo, SITEMAP, components, dan `DESIGN.md` tidak boleh dibuat. Sesudahnya: logo placeholder (monogram SVG ≥50B), 1 benchmark, 5-state matrix pada 1-3 layar utama — runbook: `docs/modules/variants/04_UIUX_LITE.md`.
 
@@ -85,7 +87,7 @@
 #### **Week 2-3: M06 Build (+ security)**
 
 **M06 - Coding (hari 4-14)**:
-- Scaffold + DB migrations + auth + core CRUD (3-7 P0)
+- Scaffold + DB migrations + auth + core CRUD (1–5 P0)
 - Verifikasi per-stack (Next.js: `pnpm build` + `tsc --noEmit` + `pnpm audit`; Laravel: `artisan test`; Django: `pytest`; Go: `go test ./...`)
 - Security baseline: `docs/qa/SECURITY_CHECKLIST_SMALL.md` (absorbs M07)
 - Output: working app on staging URL
@@ -118,7 +120,7 @@
 **Deliverables**:
 - Source code (Git repo)
 - Staging + Production URLs
-- Documentation (`README.md`, `RUNBOOK_PRODUCTION.md`)
+- Documentation (`README.md`, `docs/pm/RUNBOOK_OPS.md`)
 
 ---
 
@@ -127,7 +129,7 @@
 **Characteristics**:
 - 1 Solo Developer + 1 Client Single PIC (or small team 2–3 devs)
 - Timeline: 1–3 bulan
-- Fitur: 8–15 P0 Must-Have (terkunci formal di `SCOPE_STATEMENT.md`)
+- Fitur: 6–15 P0 Must-Have (terkunci formal di `SCOPE_STATEMENT.md`) — standar umum aplikasi produksi industri
 - Integrasi eksternal: Webhook Payment Gateway, WhatsApp API, transactional email
 - Model pengiriman: Client Commercial (Software House/Freelance) atau Solo SaaS Mandiri
 
@@ -137,7 +139,7 @@
 
 ```text
 [ FASE 1: INTAKE & REGULASI ]
-  • Intake 5 pertanyaan + evaluasi sektor (medis/keuangan)
+  • Intake 9 field + evaluasi sektor (medis/keuangan)
   • Tentukan Delivery: client / solo
 
 [ FASE 2: COMMERCIAL LOCK (M03) ] ──► 🛑 STOP 1 (DP 30% Cair)
@@ -178,30 +180,30 @@
 
 ---
 
-## 🟡 Kapasitas Besar (Large) — solo + advisor
+## 🟡 Kapasitas Besar & Enterprise Phased Build
 
-> **Kapasitas, bukan larangan.** Skala Besar **16–25 P0 tanpa kewajiban non-delegable** boleh
-> dikerjakan solo. Ini risiko *jadwal/kualitas* yang berjalan atas namamu sendiri, jadi keputusan
-> ada di tangan manusia — tapi harus **diterima secara tertulis** di
-> `docs/pm/SOLO-CAPACITY-RISK-ACCEPTANCE.md` (nama manusia + tanggal asli).
+> **Kapasitas, bukan larangan.** Proyek **Large (16–25 P0)** maupun **Enterprise Phased Build (>25 P0 tanpa kewajiban audit eksternal / legacy core)** boleh
+> dikerjakan! Jika dikerjakan tim (`Team-Size: 2+`), classifier mengembalikan **exit 0** langsung. Jika dikerjakan solo (`Team-Size: 1`),
+> ini adalah risiko *jadwal/kualitas* sehingga manusia harus menerimanya secara tertulis di
+> `docs/pm/SOLO-CAPACITY-RISK-ACCEPTANCE.md` (nama manusia + tanggal asli) dan memecah `>25 P0` ke **Release Waves (≤15 P0/wave)**.
 > `classify-scale.sh` mengembalikan **exit 5**, dan `validate-gate.sh` meneruskannya:
-> artefak lolos, tapi verdict gerbangnya juga **exit 5** — tidak pernah hijau bersih.
+> artefak lolos, tapi verdict gerbangnya juga **exit 5** — tidak pernah hijau bersih untuk solo.
 > Kegagalan artefak tetap **exit 1** (override tidak menyembunyikan yang bolong).
-> Tanpa berkas itu → **exit 2** (diblokir).
-> Advisor (A00–A04) tetap wajib untuk lapisan tata kelola; kodingnya berjalan solo.
+> Tanpa berkas itu (dan tanpa `Team-Size >= 2`) → **exit 2** (diblokir).
+> Coding berjalan bertahap sepanjang `M00–M13` per Release Wave.
 
 ---
 
 ## 🔴 NON-DELEGABLE (Enterprise / kewajiban berlisensi) — A-Series Advisory
 
 > ⛔ **BLOKIR KERAS — tidak bisa di-override**:
-> Proyek dengan **>25 fitur P0**, atau **kewajiban non-delegable apa pun pada skala berapa pun** —
-> kewajiban audit/sertifikasi eksternal formal atau persetujuan sektoral non-delegable, penggantian core legacy, atau multi-cabang dengan
-> mutasi finansial massal — **tidak dapat diselesaikan solo**, karena hasilnya adalah sertifikat
+> Proyek pada **skala berapa pun** dengan **kewajiban non-delegable** —
+> kewajiban audit/sertifikasi eksternal formal (OJK, BI, ISO 27001, PCI-DSS, HIPAA, dsb.), persetujuan sektoral non-delegable, atau penggantian core legacy milik vendor lain (`Intake-Legacy-Core: yes`) —
+> **tidak dapat diselesaikan solo**, karena hasilnya adalah sertifikat
 > audit atau keterlibatan vendor berlisensi yang tak bisa diterbitkan sendiri.
-> Berkas risk-acceptance **tidak membuka** blokir ini: tanda tangan tidak bisa memproduksi auditor.
+> Berkas risk-acceptance maupun `Team-Size` **tidak membuka** blokir ini: tanda tangan tidak bisa memproduksi auditor.
 > `classify-scale.sh` mengembalikan **exit 2** dan mode solo dialihkan menjadi
-> **Lead Enterprise Architect / Technical Advisor**.
+> **Lead Enterprise Architect / Technical Advisor (`A00–A04`)**.
 
 ---
 
@@ -274,11 +276,9 @@
 
 **Stakeholder Collaboration**:
 - `templates/03-governance/RACI_MATRIX.md` - Responsible/Accountable/Consulted/Informed for major decisions
-- `templates/03-governance/MEETING_CADENCE_GUIDE.md` - Standups, sprint reviews, steering committee, QBR
-- `templates/03-governance/EXECUTIVE_DECK_TEMPLATE.md` - 10-15 slide deck for C-level (traffic light status)
-- `templates/03-governance/ESCALATION_MATRIX.md` - Severity levels, response times, escalation paths
 - `templates/03-governance/STAKEHOLDER_REGISTER.md` - Power/Interest matrix, communication frequency
-- `templates/03-governance/COMMUNICATION_PLAN.md` - Who gets what info, when, via which channel
+- `templates/03-governance/COMMUNICATION_PLAN.md` - Who gets what info, when, via which channel, plus meeting cadence & escalation paths
+- `templates/08-maintenance-ops/INCIDENT_RESPONSE_TEMPLATE.md` - Severity levels, response times, escalation contacts
 
 **Pre-Sales & Vendor Evaluation**:
 - `templates/00-pre-sales-enterprise/RFP_RESPONSE_TEMPLATE.md` - Government/corporate tender response (technical + commercial)
@@ -286,7 +286,7 @@
 - `templates/00-pre-sales-enterprise/POC_PLAN_TEMPLATE.md` - Proof-of-concept scope (2-4 weeks, success criteria)
 
 **Change & Release Management**:
-- `templates/03-governance/CAB_PROCESS.md` - Change Advisory Board (RFC approval, risk assessment, rollback plan)
+- `templates/03-governance/GOVERNANCE_HANDOVER_PACK_TEMPLATE.md` - Change Advisory Board (CAB) protocol, RFC approval, and governance handover
 - `templates/07-release-handover/RELEASE_APPROVAL_CHECKLIST.md` - 10-section go/no-go gate (code, tests, security, perf, rollback)
 
 **Operations & Training**:
@@ -377,8 +377,8 @@
 
 **Phase 3: Development & Instrumentation** (12-20 minggu):
 - Week 17-32: M06 Development Execution
-  - **Change Control**: `CAB_PROCESS.md` (production changes require RFC approval)
-  - **Governance**: `MEETING_CADENCE_GUIDE.md`, `ESCALATION_MATRIX.md`
+  - **Change Control**: `GOVERNANCE_HANDOVER_PACK_TEMPLATE.md` (`docs/governance/CAB_APPROVAL.md` — production changes require RFC approval)
+  - **Governance**: `COMMUNICATION_PLAN.md`, `INCIDENT_RESPONSE_TEMPLATE.md`
   - **Security**: `AUDIT_TRAIL_REQUIREMENTS.md` (log all privileged actions)
 - Week 33: M06B Product Instrumentation & Analytics Setup
 
@@ -402,7 +402,7 @@
 **Phase 8: Post-Launch Support** (90 hari + ongoing):
 - Week 45-57: M12 Warranty Period (3 bulan)
 - Month 4-12: M13 Product Operations & Continuous Iteration
-  - **Templates**: `FINANCIAL_TRACKING.md`, `EXECUTIVE_DECK_TEMPLATE.md` (monthly QBR)
+  - **Templates**: `FINANCIAL_TRACKING.md`, `METRICS_BASELINE_REPORT_TEMPLATE.md` (monthly/quarterly review)
 
 **Total Timeline**: **40-44 minggu (10-11 bulan) untuk full implementation + 3 bulan warranty**
 
@@ -592,8 +592,8 @@ ELSE IF scale == "Menengah":
 
 ELSE IF scale == "Besar":
   → Prasyarat: TIDAK ADA kewajiban non-delegable, dan `docs/pm/SOLO-CAPACITY-RISK-ACCEPTANCE.md`
-    ditandatangani manusia (classify-scale.sh → exit 5). Jika ada kewajiban non-delegable
-    (regulasi statutori / core legacy) → JANGAN lewat cabang ini; lompat ke jalur Enterprise.
+    ditandatangani manusia (classify-scale.sh → exit 5) ATAU `Team-Size: 2+` dengan `Team-Confirmed-By:` (exit 0).
+    Jika ada kewajiban non-delegable (formal assurance / core legacy) → JANGAN lewat cabang ini; lompat ke Enterprise Advisory (`A00–A04`).
   → Path: M02 → M03(SOW+MSA) → M04 → M05 → M06 → M07(pentest) → M08(migration) → M09(UAT) → M10(CAB) → M11(training+BAST) → M12(warranty)
   → Total lifecycle: M01 + 11 scale-specific = 12 modules
   → Timeline: 3–6 bulan (kalender 32–36 minggu dengan paralelisasi vendor)
@@ -604,16 +604,17 @@ ELSE IF scale == "Besar":
 END
 ```
 
-**Enterprise Path (Separate - Pre-M01)**:
+**Enterprise Paths (Split by Predicate — `SKILL.md` Scale Router)**:
 ```
-IF project context == RFP/tender/corporate/regulated (statutory audit constraints):
-  → Start: M00 (Product Discovery) validates RFP requirements
-  → M01 performs feasibility check (scale already known from RFP context)
-  → Path: M00 → M01 → M02 → ... → M13 (all 14 modules)
-  → Total lifecycle: 14 modules (M00 through M13)
-  → Timeline: 40-44 minggu + 3 bulan warranty + ongoing M13
-  → Payment: 20-30-30-20% (4 milestones)
-  → Gates: M00 feasibility gate, M03 DP gate, M04 design freeze gate, M05 tech spec gate (M05B capacity artifacts are playbook work products, not validated by validate-gate), M07 pentest gate, M09 UAT gate, M11 BAST gate
+IF project carries a NON-DELEGABLE obligation (OJK/BI/ISO 27001/PCI-DSS/HIPAA/external audit OR legacy-core replacement at ANY size):
+  → ⛔ HARD BLOCK (classify-scale.sh exit 2) — NO solo coding
+  → Route: Advisory Series A00 → A01 → A02 → A03 → A04 (`docs/modules/A00_ENTERPRISE_ADVISORY_SERIES.md`)
+  → Instrument: Consulting Agreement (Net 30 / retainer); client team or procured vendor builds
+
+ELSE IF project is CAPACITY-ONLY Enterprise (>25 P0 features, NO non-delegable obligation):
+  → Prasyarat: signed `docs/pm/SOLO-CAPACITY-RISK-ACCEPTANCE.md` (exit 5) OR human-confirmed `Team-Size: 2+` (`Team-Confirmed-By:`, exit 0)
+  → Path: Phased Build in Release Waves (≤15 P0/wave) along M00 → M13 (+ M04B/M05B/M06B playbook extensions)
+  → Gates: M00, M03 DP gate, M04 design freeze, M05 tech spec gate, M07, M09 UAT gate, M11 BAST gate per wave
 ```
 
 ---

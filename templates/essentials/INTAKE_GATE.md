@@ -15,7 +15,10 @@
 2. **Success Metric** — the single measurable number that defines "done" (e.g., "10 users can create a task")
 3. **Must-Have Features & Explicit Non-Features** — the 1–5 P0 features (focused core loop) AND at least 1 thing NOT built
 4. **Time Capacity** — hours per week × weeks available (drives scope pruning)
-5. **Login or Personal/Sensitive Data** — `yes | no` (yes → identify personal and sensitive data, apply privacy/security safeguards, and record the scope; this alone does not trigger Enterprise)
+5. **Login or Personal/Sensitive Data** — `no | auth-only | yes`:
+   - `no`: no login or personal data.
+   - `auth-only`: standard login/session (email/password or OAuth via BaaS/framework auth) **without** financial mutations, medical records, ID/KTP, or confidential PII → **stays Small-compatible** (typical for portfolio/MVP apps).
+   - `yes`: financial mutations, medical/health records, ID/KTP, or high-risk PII → **elevates to Medium** (requires privacy/security safeguards in M05/M06; baseline privacy alone does not trigger Enterprise).
 6. **Legacy Core Replacement** — `yes | no`: does the work replace or integrate a system whose data/behaviour a licensed vendor or the client's own team currently owns (core banking, ERP, hospital HIS)? `yes` → **non-delegable: advisory only (A00–A04), never solo coding**, at any size. A capacity risk-acceptance file cannot open this block.
 
 ---
@@ -24,9 +27,11 @@
 
 These three decide the tier when the answer is not "none". They are **not optional placeholders**: an absent field is not the same as "none", and while it is absent the classifier cannot see the risk, so a payment webhook or a multi-tenant hierarchy silently stays "Small".
 
-7. **External Integrations** — which third-party services/webhooks the MVP calls (`none`, or a comma-separated list: Midtrans, Xendit, WhatsApp, SendGrid, …). **Any one integration raises the tier to Medium; 4+ raise it to Large.**
+7. **External Integrations** — which third-party business services/webhooks the MVP calls (`none`, or a comma-separated list: Midtrans, Xendit, WhatsApp, SendGrid, …). Built-in BaaS/framework auth (`Supabase Auth`, `NextAuth`, `Clerk`) counts as `none` here when paired with `auth-only`. **Any 1–3 external business integrations/webhooks raise the tier to Medium; 4+ raise it to Large.**
 8. **Branch / Tenant Hierarchy** — `no | yes` (multi-branch, multi-tenant, or franchise hierarchy). `yes` → Large.
 9. **Privacy and Formal Assurance** — state baseline privacy separately from a formal obligation, using one of these unambiguous forms: `none`; `baseline privacy (UU PDP); formal assurance: none`; or `baseline privacy (UU PDP); formal assurance: required — [specific external audit/certification/sector approval]`. Baseline privacy duties require safeguards but do not alone change scale or block solo coding. Only `formal assurance: required` with a specific non-delegable obligation routes to Enterprise advisory (A00–A04). Phrases such as “no audit required” must never trigger Enterprise.
+
+*(Optional)* **Team Size** — `Team-Size: 1` (default, solo) or `2+` (multi-developer team). When `Team-Size >= 2` and no non-delegable obligation exists, `Large` and `Enterprise (>25 P0)` clear the capacity gate directly **only when paired with a human confirmation** (`Team-Confirmed-By: <real human name>` or `Team-Roster: <names>`). An AI agent may never self-declare `Team-Size >= 2` to bypass solo capacity limits.
 
 Answer `none` / `no` explicitly when there is nothing to declare. Leaving the line out fails the Intake Gate.
 
@@ -69,11 +74,13 @@ If Triage-Spreadsheet-Test is `FAIL`, do not proceed to M04. Report it and stop.
 
 ```
 - Delivery: [solo | portfolio | client | internal]
+- Team-Size: [1 | 2+]   # optional; default 1 (solo)
+- Team-Confirmed-By: [real human name — required when Team-Size >= 2 on Large/Enterprise]
 - Intake-Success-Metric: [measured outcome]
 - Intake-P0-Features: [N] (list)
 - Intake-Non-Features: [explicit exclusions]
 - Intake-Time-Capacity: [X hrs/week x Y weeks = Z hrs]
-- Intake-Sensitive-Data: [yes | no]
+- Intake-Sensitive-Data: [no | auth-only | yes]
 - Intake-Integrations: [none | comma-separated list]
 - Intake-Branch-Hierarchy: [no | yes]
 - Intake-Compliance: [none | baseline privacy (UU PDP); formal assurance: none | baseline privacy (UU PDP); formal assurance: required — (specific external audit/certification/sector approval)]

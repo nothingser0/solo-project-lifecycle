@@ -184,3 +184,14 @@ Embed this ready-to-use SVG snippet directly into `docs/specs/FSD.md` or markdow
   <text x="505" y="219" text-anchor="middle" class="conn-label">REST API</text>
 </svg>
 ```
+
+---
+
+## 6. Isometric Technical Figures & Brand SVG Assets (Craft Upgrade)
+
+*(Adapted from `wheresryan22/anatomy` & `Teddarific/skills` `anatomy-asset`, MIT — use when authoring high-craft isometric explainers, landing-page hero visuals, or spot illustrations instead of flat boxes-and-arrows.)*
+
+- **Object-as-Explanation / Object-as-Promise**: Replace floating slabs, generic cards, or abstract icon-boxes with a concrete physical mechanism/object whose working *is* the concept (e.g. a pin-tumbler lock for cache keys, a dial test rig for spring physics, a vault door for zero-data-loss storage), driven by real proportions and numbers.
+- **Filled Solids, 4-Tone Hierarchy & True Painter's Order**: Draw opaque filled solids (no transparent wireframes or dashed hidden lines) painted strictly back-to-front, bottom-to-top — split any element that wraps another (springs around a rod, frame bars around a carriage) into back and front halves. Enforce a 4-tone value hierarchy (`lo` base/feet -> `mid` structure -> `hi` subject -> **1 `lit` focal accent**), staying mostly monochrome grounded in the page colour with one scoped brand accent ramp.
+- **Line Resolution & 1×/4× Craft Check**: Every seam, tick, rib, cable, and connector must terminate cleanly on a real face, edge, outline, or terminal dot — zero floating leader lines, bare mid-surface stops, or colliding pipes. Verify readability at `1×` (including `390px` mobile) and inspect junctions at `4×` zoom in both light and dark themes. Scale stroke weight to target canvas width (`~0.5px` for `160–320px` spots, `0.6px` for `600px` figures, `0.8–1px` for `1200px` heroes).
+- **Safe Zones, XML Validity & Ambient Motion**: Reserve clean safe zones for headline copy (hero art occupying ~55–65% of its region). Validate standalone `.svg` files with `xmllint --noout` (invalid XML renders blank inside `<img>`). Keep ambient asset motion CSS-only (2–3 slow out-of-phase elements that never break painter's order and freeze under `prefers-reduced-motion`). If layering a WebGL shader (light/fire/water) between back and front SVG layers, clamp DPR `<= 1.5`, pause offscreen, design light-theme shaders for paper (premultiplied normal alpha, never dark-mode `screen`), and keep the SVG fully legible when WebGL is off.

@@ -6,7 +6,7 @@ This document provides practical guidelines for solo developers to design profes
 
 ## 1. `DESIGN.md` Workflow: Maximum Efficiency for Solo Developers
 
-> **Workflow Note:** This guide defaults to pure Markdown `DESIGN.md` workflow with modern component libraries (shadcn/ui, Tailwind). Interactive visual prototyping (v0, Figma, Bolt) is optional.
+> **Workflow Note:** This guide pairs `DESIGN.md` tokens with the M04 **Interactive Code Prototype** (`docs/design/components/index.html` + role-scoped HTML screens in `docs/design/screens/<role>/` linked to `docs/design/shared/css/styles.css` & `docs/design/shared/js/app.js`). Step 0.5 (human-supplied references in `docs/design/inspiration/`) is mandatory at every scale before any visual artifact is authored.
 
 Solo developers should never waste time designing twice (first on a vector canvas, then recoding from scratch). Use `DESIGN.md` as the single source of truth for visual decisions across all project scales, from Small to Enterprise.
 
@@ -48,11 +48,11 @@ Sebelum merancang prototipe atau menulis `SITEMAP.md`, struktur halaman tidak bo
 | **Large & Enterprise** | **100% of all pages** covering all user roles & permissions | Live Web Staging + WCAG AA Accessibility Compliance Audit |
 
 ### 1.3 Modular & Reusable Architecture for Prototype Screens
-When building prototype screens in `docs/design/screens/`:
+When building prototype screens in `docs/design/screens/<role>/`:
 - **Separate HTML, CSS, and JS**:
-  - `css/styles.css`: Centralized design system (tokens from `DESIGN.md`, base typography, `.btn`, `.card`, `.badge`, `.navbar`, `.sidebar`, form controls).
-  - `js/app.js`: Centralized interaction behaviors (active nav detection, modal backdrop handlers, toast notifications, 5-state matrix preview switcher).
-  - Screen HTMLs (`index.html`, `rooms.html`, `billing.html`): Clean semantic markup linking to the shared CSS and JS (`<link rel="stylesheet" href="css/styles.css">` and `<script src="js/app.js"></script>`).
+  - `docs/design/shared/css/styles.css`: Centralized design system (tokens from `DESIGN.md`, base typography, `.btn`, `.card`, `.badge`, `.navbar`, `.sidebar`, `.select-popover`, form controls).
+  - `docs/design/shared/js/app.js`: Centralized interaction behaviors (active nav detection, modal backdrop handlers, toast notifications, 5-state matrix preview switcher).
+  - Role-scoped Screen HTMLs (`docs/design/screens/public/index.html`, `docs/design/screens/user/dashboard.html`, `docs/design/screens/admin/overview.html`): Clean semantic markup linking to the shared CSS and JS (`<link rel="stylesheet" href="../../shared/css/styles.css">` and `<script src="../../shared/js/app.js"></script>`).
 - **Eliminate Disjointed Inline Slop**:
   - Never write monolithic HTML files with duplicate inline `<style>` tags or arbitrary hardcoded classes per screen.
   - Ensures navbar layout, button heights, card paddings, font scales, and badge styles remain 100% identical and consistent across every route in `SITEMAP.md`.
@@ -70,15 +70,14 @@ Sebelum menunjukkan prototipe kepada klien atau sebelum menandatangani Design Fr
   4. **Audit Paritas Navigasi**: Memeriksa menu sidebar dan navbar di seluruh layar; mencegah perbedaan nama brand atau menu navigasi yang hilang antar-halaman.
   5. **Auto-Fixing**: Otomatis menyuntikkan tag stylesheet, script interaktif, dan meta viewport mobile yang hilang.
 
-### 1.5 Standar Kelengkapan Prototipe: 100% Layar Sitemap & Simulasi Multi-Role
+### 1.5 Standar Kelengkapan Prototipe: 100% Layar Sitemap & Pemisahan Subfolder Role
 Untuk memastikan peninjau dapat mengevaluasi aplikasi secara utuh sebelum masuk ke tahap koding M06:
 1. **Cakupan 100% Layar SITEMAP.md**:
-   - Setiap rute `SCR-01..SCR-NN` yang ada di `docs/specs/SITEMAP.md` **wajib** dibuatkan file HTML prototipe konkretnya di `docs/design/screens/`.
+   - Setiap rute `SCR-01..SCR-NN` yang ada di `docs/specs/SITEMAP.md` **wajib** dibuatkan file HTML prototipe konkretnya di `docs/design/screens/<role>/`.
    - Dilarang hanya membuat 1 halaman dashboard utama lalu membiarkan halaman sekunder lainnya kosong. Seluruh alur aplikasi harus bisa diklik dan dijelajahi.
-2. **Pengujian Multi-Role Interaktif (RBAC Testing)**:
-   - Pasang `#role-switcher` di navbar prototipe yang membaca dan menyimpan role aktif ke `localStorage` (Guest, User, Staff, Manager, Owner).
-   - Gunakan atribut `data-roles="owner,manager"` pada menu sidebar dan tombol aksi agar menu otomatis disaring sesuai role yang sedang aktif.
-   - Gunakan atribut `data-role-mask="staff,user,guest"` untuk memverifikasi penyembunyian data sensitif (seperti omzet atau nomor rekening bank) dari pandangan staff atau publik.
+2. **Pemisahan Multi-Role via Subfolder (ZERO Runtime `#role-switcher`)**:
+   - **DILARANG** memasang runtime `#role-switcher` DOM-hiding di navbar prototipe (`docs/modules/04_UIUX_PROTOTYPING.md` & `M04.sh`).
+   - Pisahkan tampilan setiap role ke subfolder masing-masing: `docs/design/screens/public/`, `docs/design/screens/user/`, `docs/design/screens/staff/`, dan `docs/design/screens/admin/`, sehingga setiap role benar-benar memiliki navigasi, aksi, dan masking data sensitif yang terisolasi bersih (tanpa tombol disabled atau kebocoran data eksekutif ke tampilan staff).
 
 ---
 
@@ -98,6 +97,13 @@ Mature software design is characterized by **readability and interaction clarity
    - Never leave a screen completely blank when a new user first signs up.
    - Always provide concise illustrations, guiding copy, and a Call-to-Action button (*"No documents created yet. Click the button below to create your first document."*).
    - Replace generic spinning loading spinners with *Skeleton Loaders* mimicking the card/table layout to eliminate visual jarring (*zero layout shift*).
+
+### 2.1 Landing Page Conversion & Structure Discipline
+A landing page is **not** a multi-intent homepage — it wins one intent: **one offer -> one audience -> one primary action**.
+- **Choose 1 Layout Archetype**: *Classic hero + sections* (product obvious from a screenshot or live HTML demo via `templates/ui/interactive-html-demo.tsx`), *Long-form story* (high buyer skepticism), *Minimal conversion page* (warm traffic / waitlist / download), or *Comparison page* (`X vs Y` search intent).
+- **Message Match & Above-the-Fold Discipline**: Mirror the exact traffic/ad promise in the hero headline (outcome + audience), subheadline (specificity), **one** primary CTA (verb + what they get — never `"Submit"` or `"Learn more"`), one real proof signal, and one real product visual. Repeat the identical CTA at the bottom.
+- **Objections, Risk Reversal & Wrapping**: Write benefit bullets as quantified outcomes rather than feature lists; place risk reversal (trial, cancel-anytime, guarantee) and FAQ near friction points; apply `text-wrap: balance` on headings and `text-wrap: pretty` on body copy so no single orphan word dangles on the final line.
+- **Campaign SEO/AEO Split**: Mark ephemeral ad-only or time-bound campaign pages `noindex`; index evergreen landing pages with clear Q&A FAQ structure (and FAQ schema where appropriate) for search and AI answer engines.
 
 ---
 

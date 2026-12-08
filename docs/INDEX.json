@@ -449,6 +449,10 @@
       "cataloged": true
     },
     {
+      "path": "patterns/qa/WEB_QUALITY_EVIDENCE_PATTERN.md",
+      "cataloged": true
+    },
+    {
       "path": "patterns/resilience/FAULT_TOLERANCE_AND_DEGRADATION_PATTERN.md",
       "cataloged": true
     },
@@ -1917,16 +1921,40 @@
       "cataloged": false
     },
     {
+      "path": "templates/ui/charts-core.tsx",
+      "cataloged": true
+    },
+    {
+      "path": "templates/ui/charts.css",
+      "cataloged": true
+    },
+    {
+      "path": "templates/ui/component-stress-harness.tsx",
+      "cataloged": true
+    },
+    {
+      "path": "templates/ui/glass-and-elevation.css",
+      "cataloged": true
+    },
+    {
+      "path": "templates/ui/interactive-html-demo.tsx",
+      "cataloged": true
+    },
+    {
       "path": "templates/ui/motion-tokens.css",
-      "cataloged": false
+      "cataloged": true
+    },
+    {
+      "path": "templates/ui/proposal-deck-starter.html",
+      "cataloged": true
     },
     {
       "path": "templates/ui/scroll-scrub-engine.js",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/ui/scroll-world-index.html",
-      "cataloged": false
+      "cataloged": true
     }
   ]
 }

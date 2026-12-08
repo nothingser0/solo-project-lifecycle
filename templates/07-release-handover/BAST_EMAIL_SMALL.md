@@ -97,29 +97,32 @@ After the 30-day warranty period:
 
 ---
 
-## 6. Payment Confirmation
+## 6. Final Settlement Confirmation ("No Pay, No Root")
 
-**Final Payment**: Rp [Amount] (50% balance)  
-**Payment Due**: Within 7 days of acceptance  
+> **M11 Golden Rule**: Repo ownership transfer, server root credentials, and BAST execution occur **ONLY AFTER 100% final settlement has cleared** in the Developer's bank account.
+
+**Final Settlement Amount**: Rp [Amount] (50% final balance — 100% settled)  
+**Payment Status**: [CONFIRMED RECEIVED on YYYY-MM-DD / Bank Reference: REF-XXX]  
 **Account Details**: [Bank name, account number]
 
 ---
 
 ## 7. Acceptance Confirmation
 
-**Please reply to this email with the following statement to confirm acceptance:**
+**Once final settlement has cleared and all credentials/repos above have been transferred, please reply to this email with the following statement to confirm acceptance:**
 
 ```
 I, [Client Name], on behalf of [Company Name], confirm that I have:
+- Completed final settlement (100%)
 - Reviewed all deliverables listed above
 - Completed UAT successfully
-- Received all credentials and documentation
+- Received all transferred repository ownership, credentials, and documentation
 - Understood the warranty terms
 
 I hereby APPROVE the final handover of [Project Name].
 
-Signed: [Your Name]
-Date: [Today's Date]
+Signed: [Client Name]
+Date: [YYYY-MM-DD]
 ```
 
 **Important**: Your reply to this email serves as legal acceptance of the project. Please save this email thread for your records.
@@ -128,11 +131,10 @@ Date: [Today's Date]
 
 ## 8. Next Steps
 
-After your approval:
-1. **We will**: Invoice final payment (50% balance)
-2. **You pay**: Within 7 days
-3. **Warranty starts**: From today for 30 days
-4. **Support**: Email us for any issues (warranty terms apply)
+1. **Settlement Cleared**: 100% final payment verified in bank account prior to root handover
+2. **Transfer Complete**: Repository ownership + root credentials delivered via encrypted channel (rotate passwords within 7 days)
+3. **Warranty Starts**: 30 calendar days from BAST acceptance date (`[Start Date]` to `[End Date]`)
+4. **Support**: Email us for any covered bugs during the warranty window (M12)
 
 ---
 
@@ -164,14 +166,15 @@ Best regards,
 
 ## For Developer: How to Use This Template
 
-### Step 1: Prepare Before Sending
-- [ ] Test all URLs work
-- [ ] Verify all credentials are correct (double-check!)
-- [ ] Generate PDFs for attachments
-- [ ] Save copy of this email (you'll need it for invoicing)
+### Step 1: Verify 100% Final Settlement ("No Pay, No Root")
+- [ ] Issue final settlement invoice (50% balance) right after M10 Go-Live
+- [ ] Confirm 100% final payment has cleared in your bank statement **BEFORE** transferring repo ownership or root credentials
+- [ ] Test all URLs and double-check all encrypted credentials (Bitwarden Send / 1Password)
+- [ ] Generate PDFs for attachments (`WARRANTY_POLICY.pdf`, `USER_MANUAL.pdf`)
 
-### Step 2: Send Email
-- [ ] Fill in all `[placeholders]`
+### Step 2: Transfer Access & Send BAST Email
+- [ ] Transfer Git repo ownership and root credentials via encrypted channel
+- [ ] Fill in all `[placeholders]` including bank settlement confirmation date
 - [ ] Attach warranty policy PDF
 - [ ] Send from professional email (not Gmail personal)
 - [ ] CC yourself for records
@@ -183,9 +186,8 @@ Best regards,
 
 ### Step 4: After Approval Received
 - [ ] **Save client's approval reply email as PDF** (legal proof!)
-- [ ] Send invoice for final payment (50%)
 - [ ] Start warranty countdown (30 days from approval date)
-- [ ] Set calendar reminder for warranty end date
+- [ ] Set calendar reminder 14 days before warranty end date for retainer transition
 
 ---
 
@@ -262,13 +264,11 @@ For formal BAST, use `templates/07-release-handover/BAST_TEMPLATE.md`
 ## Integration with Workflow
 
 **M11 Handover Steps**:
-1. Complete all deliverables (code, docs, credentials)
-2. Send this BAST email
-3. Wait for client approval reply (2-3 days)
+1. Issue final settlement invoice after M10 Go-Live and confirm 100% payment in bank ("No Pay, No Root")
+2. Transfer repository ownership and root credentials via encrypted channel + deliver docs
+3. Send this BAST email and wait for client approval reply (2-3 days)
 4. Save approval reply as PDF
-5. Send invoice for final payment
-6. Start 30-day warranty countdown
-7. Hand over complete → Move to M12 (if warranty work needed)
+5. Start 30-day warranty countdown → Move to M12 (Warranty & SLA)
 
 ---
 

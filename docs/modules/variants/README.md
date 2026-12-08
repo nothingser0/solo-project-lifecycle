@@ -14,7 +14,7 @@ Scale-specific alternatives to a main runbook. A variant **replaces** its parent
 
 ## Why these live outside the parent folder
 
-`scripts/verify/verify-all.sh` checks §2 (module presence) and §6 (runbook token budget ≤~2k) against `docs/modules/*.md`. Keeping variants one level down means the module-count check stays at exactly 14 runbooks + README, and a variant's size is not counted against the parent module's budget — they are read at different times and never co-loaded.
+`scripts/verify/verify-all.sh` checks §2 (module presence) and §6 (runbook token budget ≤~4.5k) against `docs/modules/*.md`. Keeping variants one level down means the module-count check stays at exactly 14 runbooks + README, and a variant's size is not counted against the parent module's budget — they are read at different times and never co-loaded.
 
 ## Adding a variant
 

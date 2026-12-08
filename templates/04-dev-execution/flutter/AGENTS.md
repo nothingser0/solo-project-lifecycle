@@ -104,3 +104,10 @@
 - **Avoid Rebuilds**: Use const constructors, keys, and memoization
 - **Images**: Use cached_network_image for network images
 - **Lists**: Use ListView.builder for long lists (lazy loading)
+
+---
+
+## Prototype & Design Token Fidelity (M04 -> M06)
+
+- **Prototype source of truth**: Every screen frozen in M04 lives under `docs/design/screens/<role>/` (mapped in `docs/specs/SITEMAP.md` and `docs/specs/DESIGN_SPEC.md`). Port its layout, hierarchy, spacing, colors, and micro-interactions verbatim — never invent layouts from memory.
+- **Design tokens**: Take every color, font size, radius, and spacing value from root `DESIGN.md` (deployed from `docs/harness-root/DESIGN.md`). Record `SCR-xx` port traceability in component tests or a screen manifest; never leak `SCR-xx`, `REQ-xx`, or `M06-xx` codes into user-facing UI markup.

@@ -149,6 +149,11 @@ export const metadata = {
 };
 ```
 
+**Banner Composition & Export Hygiene** *(adapted from `nextlevelbuilder/ui-ux-pro-max-skill` `banner-design`, MIT)*:
+- **Keep generated visuals text-free**: Overlay headlines, subtext, logo, and CTA in HTML/CSS over text-free photography, CSS geometry, or generated backgrounds so copy stays crisp, editable, and verifiable at `>= 4.5:1` contrast (max 2 fonts, single clear CTA).
+- **Safe zones & channel rules**: Keep critical subject/copy inside the central **70–80%** safe zone (platforms crop edges across mobile/desktop); keep text coverage **< 20%** for paid display/social ads; use **300 DPI / CMYK / 3–5mm bleed** for print exports.
+- **Deterministic naming**: Store campaign variants under `assets/banners/{campaign}/` using `{style}-{width}x{height}.png` (or `{YYMMDD}-{style}-{width}x{height}.png` for dated campaigns) and verify exact exported pixel dimensions and crop before shipping.
+
 ---
 
 ### 2.4 PWA Assets (OPTIONAL — For Mobile App Experience)
@@ -205,6 +210,10 @@ export const metadata = {
 - **Screenshots**: Cleanshot X (Mac), Flameshot (Linux/Windows)
 - **Mockups**: Figma Device Mockups, Mockuuups.studio
 - **GIF/Video**: ScreenToGif, Loom (screen recording)
+
+**Device-Frame Mockup Hygiene** *(adapted from `ibelick/skills` `device-frames`, MIT)*:
+- Build hardware frames with **deterministic vector/CSS geometry**, never AI image synthesis (which hallucinates hinges, bezels, and screen ratios). Lay out screen content at the device's native logical aspect ratio first, then scale the entire device uniformly (never stretch; report any `cover` crop).
+- Keep outer case, bezel, camera cutout, and screen as separate layers with cutouts above the clipped screen rectangle; omit manufacturer logos, and never stack synthetic status bars/home indicators on top of screenshots that already contain native system UI.
 
 ---
 

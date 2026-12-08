@@ -68,3 +68,20 @@ If you catch yourself planning any of the following, pause immediately:
 2. Building custom authentication or custom cryptography instead of using battle-tested libraries/services.
 3. Introducing Apache Kafka when total event volume is under 1,000,000 events per day.
 4. Spending >2 hours configuring infrastructure before writing your first database table or UI route.
+
+---
+
+## 4. Module Depth, Refactoring & UI Dependency Discipline
+
+### Deepening Refactor Rules *(adapted from `mattpocock/skills` `improve-codebase-architecture`, MIT)*
+- **Scope by churn (YAGNI)**: Weight refactoring toward recently/frequently modified hot spots (`git log --oneline`), not untouched stable files.
+- **Deep over shallow modules**: Flag areas where understanding one concept forces bouncing across tiny pass-through files, where an interface is nearly as complex as its implementation, or where pure helpers were extracted solely for unit-testability while real bugs hide in caller wiring (**lost locality**).
+- **One adapter = hypothetical seam, two = real**: Do not wrap a single implementation in an abstract interface/adapter "for future swappability."
+- **The deletion test**: Ask whether deleting a wrapper concentrates complexity into one deep module or merely moves it — *"yes, concentrates"* is the signal to merge. Treat the deepened module's **interface as the test surface** rather than mocking internal helpers.
+- **Expand–Contract for wide refactors** *(adapted from `mattpocock/skills` `to-tickets`, MIT)*: For repo-wide mechanical changes (column renames, shared symbol retypes) whose blast radius breaks callers at once, never force a big-bang rewrite — sequence **Expand** (new beside old) → **Migrate** in green CI batches → **Contract** (remove old after all callers migrate).
+- **Rejection-triggered ADRs**: When a refactor is rejected for a durable, load-bearing reason, offer to record an ADR so future audits do not re-suggest it; surface ADR conflicts only when real friction justifies reopening the decision.
+
+### UI Dependency Discipline *(adapted from `emilkowalski/skills` `pick-ui-library`, MIT)*
+- **Inspect manifest first — no unasked dependency churn**: Check `package.json` / lockfiles before recommending a library; if the project already ships an equivalent library (e.g., Radix vs Base UI, `react-window` vs Virtuoso), keep it unless asked to migrate.
+- **Right-size motion dependencies**: Pull in a JS motion runtime only for springs, layout transitions, exit animations, or gesture-driven values — use plain CSS transitions for simple hovers and fades.
+- **Never hand-roll high-risk UI primitives**: Use proven accessible primitives (or the project's locked UI kit) for toasts, focus-trapped dialogs/dropdowns, OTP inputs, and 1,000+ row virtualized lists instead of ad-hoc `<div>` hacks.

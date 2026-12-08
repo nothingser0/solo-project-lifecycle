@@ -331,11 +331,11 @@ cp templates/06-qa-uat/UAT_WORKBOOK_TEMPLATE.md docs/qa/UAT_WORKBOOK.md
 **Purpose**: Post-launch support terms (60-day bug fixes)  
 **Time**: 30 minutes  
 **Must-use**: Client projects  
-**Output**: `contracts/WARRANTY_POLICY.md`
+**Output**: `docs/pm/WARRANTY_POLICY.md`
 
 ```bash
-mkdir -p contracts
-cp templates/08-maintenance-ops/WARRANTY_POLICY_TEMPLATE.md contracts/WARRANTY_POLICY.md
+mkdir -p docs/pm
+cp templates/08-maintenance-ops/WARRANTY_POLICY_TEMPLATE.md docs/pm/WARRANTY_POLICY.md
 ```
 
 ---

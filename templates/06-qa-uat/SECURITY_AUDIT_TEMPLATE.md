@@ -50,11 +50,16 @@ Command and tool version: [selected stack's dependency scanner, exact command, v
 
 ---
 
-## 4. HTTP Security Headers Verification
+## 4. HTTP Security Headers & Client-Side Hardening Verification
 
 | Security Header / deployed control | Expected value from threat model and deployment needs | Status + response evidence |
 | :--- | :--- | :---: |
-| [header/control] | [expected value or N/A rationale] | [PASS / FAIL / N/A + evidence] |
+| [Core headers: `Strict-Transport-Security`, `Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`] | [expected values per M05 threat model or N/A rationale] | [PASS / FAIL / N/A + evidence] |
+| **Trusted Types** (`Content-Security-Policy: require-trusted-types-for 'script'`) | [enforced or `Report-Only` rollout verified on XSS-sensitive web apps; N/A for non-browser APIs] | [PASS / FAIL / N/A + evidence] |
+| **Legacy `X-XSS-Protection` absent** | [header NOT sent — explicitly deprecated; rely on strict CSP + Trusted Types] | [PASS / FAIL / N/A + evidence] |
+| **Subresource Integrity (SRI) & Polyfill CDN hygiene** | [`integrity="sha384-..." crossorigin="anonymous"` on third-party CDN assets; zero untrusted runtime polyfill CDNs such as `polyfill.io`] | [PASS / FAIL / N/A + evidence] |
+| **Production Source Map Hygiene** | [hidden source maps only, no public `//# sourceMappingURL`, and `sourcesContent` stripped before external tracker upload unless source hosting is approved] | [PASS / FAIL / N/A + evidence] |
+| **Prototype Pollution Guard** | [untrusted key-value objects use `Object.create(null)` / `Map` / `structuredClone`; no unsafe recursive merges on user input] | [PASS / FAIL / N/A + evidence] |
 
 ---
 

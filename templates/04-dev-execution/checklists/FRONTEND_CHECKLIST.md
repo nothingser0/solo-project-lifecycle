@@ -11,8 +11,12 @@
 
 ### Design Tokens Sync
 - [ ] **Design Tokens Sync**:
-  - [ ] Map color tokens from `DESIGN.md` to Tailwind config / CSS variables (Zinc palette, accent primary).
-  - [ ] Configure Inter font family, typography scale (text-xs to text-4xl), and default border radius (rounded-md).
+  - [ ] Map semantic color tokens from `DESIGN.md` to Tailwind config / CSS variables (never default to raw Zinc/Tailwind blue).
+  - [ ] Configure the locked webfont pairing from `DESIGN.md`, typography scale (`rem`), and design-system border radius.
+  - [ ] **Component composition & state decoupling** *(adapted from `vercel-labs/agent-skills` `composition-patterns`, MIT)*:
+    - [ ] **Ban boolean prop proliferation**: replace combinatorial mode flags (`isCompact`, `isEditing`, `isThread`, `showFooter`) with explicit variant components or **compound components** sharing context (`<Composer.Frame>`, `<Composer.Input>`, `<Composer.Submit>`).
+    - [ ] **Decouple state via a generic provider interface** (`{ state, actions, meta }`): keep UI subcomponents agnostic to where state lives (local state, URL params, store); **lift state into the provider** when sibling actions outside the main container need it.
+    - [ ] **Prefer `children` / slots over `renderX` props**, separate data-fetching containers from pure presentation, and split components exceeding ~200 lines. *(React 19+ only: pass `ref` directly as a prop without `forwardRef`, and prefer `use()` over `useContext()`.)*
 
 ### Primitive Components (UI Atoms)
 - [ ] **Primitive Components (UI Atoms)**:
@@ -20,13 +24,18 @@
   - [ ] `Input` & `Textarea`: Variants normal, focused, error, disabled, helper text.
   - [ ] `Select`, `Checkbox`, `RadioGroup`, `Switch`: Form controls with keyboard-navigable status.
   - [ ] `Badge`, `Avatar`, `Separator`, `Skeleton`: Decorative elements and visual identity.
+  - [ ] **Component Library & shadcn/ui Primitive Guardrails**:
+    - [ ] Pass `className` for layout only (never override semantic component colors/typography); prefer `flex gap-*` over `space-x-*`/`space-y-*`, `size-*` for equal width/height, `truncate` shorthand, and `cn()` for conditionals; avoid manual `dark:` overrides and manual `z-index` wars on portaled overlays.
+    - [ ] Compose forms with structured field primitives (`FieldGroup` + `Field` + `FieldLabel`, propagating `data-invalid` on the field and `aria-invalid` on the control; `FieldSet` + `FieldLegend` for checkbox/radio groups; `ToggleGroup` for 2–7 option sets; `InputGroup` + `InputGroupAddon` for inline input controls).
+    - [ ] Enforce primitive composition & a11y invariants: nest items inside their `*Group` (`SelectItem` -> `SelectGroup`, `DropdownMenuItem` -> `DropdownMenuGroup`); include a `*Title` inside every `Dialog`/`Sheet`/`Drawer` (using `sr-only` when visually hidden); include `AvatarFallback` on every `Avatar`; keep `TabsTrigger` inside `TabsList`; size button icons via `data-icon="inline-start"|"inline-end"` instead of hardcoded `w-4 h-4`; confirm the project's base primitive (`asChild` vs `render`) and icon library before importing, and run `--dry-run`/`--diff` before overwriting existing local primitives.
 
 ### Feedback Components (UI Molecules)
 - [ ] **Feedback & Overlay Components (UI Molecules)**:
   - [ ] `Toast`: Pop-up notifications (Sonner / Toast) with success, error, info, warning variants.
-  - [ ] `Modal / Dialog`: Confirmation overlay with focus trap and escape key close.
-  - [ ] `Drawer / Sheet`: Sliding side panel for mobile navigation or secondary forms.
+  - [ ] `Modal / Dialog`: Confirmation overlay with focus trap, escape key close, and `overscroll-behavior: contain` (prevent background scroll bleed; apply page-level `overscroll-behavior: none` only inside `@media (pointer: fine)` so mobile pull-to-refresh still works).
+  - [ ] `Drawer / Sheet`: Sliding side panel with `overscroll-behavior: contain` for mobile navigation or secondary forms.
   - [ ] `DropdownMenu` & `Popover`: Contextual menus with dynamic positioning.
+  - [ ] **Touch, Dark Mode & Layout Gotchas** *(adapted from `vercel-labs/web-interface-guidelines`, MIT)*: set `touch-action: manipulation` on interactive controls; keep `min-w-0` on flex children that truncate text; set `color-scheme: dark` on `<html>` plus explicit `background-color`/`color` on native `<select>` (Windows dark mode fix); prefer `<video autoplay muted loop playsinline>` with a still fallback over heavy animated GIFs.
 
 ### Navigation Components
 - [ ] **Navigation & Structural Components**:
@@ -46,7 +55,7 @@
 
 ### Layout Hierarchy
 - [ ] **Application Layout Hierarchy**:
-  - [ ] `RootLayout`: Set up theme provider, Inter font, and global toaster.
+  - [ ] `RootLayout`: Set up theme provider, locked `DESIGN.md` webfont loader, and global toaster.
   - [ ] `(auth)/layout.tsx`: Clean centered layout for authentication flow without sidebar.
   - [ ] `(dashboard)/layout.tsx`: Protected layout with persistent sidebar, navbar, and auth guard.
 
@@ -79,6 +88,9 @@
 
 ## 3. State Management
 
+**Simplest-First State Ladder** *(choose the lowest tier that fits; avoid prop drilling >3 levels — adapted from `addyosmani/agent-skills`, MIT)*:
+`Local state (useState)` → `Lifted state (2–3 siblings)` → `Context (read-heavy, write-rare: theme/auth/locale)` → `URL searchParams (filters/pagination/shareable UI)` → `Server state cache (TanStack Query/SWR)` → `Global store (Zustand/Redux — complex app-wide client state only)`.
+
 ### Server State
 - [ ] **Server-State Management**:
   - [ ] Setup TanStack Query / SWR / Server Action cache revalidation.
@@ -105,9 +117,11 @@
   - [ ] Connect Zod validation resolver (`@hookform/resolvers/zod`) using the same schema as the backend.
 
 ### Inline Validation
-- [ ] **Inline Validation Feedback**:
+- [ ] **Inline Validation & Input Hygiene**:
   - [ ] Display specific error messages directly below problematic input fields.
   - [ ] Highlight red border (`border-destructive`) on invalid inputs upon submit.
+  - [ ] Set `spellCheck={false}` on emails, codes, OTPs, and usernames; set `autocomplete="off"` on non-auth fields that mistakenly trigger password managers; use `autoFocus` sparingly on desktop only (avoid on mobile).
+  - [ ] **i18n & Auto-Translate Safety**: detect locale via `Accept-Language` / `navigator.languages` (never IP geolocation); wrap brand names, SKUs, and code tokens in `translate="no"` to prevent garbled browser auto-translation; keep units/shortcuts unbroken with `&nbsp;` (`10&nbsp;MB`, `⌘&nbsp;K`); for Arabic/Persian/RTL inputs, preserve Zero-Width Non-Joiner (`U+200C`, never strip it in sanitizers), store original Yeh/Kaf forms while matching variants (`ی`/`ک` vs `ي`/`ك`) equivalently in search/validation, and format numerals/calendars with `Intl`.
 
 ### Submit Protection
 - [ ] **Double Submit Protection & Navigation Guard**:
@@ -122,7 +136,8 @@
 - [ ] **HTTP Client Abstraction**:
   - [ ] Create centralized API wrapper (`src/lib/api-client.ts`) based on `fetch` or `axios`.
   - [ ] Interceptors automatically inject Authorization header or manage cookie credentials.
-  - [ ] Automatically handle `401 Unauthorized` responses: redirect to `/login` or execute silent token refresh.
+  - [ ] Handle HTTP status codes explicitly without blocking unrelated widgets: `400` inline validation (preserving user input), `401` login redirect or silent refresh, `403` permission notice, `404` not-found state, `429` rate-limit cooldown, `500`/network offline retry + support path.
+  - [ ] Prevent memory leaks on unmount: abort in-flight `AbortController` fetches, unsubscribe observers/sockets, and clear timers/intervals.
 
 ### File Upload
 - [ ] **Direct-to-Cloud File Upload**:
@@ -155,7 +170,39 @@
 
 ---
 
+## 7. React & Next.js Performance Guardrails (Impact-Ordered)
+
+*(Adapted from `vercel-labs/agent-skills` `react-best-practices`, MIT — apply in priority order; skip premature micro-optimizations.)*
+
+### Priority 1 — Eliminate Waterfalls (CRITICAL)
+- [ ] **No Sequential Independent Awaits**: Check cheap synchronous conditions before `await`; defer `await` into the branch that actually needs it; run independent fetches in parallel with `Promise.all()`.
+- [ ] **Start Early, Stream Granularly**: Start promises early and await late in Route Handlers/Server Actions; place `<Suspense>` boundaries around slow data sections so the static shell streams immediately.
+
+### Priority 2 — Bundle Size (CRITICAL)
+- [ ] **Direct Imports Only**: Avoid barrel file imports (`import { Button } from '@/components'`) and un-analyzable dynamic import paths that pull unused modules into the bundle.
+- [ ] **Defer Heavy & Third-Party Code**: Code-split heavy components (`next/dynamic` / `React.lazy`), defer analytics/logging scripts until after hydration, and preload heavy chunks on hover/focus where appropriate.
+
+### Priority 3 — Server / RSC Performance (HIGH)
+- [ ] **Authenticate Every Server Action**: Treat every Server Action as a public HTTP endpoint — verify session and authorization inside the action, never assume UI gating protects it.
+- [ ] **Per-Request Dedup & Zero Shared State**: Use `React.cache()` for per-request deduplication; never store mutable per-request state in module-level variables; minimize serialized props crossing the Server -> Client boundary; hoist static I/O (fonts, logos) to module level; use `after()` for non-blocking post-response work.
+
+### Priority 4 — Client Fetching & Re-render Discipline (MEDIUM-HIGH)
+- [ ] **Deduplicate Requests & Listeners**: Use SWR / TanStack Query for client request deduplication; deduplicate global window listeners and pass `{ passive: true }` on scroll/touch listeners.
+- [ ] **Clean State & Effect Discipline**: Derive computed values during render (never via `useEffect` + `setState`); put interaction side effects in event handlers, not effects; use lazy `useState(() => compute())`, functional `setState(prev => ...)`, primitive effect dependencies, and `useRef` for high-frequency transient values; never define components inside other components; wrap non-urgent updates in `startTransition` / `useDeferredValue`.
+
+### Priority 5 — Rendering & Hydration Hygiene (MEDIUM)
+- [ ] **Safe Conditionals & Browser Efficiency**: Use explicit ternary (`count > 0 ? <List /> : null`) instead of `count && <List />` (avoids rendering literal `0`); animate a `<div>` wrapper instead of an `<svg>` directly; apply `content-visibility: auto` on long off-screen lists; version and minimize `localStorage` schemas.
+
+---
+
 ## Verification Checklist
+
+> **Verify With What the Project Has**: Run only the project's existing test, type-check, and lint commands. Never install a framework, test runner, or type checker solely to verify your work; record any unrun check explicitly as `Not verified`.
+
+### Build & Test Runner Hygiene (Vite / Vitest)
+- [ ] **ESM Bundler Hygiene**: Keep `vite.config.ts` strictly ESM and validate production bundle output against the active bundler pipeline (note Rolldown/Oxc transitions in modern Vite setups when customizing chunking or plugins).
+- [ ] **Deterministic Unit Tests**: Run Vitest in single-run mode in CI (`vitest run`, never watch mode) and default pure-logic tests to the `node` environment instead of `jsdom`/`happy-dom` to keep feedback loops fast.
+- [ ] **Mock, Timer & Type Isolation**: Enable automatic mock restoration (`restoreMocks: true` or `vi.restoreAllMocks()`), restore fake timers after `vi.useFakeTimers()`, hoist mock-factory bindings with `vi.hoisted()`, clone mutable call arguments (`structuredClone`) when asserting call snapshots, and verify critical TypeScript contracts with `expectTypeOf`.
 
 Before merging to staging:
 
@@ -166,8 +213,8 @@ Before merging to staging:
 - [ ] API errors display user-friendly messages
 - [ ] Loading states prevent duplicate submissions
 - [ ] Empty states guide users to next action
-- [ ] Mobile responsive (tested at 375px, 768px, 1024px)
-- [ ] No horizontal scroll at 375px (`scrollWidth <= innerWidth` on every route)
+- [ ] Mobile responsive (tested at 320px, 375px, 768px, 1024px, 1440px)
+- [ ] No horizontal scroll at 320px/375px (`scrollWidth <= innerWidth` on every route)
 - [ ] Focus indicators visible on all interactive elements
 - [ ] Hover states present on all interactive elements (buttons, links, cards)
 - [ ] No console errors in browser DevTools
@@ -178,7 +225,7 @@ Before merging to staging:
 - [ ] Primary color is the brand token, not default Tailwind `blue-500`/`indigo-600`
 - [ ] ≤ 2 font families loaded
 
-> Full 22-tell audit with evidence: `templates/06-qa-uat/POLISH_AUDIT_TEMPLATE.md` → run on the **deployed URL** in M07 Step 7 (or M06 for Small), re-verified on production in M10.
+> Full polish audit with evidence: `templates/06-qa-uat/POLISH_AUDIT_TEMPLATE.md` → run on the **deployed URL** in M07 Step 7 (or M06 for Small), re-verified on production in M10.
 
 ---
 
@@ -188,4 +235,4 @@ Before merging to staging:
 - `references/stacks/NEXTJS_QUICKSTART.md` - Next.js specific setup
 - M06 Development Execution - Core module documentation
 
-> Generic engineering patterns (validation, auth, caching) were archived to `archive/patterns/` — implement from stack knowledge or consult the archive on demand.
+> Generic syntax-only tutorials were retired to git history; active security and architecture decision patterns live in `patterns/`.

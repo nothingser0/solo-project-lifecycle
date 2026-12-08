@@ -147,35 +147,13 @@
 - **System Design Methodology**: 4-step structured problem solving (use-cases, high-level design, deep dive, trade-offs) per `patterns/architecture/SYSTEM_DESIGN_METHODOLOGY_PATTERN.md`.
 - **Architecture review before sign-off**: Check consistency with the approved scope and M04 handoff, traceability, diagram/decision alignment, explicit assumptions and open items, and implementation-ready data/API/security/failure behavior. Resolve blockers; assign an owner and decision point to any non-blocking open item.
 - **RESTful API Design**: Noun-based endpoints, HTTP status semantics, cursor/offset pagination, and RFC 7807 problem details per `patterns/architecture/RESTFUL_API_DESIGN_PATTERN.md`.
-- **API Design Best Practices**: Collection metaphors, no naked IDs, **URL path-segment versioning** (`/api/v1/…`, not the `Accept` header), and ETag caching per `patterns/architecture/API_DESIGN_CHEAT_SHEET_PATTERN.md`.
-- **API-as-a-Product Mindset**: Bloch & Lacker laws, opinionated design, and non-surprising developer UX per `patterns/architecture/RESTFUL_API_DESIGN_PATTERN.md`.
-- **Full-Stack Execution Roadmap**: Phased milestones from UI components, auth pipelines, state management, to backend database models per `patterns/execution/FULLSTACK_EXECUTION_ROADMAP_PATTERN.md`.
-- **AI Full-Stack Delivery Workflow**: 17-role master control orchestration, intent routing, and cross-role handoff pipeline per `patterns/execution/AI_FULLSTACK_DELIVERY_WORKFLOW_PATTERN.md`.
-- **Claude Code Spec-Driven Workflow**: Requirements → Design → Tasks implementation pipelines, bug-fix workflows, and 60-80% token reduction via bulk context optimization per `patterns/execution/CLAUDE_CODE_SPEC_WORKFLOW_PATTERN.md`.
-- **Specialized Pair-Programmer Skills**: Specialized modular skill activation, multi-skill workflows, context engineering via `/common-ground`, and Jira/Confluence epic lifecycle management per `patterns/execution/CLAUDE_SKILLS_SPECIALIZED_PAIR_PROGRAMMER_PATTERN.md`.
-- **dbt & Snowflake Analytics Engineering**: dbt modeling conventions, incremental model strategies, and Snowflake cost/query optimization per `patterns/execution/DATA_ENGINEERING_DBT_SNOWFLAKE_PATTERN.md`.
-- **Data Engineering Agent Skills**: 5-stage DE lifecycle (`/spec` → `/plan` → `/build` → `/validate` → `/review`), Kafka/Spark reliability, and MCP data observability per `patterns/execution/DATA_ENGINEERING_AGENT_SKILLS_RELIABILITY_PATTERN.md`.
-- **Technical Writer (Engineering Prose)**: BLUF writing style, claim traceability, anti-AI-slop banned words list, and rigorous ADR/design-doc structure per `patterns/execution/TECHNICAL_WRITER_ENGINEERING_PROSE_PATTERN.md`.
-- **SQL Data Warehouse (Medallion)**: Medallion architecture (Bronze ingestion, Silver cleansing, Gold star-schema reporting) and quality assurance testing per `patterns/execution/SQL_DATA_WAREHOUSE_MEDALLION_PATTERN.md`.
-- **Patterns Devkit**: Component-based data graphs, reusable Python/SQL nodes, and SDK table/parameter primitives per `patterns/execution/PATTERNS_DEVKIT_COMPONENT_DATA_GRAPHS_PATTERN.md`.
-- **AI-Augmented QA Workflows**: 50 professional QA workflows, risk-based test planning, Playwright/Cypress E2E automation, selector drift recovery, and AI-augmented bug triage per `patterns/execution/QA_SKILLS_AI_AUGMENTED_QUALITY_ASSURANCE_PATTERN.md`.
-- **Grafana k6 Performance & Chaos**: API/browser performance test generation, OpenAPI/code-to-test scaffolding, scenario executors, CI/CD integration, and Kubernetes chaos engineering via `xk6-disruptor` per `patterns/execution/GRAFANA_K6_PERFORMANCE_AND_CHAOS_TESTING_PATTERN.md`.
-- **Browser UAT Automation**: Playwright-based browser UAT automation, console/network error capture, WCAG 2.2 AA a11y checks, i18n validation, and severity-based bug triage per `patterns/qa/UAT_UNTRUSTED_OUTPUT_BOUNDARY_PATTERN.md`.
-- **Cloudflare Security Audit**: Multi-phase security audit orchestration, coverage-led hunting, adversarial candidate validation, and machine-readable `findings.json` schema validation per `patterns/execution/CLOUDFLARE_SECURITY_AUDIT_VULNERABILITY_PATTERN.md`.
-- **Automated Security Audit Checkpoints**: 80+ automated security checkpoints (`checkpoints.yaml`), OWASP Top 10 patterns, CWE Top 25 (2025) coverage, CVSS v4.0 scoring, and PHP/TYPO3 hardening hooks per `patterns/execution/SECURITY_AUDIT_CHECKPOINTS_PATTERN.md`.
-- **Web Penetration Testing Methodology**: Methodology-driven 4-layer AI agent skill architecture, 6-phase pentest lifecycle, CLI toolchain orchestration, and evidence-backed findings per `patterns/execution/WEB_PENTEST_METHODOLOGY_PATTERN.md`.
-- **Advanced OWASP Code Review**: Evidence-driven code review methodology, trust boundary mapping, untrusted-data sink tracing, and executable PoC generation (`poc_<finding_slug>.py`) per `patterns/execution/OWASP_SECURITY_CODE_REVIEW_PATTERN.md`.
-- **Enterprise DevOps & SRE Skills**: Agent-ready `SKILL.md` library pattern for SRE/DevOps, safe-by-default execution contracts, YAML front matter schema, and mandatory rollback/undo runbooks per `patterns/execution/DEVOPS_SRE_AGENT_SKILLS_PATTERN.md`.
-- **Enterprise CI/CD & Automation**: Quality gate enforcement pipelines (Lint, Types, Tests, Build, E2E, Audit), shift-left testing, AI feedback loops, and CI optimization per `patterns/execution/ENTERPRISE_CICD_AUTOMATION_PATTERN.md`.
-- **Enterprise Agent Framework & Skill Injection**: Token-efficient agent architecture, frontmatter trigger matching, progressive step delivery, and high-density decision tables per `patterns/execution/AGENT_SKILL_INJECTION_FRAMEWORK_PATTERN.md`.
-- **Enterprise Agentic Customer Service & MCP Testing**: Portable Markdown agent workflows (`SKILL.md`), FastMCP server integration (`orders` and `tickets`), multi-turn YAML scenario testing, tool-call pattern assertion, and LLM-as-a-judge quality evaluations per `patterns/execution/AGENT_SKILLS_CUSTOMER_SERVICE_MCP_PATTERN.md`.
-- **Awesome Agent Skills Ecosystem**: Curated catalog of modular agent skills, progressive disclosure architecture (metadata loading first, full instructions loaded on relevance), and separation of skills vs MCP per `patterns/execution/AWESOME_AGENT_SKILLS_ECOSYSTEM_PATTERN.md`.
-- **Enterprise AI Search & Technical SEO**: Generative Engine Optimization (GEO/AEO), parallel sub-agent task orchestration, passage citability scoring, agent-readiness separation (vendor proposals vs Google crawl signals), and tiered Google API reporting per `patterns/execution/CLAUDE_SEO_GENERATIVE_ENGINE_OPTIMIZATION_PATTERN.md`.
-- **Enterprise Growth Engineering & Marketing**: CRO frameworks across landing pages/signup/onboarding, direct-response copywriting, technical & AI search optimization, analytics tracking, and product-marketing dependency mapping per `patterns/execution/MARKETING_SKILLS_GROWTH_ENGINEERING_PATTERN.md`.
-- **AI Agent Execution Guardrails**: Zero-scratchpad comments, edit-over-create file discipline, and no AI visual tropes per `patterns/architecture/AI_AGENT_SYSTEM_PROMPT_ENGINEERING_PATTERN.md`.
+- **Core Small-Path Engineering Guardrails**: Follow `docs/modules/06_DEVELOPMENT_EXECUTION.md` and `AGENTS.md` (strict TypeScript / typed validation, boring stack monolith, no raw SQL, no `console.log`/`alert`/`as any`, 1-task-per-turn execution). Load additional patterns from `patterns/` only when a specific requirement demands them (e.g., `patterns/architecture/DATABASE_SCHEMA_AND_QUERY_OPTIMIZATION_PATTERN.md` for DDL indexing).
 
 Stack Decision LOCKED: [Next.js / Laravel / Django / Go / SvelteKit / FastAPI]
 Stack-Locked-by: [name of the human who chose it — the AI agent may not choose]
+- **Alternatives Rejected**:
+  - **Rejected**: [e.g., Microservices / separate NestJS API — unnecessary operational overhead for a 1–5 P0 Small MVP]
+  - **Rejected**: [e.g., Self-managed raw DB cluster — managed Postgres/SQLite avoids solo ops burden]
 
 ### Tech Stack Discovery Answers (8 — human input, gate-enforced)
 
@@ -228,8 +206,8 @@ CREATE TABLE core_entities (
 
 ### Module 04 Handoff Strategy (STEP 5 — gate-checked; parsed by M06 STEP 0)
 
-**Compatibility Level**: Level [1 / 2 / 3 / 4] — pick ONE. This is the same 1–4 scale as
-`FSD_TECHNICAL_TEMPLATE.md` §2.1 (do not invent a second mapping):
+**Compatibility Level**: Level [1 | 2 | 3 | 4]
+*(Pick ONE using the `FSD_TECHNICAL_TEMPLATE.md` §8 1–4 scale — keep this line clean without extra prose so M05/M06 parses it cleanly.)*
 
 | Level | Situation | Conversion Approach |
 | :--- | :--- | :--- |

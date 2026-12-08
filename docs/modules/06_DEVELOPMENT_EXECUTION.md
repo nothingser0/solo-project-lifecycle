@@ -33,7 +33,7 @@ Git: `main` → `staging` → `feat/*`.
 | `AGENTS.md` | "what are the rules of this codebase?" (anti-slop, forbidden APIs, the prototype path) | `templates/04-dev-execution/AGENTS_TEMPLATE.md` |
 | `CONTEXT.md` | "what is this product and what is out of scope?" (domain, glossary, closed scope) | `CONTEXT_TEMPLATE.md` |
 | `ARCHITECTURE.md` | "where does code go?" (folders, layers, boundaries) | `ARCHITECTURE_TEMPLATE.md` |
-| `DESIGN.md` | "what colour/size/spacing is this?" (tokens copied verbatim from M04) | `docs/design/DESIGN.md` |
+| `DESIGN.md` | "what colour/size/spacing is this?" (tokens copied verbatim from M04) | `docs/harness-root/DESIGN.md` (staged in M04) |
 | `CONVENTIONS.md` | "how is code written and named here?" | `CONVENTIONS_TEMPLATE.md` |
 | `TODO.md` | "what is left, how is it verified, how does a human check it?" | `TODO_TEMPLATE.md` |
 | `.env.example` | "which keys must exist?" (no secret values) | `ENV_EXAMPLE_TEMPLATE.md` |
@@ -41,7 +41,7 @@ Git: `main` → `staging` → `feat/*`.
 | `VERIFY_LOCAL.md` | "how do I prove it passed locally?" (commands, output, date, commit) | `VERIFY_LOCAL_TEMPLATE.md` |
 
 `docs/harness-root/` ships all nine as a ready set — `cp docs/harness-root/* ./` is the whole
-deploy step. **Small** needs `AGENTS.md` + `TODO.md` only.
+deploy step. **Small** needs `AGENTS.md` + `TODO.md` + `DESIGN.md` only.
 ⛔ **STRICT ORDER (never reorder):** (1) scaffold finished; (2) `cp docs/harness-root/* ./ && cp docs/harness-root/.env.example ./ 2>/dev/null || true`; (3) verify root harness files (Medium+: 9 files; Small: `AGENTS.md`, `TODO.md`, `DESIGN.md`); (4) ONLY then `rm -rf docs/harness-root/`. Optional: `./scripts/scaffold/template-picker.sh --phase 4 --dest .`.
 
 **STEP 3 — Version gate (MANDATORY).** Run `./scripts/verify/verify-framework-version.sh` (or `.ps1`). It checks the scaffold manifest matches the FSD, then compares lockfile against `Framework Versions (Pinned)`: **major.minor exact**. Comparators exist for Next.js, Laravel, Django, FastAPI, Go, SvelteKit, Nuxt, Rails and Expo (Expo needs npm `package-lock.json`, then `npx expo install --check` and `npx expo-doctor@latest`); Tailwind v3/v4 is reported where applicable. Mismatch or a missing comparator fails — never claim STEP 3 passed while the verifier says the pin is UNVERIFIED. Stacks listed only as tracked in `references/stacks/STACK_SUPPORT_MATRIX.md` are not gate-ready. **Anti-overkill baseline** (same matrix): Small = no Docker, no microservices · Medium = monolith, no Kafka or K8s · Large = modular monolith + DB + Redis. Drift from that baseline gets pruned.
@@ -52,10 +52,10 @@ deploy step. **Small** needs `AGENTS.md` + `TODO.md` only.
 **STEP 5 — Generate TODO.md** via `templates/04-dev-execution/TODO_TEMPLATE.md`, reading PRD/FSD/SITEMAP/COMPONENT_REQUIREMENTS/DESIGN_SPEC (or `PROJECT_LITE.md`). **100% multi-document decomposition — bundling is forbidden**:
 - **1-to-1 SITEMAP parity**: every screen in `SITEMAP.md` gets its own `M06-FE-xx` task. "Core Screens"-style placeholder bundles are forbidden.
 - **Auth & RBAC tasks**: when FSD/SITEMAP specify authentication, sessions or role guards, TODO carries explicit `M06-AUTH-xx` (or `SETUP`/`BE`) tasks for auth config, login/logout screens and route middleware.
-- **UI system first**: with `COMPONENT_REQUIREMENTS.md` present, primitives and composites (Button, Input, Badge, Card, DataTable, Modal, ConfirmDialog) land in a dedicated sprint before screen assembly.
+- **UI system first**: with `COMPONENT_REQUIREMENTS.md` present, primitives and composites (Button, Input, Badge, Card, DataTable, Modal, ConfirmDialog) land in a dedicated sprint (`M06-UI-xx`) before screen assembly.
 - **DB & logic mapping**: 1 task per table/model migration + seeder idempotency (`M06-DB-xx`), 1 per major server action or business engine (`M06-BE-xx`).
-- **Enterprise WBS boundary**: for projects from `A01_WORK_BREAKDOWN_PHASING.md`, scope TODO to the **active contracted phase** only (e.g. Phase 1, 8–15 P0); a multi-phase monolithic backlog is forbidden.
-- Exactly 7 closed categories at every scale: `M06-{SETUP|DB|BE|FE|INT|TEST|GATE}-xx` (sub-categories live in sprint headings, never as new prefixes); `M06-SETUP-03` specs pre-read is gate-checked. Each task carries **Verify** {stack cmd}, **Expected** {criteria}, **Evidence** {output}.
+- **Large / Enterprise (Phased Build) wave boundary**: scope TODO strictly to the **active Release Wave** (`≤15 P0` per wave on Enterprise Phased Build, under signed risk acceptance or human-confirmed `Team-Size: 2+`); a multi-wave monolithic backlog is forbidden. (Non-delegable Enterprise scopes routed to `A00–A04` never enter M06.)
+- Standard task prefixes across all scales: `M06-{SETUP|AUTH|DB|BE|UI|FE|INT|TEST|GATE}-xx` (`AUTH` and `UI` included whenever auth/UI primitives are in scope; avoid ad-hoc prefixes outside this set); `M06-SETUP-03` specs pre-read is gate-checked. Each task carries **Verify** {stack cmd}, **Expected** {criteria}, **Evidence** {output}.
 - **Approval protocol**: when the human says "approve", "approved", "acc" or "ok lanjut", the agent marks `- [x]`, appends `Evidence: <raw output>` and writes `Approved: YYYY-MM-DD by <name>`.
 - 🛑 **END TURN after writing TODO.md** — present the task count and coverage mapping, then wait before implementing the first task.
 
@@ -86,10 +86,10 @@ deploy step. **Small** needs `AGENTS.md` + `TODO.md` only.
 > **Placement**: every artefact below has exactly one home — see `docs/WHERE_THINGS_GO.md`. Do not create a second copy in another folder.
 
 ## 2. Output Artifacts
-Source code (on `staging`) · **`RUNBOOK_LOCAL.md`** · **`VERIFY_LOCAL.md`** · **`AI_REVIEW_LOG.md`** · **`DEVELOPMENT_PROGRESS_TRACKER.md`** (`templates/04-dev-execution/`).
+Source code (merged to `staging` by the human) · **`RUNBOOK_LOCAL.md`** · **`VERIFY_LOCAL.md`** · **`AI_REVIEW_LOG.md`** (`templates/04-dev-execution/AI_CODE_REVIEW_CHECKLIST_TEMPLATE.md`) · **`DEVELOPMENT_PROGRESS_TRACKER.md`** (`templates/04-dev-execution/DEVELOPMENT_PROGRESS_TRACKER.md`).
 
 ## 3. Gate Exit Criteria [GATE]
-- [ ] STEP 0+2: FSD has `Stack Decision LOCKED:` + `Module 04 Handoff Strategy`; all 9 harness files in root (Small: `AGENTS.md`+`TODO.md`).
+- [ ] STEP 0+2: FSD has `Stack Decision LOCKED:` + `Module 04 Handoff Strategy`; all 9 harness files in root (Small: `AGENTS.md`+`TODO.md`+`DESIGN.md`).
 - [ ] Version match: lockfile major.minor exact vs FSD; Tailwind v3/v4 detected.
 - [ ] Dependencies resolved; no unmet peers; no deprecated packages.
 - [ ] Per-stack verification (Next.js `pnpm build`+`tsc --noEmit`+`pnpm audit` · Laravel `php artisan test` · Django `pytest` · Go `go test ./...`) — exit 0, or documented spec-locked CVE risk.
@@ -98,10 +98,10 @@ Source code (on `staging`) · **`RUNBOOK_LOCAL.md`** · **`VERIFY_LOCAL.md`** ·
 - [ ] Migrations reversible; indexes in place; `VERIFY_LOCAL.md` has pass proof.
 - [ ] Small: `docs/qa/SECURITY_CHECKLIST_SMALL.md` filled (≥300 bytes; absorbs M07 security).
 - [ ] **Small only** (no M07): `docs/qa/POLISH_AUDIT.md` from `templates/06-qa-uat/POLISH_AUDIT_TEMPLATE.md` — 0 blocking tells (favicon, 404, meta, OG, console errors, placeholder text, dead buttons). Medium+ covers in M07 Step 7.
-- [ ] **Verbatim**: `./scripts/gates/validate-gate.sh M06` (or `.\scripts\gates\validate-gate.ps1 M06`) — exit 1 = fix and re-run.
+- [ ] **Verbatim**: `./scripts/gates/validate-gate.sh M06` (or `.\scripts\gates\validate-gate.ps1 M06`) — exit `0` = passed · `1` = fix and re-run · `2` = hard block (non-delegable Enterprise / unconfirmed `Team-Size >= 2`) · `5` = `CAPACITY_OVERRIDE` accepted (`Large` / `Enterprise Phased Build` with human-signed risk acceptance).
 
 ## 4. Gate Exit & Routing
 After coding completes and smoke test passes 100%:
-1. **Self-verify**: gate checklist above all pass + latest commit on staging (`git log -1`).
-2. Summarize local results to the user (compile/smoke results, VERIFY_LOCAL.md proof).
-3. Continue per routing once the gate passes: Small → **Module 09-LITE (UAT Sign-off)**, skipping M07 & M08 · Medium/Large → **Module 07 (QA & SIT)**. (M06 is not a SKILL.md stop point; pause only if the user requested changes or the gate failed.)
+1. **Self-verify**: gate checklist above all pass and all `[x]` tasks carry human `Approved:` lines.
+2. Summarize local results to the user (compile/smoke results, `VERIFY_LOCAL.md` proof) and **pause for the human to commit, merge to `staging`, and tag Alpha** (git operations are `HUMAN-ONLY` per STEP 7 & `AUTHORITY.md` §3 #2).
+3. Once the human confirms the merge to `staging` and M06 exits `0` (or `5`), continue per routing: Small → **Module 09-LITE (UAT Sign-off)**, skipping M07 & M08 · Medium / Large / Enterprise (Phased Build) → **Module 07 (QA & SIT)**.

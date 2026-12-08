@@ -236,7 +236,7 @@ For landing, signup, onboarding, or paywall flows with an explicit conversion go
 | **Role**: [Client PIC / Product Owner / Founder] | **Role**: Solo Software Engineer |
 | **Date**: [YYYY-MM-DD] | **Date**: [YYYY-MM-DD] |
 
-⚠️ Remove every `_____` blank line above before declaring M04 complete — the gate rejects residual placeholder signatures.
+⚠️ Replace every bracketed placeholder and remove any blank signature underscores above before declaring M04 complete — the gate rejects residual placeholder signatures.
 
 ---
 

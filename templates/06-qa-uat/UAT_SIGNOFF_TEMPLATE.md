@@ -32,7 +32,7 @@ Based on the identified UAT workbook and defect log, the parties record actual r
 By signing this Sign-Off Report, the **CLIENT** certifies and agrees that:
 
 1. **Tested build and coverage**: This decision applies only to the staging build and acceptance criteria listed in the attached UAT workbook. Record unmapped/untested criteria and their disposition.
-2. **Decision**: [GO / NO-GO / PENDING]. GO authorizes progression to the M10 release approval process; it does not replace the M10 deployment approval or rollback checks.
+2. **UAT Decision**: `[PENDING — replace with APPROVED / GO once all P0 criteria pass, or REJECTED if blockers remain]`. An APPROVED decision authorizes progression to the M10 release approval process; it does not replace the M10 deployment approval or rollback checks.
 3. **Residual risks and deviations**: Record each accepted risk, owner, mitigation, and target date. Any conditional approval or deferred defect must be listed in the signed punch list below and permitted by the release policy.
 4. **Scope changes**: Requests outside the approved PRD/FSD scope are logged as Change Requests and require separate approval.
 
@@ -57,10 +57,9 @@ By signing this Sign-Off Report, the **CLIENT** certifies and agrees that:
 
 Use the signature method and record-retention process agreed by the parties. Any legal effect is governed by the applicable contract and jurisdiction.
 
-| Approved by Client Single PIC | Validated by Lead Software Engineer |
-| :--- | :--- |
-| **Name**: _________________________ | **Name**: _________________________ |
-| **Title / Role**: [Product Owner / IT Manager] | **Title / Role**: Independent Lead Software Engineer |
-| **Company**: [Client Company Name] | **Date**: _________________________ |
-| **Date**: _________________________ | **Signature**: |
-| **Signature**: | |
+- **Signed via**: [meeting | email | WhatsApp — channel where Client Single PIC approved]
+
+| Role | Name | Title / Company | Date | Signature |
+| :--- | :--- | :--- | :--- | :--- |
+| Client Single PIC | [Client PIC Full Name] | [Product Owner / IT Manager — Client Company Name] | [YYYY-MM-DD] | [Signed via channel] |
+| Lead Software Engineer | [Your Name] | Independent Lead Software Engineer | [YYYY-MM-DD] | [Signed] |

@@ -9,13 +9,13 @@
 - [5. Commercial Estimation Inputs](#5-commercial-estimation-inputs)
 
 
-Companion to [`../03_LEGAL_SOW_CHARTER.md`](../03_LEGAL_SOW_CHARTER.md). Reference links: `references/pre-sales/QUOTATION_EMAIL.md`, `templates/03-governance/EXECUTIVE_DECK_TEMPLATE.md`, `MEETING_CADENCE_GUIDE.md`, `VENDOR_COMPARISON_MATRIX.md`, `templates/02-legal-commercial/FINANCIAL_TRACKING.md`.
+Companion to [`../03_LEGAL_SOW_CHARTER.md`](../03_LEGAL_SOW_CHARTER.md). Reference links: `references/pre-sales/QUOTATION_EMAIL.md`, `templates/03-governance/VENDOR_COMPARISON_MATRIX.md`, `templates/02-legal-commercial/FINANCIAL_TRACKING.md`.
 
 > ⚠️ All AI-drafted legal content is an operational engineering draft requiring professional legal review before signature.
 
 ## 1. Enterprise Advisory Gate (Phase A00) — Full Detail
 
-**Solo capacity limitation enforcement**: projects with >25 P0 features (Enterprise tier), legacy core replacements, or explicit formal external audit/certification/sector approval obligations **exceed solo developer capacity**. Baseline privacy duties such as UU PDP are scoped as delivery safeguards. Do NOT sign a monolithic development SOW. The commercial instrument is the **Consulting Agreement** (`templates/00-pre-sales-enterprise/CONSULTING_AGREEMENT_TEMPLATE.md`) under Phase A00.
+**Solo capacity limitation enforcement**: projects carrying a **non-delegable** obligation — legacy core replacements or explicit formal external audit/certification/sector approval obligations (OJK/BI/ISO 27001/PCI-DSS/HIPAA) at any size — **cannot be coded solo** (`exit 2`); the commercial instrument is the **Consulting Agreement** (`templates/00-pre-sales-enterprise/CONSULTING_AGREEMENT_TEMPLATE.md`) under Phase A00. Capacity-only scopes (`Large` 16–25 P0 or `Enterprise Phased Build` >25 P0 in Release Waves ≤15 P0/wave) without non-delegable obligations may execute a phased development SOW via signed `SOLO-CAPACITY-RISK-ACCEPTANCE.md` (`exit 5`) or human-confirmed `Team-Size: 2+` (`Team-Confirmed-By:`, `exit 0`). Baseline privacy duties such as UU PDP are scoped as delivery safeguards.
 
 Governance & compliance templates for A00–A04:
 
@@ -28,7 +28,7 @@ Governance & compliance templates for A00–A04:
 - `templates/03-governance/RISK_ASSESSMENT_MATRIX.md` — Probability × Impact scoring with mitigation tracking
 - `templates/03-governance/STAKEHOLDER_REGISTER.md` — Power/Interest matrix; decision makers beyond Single PIC
 - `templates/03-governance/COMMUNICATION_PLAN.md` — info flow for executives / steering committee
-- `templates/03-governance/ESCALATION_MATRIX.md` — P0–P4 severity, response times, escalation contacts
+- `templates/08-maintenance-ops/INCIDENT_RESPONSE_TEMPLATE.md` — SEV1–SEV3 severity, response times, escalation contacts
 
 **Financial & decision tracking**:
 - `templates/02-legal-commercial/FINANCIAL_TRACKING.md` — budget, burn rate, milestone forecasting
@@ -155,7 +155,7 @@ Use this workflow only when a client or vendor supplies its own contract, NDA, o
 
 Hierarchy on conflict: **MSA** (enduring principles) > **SOW** (deliverables, milestones, payments) > **DPA** (UU PDP roles, breach notice) > **NDA**.
 
-**Enterprise routing**: >25 P0 features, a legacy-core replacement, or an explicit formal external audit/certification/sector approval obligation that cannot be discharged by the developer is **non-delegable**. Baseline privacy duties, including UU PDP, still require appropriate delivery safeguards but are not by themselves a reason to route to A00. A **Large (16–25 P0) scope with no non-delegable obligation** may stay solo and still take a development SOW, provided `docs/pm/SOLO-CAPACITY-RISK-ACCEPTANCE.md` is signed and the classifier returns exit 5.
+**Enterprise routing**: a **legacy-core replacement** or an **explicit formal external audit/certification/sector approval obligation** at any size is **non-delegable** → route to `A00` Consulting Agreement (`exit 2`). Baseline privacy duties, including UU PDP, still require appropriate delivery safeguards but do not by themselves trigger `A00`. A capacity-only **Large (16–25 P0)** or **Enterprise Phased Build (>25 P0 in waves ≤15 P0/wave)** scope with no non-delegable obligation may take a phased development SOW, provided `docs/pm/SOLO-CAPACITY-RISK-ACCEPTANCE.md` is signed (`exit 5`) or `Team-Size: 2+` is human-confirmed (`Team-Confirmed-By:`, `exit 0`).
 
 ---
 

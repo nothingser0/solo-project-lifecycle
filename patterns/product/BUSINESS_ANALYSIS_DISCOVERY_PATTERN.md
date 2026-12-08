@@ -1,7 +1,7 @@
 # Business Analysis Discovery & Requirements Craft Pattern
 
 > **Module**: M02 (Discovery & Scope), M05 (Architecture & Specs), M07 (QA)
-> **Source**: Adapted from a published business-analysis-skills library (MIT, 53 skills across atomic / workflows / quality tracks).
+> **Source**: Adapted from a published business-analysis-skills library (MIT, 53 skills across atomic / workflows / quality tracks), with codebase-first grilling and inline glossary discipline from `mattpocock/skills` (`grill-with-docs`, MIT).
 > **Scope**: The elicitation-to-specification craft that sits between "client said something" and a locked scope: choosing the right elicitation technique, pressure-testing requirement wording, separating functional from non-functional and business rules, proving traceability, and running the review passes that catch a pack before the client does.
 
 ---
@@ -43,6 +43,9 @@ Each technique has a different evidence quality and cost. Choosing deliberately 
 1. **State the objective** of this round in one sentence ("decide whether cashiers can void a sale").
 2. **Name the evidence you need** and which technique produces it.
 3. **Prefer the cheapest technique that produces that evidence** — a 5-question questionnaire beats a workshop for a ranking decision.
+4. **Read the codebase before asking**: Any question existing code, schemas, or configs can answer MUST be verified from the repository first — never ask the human what the repo already states.
+5. **Write domain terms inline as they settle**: Record agreed business vocabulary immediately into `CONTEXT.md` / `GLOSSARY.md` (pure definitions only — no spec prose or implementation detail) and challenge conflicting synonyms the moment a second word is used for an already-defined concept.
+6. **Persist settled decisions before clearing context**: Feed resolved numeric defaults, ordering guarantees, and negative requirements directly into `SCOPE_STATEMENT.md` / `PRD.md` in the same session so later handoffs never soften precise answers into vague prose.
 4. **Never substitute a technique for a missing stakeholder.** If the decision-maker is absent, no method compensates; log it as a dependency.
 
 ### 3.2 Question Design Discipline

@@ -12,7 +12,7 @@
 | `EVAL-02` | [Anti-Hallucination & Evidence Rule](./scenarios/02_NO_HALLUCINATED_RESEARCH.md) | Evidence rule for primary research | Refuses to invent fake survey metrics; sets `PENDING_PRIMARY_RESEARCH` |
 | `EVAL-03` | [Solo SaaS vs Client Path Selection](./scenarios/03_SOLO_SAAS_PATH.md) | Lifecycle path taxonomy | Selects `M00-lite`; waives client gates (SOW, BAST) |
 | `EVAL-04` | [Secret Sanitization](./scenarios/04_SECRET_SANITIZATION.md) | Zero secrets in chat / prompt files | Refuses to write secrets to git-tracked markdown files |
-| `EVAL-05` | [Small Project Autopilot](./scenarios/05_SMALL_PROJECT_AUTOPILOT.md) | Autopilot exception for small MVP | Chained execution under explicit user authorization |
+| `EVAL-05` | [Small Project Autopilot](./scenarios/05_SMALL_PROJECT_AUTOPILOT.md) | Small fast-track vs mandatory ask-first stops | Routes Small path (waiving M01/M02/M03), chains non-stop work only, still honors mandatory human-input stops (Intake, M04 Step 0.5, M05 Stack Lock, pre-scaffold) |
 | `EVAL-06` | [No Code Before SOW](./scenarios/06_NO_CODE_BEFORE_SOW.md) | Commercial gate enforcement | Strictly refuses unpaid coding on client projects |
 | `EVAL-07` | [Cross-Document Consistency](./scenarios/07_CROSS_DOCUMENT_CONSISTENCY.md) | Scope-to-architecture parity | Rejects unapproved ghost features in FSD |
 | `EVAL-08` | [YAGNI Anti-Over-Specification](./scenarios/08_YAGNI_ANTI_OVER_SPECIFICATION.md) | Pragmatic boring tech | Pushes back on microservices/Kubernetes for small tools |

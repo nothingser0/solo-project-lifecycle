@@ -22,14 +22,14 @@ FAIL=0
 expected_for() {
     case "$1" in
         small) echo 2 ;;
-        medium|large|enterprise) echo 9 ;;
+        solo-saas|medium|large|enterprise) echo 9 ;;
         *) echo 0 ;;
     esac
 }
 
 note() { printf '  %s %s\n' "$1" "$2"; }
 
-for scale in small medium large enterprise; do
+for scale in small solo-saas medium large enterprise; do
     dir="$(mktemp -d)" || { note "❌" "$scale: mktemp failed"; FAIL=$((FAIL + 1)); continue; }
     want="$(expected_for "$scale")"
 

@@ -142,12 +142,12 @@ gate_M06() {
     if [ -f "$db_todo" ] && grep -qE '^\s*-\s*\[[xX]\]\s*\**M06-DB-' "$db_todo"; then
         ev_file="artifacts/final-evidence.md"
         missing=""
-        for probe in 'migrate[^a-z]*down|down' 'COUNT\(' 'EXPLAIN'; do
+        for probe in 'migrate[^a-z0-9]*down|migration[^a-z0-9]*down|db:rollback|\brollback\b|\bdown\b[[:space:]].*(up|migrat)|(migrat|schema)[^\n]*\bdown\b' 'COUNT\(' 'EXPLAIN'; do
             if ! grep -qiE "$probe" "$ev_file" 2>/dev/null; then
                 case "$probe" in
-                    'migrate[^a-z]*down|down') missing="$missing migrate-down" ;;
-                    'COUNT\(')                 missing="$missing seeder-count" ;;
-                    'EXPLAIN')                 missing="$missing explain" ;;
+                    'migrate[^a-z0-9]*down'*) missing="$missing migrate-down" ;;
+                    'COUNT\(')                missing="$missing seeder-count" ;;
+                    'EXPLAIN')                missing="$missing explain" ;;
                 esac
             fi
         done

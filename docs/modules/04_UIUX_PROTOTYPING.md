@@ -5,13 +5,13 @@
 
 > **Pushback applies here**: if the human asks for a design flourish that breaks the reference DNA, accessibility or the approved inventory, say so before building it — protocol in `references/process/ANTI_YES_MAN.md`.
 
-This module translates `SCOPE_STATEMENT.md` (+ valid SOW, or M03 waived for Solo SaaS) into 6 authoritative design artifacts that serve as the UI source of truth: `docs/specs/SITEMAP.md`, `docs/specs/COMPONENT_REQUIREMENTS.md`, `docs/specs/LOGO_DESIGN_BRIEF.md`, `docs/design/inspiration/notes.md`, `docs/harness-root/DESIGN.md` (staged; deployed to root in M06), and `docs/specs/DESIGN_SPEC.md`.
+This module translates `SCOPE_STATEMENT.md` (+ valid SOW, or M03 waived for Solo SaaS) into 7 authoritative design artifacts that serve as the UI source of truth: `docs/specs/SITEMAP.md`, `docs/specs/COMPONENT_REQUIREMENTS.md`, `docs/specs/LOGO_DESIGN_BRIEF.md`, `docs/design/inspiration/notes.md`, `docs/harness-root/DESIGN.md` (staged; deployed to root in M06), `docs/specs/STATE_COPY.md`, and `docs/specs/DESIGN_SPEC.md`.
 
 In addition, it produces vector SVG assets in `docs/design/brand/`, an interactive reusable component showcase in `docs/design/components/index.html` (reviewed & ACC'd by the human first), and a 100% complete interactive prototype organized cleanly into role subfolders (`docs/design/screens/<role>/`) sharing global CSS and JS.
 
 **Step 0.5 is the module's front door (all scales).** No logo, no component inventory, no `DESIGN.md` — nothing visual — may be produced until the **human** has placed at least one reference (multiple references encouraged) in `docs/design/inspiration/`. An agent-authored `notes.md` is analysis output, never the reference itself; a benchmark with no corresponding reference file is fabrication. If the folder holds no human-supplied file: **STOP AND ASK, END TURN** (`STOP 0.5` below).
 
-**Scale calibration** (from `docs/pm/PROJECT_STATE.md` / `PROJECT_LITE.md`): **Small (M04-LITE)** — run the standalone LITE runbook [`variants/04_UIUX_LITE.md`](variants/04_UIUX_LITE.md) instead of this one. **Medium/Large** — full artifacts ≥2000B, logo ≥200B, 5-state matrix on all screens. **Enterprise** (non-solo capacity) — redirect to Seri A Advisory (Fase A02).
+**Scale calibration** (from `docs/pm/PROJECT_STATE.md` / `PROJECT_LITE.md`): **Small (M04-LITE)** — run the standalone LITE runbook [`variants/04_UIUX_LITE.md`](variants/04_UIUX_LITE.md) instead of this one. **Medium / Large / Enterprise (Phased Build)** — full artifacts ≥2000B, logo ≥200B, 5-state matrix on all screens (per wave on Phased Build). **Enterprise (Non-Delegable)** — redirect to Advisory Series (`A00–A04`, Phase `A02`).
 
 
 ## 1. Execution cycle (Stages 1–4)
@@ -24,8 +24,9 @@ STAGE 1: INSPIRATION, BRAND IDENTITY & DESIGN TOKENS
 ================================================================================
 0.5  INSPIRATION INTAKE & ROOT HARNESS -- first, blocking, every scale
      Human places >=1 reference in docs/design/inspiration/ (screenshots, brand board, clip, links.md).
-     Root Harness: Ensure root ./AGENTS.md is present (from templates/04-dev-execution/AGENTS_TEMPLATE.md)
-       so the coding agent reads anti-slop rules, layout shell contracts, and showcase parity mandates on every turn.
+     Staged Harness: Ensure docs/harness-root/AGENTS.md is staged (from templates/04-dev-execution/AGENTS_TEMPLATE.md;
+       copied to project root ONLY after M06 scaffold completes, never placed in root prematurely) so the coding agent
+       reads anti-slop rules, layout shell contracts, and showcase parity mandates on every turn.
      Static screenshots only -> the human must state the intended dynamic effects in this turn.
      STOP 0.5: no human-supplied file in that folder -> END TURN and ask. Do not create
        LOGO_DESIGN_BRIEF, assets/logo, SITEMAP, COMPONENT_REQUIREMENTS or DESIGN.md before it exists.
@@ -132,7 +133,7 @@ STAGE 4: STATE COVERAGE, AUDIT & DESIGN FREEZE
      0-2 in DESIGN_SPEC.md side-by-side against the reference, human signs. No M05/M06 before sign-off.
      Conversion flows (landing, signup, paywall) also review offer clarity, friction, trust, hesitation.
 
-OUTPUT: 6 artifacts + staged assets + component showcase + high-fidelity screens + wireflow runbooks -> M05
+OUTPUT: 7 artifacts + staged assets + component showcase + high-fidelity screens + wireflow runbooks -> M05
 ```
 
 **Full-detail cycle** (the same steps with every original clause) lives in
@@ -142,8 +143,8 @@ above is ambiguous.
 ### M04-LITE Pragmatic Rules (Scale: Small)
 1. Placeholder initials SVG allowed at `docs/design/brand/logo.svg` (or `assets/logo/logo.svg`, monogram 1–2 letters, brand accent, ≥50 bytes).
 2. 1 real web/dashboard benchmark is enough (Linear, Vercel, TailwindUI, Stripe) with reason + colors in `notes.md`.
-3. Full 5-state matrix only for 1–3 main data screens; secondary screens need default state only.
-4. All 6 deliverables still required, proportional and concise (1–2 pages per document).
+3. Full 5-state matrix only for 1–3 main data screens; secondary screens need default state only (`components/index.html` & `wireflows/` optional/recommended).
+4. All 7 spec/design artifacts still required, proportional and concise (1–2 pages per document).
 
 **Step 0C validation rules**: nomenclature parity (100% names in mapping exist in inventory) · Anti-Disabled Pristine (submit never disabled pristine; click triggers validation + autofocus) · Non-dismissing error/offline toasts · `inputmode="numeric"` for currency, never `type="number"` · Modal/popover layers preserve access to nested controls · Error text ≥13px, ≥4.5:1 · **Mobile Table Card Reflow**: Data tables on viewports `<640px` MUST reflow into stacked key-value cards (never unconstrained horizontal scroll that hides action buttons) · **Keyboard Access**: Never remove focus indication without a visible replacement; verify all actions by keyboard.
 
@@ -195,4 +196,4 @@ Optional (client projects): ≥2 usability iterations × 5+ users, SUS ≥70; pr
 ```
 (Windows: `./scripts/gates/validate-gate.ps1 M04`)
 
-Only after `✅ Gate validation PASSED` (exit 0), present the handoff summary. M04 is not a SKILL.md stop point: for Small/Solo SaaS continue to M05 in the same flow; pause for explicit approval on Client projects ("Design approved" / "Proceed to Module 05"). If the user requests changes: regenerate affected files and re-run the gate. On approval, carry DESIGN.md + DESIGN_SPEC.md forward as references for Module 05 (Architecture & FSD).
+Only after the human has recorded **Design Freeze sign-off** in `docs/specs/DESIGN_SPEC.md` (Approver name + date + channel; never agent-signed) AND `validate-gate.sh M04` exits `0` (`✅ Gate validation PASSED`), present the handoff summary. Before sign-off is recorded, **STOP AND END TURN** so the human can review the prototype and sign Design Freeze. Once Design Freeze is signed and M04 passes: Small/Solo SaaS may proceed to M05; Client projects wait for explicit approval ("Design approved" / "Proceed to Module 05"). If the user requests changes: regenerate affected files and re-run the gate. On approval, carry `DESIGN.md` + `DESIGN_SPEC.md` forward as references for Module 05 (Architecture & FSD).

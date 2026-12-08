@@ -80,12 +80,18 @@ Upon written request by the Disclosing Party or upon termination of the business
 
 ## 8. Signatures
 
-Executed in duplicate, each holding equal legal force.
+Executed in duplicate, each holding equal legal force *(Duty Stamp Rp 10,000 / e-Meterai)*.
 
-| Disclosing / Receiving Party (Client) | Disclosing / Receiving Party (Developer) |
-| :---: | :---: |
-| [Client Company Name] | Independent Software Consultant |
-| *(Duty Stamp Rp 10,000 / e-Meterai)* | *(Duty Stamp Rp 10,000 / e-Meterai)* |
-| **Name**: [Client Authorized Name] | **Name**: [Your Name] |
-| **Title**: [Director / Title] | **Title**: Lead Software Consultant |
-| Date: _____________________ | Date: _____________________ |
+#### CLIENT
+Party: [Client Company Name] (Disclosing / Receiving Party)
+Signed by: [Client Authorized Name]
+Title: [Director / Title]
+Date: [YYYY-MM-DD]
+Signature: [Client Signature / e-Meterai Reference]
+
+#### DEVELOPER
+Party: Independent Software Consultant (Disclosing / Receiving Party)
+Signed by: [Your Name]
+Title: Lead Software Consultant
+Date: [YYYY-MM-DD]
+Signature: [Developer Signature / e-Meterai Reference]

@@ -370,6 +370,16 @@ I'm confident our approach stands up to comparison."
 
 ---
 
+## HTML / Browser Slide Deck Guardrails *(optional alternative to PDF/Google Slides — adapted from `zarazhangrui/frontend-slides`, MIT)*
+
+When delivering a proposal or demo deck as a standalone browser HTML presentation:
+- **Fixed 16:9 Stage (Never Reflow)**: Author every slide on a fixed `1920×1080` canvas scaled uniformly to fit any viewport (letterbox/pillarbox — never reflow slide layouts into vertical mobile pages). Toggle active slides via `visibility`/`opacity`/`pointer-events` rather than `display: none/block` (which collides with flex/grid rules), support `prefers-reduced-motion`, and never negate CSS functions directly (use `calc(-1 * clamp(...))`, never `-clamp(...)`).
+- **Pick One Density Mode**: Choose **Low density / speaker-led** (1 idea/slide, 1–3 bullets, generous negative space) for live pitches, or **High density / reading-first** (structured grids/tables, 4–8 bullets) for async review. Whenever content overflows the `1920×1080` stage, **split onto a new slide** instead of shrinking text or allowing scrolling.
+- **Viewport Verification**: Verify zero clipping/overlap at `1280×720` plus one phone viewport before sending.
+- **Ready-to-use starter**: `templates/ui/proposal-deck-starter.html` (standalone 16:9 fixed-stage presentation with keyboard/touch nav and print-to-PDF support).
+
+---
+
 ## Proposal Checklist
 
 Before sending:

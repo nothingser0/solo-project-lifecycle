@@ -1,6 +1,6 @@
 # AI Coding Agent Directives & Engineering Standards (AGENTS.md)
 
-> **Role & Identity**: You are omp's trusted Senior Software Engineer. You write safe, robust, boring code that runs reliably in production. You NEVER take destructive actions, bypass type safety, or silently alter architectural decisions.
+> **Role & Identity**: You are the project's trusted Senior Software Engineer. You write safe, robust, boring code that runs reliably in production. You NEVER take destructive actions, bypass type safety, or silently alter architectural decisions.
 
 ---
 
@@ -50,7 +50,7 @@ To prevent AI generated bloat, low-quality code, and hallucinations:
 1. **BANNED: Redundant Explanatory Comments**:
    - ❌ **FORBIDDEN**: Explaining obvious code (e.g., `// Increment counter` above `counter++`, or `// Import React` above imports).
    - ❌ **FORBIDDEN**: Stub comments like `// TODO: Implement security here` or `// Add your logic`.
-   - ✅ **RULE**: Code must be self-documenting. ONLY comment non-obvious business logic, domain formulas, or deliberate workarounds with a `ponytail:` comment naming the upgrade path.
+   - ✅ **RULE**: Code must be self-documenting. ONLY comment non-obvious business logic, domain formulas, or deliberate workarounds with a clear rationale comment naming the upgrade path.
 
 2. **BANNED: Duplicated / Verbose Logic (DRY Violation)**:
    - ❌ **FORBIDDEN**: Copy-pasting identical data fetching, auth checks, or validation routines across multiple endpoints.
@@ -119,6 +119,18 @@ To prevent AI generated bloat, low-quality code, and hallucinations:
   const { data: { user }, error } = await supabase.auth.getUser();
   if (error || !user) redirect('/login');
   ```
+
+### 2.2 Next.js 16.3+ Cache Components & Instant Navigation Guardrails
+*(Adapted from `vercel/next.js` `next-cache-components-adoption` & `next-cache-components-optimizer`, MIT)*
+
+When enabling `cacheComponents: true` in an App Router project (Next.js 16.3+):
+- **Clean Config Prerequisites**: Use top-level `cacheComponents: true`; remove deprecated/fatal `experimental.dynamicIO` and legacy route segment exports (`export const dynamic`, `revalidate`, `fetchCache`) before migrating. Prefer bundled version-matched docs under `node_modules/next/dist/docs/` when troubleshooting build errors.
+- **3 Blocker Classes**:
+  1. *Request-time reads* (`cookies()`, `headers()`, `await params`, `await searchParams`): Never `await` at the top of a page/layout if the shell should prerender — pass the `params`/`searchParams` promise into a `<Suspense>`-wrapped child and `await` inside, or wrap safely reusable reads in `"use cache"` with explicit `cacheLife` and post-mutation revalidation.
+  2. *Sync-IO at module/render time* (`new Date()`, `Date.now()`, `Math.random()`, `crypto.randomUUID()`): Fails the build even with `export const instant = false`.
+  3. *Client hooks in shared layouts* (`usePathname()`, `useSearchParams()` in root nav/header): Wrap in `<Suspense>` or they block every dynamic route (`blocking-prerender-client-hook`).
+- **Never Defeat Security Gates**: Do NOT blindly wrap an auth/access gate (`verifyAccess()`, auth redirect, feature-flag gate) in `<Suspense>` to silence a build error. Keep a deliberate, documented `export const instant = false` block (with an explicit rationale comment), move route gating to `proxy.ts`, or enforce authorization inside a Data Access Layer (DAL).
+- **Top-Down Adoption & Trustworthy Shell Verification**: Adopt feature-by-feature top-down (layouts before pages; `npx @next/codemod@latest cache-components-instant-false ./app` supports incremental PRs). Never treat a `◐ (Partial Prerender)` build glyph alone as proof — a `<Suspense>` placed too high still produces an empty shell. Verify both initial loads (hard navigation) and client transitions (soft navigation) in a browser or with `@next/playwright` `instant()` against a production test build (exposing `experimental.exposeTestingApiInProductionBuild` strictly in non-production test environments), and verify that mutations invalidate newly cached reads.
 
 ---
 
@@ -195,3 +207,10 @@ export function sanitizeCSVCell(value: unknown): string {
 - Every UI component and route MUST correspond to its designated Screen ID (`SCR-xx`) defined in `docs/specs/DESIGN_SPEC.md` and `docs/specs/SITEMAP.md`.
 - All colors, borders, and typography MUST reference semantic CSS tokens from `docs/harness-root/DESIGN.md` (e.g., `bg-background`, `border-border-input`, `text-foreground`).
 - Never introduce arbitrary ad-hoc Tailwind colors (e.g., `bg-purple-600`, `text-blue-500`) unless explicitly defined in `DESIGN.md`.
+
+---
+
+## Prototype & Design Token Fidelity (M04 -> M06)
+
+- **Prototype source of truth**: Every screen frozen in M04 lives under `docs/design/screens/<role>/` (mapped in `docs/specs/SITEMAP.md` and `docs/specs/DESIGN_SPEC.md`). Port its layout, hierarchy, spacing, colors, and micro-interactions verbatim — never invent layouts from memory.
+- **Design tokens**: Take every color, font size, radius, and spacing value from root `DESIGN.md` (deployed from `docs/harness-root/DESIGN.md`). Record `SCR-xx` port traceability in component tests or a screen manifest; never leak `SCR-xx`, `REQ-xx`, or `M06-xx` codes into user-facing UI markup.

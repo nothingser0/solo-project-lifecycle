@@ -9,10 +9,11 @@
 
 **Routing (bound to `Delivery:` and `Scale:` in `docs/pm/PROJECT_STATE.md`)**:
 - `solo` (Solo SaaS): **MANDATORY** user validation (`docs/pm/MARKET_VALIDATION.md` or `M00_LITE.md`). Human interviews (>=3 verified) required.
-- `Spike / PoC` or `Small / MVP`: **SKIPPED** — rapid validation via Pre-Intake Spike or direct Intake Gate. Proceed to M04-LITE or M06.
-- `client`: **SKIPPED** — scope and commercial terms are client-defined. Proceed to M01 or M03.
+- `Spike / PoC`: **SKIPPED** — rapid validation via Pre-Intake Spike (`spike/`) or direct build.
+- `Small / MVP`: **SKIPPED** — proceed through Intake Gate (`docs/pm/PROJECT_STATE.md`) → M04-LITE → M05 (`PROJECT_LITE.md`) → `[STOP]` → M06.
+- `client`: **SKIPPED** — scope and commercial terms are client-defined. Proceed to M01 → M02 → M03 `[GATE]`.
 - `internal` / `portfolio`: **SKIPPED**. Proceed to M01 or Fast-Track Intake.
-- `enterprise`: **ADVISORY ONLY** — routes to A00 (Bid/No-Bid & Paid Discovery). Never perform free multi-week discovery.
+- `enterprise` (Non-Delegable / Client Advisory): **ADVISORY ONLY** — routes to A00 (Bid/No-Bid & Paid Discovery). Never perform free multi-week discovery. *(Note: `>25 P0` without non-delegable obligations may execute as a **Phased Build** in Release Waves `≤15 P0/wave` along `M00–M13`.)*
 
 ---
 
@@ -96,11 +97,11 @@ it, or change the framework during the review. Full procedure: `deep-dives/00_PR
 
 ## 3. Scale Adaptation
 
-| Aspect | Spike / PoC & Small (MVP) | Solo SaaS (Medium) | Client (Medium) | Enterprise / Non-Solo (A-Series) |
+| Aspect | Spike / PoC & Small (MVP) | Solo SaaS (Medium) | Client (Medium) | Enterprise (Phased Build / A-Series) |
 |---|---|---|---|---|
-| Path | M00 SKIPPED (Direct Build / Intake Gate) | M00-lite mandatory | M00 SKIPPED (Client-scoped) | Routed to A00 (Bid/No-Bid) & Paid Discovery |
-| Deliverable | None / `PROJECT_STATE.md` intake only | `docs/pm/M00_LITE.md` (1 page) | Client Brief / SOW in M03 | Paid Discovery Engagement Pack / Tender Pack |
-| Stopping rule | None / Intake Gate | `Gate-Decision: PASS` per §1b (exit 0) | None (routes to M01/M03) | Paid Discovery Invoice or Formal Bid/No-Bid |
+| Path | M00 SKIPPED (Direct Build / Intake Gate) | M00-lite mandatory | M00 SKIPPED (Client-scoped) | **Phased Build** (`M00–M13` per Release Wave if capacity-only) · **Advisory** (`A00` Bid/No-Bid & Paid Discovery if non-delegable) |
+| Deliverable | None / `PROJECT_STATE.md` intake only | `docs/pm/M00_LITE.md` (1 page) | Client Brief / SOW in M03 | Phased `M00`/`M00_LITE` per wave OR Paid Discovery Engagement Pack / Tender Pack |
+| Stopping rule | None / Intake Gate | `Gate-Decision: PASS` per §1b (exit 0) | None (routes to M01/M02) | `SOLO-CAPACITY-RISK-ACCEPTANCE.md` (exit 5) / `Team-Size: 2+` with human `Team-Confirmed-By:` (exit 0) OR Paid Discovery Invoice / Formal Bid-No-Bid |
 
 **Enterprise Discovery Rule (Anti-Unpaid Discovery Trap)**: For enterprise clients requiring extensive stakeholder discovery, architecture workshops, or compliance assessments, **never provide custom multi-week discovery for free**. Scope as an upfront **Paid Discovery Sprint** (Advisory Engagement under `A00_ENTERPRISE_ADVISORY_SERIES.md`) with a standalone invoice before committing deep architectural effort.
 

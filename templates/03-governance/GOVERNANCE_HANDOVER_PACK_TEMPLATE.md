@@ -36,7 +36,7 @@ Source: `docs/governance/RACI_MATRIX.md`. Reproduce the matrix for the **operati
 
 ## 2. CAB — change advisory process
 
-Source: `docs/governance/CAB_PROCESS.md`. Summarise the operative rules; keep the full document as the reference.
+Source: `docs/governance/CAB_APPROVAL.md`. Summarise the operative rules; keep the full document as the reference.
 
 | Change class | Example | Approval required | Lead time |
 | :--- | :--- | :--- | :--- |

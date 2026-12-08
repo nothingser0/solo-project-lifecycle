@@ -29,15 +29,13 @@ docs/
 │   ├── FSD.md                # Functional specification
 │   ├── SITEMAP.md            # Screen inventory with IDs
 │   └── DESIGN_SPEC.md        # Per-screen 5-state specifications
-├── design/                   # Design artifacts (optional)
-│   ├── screens/                 # Generated screens (workflows B/C/D; if used)
-│   ├── prompts/                 # Per-screen generation prompts (scr-xx/)
-│   │   ├── SCR-01/           # Landing page components
-│   │   ├── SCR-06/           # Login screen components
-│   │   └── ...               # One folder per Screen ID
-│   └── references/           # Design inspiration (optional)
-│       ├── competitors/      # Competitor screenshots
-│       └── brand/            # Brand assets, guidelines
+├── design/                   # Design artifacts (M04)
+│   ├── inspiration/          # Human-supplied design references + notes.md (Step 0.5)
+│   ├── brand/                # Production vector SVGs (logo.svg, favicon.svg, etc.)
+│   ├── components/           # Reusable component showcase (index.html)
+│   ├── screens/              # Interactive HTML screens per role (<role>/SCR-xx.html)
+│   ├── shared/               # Shared prototype CSS & JS (css/styles.css, js/app.js)
+│   └── prompts/              # Per-screen generation prompts (if used)
 └── pm/                       # Project management docs
 
 src/

@@ -2,34 +2,29 @@
 
 > **Module**: M06 (Development Execution) & M07 (Quality Assurance)  
 > **Source**: Adapted from a published MERN-stack roadmap curriculum.  
-> **Scope**: Structured, day-by-day milestone breakdown for full-stack feature implementation. Enforces linear progression from fundamental frontend components, authentication pipelines, state management, to robust backend controllers and database schemas.
+> **Scope**: Structured milestone breakdown for full-stack feature implementation. Follows the canonical M06 build sequence (**DB Schema & Migrations → Backend API & Auth → UI Primitives & Frozen Prototype Screens → Integration**) so frontend screens bind directly to verified backend contracts.
 
 ---
 
 ## 1. Phased Full-Stack Implementation Milestones
 
-When executing a solo full-stack project (such as Next.js/MERN SaaS), break down development into rigorous, sequential milestones rather than building everything at once:
+When executing a solo full-stack project (such as Next.js/MERN SaaS) in M06, follow the framework's **DB → API → Prototype** order (`docs/modules/06_DEVELOPMENT_EXECUTION.md` Step 6):
 
-### Phase 1: Foundation & Frontend UI Shell (Days 1–35 Equivalent)
-* **HTML/CSS / Component Layout**: Set up responsive layout shells, semantic structures, and design tokens without writing business logic.
-* **Component Reusability**: Build stateless presentational components first (buttons, inputs, cards, layouts) before connecting stateful containers.
-* **Form Controls & Client Validation**: Implement controlled inputs, native form validation (`htmlFor`, `required`, regex checks), and event handlers (`onChange`, `onSubmit` with `e.preventDefault()`).
-* **JS Foundations to Settle First** (the bugs that come back later): strict vs loose equality (`===` vs `==` — never `==`), closures and lexical scoping (why a `useEffect` dependency list is not optional), and array methods (`map`/`filter`/`reduce`/`sort`).
-* **Module & Dependency Hygiene**: `package.json` declares intent, `package-lock.json` pins the resolved tree — commit both, never only the first. `import`/`export` (ESM) versus `require` (CommonJS) in the same project is a runtime error, not a style choice.
+### Phase 1: Foundation, Database Schemas & Dependency Hygiene
+* **Module & Dependency Hygiene**: `package.json` declares intent, `package-lock.json` pins the resolved tree — **the human developer** commits both, never only the first (`docs/AUTHORITY.md` §3 #2: AI agents never run `git commit`). `import`/`export` (ESM) versus `require` (CommonJS) in the same project is a runtime error, not a style choice.
+* **Database Models**: Define rigorous schemas (Prisma/Drizzle/Supabase DDL tables or Mongoose models) with proper foreign keys, indexes, and reversible migrations verified against a real database instance.
+* **JS/TS Foundations to Settle First**: strict equality (`===`), strict TypeScript (`strict: true`, zero `any`), closures and lexical scoping (`useEffect` dependency lists), and array methods (`map`/`filter`/`reduce`/`sort`).
 
-### Phase 2: Authentication & Security Pipeline (Days 20–29 & 48–51)
-* **Auth Integration**: Connect secure authentication providers (Firebase Auth, Supabase Auth, or JWT HTTP-only cookies).
-* **Guarded Routes & Navigation**: Set up protected routing wrappers, login/register state redirection, and navbar state toggles based on user sessions.
-* **Middleware Verification**: Ensure backend API routes verify bearer tokens or JWT sessions before allowing database access.
+### Phase 2: Backend API, Authentication & Security Pipeline
+* **Server Setup**: Initialize Next.js/Express/FastAPI handlers with strict Zod validation, CORS middleware, and typed environment variable validation.
+* **Middleware ordering is the contract**: request parsers before anything that reads `req.body`; auth verification before any handler that touches user data; the error handler last, or it never sees the error.
+* **Auth & RBAC**: Connect secure authentication (`HttpOnly` cookies / Supabase Auth / Better Auth), route guards, and server-side 403 role enforcement.
+* **Modular Services**: Decouple thin route handlers from service-layer business logic and structured logging (zero `console.log`).
 
-### Phase 3: State Management & Data Flow (Days 52–55)
-* **Global State**: Introduce state containers (Redux Toolkit, Zustand, or React Context) only when props drilling exceeds 2 levels.
-* **Async Side Effects**: Handle promises, `async/await` flows, loading spinners, and toast notifications (`react-toastify`) cleanly across API requests.
-* **Local component state first**: `useState` plus a controlled form covers most screens. Reach for a global store only when the state is genuinely shared — see the rule above.
+### Phase 3: UI Primitives & Frozen Prototype Porting
+* **Design System Primitives First**: Build reusable Level 1 primitives (`Button`, `Input`, `Badge`, `Modal`, `Toast`) and Level 2 composites from `COMPONENT_REQUIREMENTS.md` and `DESIGN.md`.
+* **1-to-1 Prototype Screen Porting**: Port each screen from `docs/design/screens/<role>/` with controlled forms, inline validation, and all 5 UI states (`idle`, `loading`, `empty`, `error`, `success`).
 
-### Phase 4: Backend API & Database Schemas (Days 56–58)
-* **Server Setup**: Initialize Express/FastAPI/Next.js API handlers with CORS middleware, request body parsers, and environment variable loaders (`dotenv`).
-* **Middleware ordering is the contract**: request parsers before anything that reads `req.body`; auth verification (`express-jwt` / `jsonwebtoken` in Express, the framework's own guard elsewhere) before any handler that touches user data; the error handler last, or it never sees the error. A route that works with middleware in the wrong order is not working — it is missing its checks.
-* **Runtime basics worth knowing once**: the V8 event loop (why a blocking call stalls every request), the REPL for poking at a value without a rebuild, and structured logging (`morgan` in Express) rather than ad-hoc `console.log`.
-* **Database Models**: Define rigorous schemas (Mongoose models or Prisma/Supabase DDL tables) with proper foreign keys and indexation.
-* **Modular Controllers**: Decouple route definitions from controller business logic and data persistence layers.
+### Phase 4: Client State Management & End-to-End Wiring
+* **Local component state first**: `useState` / server round-trips cover most screens; introduce global state (Zustand / Context) only when state is genuinely shared across distant trees.
+* **Async Side Effects & Ergonomics**: Handle `async/await` flows with `disabled={isSubmitting}` pending states, skeleton loaders, and design-system toasts (never `window.alert`/`confirm`).

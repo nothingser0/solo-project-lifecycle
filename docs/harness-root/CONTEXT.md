@@ -31,6 +31,7 @@
   - Status: **N/A** (No statutory calculations or financial tax filing in scope).
 
 ### 2.2 Mandatory Legal Disclaimers (In-App)
+`LEGAL-REVIEW: PENDING — DRAFT TEKNIS, WAJIB DITINJAU OLEH LEGAL COUNSEL / PAKAR PAJAK SEBELUM DIPUBLIKASIKAN`
 1. *"Kalkulasi sistem ini bersifat alat bantu estimasi operasional dan tidak menggantikan pelaporan resmi regulator atau nasihat profesional bersertifikasi."*
 2. *"Sistem disediakan 'sebagaimana adanya' (as-is); pengguna bertanggung jawab penuh atas pencocokan fisik dan data yang diinput."*
 
@@ -136,7 +137,7 @@ The AI agent MUST NOT implement any of the following capabilities unless explici
 
 ---
 
-## 9. Decision Log (why we chose this, so it is not asked again)
+## 8. Decision Log (why we chose this, so it is not asked again)
 
 Every decision that a future session might question belongs here, with the alternative that lost.
 An entry without a rejected alternative is a preference, not a decision.
@@ -146,7 +147,7 @@ An entry without a rejected alternative is a preference, not a decision.
 | D-01 | [YYYY-MM-DD] | [e.g. single Next.js app, no separate API service] | [one deploy target, one maintainer] | [NestJS API: two deploys, duplicate types] |
 | D-02 | [YYYY-MM-DD] | [Postgres + Prisma] | [team knows SQL; relational reporting needed] | [MongoDB: no joins for the monthly report] |
 
-## 10. Known issues & deliberate technical debt
+## 9. Known issues & deliberate technical debt
 
 Debt that is **accepted on purpose**, with the trigger that would make us pay it down. Anything
 here must also be a task in `TODO.md` with an id, or it will be forgotten.
@@ -156,7 +157,7 @@ here must also be a task in `TODO.md` with an id, or it will be forgotten.
 | TD-01 | [invoice list has no pagination] | [under 500 rows for the first year] | [a tenant passes 500 rows] |
 | TD-02 | [no background job queue] | [under 50 emails/day, sync send is fine] | [send latency exceeds 2s p95] |
 
-## 11. Session start — read this first
+## 10. Session start — read this first
 
 At the start of every session, in this order: `CONTEXT.md` (this file) → `TODO.md` (what is left)
 → `AGENTS.md` (the rules) → the one module doc you are working in. If you are mid-phase and context

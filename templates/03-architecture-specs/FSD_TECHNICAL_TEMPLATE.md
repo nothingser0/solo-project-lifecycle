@@ -184,26 +184,7 @@ Stack-Locked-by: [Human Name] on [YYYY-MM-DD]
 - **State Management & Query Cache**: [e.g., TanStack Query ^5.x / Zustand / Pinia / React Context]
 - **UI & Motion Component Suite**: [e.g., shadcn/ui + Radix UI + Lucide React + Framer Motion (per `patterns/ui/UI_COMPONENT_TAXONOMY.md` and `patterns/ui/MOTION_DESIGN_TAXONOMY.md`)]
 
-
-### Module 04 Handoff Strategy
-
-> **Why this section exists**: `validate-gate.sh M06` refuses to start coding without
-> it. It records how the **frozen** Module 04 prototype becomes real code, so no one
-> re-invents screens during development. The prototype is the UI source of truth.
-
-**Compatibility Level**: [Level 1 | Level 2 | Level 3 | Level 4]
-
-| Level | Meaning | Conversion effort |
-| :---: | :--- | :--- |
-| **1** | Interactive prototype code — HTML/component export in `docs/design/screens/`, cleaned and wired | Low: refactor to conventions |
-
-**Conversion Plan**:
-1. [Source artifact → target path, e.g. "Extract 12 components from `docs/design/screens/` → `src/components/`"]
-2. [Route mapping, e.g. "Create one route per SITEMAP screen (SCR-01…SCR-NN)"]
-3. [Rejected prototype code / stubs to delete, e.g. "Drop prototype mock data; bind to FSD endpoints"]
-
-**Estimated Conversion Time**: [N days]
-**Screen Coverage**: [SITEMAP route count] routes == [DESIGN_SPEC SCR count] frozen screens
+*(Prototype conversion & `Compatibility Level` live in a single canonical section: **§8 Module 04 Handoff Strategy** below — do not duplicate it here.)*
 
 ---
 
@@ -773,8 +754,11 @@ Map each consumed threat and security requirement to its design control and plan
   WCAG ratios preserved).
 - **Component mapping**: [React → Vue / Svelte / Blade / Jetpack Compose, or `N/A — prototype
   already produced framework-native components`]. One row per primitive that changes shape.
-- **Prototyping in M04**: Interactive code prototype in `docs/design/screens/` with shared `css/styles.css` and `js/app.js`.
-- **Compatibility level for M06 STEP 0**: [1–4, with the one-line reason M06 reads].
+- **Prototyping in M04**: Interactive code prototype in `docs/design/screens/` with shared `docs/design/shared/css/styles.css` and `docs/design/shared/js/app.js`.
+- **Compatibility Level**: Level [1 | 2 | 3 | 4]
+- **Compatibility Rationale**: [one-line reason M06 reads — e.g. "Level 1: interactive HTML/CSS prototype in docs/design/screens/ ported into Next.js + Tailwind components"]
+- **Estimated Conversion Time**: [N days]
+- **Screen Coverage**: [SITEMAP route count] routes == [DESIGN_SPEC SCR count] frozen screens
 
 ---
 

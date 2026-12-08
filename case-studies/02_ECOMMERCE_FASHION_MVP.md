@@ -1,6 +1,7 @@
 # Case Study: E-Commerce Platform MVP
 
-> **Case Type**: Worked Example / Client Project  
+> **Case Type**: Worked Example / Client Commercial Project  
+**Scale Classification**: **Medium (Client)** *(High-Water Mark triggered by 6 P0 features + Midtrans payment gateway webhooks + client SOW/BAST + 60-day warranty; executed lean in 21 working days)*  
 **Project**: B2C Online Store for Fashion Brand  
 **Timeline**: 3 weeks (21 working days)  
 **Budget**: Rp 45.000.000  
@@ -128,7 +129,7 @@ Buffer: 6 days (contingency)
 
 ### M05: Architecture & Specs (2 days)
 
-**Deliverable**: `PROJECT_LITE.md` (used instead of PRD+FSD)
+**Deliverable**: `docs/specs/PRD.md` + `docs/specs/FSD.md` + `docs/governance/ADR.md` *(canonical Medium-scale M05 deliverables; `PROJECT_LITE.md` applies only to Small 1–5 P0 without payment webhooks)*
 
 **Tech Stack Decision**:
 ```

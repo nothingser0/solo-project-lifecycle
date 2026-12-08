@@ -449,4 +449,4 @@ Check `.env` file and ensure PostgreSQL is running.
 - [DRF Docs](https://www.django-rest-framework.org/)
 - [Celery Docs](https://docs.celeryq.dev/)
 
-> Generic engineering patterns (validation, auth, caching) were archived to `archive/patterns/` — implement from stack knowledge or consult the archive on demand.
+> Generic syntax-only tutorials were retired to git history; active security and architecture decision patterns live in `patterns/`.

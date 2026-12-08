@@ -114,14 +114,24 @@ because [RATIONALE].
 Success metric: [METRIC + threshold].
 ```
 
-#### RICE Breakdown
+#### RICE Prioritization Summary Table (M13 Gate-Checked)
+
+*(Formula: `RICE Score = (Reach × Impact × Confidence) / Effort` where Reach = users/quarter, Impact = 0.25–3, Confidence = %, Effort = person-weeks. Fill real numeric scores for every queued experiment.)*
+
+| Experiment ID & Name | Reach | Impact | Confidence | Effort (pw) | RICE Score |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `EXP-003` [Experiment Name] | [N] | [1.0] | [80%] | [1.0] | [Score] |
+| `EXP-004` [Experiment Name] | [N] | [0.5] | [80%] | [0.5] | [Score] |
+| `EXP-005` [Experiment Name] | [N] | [2.0] | [50%] | [2.0] | [Score] |
+
+#### RICE Breakdown (Detailed Notes)
 
 | Component | Score | Reasoning |
 | :--- | ---: | :--- |
 | **Reach** | [X] users/quarter | [How many users affected] |
 | **Impact** | [0.25/0.5/1/2/3] | [Minimal/Low/Medium/High/Massive impact per user] |
 | **Confidence** | [X]% | [How confident in estimates] |
-| **Effort** | [X] person-days | [Development + QA + analysis time] |
+| **Effort** | [X] person-weeks | [Development + QA + analysis time] |
 | **RICE Score** | **(Reach × Impact × Confidence) / Effort** | **= [Final Score]** |
 
 #### Why This Matters (Strategic Alignment)
@@ -241,10 +251,9 @@ Low-priority ideas or experiments that need more refinement before queuing.
 
 | Month | Launched | Completed | Win Rate | Avg Setup Time | Notes |
 | :--- | ---: | ---: | ---: | ---: | :--- |
-| Jan 2026 | 2 | 1 | 100% | 3 days | Good month |
-| Feb 2026 | 3 | 2 | 50% | 4 days | One experiment underpowered |
-| Mar 2026 | 1 | 3 | 67% | 2 days | Focused on shipping wins |
-| **Q1 Total** | **6** | **6** | **67%** | **3 days avg** | - |
+| `[YYYY-MM]` | `[N]` | `[N]` | `[X]%` | `[X] days` | `[Notes]` |
+| `[YYYY-MM]` | `[N]` | `[N]` | `[X]%` | `[X] days` | `[Notes]` |
+| **Quarter Total** | **`[N]`** | **`[N]`** | **`[X]%`** | **`[X] days avg`** | - |
 
 **Learnings**:
 - Setup time improving (4 days → 2 days) as we templatize experiment process.

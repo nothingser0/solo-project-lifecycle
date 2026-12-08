@@ -3,7 +3,7 @@
 > **Statutory Basis**: Undang-Undang Republik Indonesia Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP).
 > **Target Audience**: SaaS developers and technical architects operating digital platforms in Indonesia.
 > **Verification status**: The article numbers below (Pasal 46 breach notification, Pasal 56 cross-border transfer, Pasal 20–22 lawful basis) are **summaries written from the regulation, not quotations**. Before citing any of them in a contract, a privacy policy, or a client deliverable, open the official text and confirm the article number — see §0.
-> **Source discipline**: `patterns/compliance/INDONESIAN_LEGAL_HIERARCHY_PATTERN.md` §3.
+> **Source discipline**: Verify every statutory article against official government JDIH sources (see §0 below).
 
 ---
 
@@ -33,7 +33,7 @@ A compliance pattern that cites `Pasal 46` and gets it wrong is worse than one t
    - Exception: Statutory record-keeping laws (e.g. UU Ketentuan Umum Perpajakan mandates keeping financial/transaction records for 5–10 years). In financial systems, personal identifiers are **anonymized/pseudonymized** while ledger transactions are preserved.
 3. **Mandatory Breach Notification within 72 Hours (Pasal 46)**:
    - Data controllers must notify Komdigi (Kementerian Komunikasi dan Digital) and affected data subjects within **72 hours** of discovering a data breach.
-   - For solo developers, maintain an incident template (`BREACH_NOTIFICATION_TEMPLATE.md`) to avoid panic and ensure mandatory statutory fields (nature of breach, impacted records, remediation contact) are reported immediately.
+   - For solo developers, maintain a breach notification template (use §2 below directly in `docs/security/BREACH_NOTIFICATION.md`) to avoid panic and ensure mandatory statutory fields (nature of breach, impacted records, remediation contact) are reported immediately.
 
 ---
 
