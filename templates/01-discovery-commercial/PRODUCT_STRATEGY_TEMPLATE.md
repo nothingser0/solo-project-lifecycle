@@ -263,9 +263,9 @@ Summarize the highest-priority open assumptions from the shared M00–M05 assump
 | [Enterprise] | $Z/mo | [Who] | [Custom features] |
 
 **Pricing Rationale:**
-- [Why this anchoring?]
-- [What's the value metric? (seats, usage, value delivered)]
-- [How does pricing scale with customer growth?]
+- [Why this anchoring? Price between the next-best alternative and perceived customer value — never cost-plus or blind competitor cloning.]
+- [What's the value metric? Verify: *"As a customer uses more of this metric, do they visibly get more value?"* Let the value metric choose flat, seat, usage, transaction, or hybrid pricing.]
+- [Day-1 pricing discipline: pick a round order-of-magnitude bet matching your buyer tier (~$10 prosumer / ~$100 SMB / ~$1,000 mid-market, adapted to local purchasing power) and **avoid the ultra-low "$9 trap"** that attracts high-churn false traction and traps future price increases.]
 
 ---
 
@@ -273,7 +273,8 @@ Summarize the highest-priority open assumptions from the shared M00–M05 assump
 
 ### Definition
 
-**Our North Star Metric:** [Metric Name]
+**Our North Star Metric:** [Metric Name]  
+**Business Game**: [Attention (time spent) / Transaction (completed exchanges) / Productivity (tasks/outcomes completed efficiently)] *(NSM must reflect delivered customer value — never raw revenue or vanity signups)*
 
 **Formula:** [How is it calculated?]
 
@@ -311,7 +312,24 @@ Summarize the highest-priority open assumptions from the shared M00–M05 assump
 
 ## 7. Strategic Risks & Mitigations
 
-### Risk 1: [Risk Name]
+### 7.1 Adversarial Strategy Red-Team (Top 3–5 Load-Bearing Kill-Assumptions)
+
+*Steelman each load-bearing claim first, then attack it as a falsifiable `"Fails if ___"` condition ranked by `(impact if wrong) × (likelihood wrong) × (cheapness to test)`. Explicitly record what holds up — never manufacture doubt.*
+
+| Load-Bearing Claim | Fails If (Falsifiable Condition) | Cheapest Test This Week | Kill Criterion | Pre-Mortem Class |
+| :--- | :--- | :--- | :--- | :---: |
+| [Core market / GTM / moat claim] | [Concrete condition that breaks the plan] | [Smallest 1-week probe or data check] | [Exact threshold to stop or pivot] | [Tiger (Blocking / Fast-Follow / Track) / Paper Tiger / Elephant] |
+| [Claim 2] | [Fails if...] | [Test] | [Threshold] | [Tiger / Paper Tiger / Elephant] |
+| [Claim 3] | [Fails if...] | [Test] | [Threshold] | [Tiger / Paper Tiger / Elephant] |
+
+- **What Holds Up (Evidenced Strengths)**: [State which strategic premises are already well-supported by primary data]
+- **Unassessed Gaps**: [State what could not be stress-tested yet due to missing evidence]
+
+### 7.2 Detailed Risk Mitigations
+
+*Expand each Launch-Blocking Tiger from §7.1 into concrete prevention and contingency steps:*
+
+#### Risk 1: [Risk Name]
 
 **Probability**: [High / Medium / Low]  
 **Impact**: [High / Medium / Low]  
@@ -319,7 +337,7 @@ Summarize the highest-priority open assumptions from the shared M00–M05 assump
 **Mitigation**: [How do we reduce/prevent it?]  
 **Contingency**: [If it happens anyway, then what?]
 
-### Risk 2: [Risk Name]
+#### Risk 2: [Risk Name]
 
 **Probability**: [High / Medium / Low]  
 **Impact**: [High / Medium / Low]  
@@ -327,7 +345,7 @@ Summarize the highest-priority open assumptions from the shared M00–M05 assump
 **Mitigation**: [How do we reduce/prevent it?]  
 **Contingency**: [If it happens anyway, then what?]
 
-### Risk 3: [Risk Name]
+#### Risk 3: [Risk Name]
 
 **Probability**: [High / Medium / Low]  
 **Impact**: [High / Medium / Low]  

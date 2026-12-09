@@ -378,116 +378,108 @@ npm WARN deprecated next@15.0.3: CVE-2025-66478
 ```
 
 ---
-## 9-File Harness: Staging & Deployment
+## 9-File Root Harness: Progressive Lifecycle & Safe `_scaffold/` Merge
 
-⚠️ **CRITICAL: Harness File Staging & Deployment**
+⚠️ **CRITICAL: Live Root Harness + Safe `_scaffold/` Merge**
 
-**Harness files are staged in `docs/harness-root/` during M01-M05, then deployed to root AFTER scaffold.**
+**Harness files live directly at project root (`./`) progressively from M00 onward — no `docs/harness-root/` staging folder.**
 
-**Why staging?**
-- Root folder is empty/git-only before scaffold
-- Framework CLI (create-next-app, laravel new) requires empty or minimal root
-- Harness files deployed AFTER scaffold to overwrite framework boilerplate
+**Why live root + `_scaffold/` merge?**
+- AI coding agents automatically load `./AGENTS.md` and `./DESIGN.md` from project root during M00–M05 planning & prototyping
+- Framework CLIs (`create-next-app`, `laravel new`, `create-expo-app`) require an empty target folder, so running them into temporary `_scaffold/` avoids conflicts with existing `docs/`, `./AGENTS.md`, and `./DESIGN.md`
+- Upgrading `./AGENTS.md` to the locked `{stack}` template in M06 STEP 2 ensures zero framework boilerplate survives
 
 **Timeline**:
-1. **M01-M05**: Agent reads from skill://, writes to `docs/harness-root/` (9 files staged)
-2. **M06 scaffold**: User runs framework CLI
-3. **M06 deployment** (this step): Agent copies `docs/harness-root/*` → `./`
-4. **M06+ development**: Code with harness files in root
+1. **M00 (`init-project`)**: Live `./AGENTS.md` copied from `templates/04-dev-execution/AGENTS_TEMPLATE.md` directly at project root (all scales)
+2. **M04 (UI/UX)**: `./DESIGN.md` written directly at project root
+3. **M05 (Architecture, Medium+)**: `./CONTEXT.md` and `./ARCHITECTURE.md` written directly at project root
+4. **M06 STEP 1 (Safe Scaffold)**: Run framework CLI into temporary `_scaffold/`, merge into `./` without overwriting existing root harness files or `docs/`, then delete `_scaffold/`
+5. **M06 STEP 2 (Upgrade & Complete Root Harness)**: Upgrade `./AGENTS.md` with locked `{stack}` rules and add the remaining coding harness files (`CONVENTIONS.md`, `.env.example`, `RUNBOOK_LOCAL.md`, `VERIFY_LOCAL.md`, plus `TODO.md` in STEP 5)
 
 ---
 
 ⚠️ **CRITICAL PRE-FLIGHT WARNING: Framework-Specific AGENTS.md Conflicts**
 
-Multiple frameworks auto-generate conflicting `AGENTS.md` or similar files:
-- **Next.js**: `create-next-app` generates 9-line boilerplate `AGENTS.md`
+Multiple frameworks auto-generate conflicting `AGENTS.md` or similar files inside `_scaffold/`:
+- **Next.js**: `create-next-app` generates 9-line boilerplate `AGENTS.md` — **never** let it overwrite your root `./AGENTS.md`
 - **Laravel**: No conflict (Laravel does not generate AGENTS.md)
-- **Rails**: Generates `README.md` (rename to `README_FRAMEWORK.md`)
+- **Rails**: Generates `README.md` (rename to `README_FRAMEWORK.md` if needed)
 - **Django**: No conflict
 
-**Agent deployment workflow (MANDATORY after scaffold)**:
+**Agent root harness upgrade workflow (MANDATORY in M06 STEP 2 after `_scaffold/` merge)**:
 
 ```
-Copy staged harness files from docs/harness-root/ to project root:
+Target: ./ (project root)
 
-  Source: docs/harness-root/
-  Target: ./ (project root)
-
-  Files (9 total):
-    - AGENTS.md (overwrites Next.js boilerplate if exists)
-    - ARCHITECTURE.md
-    - CONTEXT.md
-    - CONVENTIONS.md
-    - DESIGN.md
-    - TODO.md
-    - .env.example
-    - VERIFY_LOCAL.md (generated from template, customized per FSD)
-    - RUNBOOK_LOCAL.md (generated from template, customized per stack)
+  Files (Medium+: 9 total; Small: AGENTS.md, DESIGN.md, TODO.md):
+    - AGENTS.md (live since M00 -> upgraded with templates/04-dev-execution/{stack}/AGENTS.md; never Next.js boilerplate)
+    - DESIGN.md (live since M04 -> preserved verbatim)
+    - CONTEXT.md (created M05 or M06 STEP 2 from CONTEXT_TEMPLATE.md)
+    - ARCHITECTURE.md (created M05 or M06 STEP 2 from {stack}/ARCHITECTURE.md)
+    - CONVENTIONS.md (created M06 STEP 2 from {stack}/CONVENTIONS.md)
+    - TODO.md (generated M06 STEP 5 from TODO_TEMPLATE.md + FSD/SITEMAP)
+    - .env.example (created M06 STEP 2 from {stack}/.env.example or ENV_EXAMPLE_TEMPLATE.md)
+    - VERIFY_LOCAL.md (created M06 STEP 2, finalized STEP 8 from VERIFY_LOCAL_TEMPLATE.md)
+    - RUNBOOK_LOCAL.md (created M06 STEP 2, finalized STEP 8 from RUNBOOK_LOCAL_TEMPLATE.md)
 ```
 
 **Note**: VERIFY_LOCAL.md and RUNBOOK_LOCAL.md require project-specific generation.
 Templates contain placeholders that MUST be replaced with FSD endpoints, stack commands, and actual screens.
 
-**NEVER skip deployment!** Framework boilerplate lacks engineering standards.
+**NEVER skip the M06 STEP 2 upgrade!** Framework boilerplate lacks engineering standards.
 
 ---
 
 *AI coding tool evaluation & selection guide: `references/technical/AI_DEVELOPMENT_TOOLS_COMPARISON.md`*
 
-Before triggering AI agents to write code, place these 9 control files in the project root folder:
+Before triggering AI agents to write code, ensure all required control files are complete in the project root folder:
 
-**Prerequisites**: Scaffold completed, deploying staged harness files to root.
+**Prerequisites**: Safe `_scaffold/` merge completed in STEP 1.
 
-**Staging workflow (M01-M05)**:
+**Progressive root creation workflow (M00–M06)**:
 ```
-Agent reads stack-specific templates from skill://, writes to staging:
-  Source: skill://solo-project-lifecycle/templates/04-dev-execution/{stack}/
-  Target: docs/harness-root/
-  
-  Stack files (nextjs | laravel | django | go):
-    - AGENTS.md, ARCHITECTURE.md, CONVENTIONS.md, .env.example
-  
-  Universal files:
-    - CONTEXT.md, DESIGN.md
-  
-  Generated files (require FSD/SITEMAP data):
-    - TODO.md (from TODO_TEMPLATE.md + FSD tables + SITEMAP screens)
-    - VERIFY_LOCAL.md (from VERIFY_LOCAL_TEMPLATE.md + FSD endpoints + stack commands)
-    - RUNBOOK_LOCAL.md (from RUNBOOK_LOCAL_TEMPLATE.md + stack-specific commands)
-  
-  Template → Target mapping:
-    skill://templates/04-dev-execution/VERIFY_LOCAL_TEMPLATE.md → docs/harness-root/VERIFY_LOCAL.md
-    skill://templates/04-dev-execution/RUNBOOK_LOCAL_TEMPLATE.md → docs/harness-root/RUNBOOK_LOCAL.md
-    skill://templates/04-dev-execution/TODO_TEMPLATE.md → docs/harness-root/TODO.md
-  
+Agent reads templates from skill:// and writes directly to project root (./):
+  Source: skill://solo-project-lifecycle/templates/04-dev-execution/{stack}/ (plus universal templates)
+  Target: ./ (project root)
+
+  Already live at root before M06:
+    - M00: ./AGENTS.md (universal rules; upgraded to {stack}/AGENTS.md in M06 STEP 2)
+    - M04: ./DESIGN.md (tokens & visual rules)
+    - M05 (Medium+): ./CONTEXT.md, ./ARCHITECTURE.md
+
+  Added/upgraded at M06 STEP 2 & STEP 5:
+    - ./AGENTS.md -> upgraded from skill://templates/04-dev-execution/{stack}/AGENTS.md
+    - ./CONVENTIONS.md, ./.env.example -> from skill://templates/04-dev-execution/{stack}/
+    - ./TODO.md -> generated from skill://templates/04-dev-execution/TODO_TEMPLATE.md + FSD tables + SITEMAP screens
+    - ./VERIFY_LOCAL.md -> generated from skill://templates/04-dev-execution/VERIFY_LOCAL_TEMPLATE.md + FSD endpoints + stack commands
+    - ./RUNBOOK_LOCAL.md -> generated from skill://templates/04-dev-execution/RUNBOOK_LOCAL_TEMPLATE.md + stack-specific commands
+
   Generation process:
     1. Read FSD.md: extract tables, endpoints, security features
     2. Read SITEMAP.md: extract screens
-    3. Read ARCHITECTURE.md: extract stack (nextjs|laravel|django|go)
+    3. Read ARCHITECTURE.md: extract stack (nextjs|laravel|django|go|expo|...)
     4. Substitute placeholders in templates with actual project data
-    5. Write generated files to docs/harness-root/
+    5. Write generated files directly to ./ (project root)
 ```
-**Deployment workflow (M06 after scaffold)**:
+**Safe scaffold & root harness verification workflow (M06 STEP 1–2)**:
 ```
 ⛔ STRICT ORDER — run top to bottom, NEVER reorder:
 
-  # Step 1: Confirm scaffold already finished (create-next-app / laravel new / django-admin / go mod init)
+  # Step 1: Scaffold into temporary _scaffold/ (never directly into a non-empty root)
+  #   e.g. pnpm create next-app@latest _scaffold --typescript --tailwind --app
+  #   Remove framework boilerplate _scaffold/AGENTS.md if generated, merge remaining files
+  #   into ./ without overwriting existing root harness files or docs/, then:
+  rm -rf _scaffold/
 
-  # Step 2: Copy from staging to root
-  cp docs/harness-root/* ./
-  cp docs/harness-root/.env.example ./
+  # Step 2: Upgrade ./AGENTS.md to locked {stack} rules and add remaining root harness files
+  #   (Small: AGENTS.md, DESIGN.md, TODO.md | Medium+: all 9 files including .env.example)
 
-  # Step 3: Verify 9 files present in root (MUST pass before step 4)
+  # Step 3: Verify required harness files are present in root
   ls -1 | grep -E '^(AGENTS|CONTEXT|ARCHITECTURE|DESIGN|CONVENTIONS|TODO|RUNBOOK_LOCAL|VERIFY_LOCAL)\.md$'
   ls -1 .env.example
-  # Expected: 9 files total:
+  # Expected: 9 files total on Medium+ (3 on Small):
     AGENTS.md, ARCHITECTURE.md, CONTEXT.md, CONVENTIONS.md, DESIGN.md,
     TODO.md, .env.example, VERIFY_LOCAL.md, RUNBOOK_LOCAL.md
-
-  # Step 4: ONLY after step 3 passes — delete staging
-  rm -rf docs/harness-root/  # Clean up duplicate staging to prevent AI path drift
-
-⛔ NEVER run step 4 before step 3 passes. If scaffold has not run, keep docs/harness-root/ intact.
 ```
 ### Stack-Specific Template Examples
 
@@ -610,7 +602,7 @@ def install_dependencies_with_fallback():
 **Pre-handoff quality gates:**
 - Scaffold verification: framework type matches FSD; major version matches FSD; Tailwind version detected; dependencies installed; peer dependencies resolved (no `[WARN] unmet peer`); no deprecated packages in package.json/composer.json; no blocking advisories.
 - Dependency compatibility (MANDATORY): `npm info <key-packages> peerDependencies`; Zod compatible with react-hook-form (v3.x, NOT v4); `@hookform/resolvers` matches Zod (v3.x for Zod v3); `@types/react` matches react major (18.x for react 18); `eslint-config-next` matches `next`; no deprecated packages (`npm view <pkg> deprecated`); local font packages preferred over CDN; spec-locked CVEs documented.
-- Harness files deployed: all 9 copied from `docs/harness-root/` to root - `AGENTS.md`, `ARCHITECTURE.md`, `CONTEXT.md`, `CONVENTIONS.md`, `DESIGN.md`, `TODO.md`, `.env.example`, `RUNBOOK_LOCAL.md`, `VERIFY_LOCAL.md` (check with `cat AGENTS.md`).
+- Harness files live & upgraded at root: all 9 present in `./` (`AGENTS.md` upgraded to locked `{stack}`, `ARCHITECTURE.md`, `CONTEXT.md`, `CONVENTIONS.md`, `DESIGN.md`, `TODO.md`, `.env.example`, `RUNBOOK_LOCAL.md`, `VERIFY_LOCAL.md`; check with `cat AGENTS.md`).
 - Smoke test: dev server starts (`npm run dev` / `php artisan serve`); no import errors on first load; linter runs clean (`npm run lint`); type check passes (`pnpm run type-check` or `tsc --noEmit`); no peer dependency warnings in `pnpm list`; database connection works (if applicable).
 
 **NEVER declare "M06 complete" with outstanding checkboxes. "Deployed" != "Verified" - test execution required.**
@@ -619,7 +611,7 @@ def install_dependencies_with_fallback():
 
 | Template File | Next.js Path | Laravel Path | Django Path | Go Path | Expo Path |
 |---|---|---|---|---|---|
-| AGENTS.md | `templates/04-dev-execution/nextjs/AGENTS.md` | `templates/04-dev-execution/laravel/AGENTS.md` | `templates/04-dev-execution/django/AGENTS.md` | `templates/04-dev-execution/go/AGENTS.md` | `templates/04-dev-execution/expo/README.md` |
+| AGENTS.md | `templates/04-dev-execution/nextjs/AGENTS.md` | `templates/04-dev-execution/laravel/AGENTS.md` | `templates/04-dev-execution/django/AGENTS.md` | `templates/04-dev-execution/go/AGENTS.md` | `templates/04-dev-execution/expo/AGENTS.md` (+ `expo/README.md`) |
 | ARCHITECTURE.md | `templates/04-dev-execution/nextjs/ARCHITECTURE.md` | `templates/04-dev-execution/laravel/ARCHITECTURE.md` | `templates/04-dev-execution/django/ARCHITECTURE.md` | `templates/04-dev-execution/go/ARCHITECTURE.md` | Generate from FSD boundaries; see Expo guide |
 | CONVENTIONS.md | `templates/04-dev-execution/nextjs/CONVENTIONS.md` | `templates/04-dev-execution/laravel/CONVENTIONS.md` | `templates/04-dev-execution/django/CONVENTIONS.md` | `templates/04-dev-execution/go/CONVENTIONS.md` | Generate from FSD and Expo guide |
 

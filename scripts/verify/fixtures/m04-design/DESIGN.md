@@ -29,7 +29,7 @@ notes:
 
 # Design System Specification & CSS Tokens (DESIGN.md)
 
-> **Purpose**: Definitive design system tokens and visual engineering rules for AI coding agents. Deployed to `docs/harness-root/DESIGN.md` in Module 04 and root `./DESIGN.md` in Module 06.
+> **Purpose**: Definitive design system tokens and visual engineering rules for AI coding agents. Authored directly at project root `./DESIGN.md` in Module 04 and preserved across M06 `_scaffold/` merge.
 > **Standard**: Strict WCAG 2.2 Level AA compliance, calibrated triad semantic tokens, iOS-safe 16px inputs, and unified multi-theme CSS variables.
 > **Domain & Scale**: Adaptable across all software categories (CRM, CMS, HRIS, E-Commerce, Retail POS, Fintech, SaaS, Developer Tools) and scales (Small MVP to Enterprise).
 

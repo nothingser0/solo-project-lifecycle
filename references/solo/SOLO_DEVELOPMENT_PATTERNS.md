@@ -266,3 +266,49 @@ try {
   toast.error(err.message || 'Koneksi ke server terputus.');
 }
 ```
+
+---
+
+## 8. Systematic Root-Cause Debugging & Defense-in-Depth
+
+Never patch symptoms blindly or bundle speculative edits under time pressure. Every bug fix follows a strict four-phase investigation loop:
+
+1. **Investigate & Trace Backward (No Fixes Yet)**:
+   - Read the complete error message, exit code, and stack trace before touching code.
+   - Reproduce consistently and inspect recent `git diff` / config changes.
+   - In multi-layer flows (UI → API → service → DB/queue), log inputs/outputs at each component boundary once to isolate the exact failing layer.
+   - When an invalid value surfaces deep in the stack, trace backward through callers until you locate the **original trigger**, and fix it at the source rather than papering over the symptom site.
+2. **Compare Against Working Patterns**:
+   - Locate a similar working flow in the repository and list every concrete difference (inputs, types, middleware order, environment variables, transaction scope).
+3. **Single Falsifiable Hypothesis**:
+   - State one specific cause ("X fails because Y") and test the smallest single-variable change. If it fails, revert and form a new hypothesis — never stack unverified tweaks on top of each other.
+4. **Reproduce Red → Fix Source → Harden with Defense-in-Depth**:
+   - Lock the bug in a minimal failing test first, apply the root-cause fix, and then add multi-layer validation so alternate code paths or mocks cannot bypass a single guard:
+     - **Layer 1 (Entry boundary)**: Schema/type parse rejects malformed external input immediately.
+     - **Layer 2 (Domain logic)**: Invariant checks validate required state transitions inside the service layer.
+     - **Layer 3 (Environment guard)**: Block hazardous operations in restricted contexts (e.g., refusing destructive writes outside temp directories in test mode).
+     - **Layer 4 (Forensic logging)**: Emit structured context at high-risk boundaries before side effects execute.
+
+> **3-Fix Architectural Stop-Rule**: If two attempted fixes fail and a third fix still does not resolve the defect — or each patch causes a new breakage elsewhere — **stop immediately**. Do not attempt a fourth patchwork edit; re-examine state ownership, concurrency boundaries, or the underlying data flow first.
+
+---
+
+## 9. Disciplined Red-Green-Refactor (TDD) & Fresh Verification Evidence
+
+For non-trivial business logic, state transitions, parsers, security checks, and bug fixes:
+
+1. **RED — Write One Failing Test First**: Write a focused test asserting the required behavior from the spec or reported bug (never from inspecting current implementation output).
+2. **Verify RED**: Run the test and confirm it fails for the **expected reason** (missing behavior or reproduced defect — not a typo, missing import, or broken mock). If a brand-new test passes immediately, it is not proving the fix.
+3. **GREEN — Minimal Implementation**: Write only the minimal clean code required to make the test pass (no speculative options or unrelated refactors).
+4. **Verify GREEN (Full Suite)**: Run the target test **and** the project's full verification suite. A single passing test file does not prove the rest of the repository stayed green.
+5. **REFACTOR**: Clean up duplication and naming only while all tests remain green.
+
+### Condition-Based Waiting (No Blind Sleeps)
+Avoid arbitrary `setTimeout` / `sleep` delays in async tests; they pass on fast local machines and flake under CI load. Poll for the concrete state, DOM update, file, or emitted event with a short interval (e.g., 10–25ms) and a bounded timeout that throws a descriptive error. Only use fixed delays when explicitly testing time-based behavior (such as debounce/throttle windows), with an inline comment explaining the exact timing math.
+
+### Fresh Verification Evidence Rule
+Never claim work is "fixed", "passing", or "complete" based on memory, partial checks, linter-only runs, or earlier test output before your final edit:
+1. Identify the exact command that proves the claim (typecheck, build, targeted test, and full suite).
+2. Run it fresh after the last edit.
+3. Read the complete output and exit code.
+4. Report exact observed results — including any pre-existing or unrelated failures by name.

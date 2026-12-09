@@ -169,6 +169,7 @@ This Agreement is made and entered into on this day, [Day], date [Date], month [
 
 1. All source code, architectural designs, and software digital assets remain the intellectual property of the Developer until the full project compensation value (100%) has been paid in full by the Client.
 2. The transfer of usage rights (license) or full ownership to the Client shall only take effect from the date of signing the **Official Handover Report (BAST)** after full payment has been settled.
+3. **Pre-Existing / Background IP Carve-Out**: All pre-existing tools, reusable libraries, boilerplates, generic utility modules, and general engineering know-how owned or developed by the Developer outside this engagement remain the sole property of the Developer. Upon full payment, the Developer grants the Client a perpetual, non-exclusive, royalty-free license to use any such Background IP strictly as embedded in the delivered software. Third-party open-source packages remain governed by their respective open-source licenses.
 
 ---
 

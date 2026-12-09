@@ -24,7 +24,7 @@ Visual preview and interaction polish are mandatory to eliminate AI slop. Lock c
 3. `docs/specs/COMPONENT_REQUIREMENTS.md` — lean inventory, primitives + composites only (≥1000B).
 4. `assets/media/` (optional) — dedicated directory for custom illustrations, Lottie animations, Spline/3D models (.splinecode, .glb), or reference media.
 5. `docs/design/inspiration/notes.md` — **exactly 1 benchmark** (e.g., Linear, Vercel, TailwindUI, Stripe) with reason + palette hexes (≥200B), citing the human's reference file from Step 0.5 by name.
-6. `docs/harness-root/DESIGN.md` — tokens: palette (computed WCAG ratios), typography, spacing, z-index scale (≥1000B).
+6. `./DESIGN.md` (live at project root) — tokens: palette (computed WCAG ratios), typography, spacing, z-index scale (≥1000B).
 7. `docs/specs/STATE_COPY.md` — concise state copy table (first-use / user-cleared / no-results empty states, layered error copy + retry, success/undo copy) locked before building screens.
 8. `docs/specs/DESIGN_SPEC.md` — **5-state matrix (Default, Loading, Empty, Error, Success) on primary screens only** (1–3 main data screens); secondary screens need Default state only. The **human user** signs the Design Freeze line (self-approval + date) — an AI agent may never sign or self-approve it. (`docs/design/components/index.html` and `docs/specs/wireflows/` are optional/recommended on Small-LITE.)
 

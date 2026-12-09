@@ -375,6 +375,25 @@ potential_customers = (1000 * 0.25 * 0.5) + (1000 * 0.35 * 0.2) = 125 + 70 = 195
 
 ---
 
+### 5.7 Survey Validity, Bias Audit & What the Data Does NOT Show
+
+Honesty about what weak or skewed survey data cannot prove prevents false confidence. Audit these boundaries before drawing recommendations:
+
+- **Sample Floor & Confidence Discipline**:
+  - `n < 100` overall → report as **directional signal only** (never claim statistical significance).
+  - `n < 30` inside any segment → **too small for segment-level conclusions**; always pair percentages with raw respondent counts.
+- **Instrument & Recruitment Bias Audit**:
+  - **Recruitment channel skew**: [e.g., recruited via founder's community / power users — cannot generalize to cold market]
+  - **Leading or double-barreled questions detected**: [None / list question # and flag as Biased — likely inflated]
+  - **Correlation vs causation**: Cross-sectional surveys show correlation, never causation; NPS alone is a tracking metric, not a feature decision input.
+- **Contradicting Open-Text Signal**: [Note any open-text themes that contradict the quantitative scores — these often expose the real friction.]
+- **What This Survey Does NOT Show**:
+  - **Unrepresented population**: [e.g., first-time users, non-technical owners, regions outside Java]
+  - **Unanswered decision question**: [e.g., stated interest measured, actual willingness-to-pay still unproven]
+  - **Next experiment to close the largest gap**: [e.g., 48-hour landing page deposit test or 5 cold-segment interviews]
+
+---
+
 ## 6. Ideal Customer Profile (ICP) & Persona Creation (JTBD Framework)
 
 ### 6.1 Ideal Customer Profile (ICP) Qualification Criteria

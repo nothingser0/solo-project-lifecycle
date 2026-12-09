@@ -21,26 +21,27 @@ git init
 
 # Step 3: Generate specifications & planning docs
 # Framework generates (full map: docs/WHERE_THINGS_GO.md):
+#   - ./AGENTS.md        (Live root harness active from Day 1; upgraded with locked stack rules in M06)
+#   - ./DESIGN.md        (Added directly at project root during M04-LITE)
+#   - ./TODO.md          (Added directly at project root during M06 STEP 5; Small = 3 root harness files, Medium+ = 9)
 #   - docs/pm/           (PM documents: state, scope, plans, reports)
 #   - docs/specs/        (PRD, FSD, SITEMAP, DESIGN_SPEC - the build contract)
 #   - docs/design/       (inspiration/, screens/<role>/, shared/)
-#   - docs/harness-root/ (Small: 3 AI control files — AGENTS.md, TODO.md, DESIGN.md — STAGED, not in root yet; Medium+ uses 9 files)
-#   - docs/qa/ (UAT_SIGNOFF_SMALL.md, SECURITY_CHECKLIST_SMALL.md)
-#   - contracts/ (only for client delivery)
+#   - docs/qa/           (UAT_SIGNOFF_SMALL.md, SECURITY_CHECKLIST_SMALL.md)
+#   - contracts/         (only for client delivery)
 
-# Step 4: After scaffold (npx create-next-app, etc.)
-# STRICT ORDER (scaffold MUST finish first, verify BEFORE deleting):
-cp docs/harness-root/* ./
+# Step 4: Safe scaffold in M06 (never clobber ./AGENTS.md, ./DESIGN.md, or docs/)
+# Run framework CLI into a temporary _scaffold/ folder, merge into ./ without overwriting existing root harness files, then remove _scaffold/:
+#   npx create-next-app@latest _scaffold --typescript --tailwind --app
+#   # Merge _scaffold/* (excluding boilerplate AGENTS.md) into ./ then rm -rf _scaffold/
+#   # Upgrade ./AGENTS.md with templates/04-dev-execution/<stack>/AGENTS.md and generate ./TODO.md
 ls -1 | grep -E '^(AGENTS|TODO|DESIGN)\.md$'
-# Only after all 3 Small harness files are verified in root (Medium+ verifies all 9 incl. .env.example):
-rm -rf docs/harness-root/
 ```
 
-**Why staging in docs/harness-root/?**
-- Root folder empty/git-only before scaffold
-- Framework CLI (create-next-app, laravel new) needs empty/minimal root
-- Harness files deployed AFTER scaffold to avoid conflicts
-- Staging folder removed after copy to enforce a single source of truth and prevent AI path drift
+**Why live root harness + `_scaffold/` merge?**
+- AI coding agents automatically load `./AGENTS.md` and `./DESIGN.md` from project root during M00–M05 planning & prototyping (no dead staging folder)
+- Framework CLIs (`create-next-app`, `laravel new`, `create-expo-app`) run cleanly inside `_scaffold/` even when `docs/` and `./AGENTS.md` already exist
+- Merging `_scaffold/` into `./` without overwriting existing root harness files preserves all rules and prevents duplicate-path drift
 
 ---
 
@@ -184,10 +185,10 @@ CREATE TABLE todos (
 
 **Prerequisite (BLOCKER)**: Human places ≥1 design reference in `docs/design/inspiration/` before any design file is generated (`docs/modules/variants/04_UIUX_LITE.md`).
 
-**Outputs** (staged/saved under `docs/design/`, `docs/specs/`, and `docs/harness-root/`):
+**Outputs** (saved under `docs/design/`, `docs/specs/`, and project root `./DESIGN.md`):
 - `docs/design/inspiration/notes.md` (Visual DNA analysis citing the human reference)
 - `docs/design/brand/logo.svg` & `docs/design/brand/favicon.svg` (crisp vector SVG)
-- `docs/harness-root/DESIGN.md` (concrete token scale with `px` units — staged for root)
+- `./DESIGN.md` (concrete token scale with `px` units — live at project root)
 - `docs/specs/SITEMAP.md`, `docs/specs/COMPONENT_REQUIREMENTS.md`, `docs/specs/DESIGN_SPEC.md` (with human Design Freeze sign-off)
 - `docs/design/components/index.html` & key interactive HTML screens in `docs/design/screens/<role>/`
 
@@ -195,7 +196,7 @@ CREATE TABLE todos (
 ```bash
 # Follow docs/modules/variants/04_UIUX_LITE.md step-by-step:
 # 1. Wait for human reference in docs/design/inspiration/
-# 2. Extract Visual DNA into docs/design/inspiration/notes.md + docs/harness-root/DESIGN.md
+# 2. Extract Visual DNA into docs/design/inspiration/notes.md + ./DESIGN.md
 # 3. Generate SVG logo + favicon, Component Showcase, and key HTML screens
 # 4. Obtain human Design Freeze sign-off before entering M05 / M06
 ```
@@ -233,26 +234,24 @@ CREATE TABLE todos (
 
 **Pre-build setup**:
 
-1. **Scaffold framework** (Day 3 morning):
+1. **Safe scaffold via `_scaffold/`** (Day 3 morning — preserves `./AGENTS.md`, `./DESIGN.md`, `docs/`):
    ```bash
    # Next.js
-   npx create-next-app@latest . --typescript --tailwind --app
-   
-   # Laravel
-   composer create-project laravel/laravel .
-   
-   # Django
-   poetry init && django-admin startproject myproject .
-   ```
+   npx create-next-app@latest _scaffold --typescript --tailwind --app
 
-2. **Deploy AI harness files (Small = 3 files; Medium+ = 9 files)**:
+   # Laravel
+   composer create-project laravel/laravel _scaffold
+
+   # Django
+   mkdir _scaffold && django-admin startproject myproject _scaffold
+   ```
+   Move `_scaffold/` contents (including dotfiles like `.gitignore`, excluding any boilerplate `AGENTS.md`) into `./` without overwriting `./AGENTS.md`, `./DESIGN.md`, `./PROJECT_LITE.md`, or `docs/`, then `rm -rf _scaffold/`.
+
+2. **Upgrade & complete root harness (Small = 3 files; Medium+ = 9 files)**:
    ```bash
-   # STRICT ORDER (scaffold must be complete first):
-   # 1. Copy staged files to root (overwrites framework boilerplate if exists)
-   cp docs/harness-root/* ./
-   # 2. Verify all 3 Small harness files exist in root (Medium+ also copies .env.example and verifies all 9)
-   # 3. ONLY after verification passes, clean up staging:
-   rm -rf docs/harness-root/
+   # 1. Upgrade ./AGENTS.md with templates/04-dev-execution/<stack>/AGENTS.md (replacing generic M00 phase rules)
+   # 2. Keep ./DESIGN.md untouched (authored in M04-LITE)
+   # 3. Generate ./TODO.md from templates/04-dev-execution/TODO_TEMPLATE.md (Medium+ also adds CONTEXT.md, ARCHITECTURE.md, CONVENTIONS.md, .env.example, RUNBOOK_LOCAL.md, VERIFY_LOCAL.md)
    ```
 
 3. **Verify harness installed (Small)**:
@@ -410,9 +409,9 @@ If number flat/declining → MVP failing → pivot or stop.
 #    Source: skill://solo-project-lifecycle/templates/03-architecture-specs/PROJECT_LITE_TEMPLATE.md
 #    Target: ./PROJECT_LITE.md
 
-# 2. Design tokens - Read from skill, write to harness staging
+# 2. Design tokens - Read from skill, write directly to project root
 #    Source: skill://solo-project-lifecycle/templates/02-design/DESIGN_MD_TEMPLATE.md
-#    Target: docs/harness-root/DESIGN.md
+#    Target: ./DESIGN.md
 
 # 3. Deployment checklist - Read from skill, write to docs/pm/
 #    Source: skill://solo-project-lifecycle/templates/07-release-handover/DEPLOYMENT_PROTOCOL_TEMPLATE.md
@@ -449,7 +448,7 @@ Then read:
 ## FAQ
 
 **Q: Can I skip design entirely?**  
-A: No. Spend 4 hours on `docs/harness-root/DESIGN.md` (tokens only, staged). Ugly UI = 0 users.
+A: No. Spend 4 hours on `./DESIGN.md` (tokens live at project root). Ugly UI = 0 users.
 
 **Q: Can I use WordPress/Bubble/Webflow?**  
 A: Yes if truly no-code. But if you write ANY custom code, use proper framework (Next.js/Laravel).

@@ -11,11 +11,10 @@ gate_M06() {
     # High-Water Mark / solo-capacity classifier, same as M01/M02/M05: M06 is the
     # gate coding starts under, so an unvalidated scale claim must not survive it.
     check_scale_feasibility || true
-    # HARNESS POLICY (one rule, applied everywhere below): `docs/harness-root/` is a
-    # STAGING directory. Files must end up at the project ROOT for this gate to pass —
-    # that copy is the human step M06 exists to verify. The staging path is accepted only
-    # where the gate needs to READ content before the copy happens (STEP 2 below enforces
-    # root placement for all seven files, and B1 does the same for RUNBOOK/VERIFY).
+    # HARNESS POLICY: Harness files live directly at the project ROOT progressively
+    # (AGENTS.md from M00, DESIGN.md at M04, CONTEXT.md & ARCHITECTURE.md at M05, and
+    # remaining coding files at M06 STEP 2 after _scaffold/ merge). Legacy docs/harness-root/
+    # paths remain read-only fallbacks for older projects only; STEP 2 enforces root placement.
     check_required "AGENTS.md" "docs/harness-root/AGENTS.md" 500
     check_required "TODO.md" "docs/harness-root/TODO.md" 500
     # B1: Small scale requires AGENTS.md + TODO.md + DESIGN.md at the root harness level.
@@ -90,8 +89,8 @@ gate_M06() {
         done
         if [ -n "$m06_harness_missing" ]; then
             echo "  ❌ STEP 2: harness file(s) missing from project root:$m06_harness_missing"
-            echo "     Staging is transit, not a destination: copy the missing files above from docs/harness-root/"
-            echo "     (or templates/04-dev-execution/<stack>/) to the project root, verify, THEN delete staging."
+            echo "     Create/copy the missing files directly into the project root from templates/04-dev-execution/"
+            echo "     (and templates/02-design/DESIGN_MD_TEMPLATE.md for DESIGN.md), then complete them per M06 STEP 2."
             GATE_FAILED=1
         else
             echo "  ✅ STEP 2: 9-file root harness complete (AGENTS/CONTEXT/ARCHITECTURE/DESIGN/CONVENTIONS/TODO/.env.example + RUNBOOK_LOCAL/VERIFY_LOCAL below)"
@@ -222,7 +221,7 @@ gate_M06() {
         # Note: If project is client-only / pure-frontend / no-DB, tasks marked 'N/A' satisfy this requirement.
         has_core_categories=1
         for cat in "SETUP" "DB" "BE" "FE"; do
-            if ! grep -qiE "M06-${cat}-[0-9]+" "$target_todo"; then
+            if ! grep -qiE "M06-${cat}-[0-9]+|M06-${cat}:[[:space:]]*N/A" "$target_todo"; then
                 echo "  ❌ TODO.md missing core category tasks for 'M06-${cat}-xx'!"
                 has_core_categories=0
                 GATE_FAILED=1
@@ -239,7 +238,7 @@ gate_M06() {
         if [ -n "$sitemap_spec" ]; then
             sitemap_scr_count=$(grep -oE "SCR-[A-Z]*-?[0-9]+" "$sitemap_spec" | sort -u | wc -l || true)
             sitemap_scr_count=$(echo "$sitemap_scr_count" | tr -d ' ')
-            todo_fe_count=$(grep -cE "M06-FE-[0-9]+" "$target_todo" || true)
+            todo_fe_count=$(grep -cE "^[[:space:]]*-[[:space:]]*\[[ xX~!]\]\s*\**M06-FE-[0-9]+" "$target_todo" || true)
             todo_fe_count=$(echo "$todo_fe_count" | tr -d ' ')
             # If SITEMAP defines 5 or more unique screens, TODO cannot drop more than 20% into lazy stubs
             min_fe_tasks=$(( sitemap_scr_count * 75 / 100 ))
@@ -255,8 +254,11 @@ gate_M06() {
             # A task per screen is a count, not a port. M04 froze a prototype for every SCR-xx;
             # if the shipped source never references that screen, the FE work was invented rather
             # than ported, and "Screen fidelity verified" was claiming something unmeasured.
-            if [ -d "docs/design/screens" ] && { [ -d "src" ] || [ -d "app" ]; }; then
-                fe_src_dirs="src app"
+            if [ -d "docs/design/screens" ] && { [ -d "src" ] || [ -d "app" ] || [ -d "resources" ] || [ -d "templates" ] || [ -d "web" ]; }; then
+                fe_src_dirs=""
+                for fd in src app resources templates web; do
+                    [ -d "$fd" ] && fe_src_dirs="$fe_src_dirs $fd"
+                done
                 unported=""
                 ported=0
                 for scr in $(grep -oE "SCR-[A-Z]*-?[0-9]+" "$sitemap_spec" | sort -u); do
@@ -362,7 +364,7 @@ gate_M06() {
             GATE_FAILED=1
         fi
         else
-        echo "  ❌ docs/qa/POLISH_AUDIT.md (MISSING: Small path has no M07 — run the 33-tell audit here)"
+        echo "  ❌ docs/qa/POLISH_AUDIT.md (MISSING: Small path has no M07 — run the 38-tell audit here)"
         GATE_FAILED=1
         fi
     fi
@@ -390,9 +392,9 @@ gate_M06() {
         fi
     fi
 
-    # Mechanical anti-slop source scan (BLOCKER): scan real source dirs only
+    # Mechanical anti-slop source scan (BLOCKER): scan real source dirs across JS/TS, Laravel, Django, Go, Expo
     scan_dirs=""
-    for d in "src" "app" "lib" "components" "pages" "server" "api"; do
+    for d in "src" "app" "lib" "components" "pages" "server" "api" "resources" "routes" "apps" "templates" "internal" "cmd" "web"; do
         [ -d "$d" ] && scan_dirs="$scan_dirs $d"
     done
     if [ -n "$scan_dirs" ]; then
@@ -401,7 +403,7 @@ gate_M06() {
         # A project that started coding before this rule existed would otherwise
         # never be asked for them (M04 is already closed), so the requirement is
         # re-checked here whenever UI source directories are present.
-        if [ -d "src" ] || [ -d "app" ] || [ -d "components" ] || [ -d "pages" ]; then
+        if [ -d "src" ] || [ -d "app" ] || [ -d "components" ] || [ -d "pages" ] || [ -d "resources/views" ] || [ -d "web" ]; then
             check_design_inspiration || true
         fi
         # 1. Type-suppression escape hatches
@@ -426,7 +428,7 @@ gate_M06() {
         fi
         # 2b. Empty catch blocks / silent error swallowing (BLOCKER)
         # Prevents AI code from writing 'catch (e) {}' or 'catch {}' without handling/logging
-        empty_catch=$(grep -rInE "catch[[:space:]]*(\([a-zA-Z0-9_]*\))?[[:space:]]*\{[[:space:]]*\}" $scan_dirs 2>/dev/null | grep -vE "(\.test\.|\.spec\.|__tests__|node_modules)" | wc -l | tr -d ' ')
+        empty_catch=$(grep -rInE "catch[[:space:]]*(\([^)]*\))?[[:space:]]*\{[[:space:]]*\}" $scan_dirs 2>/dev/null | grep -vE "(\.test\.|\.spec\.|__tests__|node_modules)" | wc -l | tr -d ' ')
         if [ "${empty_catch:-0}" -gt 0 ]; then
             echo "  ❌ Anti-slop: found ${empty_catch} empty catch block(s) swallowing errors silently in source! Log or handle errors."
             GATE_FAILED=1
@@ -515,8 +517,10 @@ PYEOF
         fi
         # 4b. Internal spec ID & slot leaks in UI/view layer (BLOCKER)
         # Catches SCR-xx, REQ-xx, M06-xx, [WASM Canvas slot], [slot], etc. leaking into user-facing markup/templates
-        spec_leaks=$(grep -rInE "(SCR-[0-9]+|REQ-[0-9]+|M06-[A-Z]+-[0-9]+|\[.*(slot|placeholder|canvas).*\])" $scan_dirs 2>/dev/null \
-            | grep -vE "(\.test\.|\.spec\.|__tests__|node_modules|\.d\.ts|\.json|\.md)" | wc -l | tr -d ' ')
+        # Pure code/JSX comment lines (e.g. /* SCR-001 */ for port traceability) are excluded so they never conflict with the SCR port check above.
+        spec_leaks=$(grep -rInE "(SCR-([A-Z]+-)?[0-9]+|REQ-[0-9]+|M06-[A-Z]+-[0-9]+|\[.*(slot|placeholder|canvas).*\])" $scan_dirs 2>/dev/null \
+            | grep -vE "(\.test\.|\.spec\.|__tests__|node_modules|\.d\.ts|\.json|\.md)" \
+            | grep -vE "^[^:]+:[0-9]+:[[:space:]]*(//|/\*|\*|#|\{[[:space:]]*/\*)" | wc -l | tr -d ' ')
         if [ "${spec_leaks:-0}" -gt 0 ]; then
             echo "  ❌ Anti-slop: found ${spec_leaks} internal spec identifier(s) / slot placeholder(s) leaking in source (e.g. SCR-xx, REQ-xx, [slot])!"
             echo "     Internal spec codes must never be visible to end users in UI headers, badges, or copy."
@@ -860,6 +864,7 @@ PYEOF
         # If FSD or SITEMAP defines operational roles (Staff / Operator / Manager),
         # verify that the codebase implements role-aware logic, session checks, or dedicated operational routing.
         fsd_file="docs/specs/FSD.md"
+        [ -f "$fsd_file" ] || fsd_file="PROJECT_LITE.md"
         [ -f "$fsd_file" ] || fsd_file="docs/specs/PROJECT_LITE.md"
         if [ -f "$fsd_file" ] && grep -qiE "Staff|Operator|Manager" "$fsd_file" 2>/dev/null; then
             has_role_handling=$(grep -rInE "(role.*===|role.*==|user\.role|session.*role|isStaff|isOwner|hasRole|requireRole|checkRole)" $scan_dirs 2>/dev/null \
@@ -1059,5 +1064,17 @@ EOF
         check_optional "CONVENTIONS.md"
     fi
     check_optional "AI_REVIEW_LOG.md" "docs/qa/AI_REVIEW_LOG.md"
+    review_log=""
+    [ -f "AI_REVIEW_LOG.md" ] && review_log="AI_REVIEW_LOG.md"
+    [ -z "$review_log" ] && [ -f "docs/qa/AI_REVIEW_LOG.md" ] && review_log="docs/qa/AI_REVIEW_LOG.md"
+    if [ -n "$review_log" ]; then
+        open_blockers=$(grep -inE "(\[BLOCKER\]|\[SECURITY\]).*(OPEN|\[\s*\])|-\s*\[\s*\].*(\[BLOCKER\]|\[SECURITY\])" "$review_log" 2>/dev/null | wc -l | tr -d ' ')
+        if [ "${open_blockers:-0}" -gt 0 ]; then
+            echo "  ❌ ${review_log} has ${open_blockers} unresolved [BLOCKER]/[SECURITY] finding(s)! Resolve before closing M06."
+            GATE_FAILED=1
+        else
+            echo "  ✅ ${review_log} verified: zero unresolved [BLOCKER]/[SECURITY] findings"
+        fi
+    fi
     check_optional "DEVELOPMENT_PROGRESS_TRACKER.md" "docs/pm/DEVELOPMENT_PROGRESS_TRACKER.md"
 }

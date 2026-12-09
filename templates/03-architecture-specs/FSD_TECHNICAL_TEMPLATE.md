@@ -195,6 +195,10 @@ Stack-Locked-by: [Human Name] on [YYYY-MM-DD]
 2. **Quantity Precision**: Quantities supporting fractional measurements (weights, volumes, hours) MUST use `NUMERIC(12, 3)`. Whole items use `INTEGER`.
 3. **100% Foreign Key Indexing**: Every column with a `REFERENCES` constraint **MUST** have an explicit `CREATE INDEX` to prevent sequential table scans under load.
 4. **Strict CHECK Constraints**: Enforce domain invariants and arithmetic correctness directly in the database engine.
+5. **Primary Key Locality & Column Types**: Prefer `BIGINT GENERATED ALWAYS AS IDENTITY` for single-database tables or time-ordered `UUIDv7` / ULID for exposed/distributed IDs (avoid random `UUIDv4` on large append-heavy tables to prevent B-tree index fragmentation). Use `TEXT` over arbitrary `VARCHAR(255)` and `TIMESTAMPTZ` (never naive `TIMESTAMP`).
+6. **Composite, Partial & Queue Indexes**: Order composite index columns **equality first, range last** (`(status, created_at)`); use partial indexes (`WHERE deleted_at IS NULL`) and covering indexes (`INCLUDE (...)`) for hot reads; use `FOR UPDATE SKIP LOCKED` when implementing Postgres-backed job queues.
+7. **RLS Performance & Short Transactions**: Wrap auth functions in **`(SELECT auth.uid())`** inside RLS policies so Postgres caches the call once per query instead of per row, and index every RLS predicate column. Keep complex `SECURITY DEFINER` helpers in a non-exposed private schema with `SET search_path = ''`, an explicit `(SELECT auth.uid())` check inside the body, and `REVOKE EXECUTE` from `PUBLIC`/`anon`/`authenticated`. **Never hold an open DB transaction across external HTTP/payment calls** — configure `statement_timeout`, `idle_in_transaction_session_timeout`, and `lock_timeout`.
+8. **Zero-Downtime Migration Discipline**: Production migrations are immutable and forward-only; separate DDL schema changes from DML data backfills. Add indexes on populated tables with `CREATE INDEX CONCURRENTLY` (outside transaction blocks), bound `ALTER TABLE` waits with `SET LOCAL lock_timeout = '2s'` (avoid volatile defaults like `clock_timestamp()` that trigger full table rewrites), and execute breaking renames/type changes via **Expand–Contract** (add column → dual-write + drain old writers → bounded PK-range backfill with `IS DISTINCT FROM` → verify zero mismatches → switch reads while keeping dual-write through the rollback window → drop old column after draining old readers).
 
 ```sql
 -- Extensions
@@ -740,7 +744,7 @@ Map each consumed threat and security requirement to its design control and plan
 
 - **Locked stack**: same value as `Stack Decision LOCKED:` in §2 (must match verbatim).
 - **Source artifacts**: `docs/specs/DESIGN_SPEC.md` (screens + 5-state matrix),
-  `docs/harness-root/DESIGN.md` (tokens), `docs/specs/COMPONENT_REQUIREMENTS.md` (inventory).
+  `./DESIGN.md` (tokens), `docs/specs/COMPONENT_REQUIREMENTS.md` (inventory).
 - **Screen → route → component map**:
 
   | Screen ID | Route | Target components | Conversion notes |

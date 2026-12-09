@@ -132,6 +132,15 @@ For an iOS/Android app, list supported platforms and representative OS/device co
 | :--- | :--- | :--- | :---: | :--- |
 | [iOS / Android or N/A with reason] | [scenario] | [tool + command/version] | [PASS / FAIL / BLOCKED / N/A] | [artifact / run link] |
 
+### 4e. Accessibility & Metadata Audits (Step 7b)
+
+Record the status of `docs/qa/ACCESSIBILITY_AUDIT.md` (user-facing interfaces, including manual keyboard pass) and `docs/qa/METADATA_AUDIT.md` (public indexable web pages), or record `N/A` with a concrete reason when the surface is not applicable:
+
+| Audit | Artifact Path / Scope | Status (PASS / N/A + reason) | Evidence / Notes |
+| :--- | :--- | :---: | :--- |
+| **Accessibility Audit** | `docs/qa/ACCESSIBILITY_AUDIT.md` | [PASS / N/A + reason] | [manual keyboard pass + axe/Lighthouse evidence] |
+| **Metadata & SEO Audit** | `docs/qa/METADATA_AUDIT.md` | [PASS / N/A + reason] | [real staging URL social card + metadata evidence] |
+
 ---
 
 ### 5. Gate Recommendation
@@ -145,6 +154,8 @@ If and only if the conclusion is SIT PASS and all applicable exit criteria are e
 ---
 
 ### 6. SIT Sign-Off Sheet
+
+> **Signatory rule**: Client projects require both **Solo Lead Engineer** and **Client Single PIC** human signatures. **Solo SaaS / self-delivered (`Delivery: self`)** projects require the human **Solo Lead Engineer** signature and may mark Client Single PIC as `N/A (Solo SaaS)`. AI models/agents are never valid signatories.
 
 | Solo Lead Engineer | Client Single PIC (Review) |
 | :--- | :--- |

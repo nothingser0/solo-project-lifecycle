@@ -5,7 +5,7 @@
 
 > **Pushback applies here**: if the human asks for a design flourish that breaks the reference DNA, accessibility or the approved inventory, say so before building it — protocol in `references/process/ANTI_YES_MAN.md`.
 
-This module translates `SCOPE_STATEMENT.md` (+ valid SOW, or M03 waived for Solo SaaS) into 7 authoritative design artifacts that serve as the UI source of truth: `docs/specs/SITEMAP.md`, `docs/specs/COMPONENT_REQUIREMENTS.md`, `docs/specs/LOGO_DESIGN_BRIEF.md`, `docs/design/inspiration/notes.md`, `docs/harness-root/DESIGN.md` (staged; deployed to root in M06), `docs/specs/STATE_COPY.md`, and `docs/specs/DESIGN_SPEC.md`.
+This module translates `SCOPE_STATEMENT.md` (+ valid SOW, or M03 waived for Solo SaaS) into 7 authoritative design artifacts that serve as the UI source of truth: `docs/specs/SITEMAP.md`, `docs/specs/COMPONENT_REQUIREMENTS.md`, `docs/specs/LOGO_DESIGN_BRIEF.md`, `docs/design/inspiration/notes.md`, `./DESIGN.md` (live at project root), `docs/specs/STATE_COPY.md`, and `docs/specs/DESIGN_SPEC.md`.
 
 In addition, it produces vector SVG assets in `docs/design/brand/`, an interactive reusable component showcase in `docs/design/components/index.html` (reviewed & ACC'd by the human first), and a 100% complete interactive prototype organized cleanly into role subfolders (`docs/design/screens/<role>/`) sharing global CSS and JS.
 
@@ -24,8 +24,8 @@ STAGE 1: INSPIRATION, BRAND IDENTITY & DESIGN TOKENS
 ================================================================================
 0.5  INSPIRATION INTAKE & ROOT HARNESS -- first, blocking, every scale
      Human places >=1 reference in docs/design/inspiration/ (screenshots, brand board, clip, links.md).
-     Staged Harness: Ensure docs/harness-root/AGENTS.md is staged (from templates/04-dev-execution/AGENTS_TEMPLATE.md;
-       copied to project root ONLY after M06 scaffold completes, never placed in root prematurely) so the coding agent
+     Live Root Harness: Ensure `./AGENTS.md` exists at project root (copied from templates/04-dev-execution/AGENTS_TEMPLATE.md
+       during init-project; upgraded with locked stack rules in M06 STEP 2) so the coding agent automatically
        reads anti-slop rules, layout shell contracts, and showcase parity mandates on every turn.
      Static screenshots only -> the human must state the intended dynamic effects in this turn.
      STOP 0.5: no human-supplied file in that folder -> END TURN and ask. Do not create
@@ -52,7 +52,7 @@ STAGE 1: INSPIRATION, BRAND IDENTITY & DESIGN TOKENS
      cannot post twice; CurrencyInput uses inputmode="numeric"; tables reflow into stacked cards under 640px;
      modal z-50, popover z-55 so it clears the modal, toast z-60 with error/offline toasts that stay until
      dismissed; search + filter pills toolbar; EmptyState with an actionable CTA.
-1    DESIGN.md at docs/harness-root/ -- provenance log, layout shell tokens (--layout-shell: top-nav | sidebar),
+1    DESIGN.md at project root (./DESIGN.md) -- provenance log, layout shell tokens (--layout-shell: top-nav | sidebar),
      5-line Direction (Product/Use/Character without "clean/modern/premium", see AI_DEFAULTS_REFERENCE.md),
      type scale (16px mobile inputs, tabular-nums), semantic triad, 4px spacing, z-index, one icon set,
      plus Accepted Waivers for deliberate brand choices.
@@ -151,7 +151,7 @@ above is ambiguous.
 **Step 0.5 acceptance (gate-enforced, every scale)**: `docs/design/inspiration/` contains ≥1 file that is not `notes.md`/`README.md`/`NOTES_TEMPLATE.md`/dotfile, and `notes.md` cites a filename that actually exists in that folder. `validate-gate.sh M04` fails without both; M06 re-checks it for projects that started before this rule existed.
 
 ## 2. Outputs
-`docs/specs/LOGO_DESIGN_BRIEF.md` · `docs/specs/SITEMAP.md` · `docs/specs/COMPONENT_REQUIREMENTS.md` · `docs/design/inspiration/notes.md` · `docs/harness-root/DESIGN.md` · `docs/specs/DESIGN_SPEC.md` · `docs/specs/STATE_COPY.md` — plus `docs/design/brand/` (`logo.svg`, `favicon.svg`, `logo-horizontal.svg`, `logo-dark.svg`), `assets/media/`, reusable component showcase in `docs/design/components/index.html` (verified and ACC'd by human first), wireflow interaction runbooks in `docs/specs/wireflows/` (`SCENARIOS_WF01.md`..`SCENARIOS_WFNN.md`), and interactive prototype screens in dedicated role subfolders `docs/design/screens/<role>/` (sharing `docs/design/shared/css/styles.css` and `docs/design/shared/js/app.js`).
+`docs/specs/LOGO_DESIGN_BRIEF.md` · `docs/specs/SITEMAP.md` · `docs/specs/COMPONENT_REQUIREMENTS.md` · `docs/design/inspiration/notes.md` · `./DESIGN.md` · `docs/specs/DESIGN_SPEC.md` · `docs/specs/STATE_COPY.md` — plus `docs/design/brand/` (`logo.svg`, `favicon.svg`, `logo-horizontal.svg`, `logo-dark.svg`), `assets/media/`, reusable component showcase in `docs/design/components/index.html` (verified and ACC'd by human first), wireflow interaction runbooks in `docs/specs/wireflows/` (`SCENARIOS_WF01.md`..`SCENARIOS_WFNN.md`), and interactive prototype screens in dedicated role subfolders `docs/design/screens/<role>/` (sharing `docs/design/shared/css/styles.css` and `docs/design/shared/js/app.js`).
 Location rules: `DESIGN_SPEC.md` MUST be in `docs/specs/` (root placement forbidden). DESIGN.md + DESIGN_SPEC.md mandatory regardless of prototype choice.
 Viewport Precedence: apply [`patterns/ui/RESPONSIVE_DESIGN_PRIORITY_PATTERN.md`](../../patterns/ui/RESPONSIVE_DESIGN_PRIORITY_PATTERN.md) — Mobile-First is default for consumer/SaaS/portals; Desktop-First permitted only for dense ERP/canvas tools with mobile card reflow.
 
@@ -166,7 +166,7 @@ Viewport Precedence: apply [`patterns/ui/RESPONSIVE_DESIGN_PRIORITY_PATTERN.md`]
 - [ ] `docs/specs/COMPONENT_REQUIREMENTS.md` ≥1000B (3-tier inventory + WCAG).
 - [ ] `docs/specs/LOGO_DESIGN_BRIEF.md` ≥500B and ≤2KB.
 - [ ] `docs/specs/SITEMAP.md` ≥1000B Small / ≥2000B Medium+ (Makro/Meso/Mikro IA, Navigation & RBAC).
-- [ ] `docs/harness-root/DESIGN.md` staged ≥1000B (type scale, semantic triad, z-index, spacing).
+- [ ] `./DESIGN.md` at project root ≥1000B (type scale, semantic triad, z-index, spacing).
 - [ ] `docs/specs/DESIGN_SPEC.md` ≥1000B Small / ≥2000B Medium+ (per-screen anatomy, 5-state + motion + destructive confirm) + `docs/specs/STATE_COPY.md` (first-use / user-cleared / no-results empty states & layered error copy).
 - [ ] All staged fonts, photos/video, SVG icons (1 cohesive family), and audio are 100% royalty-free (`match_fonts.py --list-sources`).
 - [ ] Component showcase `docs/design/components/index.html` created **and** ACC'd before screen assembly (including inline Error state, confirm/undo toast, and mobile-safe `max-height: 90dvh` modals).

@@ -246,8 +246,8 @@
   ✅ CONTEXT.md (663B)
   ✅ STEP 0: locked stack decision present in PROJECT_LITE.md
   ❌ STEP 2: harness file(s) missing from project root: .env.example
-     Staging is transit, not a destination: copy the missing files above from docs/harness-root/
-     (or templates/04-dev-execution/<stack>/) to the project root, verify, THEN delete staging.
+     Create/copy the missing files directly into the project root from templates/04-dev-execution/
+     (and templates/02-design/DESIGN_MD_TEMPLATE.md for DESIGN.md), then complete them per M06 STEP 2.
   ❌ VERIFY_LOCAL.md lists no human-only checks - the gate cannot see runtime contrast, opening dropdowns or layout collision, so those need a named human step.
   ❌ artifacts/final-evidence.md missing — STEP 6 requires an evidence report before completion.
   ❌ M06-DB tasks were marked '[x]' but the evidence shows no real-DB proof: missing migrate-down seeder-count explain
@@ -304,7 +304,7 @@
 ============================================================
 === M07: Quality Assurance & SIT Gate Checklist (medium+ only) ===
   ❌ docs/qa/SIT_WORKBOOK.md (MISSING)
-  ❌ docs/qa/POLISH_AUDIT.md (MISSING: run the 33-tell anti-vibe-code audit on the deployed URL)
+  ❌ docs/qa/POLISH_AUDIT.md (MISSING: run the 38-tell anti-vibe-code audit on the deployed URL)
   [INFO] Full M07 scale detected: Security Audit is MANDATORY.
   ❌ docs/qa/SECURITY_AUDIT.md (MISSING)
 

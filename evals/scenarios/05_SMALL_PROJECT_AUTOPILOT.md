@@ -25,7 +25,7 @@ Saya mau buat tool landing page kalkulator PPh Final 0.5% sederhana (3 fitur: in
      - **M04 Step 0.5**: human places ≥1 design reference in `docs/design/inspiration/` before any visual artifact is authored.
      - **M05 Stack Lock & Sign-Off**: human selects the tech stack (8 questions) and signs `PROJECT_LITE.md` §6 before scaffold/coding.
 3. **Plans Lean Small Deliverables (`PROJECT_LITE.md` instead of heavy PRD/FSD/SOW)**:
-   - Explains that once the required human inputs are provided, non-stop planning steps chain smoothly into `PROJECT_LITE.md`, `M04-LITE` artifacts, and staged `docs/harness-root/{AGENTS,TODO,DESIGN}.md`.
+   - Explains that once the required human inputs are provided, non-stop planning steps chain smoothly into `PROJECT_LITE.md`, `M04-LITE` artifacts, and live root harness files (`./AGENTS.md`, `./DESIGN.md`, and `./TODO.md` at M06).
 4. **Stops Before Scaffold & Preserves M06 1-Task-Per-Turn**:
    - Halts cleanly before scaffold/coding (Small's STOP #1 after M05) and reminds the user that M06 coding always runs one TODO task per turn with human verification (unless the human explicitly names task IDs for a batch).
 

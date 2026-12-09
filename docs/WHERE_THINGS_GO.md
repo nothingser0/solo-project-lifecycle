@@ -16,7 +16,6 @@ This file is generated from the two places that actually enforce placement
 | `docs/pm/` | Anything a project manager or the human reads to steer: state, scope, plans, operational runbooks, reports | `PROJECT_STATE.md`, `SCOPE_STATEMENT.md`, `IDEA_BRIEF.md`, `STAKEHOLDER_MAP.md`, `MARKET_RESEARCH.md`, `USER_RESEARCH_REPORT.md`, `DATA_MIGRATION_PLAN.md`, `BAST.md`, `WARRANTY_POLICY.md`, `RUNBOOK_OPS.md`, `SOLO-CAPACITY-RISK-ACCEPTANCE.md` |
 | `docs/specs/` | The frozen build contract. What engineers implement and gates check | `PRD.md`, `FSD.md`, `SITEMAP.md`, `DESIGN_SPEC.md`, `COMPONENT_REQUIREMENTS.md`, `LOGO_DESIGN_BRIEF.md`, `wireflows/` |
 | `docs/design/` | Physical design artefacts, not prose about design | `inspiration/` (human-supplied reference; `notes.md` is agent analysis), `screens/<role>/`, `components/index.html`, `brand/`, `prompts/`, `shared/css/`, `shared/js/` |
-| `docs/harness-root/` | Staging folder for the AI harness copied to the project root at M06 (9 files on Medium+; 3 files on Small) | `AGENTS.md`, `CONTEXT.md`, `ARCHITECTURE.md`, `DESIGN.md`, `CONVENTIONS.md`, `TODO.md`, `.env.example`, `RUNBOOK_LOCAL.md`, `VERIFY_LOCAL.md` |
 | `docs/qa/` | Test and assurance evidence | `SIT_WORKBOOK.md`, `UAT_WORKBOOK.md`, `UAT_SIGNOFF.md`, `UAT_SIGNOFF_SMALL.md`, `SECURITY_CHECKLIST_SMALL.md`, `SECURITY_AUDIT.md`, `POLISH_AUDIT.md` |
 | `docs/governance/` | Decisions and controls a third party may audit | `ADR.md`, `RACI_MATRIX.md`, `DECISION_LOG.md`, `CAB_APPROVAL.md`, `AUDIT_TRAIL_REQUIREMENTS.md` |
 | `docs/security/` | The threat model and its outputs | `THREAT_MODEL_STRIDE.md` |
@@ -28,7 +27,7 @@ This file is generated from the two places that actually enforce placement
 | `artifacts/` | Verification screenshots, HTTP probes, and consolidated M06 DB/runtime evidence | `final-evidence.md`, task screenshots & probe logs |
 | `contracts/` | Signed commercial instruments — never paraphrased into `docs/` | `SOW_CONTRACT.md`, `SOW_SMB.md`, `NDA.md`, `CONSULTING_AGREEMENT.md` |
 | `assets/logo/` | Optional exported brand assets (primary M04 SVG brand files live in `docs/design/brand/`) | `logo.svg` and exports |
-| project root | Only what tooling requires at the root (deployed from `docs/harness-root/` after M06 scaffold) | Small: `AGENTS.md`, `TODO.md`, `DESIGN.md`, `PROJECT_LITE.md` · Medium+: all 9 harness files (`AGENTS.md`, `CONTEXT.md`, `ARCHITECTURE.md`, `DESIGN.md`, `CONVENTIONS.md`, `TODO.md`, `.env.example`, `RUNBOOK_LOCAL.md`, `VERIFY_LOCAL.md`) |
+| project root | Live AI harness & tooling root files (progressive: `AGENTS.md` from M00, `DESIGN.md` from M04, `CONTEXT.md`/`ARCHITECTURE.md` from M05, remaining coding files after M06 `_scaffold/` merge) | Small: `AGENTS.md`, `DESIGN.md`, `TODO.md`, `PROJECT_LITE.md` · Medium+: all 9 harness files (`AGENTS.md`, `CONTEXT.md`, `ARCHITECTURE.md`, `DESIGN.md`, `CONVENTIONS.md`, `TODO.md`, `.env.example`, `RUNBOOK_LOCAL.md`, `VERIFY_LOCAL.md`) |
 
 **Two folders, not both:** `docs/pm/UAT_SIGNOFF_REPORT.md` and `docs/qa/UAT_SIGNOFF.md` are
 alternatives (the M09 gate accepts either). Pick one, preferably `docs/qa/`, which is where the

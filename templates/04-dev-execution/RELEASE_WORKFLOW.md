@@ -57,10 +57,10 @@ VERIFY_LOCAL.md
 RUNBOOK_LOCAL.md
 LEARNINGS.md
 
-# --- Staging & internal process documents ---
-docs/harness-root/
+# --- Internal process documents (plus legacy staging fallback) ---
 docs/pm/
 docs/qa/
+docs/harness-root/
 
 # --- Scratch / process artifacts ---
 *.scratch.*
@@ -213,5 +213,5 @@ git log main -- AGENTS.md   →  (empty)   # harness never appears in main histo
 | `src/`, `app/`, `lib/` (all code) | `AGENTS.md`, `CLAUDE.md`, `.cursorrules` |
 | `docs/specs/` (FSD, PRD, SITEMAP, DESIGN_SPEC) | `TODO.md`, `VERIFY_LOCAL.md`, `RUNBOOK_LOCAL.md` |
 | `docs/design/` | `CONTEXT.md`, `LEARNINGS.md`, `ARCHITECTURE.md` |
-| `README.md`, `LICENSE`, `CHANGELOG.md` | `docs/pm/`, `docs/qa/`, `docs/harness-root/` |
+| `README.md`, `LICENSE`, `CHANGELOG.md` | `docs/pm/`, `docs/qa/` |
 | Migrations, `.env.example`, config | `scripts/release/`, scratch files |

@@ -1,6 +1,7 @@
 # AGENTS.md
 
 > Absolute operational instructions and rules for AI Coding Agents (Cursor, Claude Code, Windsurf, Codex CLI).
+> **Lifecycle Phase Scope**: Live at project root (`./AGENTS.md`) from **M00 (`init-project`)** across planning, M04 design/prototyping, and M05 architecture. At **M06 STEP 1**, scaffold the locked framework into temporary `_scaffold/` and merge into `./` without overwriting `./AGENTS.md`, `./DESIGN.md`, `./CONTEXT.md`, `./ARCHITECTURE.md`, or `docs/`; then at **M06 STEP 2**, upgrade this file with the locked stack template (`templates/04-dev-execution/<stack>/AGENTS.md`).
 
 ---
 
@@ -40,6 +41,11 @@ You are a Senior Software Engineer responsible for building this system determin
     - The agent MUST ONLY create, edit, or delete files explicitly declared in the active TODO task's `- Files:` field.
     - Drive-by refactorings of unrelated files, unprompted variable renaming in peripheral modules, editing package versions without instruction, or modifying configuration files outside the active task are STRICTLY PROHIBITED.
     - If fulfilling a task genuinely requires touching an undeclared file (e.g. updating an exported interface), the agent MUST declare it explicitly or prompt the user before modifying it.
+15. **Per-Task Context Routing, Pre-Code Fact Check, Handoff & `verify-task` Gate (Anti-Hallucination)**:
+    - **Task-Type `Read First` + `Depends` Exports**: Before editing any file for a TODO task, read ONLY its declared `Read First` bundle on disk (`SETUP` → FSD Stack Lock + `.env.example`; `DB` → FSD DDL + existing migrations; `AUTH` → FSD Auth + SITEMAP RBAC + DB `Exports`; `BE` → FSD API + **actual DB schema file** + `<skill-dir>/templates/04-dev-execution/checklists/BACKEND_CHECKLIST.md`; `UI`/`FE` → `./DESIGN.md` + exact `docs/design/screens/<role>/SCR-xx.html` + `STATE_COPY.md` + existing `<ui-dir>` files + BE `Exports` + `<skill-dir>/templates/04-dev-execution/checklists/FRONTEND_CHECKLIST.md`; `INT` → FSD Integrations + `<skill-dir>/templates/04-dev-execution/checklists/INTEGRATION_CHECKLIST.md` + official SDK docs) AND read the `Exports / Handoff` lines of every task in `Depends:`. Never guess table columns, routes, or existing component props from memory.
+    - **5-Line Pre-Code Fact Check**: Before the first edit of every task, state in 5 lines: (1) exact `Files:` to touch, (2) verified existing components/tables/symbols on disk to reuse, (3) verified packages in manifest, (4) `Out of Scope`, (5) executable `Verify` commands to run.
+    - **Zero Mock-Only FE**: Every `M06-FE-*` task MUST wire directly to its real Sprint 2/3 backend endpoints declared in `API / Data Binding` — hardcoded mock arrays (`mockData = [...]`) and dummy UUIDs (`11111111-...`) in production code are STRICTLY PROHIBITED.
+    - **Immediate Per-Task Mechanical Gate & Handoff**: Before ending the turn, run `"<skill-dir>/scripts/verify/verify-task.sh" <TASK_ID>` (Windows: `& '<skill-dir>\scripts\verify\verify-task.ps1' <TASK_ID>`, using `Skill Repo Path` from `TODO.md` §0) **plus** the task's executable functional `Verify` command, and fill the task's `Exports / Handoff` line (created file paths, exported symbols/types/components, or table/column names) so subsequent tasks and fresh chat sessions stay 100% grounded. Zero failures required before requesting Human Check.
 
 ---
 
@@ -57,8 +63,7 @@ You are a Senior Software Engineer responsible for building this system determin
   into components; never invent a card, filter or layout from memory. Record `SCR-xx` port
   traceability in component tests (`src/__tests__/screens.spec.ts`) or `src/screen-map.json` —
   never leak `SCR-xx`, `REQ-xx`, or `M06-xx` codes into user-facing UI markup or rendered copy.
-- **Design tokens**: take every colour and size from `DESIGN.md` at the project root (deployed from
-  `docs/harness-root/DESIGN.md` after M06 scaffold). A hex value that is not a token is a defect, not a choice.
+- **Design tokens**: take every colour and size from `./DESIGN.md` at the project root (created in M04). A hex value that is not a token is a defect, not a choice.
 - **Database & ORM**: PostgreSQL 16 + Prisma ORM / Drizzle ORM (or Eloquent / GORM / Django ORM)
 - **Data Validation**: Zod (Parse, don't validate) / Form Requests / Pydantic
 - **File Storage**: S3-compatible (Cloudflare R2 / AWS S3) encrypted with AES-256-GCM

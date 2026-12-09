@@ -52,6 +52,13 @@ pnpm build
 
 ## 1. Security Review (MANDATORY)
 
+### 1.0 Diff-Risk Triage & Trust-Boundary Regressions
+
+- [ ] **Classify diff by risk, not line count**: Treat any edit touching auth/RBAC/RLS, cryptography/signing, financial/balance mutations, raw SQL, file uploads, external network/webhook calls, or deleted validation as **HIGH risk** even if the diff is only a few lines.
+- [ ] **Audit removed guards & historical security fixes**: Run `git blame` / `git log -S` on any deleted permission check, rate limit, sanitizer, or policy to confirm it was not originally added to close a vulnerability; never approve removal without a verified replacement.
+- [ ] **Trace transitive blast radius**: When a shared auth helper, middleware, or schema parser changes, grep all callers across the repo so indirect paths do not lose enforcement silently.
+- [ ] **Strict CSP baseline**: Never introduce `'unsafe-inline'` or `'unsafe-eval'` in Content Security Policy headers by default; if legacy compatibility requires a temporary exception, document the exact scope and removal plan.
+
 ### 1.1 Authentication & Authorization
 
 - [ ] **No hardcoded secrets**: No API keys, passwords, JWT secrets in code
@@ -306,8 +313,11 @@ Coverage counts what exists. These three decide whether it is **worth existing**
 - [ ] **Tests are readable**: Test names describe what they test
   - Check: Test names use `it('should ...')` or `test('...')` format
   
-- [ ] **No flaky tests**: Tests pass consistently, no race conditions
-  - Run: Tests 3 times, all pass
+- [ ] **No flaky tests (condition-based waiting)**: Tests pass consistently with no timing guesses or race conditions
+  - Check: Async tests wait for explicit conditions/events with bounded timeouts rather than arbitrary `sleep`/`setTimeout` delays (unless testing actual timing behavior with an inline rationale); run modified tests multiple times to confirm stability
+  
+- [ ] **Full-suite verification**: Run the full project test command, not only the single new test file
+  - Check: A green single-file run does not prove zero regressions; any failing test in the suite must be reported explicitly by name
   
 - [ ] **Proper mocking**: External dependencies mocked, not hitting real APIs
   - Check: Tests use MSW or similar for API mocking

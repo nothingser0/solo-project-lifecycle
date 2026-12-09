@@ -263,6 +263,9 @@ Client decision: Approved / Deferred to Phase 2
 - Open-source libraries remain under original licenses
 - Listed in `package.json` / `composer.json`
 
+**Pre-Existing / Background Developer IP**:
+- Reusable boilerplates, utility scripts, and pre-existing tools created by the Vendor outside this project remain Vendor property; Client receives a perpetual, non-exclusive, royalty-free license to use them as embedded in the delivered software upon final payment.
+
 **Vendor Portfolio Rights**:
 - Vendor may showcase project in portfolio (with client permission)
 - Client logo/name usage requires written approval

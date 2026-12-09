@@ -57,7 +57,7 @@ fails on any mismatch with the §5 arithmetic). Research not yet run → `PENDIN
 ## 2. Execution Rules (Condensed)
 
 ### Step 1 — Market Research (`docs/pm/MARKET_RESEARCH.md`)
-- TAM/SAM/SOM with **Assumption IDs** and realistic funnel ranges; never naive top-down ("64M MSMEs x price"). Cross-check top-down against bottom-up.
+- TAM/SAM/SOM with **Assumption IDs**, explicit market boundaries (included vs excluded), sensitivity ranges (Low/Mid/High), and realistic funnel math; never naive top-down ("64M MSMEs x price") and never present TAM as a revenue projection. Triangulate top-down vs bottom-up (diagnose any **≥10× divergence** rather than averaging it away) and calibrate confidence by source tier (official stats/filings = High, dated analyst reports = Medium, uncited blogs = Low/assumption).
 - Indonesia regulatory check: PSE registration, VAT/PPh (UU HPP, PP 55/2022 jo. PP 20/2026), KBLI/NIB, DJKI trademark, UU PDP, payment licensing (never hold user funds — Midtrans/Xendit), sector rules (healthtech/PSrE).
 - Cite live source URLs with verification dates. Search/crawl tools (SerpApi, Firecrawl) are discovery aids, not evidence: follow every result to the primary source and record publisher, direct URL, access date and the claim it supports. Never bypass an access control, never treat a snippet as a confirmed fact; connector notes are valid only while their source citations survive.
 
@@ -74,7 +74,7 @@ fails on any mismatch with the §5 arithmetic). Research not yet run → `PENDIN
 - **ICP vs generic persona**: state the qualification triggers (business size, recurring volume, quantifiable financial leak) that separate eager buyers from polite feedback.
 - **Opportunity Solution Tree**: one measurable Desired Outcome → evidence-backed opportunities → ≥2 candidate solutions per priority opportunity → the riskiest assumption test and its decision. Full workflow: `patterns/product/SOLO_DISCOVERY_PLAYBOOK.md`.
 - **Assumption order**: one ledger across M00–M05; rank open assumptions by impact-if-false × uncertainty and test the riskiest first with the smallest credible experiment (interview, behavioural test, concierge trial, waitlist/deposit, spike). Record sample, evidence and decision; an unrun or inconclusive test stays open.
-- Survey funnel: screener → pain severity (Likert) → Van Westendorp WTP → intent-to-buy; the gate bar is §1b (any one PASS closes it).
+- Survey funnel: screener → pain severity (Likert) → Van Westendorp WTP → intent-to-buy; the gate bar is §1b (any one PASS closes it). Always pair percentages with raw counts, treat `n < 100` (`n < 30`/segment) as directional only, audit leading-question/recruitment bias, and include an explicit **"What This Data Does NOT Show"** block.
 - Output: anonymised summaries with verbatim quotes and stated WTP, ICP rules, survey charts, personas, journey map, pain Impact-Effort matrix, OST diagram.
 
 ### Step 4 — Product Strategy (`docs/pm/PRODUCT_STRATEGY.md`)
@@ -83,7 +83,8 @@ fails on any mismatch with the §5 arithmetic). Research not yet run → `PENDIN
 - **Positioning before identity** (`BRAND_STRATEGY_AND_IDENTITY_PATTERN.md` §2): challenge the stated vs actual vs opportunity category and record **4–5 proof points + 3–4 refusals** in `docs/pm/BRAND_POSITIONING.md`. A position excluding nobody attracts nobody. Human signs.
 - **Naming** (if open): seven tests plus a domain/trademark **risk column** in `docs/pm/BRAND_NAMING.md`. Clearance is not agent work; for Indonesian brands check Bahasa Indonesia *and* the regional language for unintended meanings.
 - **Beachhead & first 100 users**: compare up to three segments on evidenced pain, willingness to pay, buyer reachability and solo-serviceability; pick one and cite the interview/market/competitor evidence. Then compare up to three channels on reach, time/cost of a first test, repeatability and attribution; pick one low-cost organic/direct channel and define its first test. No credible channel → record the gap and test it before any MVP commitment.
-- **Riskiest Assumption Test**: reuse the highest-priority open assumption, classify it (Desirability / Feasibility / Viability / Usability) and link its experiment and decision in the shared ledger — never a second register.
+- **Riskiest Assumption Test & Pretotyping**: reuse the highest-priority open assumption across the 8 new-venture risk lenses (Desirability / Feasibility / Viability / Usability + Go-to-Market / Strategy / Ethics / Solo-Capacity), write a falsifiable **XYZ Hypothesis** (*"At least X% of Y will do Z"* with Skin-in-the-Game / Your Own Data), and link its experiment and decision in the shared ledger — never a second register.
+- **Adversarial Strategy Red-Team & Pre-Mortem**: before locking M00, steelman then attack the top 3–5 load-bearing claims as `"Fails if ___"` ranked by `impact × likelihood × cheapness-to-test`, and triage launch failure modes into **Tigers** (Blocking / Fast-Follow / Track), **Paper Tigers**, and **Elephants** (`patterns/product/SOLO_DISCOVERY_PLAYBOOK.md` §4b). On any RETEST miss, run a structured **Pivot-or-Persevere** comparison (Persevere + ≥2 distinct pivot options).
 - **Moat (7 Powers)**: name at least one durable moat (switching costs, network effects, counter-positioning, scale economies, process power, branding, cornered resource).
 - Unit economics: target price, CAC, LTV, gateway fees, PPN (I18N §3) + PPh 0.5%, gross margin ≥70%.
 - **Kill criteria**: market (all §1b KILL signals), economic (CAC > LTV/3), solo-feasibility (architecture beyond one developer).

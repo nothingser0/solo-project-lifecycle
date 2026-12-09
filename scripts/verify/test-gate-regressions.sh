@@ -648,7 +648,7 @@ expect_m07_sit "SIT with full coverage and a rejected-input row passes" PASS '| 
 expect_m06_int() {
     local name="$1" want="$2" extra="$3" fsd="${4:-Payment gateway: Midtrans, webhook settlement callbacks.}"
     local dir="$WORK/m06int"
-    rm -rf "$dir"; mkdir -p "$dir/docs/harness-root" "$dir/docs/specs" "$dir/artifacts"
+    rm -rf "$dir"; mkdir -p "$dir/docs/specs" "$dir/artifacts"
     for f in a b c d; do printf '\x89PNG-%0.s' $(seq 1 200) > "$dir/artifacts/$f.png"; done
     printf '# FSD\n\n## Integrations\n\n%b\n' "$fsd" > "$dir/docs/specs/FSD.md"
     printf '# E\nmigrate down\nCOUNT(\nEXPLAIN\n' > "$dir/artifacts/final-evidence.md"
@@ -659,7 +659,7 @@ expect_m06_int() {
       printf -- '- [x] **M06-BE-01: api**\n  - **Evidence**: `artifacts/c.png`\n  - Approved: 2026-01-01 by Prita Handayani\n'
       printf -- '- [x] **M06-FE-01: screens**\n  - **Evidence**: `artifacts/d.png`\n  - Approved: 2026-01-01 by Prita Handayani\n'
       printf '%b\n' "$extra"
-    } > "$dir/docs/harness-root/TODO.md"
+    } > "$dir/TODO.md"
     local out got="PASS"
     out="$(cd "$dir" && bash "$GATE" M06 2>&1 || true)"
     echo "$out" | grep -q "no M06-INT-xx task" && got="FAIL"
@@ -683,7 +683,7 @@ expect_m06_int "no declared integration needs no INT task" PASS '' 'No external 
 expect_m06_cross() {
     local name="$1" want="$2" mode="$3" src="$4" dsnenv="$5" evidence="$6"
     local dir="$WORK/m06cx"
-    rm -rf "$dir"; mkdir -p "$dir/docs/harness-root" "$dir/docs/specs" "$dir/docs/design/screens" "$dir/artifacts" "$dir/src"
+    rm -rf "$dir"; mkdir -p "$dir/docs/specs" "$dir/docs/design/screens" "$dir/artifacts" "$dir/src"
     printf '\x89PNG-%0.s' $(seq 1 200) > "$dir/artifacts/a.png"
     cp "$dir/artifacts/a.png" "$dir/artifacts/b.png"
     cp "$dir/artifacts/a.png" "$dir/artifacts/c.png"
@@ -692,7 +692,7 @@ expect_m06_cross() {
     printf '%b' "$dsnenv" > "$dir/.env"
     printf '%b' "$evidence" > "$dir/artifacts/final-evidence.md"
     printf '%b' "$src" > "$dir/src/pages.tsx"
-    printf '# TODO\n\n- [x] **M06-SETUP-01: scaffold**\n  - **Evidence**: `artifacts/a.png`\n  - Approved: 2026-01-01 by Prita Handayani\n- [x] **M06-DB-01: schema**\n  - **Evidence**: `artifacts/b.png`\n  - Approved: 2026-01-01 by Prita Handayani\n- [x] **M06-BE-01: api**\n  - **Evidence**: `artifacts/c.png`\n  - Approved: 2026-01-01 by Prita Handayani\n- [x] **M06-FE-01: screens**\n  - **Evidence**: `artifacts/d.png`\n  - Approved: 2026-01-01 by Prita Handayani\n- [x] **M06-FE-02: dashboard**\n  - **Evidence**: `artifacts/a.png`\n  - Approved: 2026-01-01 by Prita Handayani\n' > "$dir/docs/harness-root/TODO.md"
+    printf '# TODO\n\n- [x] **M06-SETUP-01: scaffold**\n  - **Evidence**: `artifacts/a.png`\n  - Approved: 2026-01-01 by Prita Handayani\n- [x] **M06-DB-01: schema**\n  - **Evidence**: `artifacts/b.png`\n  - Approved: 2026-01-01 by Prita Handayani\n- [x] **M06-BE-01: api**\n  - **Evidence**: `artifacts/c.png`\n  - Approved: 2026-01-01 by Prita Handayani\n- [x] **M06-FE-01: screens**\n  - **Evidence**: `artifacts/d.png`\n  - Approved: 2026-01-01 by Prita Handayani\n- [x] **M06-FE-02: dashboard**\n  - **Evidence**: `artifacts/a.png`\n  - Approved: 2026-01-01 by Prita Handayani\n' > "$dir/TODO.md"
     local out got="PASS"
     out="$(cd "$dir" && bash "$GATE" M06 2>&1 || true)"
     case "$mode" in
@@ -723,12 +723,12 @@ expect_m06_cross "DB probe naming the configured target passes" PASS dbtarget "$
 expect_m06_todo() {
     local name="$1" want="$2" body="$3"
     local dir="$WORK/m06td"
-    rm -rf "$dir"; mkdir -p "$dir/docs/harness-root" "$dir/artifacts"
+    rm -rf "$dir"; mkdir -p "$dir/artifacts"
     printf '\x89PNG-%0.s' $(seq 1 200) > "$dir/artifacts/db.png"
     cp "$dir/artifacts/db.png" "$dir/artifacts/api.png"
     cp "$dir/artifacts/db.png" "$dir/artifacts/ui.png"
     cp "$dir/artifacts/db.png" "$dir/artifacts/setup.png"
-    printf '# TODO\n\n%b\n' "$body" > "$dir/docs/harness-root/TODO.md"
+    printf '# TODO\n\n%b\n' "$body" > "$dir/TODO.md"
     local out got="PASS"
     out="$(cd "$dir" && bash "$GATE" M06 2>&1 || true)"
     echo "$out" | grep -qE "approved by a model|one evidence path is cited" && got="FAIL"

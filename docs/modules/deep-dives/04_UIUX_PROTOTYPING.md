@@ -507,7 +507,7 @@ $requiredFiles = @(
     @{Path="docs/specs/LOGO_DESIGN_BRIEF.md"; MinSize=500; MaxSize=2048},
     @{Path="docs/specs/SITEMAP.md"; MinSize=2000},
     @{Path="docs/design/inspiration/notes.md"; MinSize=200},
-    @{Path="docs/harness-root/DESIGN.md"; MinSize=1000},
+    @{Path="DESIGN.md"; MinSize=1000},
     @{Path="docs/specs/DESIGN_SPEC.md"; MinSize=2000}
 )
 
@@ -566,7 +566,7 @@ def verify_module_04():
         raise GateError(f"Screen count mismatch: SITEMAP ({sitemap_screen_count}) vs DESIGN_SPEC ({spec_screen_count})")
 
     # 4. Verify DESIGN.md contains required sections
-    design_md = read_file("docs/harness-root/DESIGN.md")  # Staged path during M04, deployed to root in M06
+    design_md = read_file("DESIGN.md")  # Live at project root from M04 onward
     required_sections = ["Color Palette", "Typography", "Spacing", "Components", "Border Contrast Architecture", "Z-Index Layering Scale"]
     for section in required_sections:
         if section not in design_md:
@@ -650,7 +650,7 @@ INPUT: SCOPE_STATEMENT.md & Valid SOW (or M03 Waived for Solo SaaS)
           - `EmptyState` with illustration + heading + actionable CTA.
        3. Domain Composites: Tailored to project (e.g. `POSCartDock`, `ThermalPrintView`, `BlindOpnameInput`, `OfflineSyncBadge`).
  ▼ 1. DESIGN.md (Extracted Tokens & Full Typographic / Color Scale)
-       Stored at `docs/harness-root/DESIGN.md` (staged for root in M06):
+       Stored directly at project root `./DESIGN.md`:
        - **Section 0 (Provenance Log)**: Mark each token [observed] from benchmark or [inferred].
        - **Complete Typographic Hierarchy**:
          - Display / Hero (36–48px, leading-tight, bold)

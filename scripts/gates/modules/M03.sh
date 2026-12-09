@@ -211,7 +211,7 @@ gate_M03() {
             # one side only is not a contract; a date left as YYYY-MM-DD is not a date.
             m03_human_sigs=0
             m03_no_date=""
-            for party in DEVELOPER CLIENT "Solo Dev" "Klien" "Client" "Developer"; do
+            for party in DEVELOPER CLIENT "Solo Dev" "Klien"; do
                 block=$(awk -v who="$party" '
                     tolower($0) ~ ("^[#*[:space:]]*" tolower(who) "[[:space:]]*$") { inside = 1; next }
                     inside && (/^#{1,4} / || $0 ~ "^[#*[:space:]]*(DEVELOPER|CLIENT|Solo Dev|Client|Developer|Klien)[[:space:]]*$") { inside = 0 }
@@ -225,7 +225,7 @@ gate_M03() {
                     | sed -E 's/[[:space:]]{2,}.*$//' | tr -d '*')
                 date=$(printf '%s' "$block" | grep -oE "[0-9]{4}-[0-9]{2}-[0-9]{2}" | head -1 || true)
                 [ -z "$name" ] && continue
-                printf '%s' "$name" | grep -qiE "$m03_model" && continue
+                printf '%s' "$name" | grep -qiE "$AI_MODEL_NAME_RE" && continue
                 if printf '%s' "$date" | grep -qE "[0-9]{4}-[0-9]{2}-[0-9]{2}" || printf '%s' "$date" | grep -qiE "[0-9]{1,2}[[:space:]]*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)"; then
                     m03_human_sigs=$((m03_human_sigs + 1))
                 else

@@ -46,7 +46,7 @@ Each technique has a different evidence quality and cost. Choosing deliberately 
 4. **Read the codebase before asking**: Any question existing code, schemas, or configs can answer MUST be verified from the repository first — never ask the human what the repo already states.
 5. **Write domain terms inline as they settle**: Record agreed business vocabulary immediately into `CONTEXT.md` / `GLOSSARY.md` (pure definitions only — no spec prose or implementation detail) and challenge conflicting synonyms the moment a second word is used for an already-defined concept.
 6. **Persist settled decisions before clearing context**: Feed resolved numeric defaults, ordering guarantees, and negative requirements directly into `SCOPE_STATEMENT.md` / `PRD.md` in the same session so later handoffs never soften precise answers into vague prose.
-4. **Never substitute a technique for a missing stakeholder.** If the decision-maker is absent, no method compensates; log it as a dependency.
+7. **Never substitute a technique for a missing stakeholder.** If the decision-maker is absent, no method compensates; log it as a dependency.
 
 ### 3.2 Question Design Discipline
 
@@ -107,6 +107,11 @@ Mark each as **absent / weak / deferred** — the distinction matters, because "
 - Prefer Given-When-Then; it forces the precondition to be stated.
 - Mark any criterion **blocked by unresolved ambiguity** rather than writing a criterion that cannot be verified.
 - No implementation detail unless it is genuinely required (e.g. an audit trail field the client's auditor demands).
+- **Probabilistic / AI-output features**: never write a single Given/When/Then to pretend a statistical rate (e.g. *"90% extraction accuracy"*) is binary — specify the evaluation sample/dataset, pass threshold, and fallback behavior explicitly.
+
+### 4.6 Prioritization Data-Gating & Divergence Discipline
+- **Never fabricate scores to fill a matrix**: RICE requires real reach/impact/effort estimates (if missing, output an estimation scaffold or fall back to coarse **ICE**); **Kano is strictly gated on customer research** and must be excluded when no user research exists.
+- **Treat cross-framework divergence as signal**: when two methods (e.g. RICE vs ICE or MoSCoW) rank a candidate near the cut line differently, name the driving dimension (high reach vs low ease) and run a quick **sensitivity check** (*"what shifts if Effort doubles or Confidence halves?"*) before locking P1/P2 order.
 
 ---
 

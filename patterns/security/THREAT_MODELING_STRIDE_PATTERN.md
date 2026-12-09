@@ -99,6 +99,19 @@ Discarding blocked branches throws away the most valuable output of the exercise
 
 ---
 
+## 3.6 LLM, RAG & Agentic Tool-Boundary Overlay *(conditional)*
+
+Apply whenever the architecture includes LLM inference, retrieval-augmented generation (RAG), or tool/MCP invocation (skip with `N/A — no AI/LLM runtime` otherwise):
+
+| AI / Agentic Surface | Threat | Required Architectural Control |
+| :--- | :--- | :--- |
+| **LLM-generated parameters & tool outputs** | Prompt injection propagation, command/SQL/XSS injection, poisoned tool chains | Treat every model-generated parameter and inter-tool output as **untrusted external input** — enforce strict schema/type/length validation, canonicalize file paths against allowed roots, and never interpolate raw model output into queries, commands, or HTML. |
+| **RAG & vector stores** | Cross-tenant information disclosure & poisoned retrieved documents | Enforce tenant/RBAC filtering (`org_id` + permissions) at the **database/vector query boundary before ranking** — never rely on system-prompt wording to protect secrets or tenant boundaries. |
+| **Tool / MCP execution** | Excessive agency & unauthorized state mutation | Enforce least-privilege tool allowlists, require explicit human confirmation before destructive or financial writes, scrub PII/secrets and truncate oversized tool outputs before returning them to the model or client. |
+| **Inference & token budgets** | Unbounded consumption / wallet-draining DoS | Cap per-user/per-tenant request rates, max tokens, and monthly spend ceilings at the API gateway; log blocked/sanitized inputs and tool invocations for auditability. |
+
+---
+
 ## 4. Consume or reject — the rule that makes it useful
 
 Every threat identified ends in exactly one of two states:

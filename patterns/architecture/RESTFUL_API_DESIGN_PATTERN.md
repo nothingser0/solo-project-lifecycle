@@ -123,3 +123,13 @@ Accepting an `Idempotency-Key` header is only the contract; honouring it careles
 **Boundary & Evolution Guardrails**:
 - **Validate at edges — including third-party API responses**: treat every external/third-party response as **untrusted data** (validate shape and sanitize before using in logic or UI; a drifting or compromised upstream can return wrong types or injection payloads). Avoid redundant re-validation between already-typed internal functions.
 - **Hyrum's Law**: any observable behavior (undocumented quirks, ordering, error phrasing) becomes a de facto consumer contract — never leak internal implementation details, and prefer additive optional fields over breaking modifications.
+
+---
+
+## 6. Inbound Webhook Security & Reliability Contract
+
+When accepting third-party webhooks (payments, messaging, KYC, SaaS sync):
+
+- **Verify signatures over exact raw request bytes**: compute HMAC/signature digests on the unparsed raw request body (never re-serialized JSON, which breaks key order and whitespace), compare digests or shared secret headers in **constant time** (`crypto.timingSafeEqual`), and support secret rotation when the provider issues versioned headers (e.g., Standard Webhooks / Svix `webhook-id`, `webhook-timestamp`, `webhook-signature`).
+- **Replay & duplicate defense**: enforce a strict **timestamp freshness window** (typically ±5 minutes) to reject replayed requests, and claim each delivery's provider event ID via a **unique database constraint** before mutating domain state.
+- **Fast `2xx` acknowledgement**: persist the verified event and return `2xx` quickly, handing slow work (PDFs, emails, external API calls) off to an async queue/worker so provider timeouts never trigger retry storms.

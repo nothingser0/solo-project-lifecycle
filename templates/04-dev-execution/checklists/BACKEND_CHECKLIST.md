@@ -108,7 +108,7 @@
 
 ### Rate Limiting
 - [ ] **Rate Limiting Middleware**:
-  - [ ] Apply IP & User ID-based rate limiting (in-memory sliding window / Redis).
+  - [ ] Apply IP & User ID-based rate limiting backed by a shared store (Redis, API gateway, or platform native limiter) — do not rely on per-process in-memory counters in multi-instance or serverless production environments (they reset on deploy and fail open across replicas).
   - [ ] Public routes: max 100 req/min; Auth routes (login/register): max 5 req/min.
   - [ ] Send standard headers: `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `Retry-After`.
 
@@ -202,6 +202,37 @@
 - [ ] Deterministic global lock order: `organizations` → `locations` → `domain_entities ORDER BY id ASC`.
 - [ ] In-place and movement ledger quantities reconcile cleanly.
 
+---
+
+## 8. Observability, Health Probes & Graceful Shutdown
+
+### Structured Logging & Correlation
+- [ ] **Structured JSON Logging**:
+  - [ ] Emit single-line JSON logs with consistent core fields (`timestamp`, `level`, `message`, `requestId`, `traceId`, `method`, `route`, `statusCode`, `durationMs`).
+  - [ ] Propagate `X-Request-Id` and W3C `traceparent` across inbound HTTP handlers, outbound service calls, and background queue jobs.
+  - [ ] Separate operational errors (expected 4xx/validation/domain failures) from programmer/unexpected errors (5xx with internal stack trace logged privately, generic safe payload returned to clients).
+
+### Telemetry Security & PII Redaction
+- [ ] **Source-Level Redaction**:
+  - [ ] **Drop** secrets and credentials before logs or spans leave the process (`Authorization`, `Cookie`, `X-Api-Key`, passwords, refresh tokens, raw webhook secrets).
+  - [ ] **Hash** or tokenize user identifiers/emails when cross-request correlation is required without exposing raw PII.
+  - [ ] **Mask** regulated numbers (e.g., keep only last 4 digits of payment cards) and **truncate** URL query strings that may carry signed tokens.
+  - [ ] Disable raw SQL bind-parameter capture and full AI prompt/tool-body logging by default unless explicit redaction and governance approval are in place.
+
+### Metrics Cardinality & Tracing Hygiene
+- [ ] **Bounded Metric Dimensions**:
+  - [ ] Reject unbounded identifiers (`user_id`, `request_id`, `session_id`, `trace_id`, raw unparameterized URLs) as metric labels/tags to prevent time-series explosion; keep high-cardinality IDs in traces and structured logs instead.
+  - [ ] Use a hybrid instrumentation baseline: auto-instrument HTTP/DB/queue boundaries and add manual spans only for critical business flows (e.g., checkout, settlement, document signing, webhook processing).
+
+### Health Probes & Shutdown Lifecycle
+- [ ] **Liveness vs. Readiness Separation**:
+  - [ ] `GET /healthz` (**liveness**): fast process-alive check only — never call external databases or third-party APIs here so transient downstream hiccups do not trigger container crash-loops.
+  - [ ] `GET /readyz` (**readiness**): verify critical runtime dependencies (primary DB, Redis/queue) with strict short timeouts (1–2s) and return `503 Service Unavailable` when degraded.
+  - [ ] Keep internal diagnostic endpoints (metrics scrape, `pprof`, debug/admin routes) bound to private networks or protected by auth — never expose them publicly.
+- [ ] **Graceful Shutdown (`SIGTERM` / `SIGINT`)**:
+  - [ ] Stop accepting new HTTP connections and worker jobs immediately on shutdown signal.
+  - [ ] Drain in-flight requests/jobs, flush telemetry/log buffers, and close DB/Redis connection pools cleanly within the platform shutdown grace period (typically ≤10s).
+
 ## Verification Checklist
 
 Before merging to staging:
@@ -209,11 +240,13 @@ Before merging to staging:
 - [ ] All API endpoints return consistent JSON structure
 - [ ] Authentication flow tested (register → login → refresh → logout)
 - [ ] RBAC verified (users cannot access other tenants' data)
-- [ ] Rate limiting active on login/register endpoints
+- [ ] Rate limiting active on login/register endpoints (shared store for multi-instance/serverless)
 - [ ] Background jobs processing successfully
 - [ ] File upload/download working with presigned URLs
 - [ ] Email sending (or mock in dev) functional
 - [ ] Database migrations reversible (tested rollback)
+- [ ] Structured JSON logging with correlation IDs and source-level PII/secret redaction verified
+- [ ] `/healthz` (liveness) and `/readyz` (dependency readiness) probes plus graceful `SIGTERM` shutdown verified
 - [ ] Zero TypeScript errors (`tsc --noEmit`)
 - [ ] `noUncheckedIndexedAccess: true` enforced in `tsconfig.json`
 - [ ] Server Actions return uniform `ActionResult<T>` contract with `idempotencyKey` in payload

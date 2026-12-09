@@ -113,10 +113,12 @@ Rules:
 10. **Language matching**: match the user's conversational language in replies and explanatory prose in `.md` project files (Indonesian for Indonesian users). Keep code, identifiers, schema names, and standard technical tokens in English. Indonesian commercial/regulatory standards (SOW/SPK, DP milestones, BAST, UU PDP, e-Meterai, PPN, QRIS/Midtrans/Xendit) are natively supported.
 11. **Next action brevity**: state only the immediate next action and owner in `docs/pm/PROJECT_STATE.md` (one concise sentence).
 
-## Harness root (9 files) — client / non-Small projects only
+## Harness root (progressive — live at project root from M00)
 
-`AGENTS.md`, `CONTEXT.md`, `ARCHITECTURE.md`, `DESIGN.md`, `CONVENTIONS.md`, `TODO.md`, `.env.example`, `RUNBOOK_LOCAL.md`, `VERIFY_LOCAL.md` → stage in `docs/harness-root/`, copy to root **after** scaffold completes, verify, then delete staging. Small path needs root `AGENTS.md`, `TODO.md`, and `DESIGN.md` only.
+- **M00 (`init-project`)**: live `./AGENTS.md` is placed directly at project root from Day 1 (all scales) so coding agents auto-load rules during planning & prototyping — no `docs/harness-root/` staging folder.
+- **M04**: `./DESIGN.md` written directly at project root · **M05 (Medium+)**: `./CONTEXT.md` & `./ARCHITECTURE.md` at project root.
+- **M06 STEP 1–2**: scaffold framework into temporary `_scaffold/`, merge into `./` **without overwriting** existing root harness files or `docs/`, delete `_scaffold/`, then upgrade `./AGENTS.md` with locked `<stack>` rules and complete root harness (Medium+: 9 files `AGENTS.md`, `CONTEXT.md`, `ARCHITECTURE.md`, `DESIGN.md`, `CONVENTIONS.md`, `TODO.md`, `.env.example`, `RUNBOOK_LOCAL.md`, `VERIFY_LOCAL.md`; Small: 3 files `AGENTS.md`, `DESIGN.md`, `TODO.md`).
 
 ## Scripts
 
-`./scripts/gates/validate-gate.sh <MODULE>` (or `.ps1`) · `./scripts/scaffold/init-project.sh <dir> <scale>` (or `.ps1`) · `./scripts/scaffold/template-picker.sh` (or `.ps1`) · `python scripts/runtime/analyze_ab_test.py` · see `scripts/` for more.
+`./scripts/gates/validate-gate.sh <MODULE>` (or `.ps1`) · `./scripts/verify/verify-task.sh <TASK_ID>` (or `.ps1`) · `./scripts/scaffold/init-project.sh <dir> <scale>` (or `.ps1`) · `./scripts/scaffold/template-picker.sh` (or `.ps1`) · `python scripts/runtime/analyze_ab_test.py` · see `scripts/` for more.

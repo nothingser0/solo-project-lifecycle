@@ -18,6 +18,7 @@ if [[ -z "$TODO_FILE" ]]; then
     if [[ -f "TODO.md" ]]; then
         TODO_FILE="TODO.md"
     else
+        # Legacy fallback for older projects staged in docs/harness-root/
         TODO_FILE="docs/harness-root/TODO.md"
     fi
 fi

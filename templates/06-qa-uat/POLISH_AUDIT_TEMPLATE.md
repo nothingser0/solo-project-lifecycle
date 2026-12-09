@@ -1,10 +1,11 @@
 # Anti-Vibe-Code Polish Audit (`docs/qa/POLISH_AUDIT.md`)
 
-> **Purpose**: Catch the 33 tells that make a shipped project read as AI-generated. Run this **on the deployed staging URL** (not in the IDE) before M07 sign-off and again on production in M10 PVT.
+> **Purpose**: Catch the 38 tells that make a shipped project read as AI-generated. Run this **on the deployed staging URL** (not in the IDE) before M07 sign-off and again on production in M10 PVT.
 > **Why it exists**: Functional gates pass, but the product still *looks* vibe-coded. These are the highest-signal cheap checks.
 > **Rule**: every row is PASS/FAIL with **evidence** (screenshot path, command output, or URL). "Looks fine" is not evidence.
 
-**Project**: [name] · **Environment**: staging / production · **Auditor**: [name] · **Date**: [YYYY-MM-DD]
+**Project**: [name] · **Environment**: staging / production · **Staging/Prod URL**: [https://staging.domain.tld] · **Auditor**: [name] · **Date**: [YYYY-MM-DD]
+**Real-device pass (HUMAN-ONLY)**: [Verified on <device/OS> by <name> on YYYY-MM-DD | pending <name>]
 
 ---
 
@@ -96,7 +97,7 @@ awk '/UPDATE .*(stock|balance|qty|quantity|count|version)/ { if (!lock) print FI
 # No output = every mutation sits inside a locked transaction. Any printed line = investigate.
 
 # 6. Static UI/UX anti-slop, accessibility & motion scan (web/mobile source)
-python3 scripts/design/uiux_audit.py src/ --mode app --fail-on noticeable
+python3 "<skill-dir>/scripts/design/uiux_audit.py" src/ --mode app --fail-on noticeable
 ```
 
 **Lighthouse budget (record actual)**: Performance ≥ 85 · Best Practices ≥ 95 · SEO ≥ 95 · no console errors.
@@ -122,7 +123,7 @@ Actual: Perf [ ] · BP [ ] · SEO [ ]
 
 ---
 
-> **Re-run requirement**: rows 1–25 MUST be re-verified on the **production domain** during M10 PVT. Staging-only verification is insufficient — CDN, minification, and env differences surface new tells (especially 5, 11, 15).
+> **Re-run requirement**: rows 1–37 MUST be re-verified on the **production domain** during M10 PVT. Staging-only verification is insufficient — CDN, minification, and env differences surface new tells (especially 5, 11, 15).
 
 ---
 

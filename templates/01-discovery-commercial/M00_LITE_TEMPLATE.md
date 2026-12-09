@@ -9,7 +9,7 @@
 ## 1. Project Metadata & Problem Pitch
 
 - **Project Codename**: <e.g. MiniPOS / KasirKilat>
-- **Provisional Target Segment**: <e.g. micro-retail owners with 1-3 branches in metro areas; confirm the beachhead choice in Section 6]
+- **Provisional Target Segment**: <e.g. micro-retail owners with 1-3 branches in metro areas; confirm the beachhead choice in Section 6>
 - **Core Pain**: <e.g. physical stock discrepancies vs Excel averaging Rp 1-3M/month>
 - **Proposed Solution**: <e.g. offline-first cashier and inventory app syncing to Cloud/WhatsApp>
 - **Proposed Price Point**: Rp [X] / month
