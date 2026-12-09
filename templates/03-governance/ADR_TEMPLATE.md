@@ -2,7 +2,8 @@
 
 > **Purpose**: Document significant architectural decisions for Enterprise projects  
 > **When**: M05 Architecture phase or whenever major technical decision made  
-> **Target**: Enterprise projects requiring governance and long-term maintainability
+> **Target**: Enterprise projects requiring governance and long-term maintainability  
+> **3-Gate ADR Filter** *(adapted from `mattpocock/skills` `grill-with-docs`, MIT)*: Write an ADR **only** when a decision passes **all three** gates — **(1) hard to reverse**, **(2) surprising without context**, and **(3) a real trade-off**. Routine choices stay in the spec/PR; producing zero ADRs when nothing crosses all three gates is healthy discipline, not a gap.
 
 ---
 

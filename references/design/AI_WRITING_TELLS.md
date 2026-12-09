@@ -59,6 +59,8 @@ That is why a synonym swap does not fix a draft. Replace "robust" with "reliable
 | **Sycophantic tone** | "Great question!", "You're absolutely right!" | **Ban** |
 | **Inline-header vertical lists** | `- **UX:** The UX has been improved.` | Cap — collapse to prose unless it is genuinely a reference table |
 | **Boldface overuse** | Every other phrase in bold | Cap |
+| **Demonstrative kicker** | Vague `"This/That + verdict"` fragment restating the prior sentence (`"That instinct backfires."`, `"This is where the risk hides."`) | **Ban** — cut or fold into a real transition (`"But…"`) |
+| **Parataxis chains** | Three or more short blunt independent sentences in a row without connective syntax | Cap — link causation, contrast, or qualification with clauses, semicolons, or conjunctions |
 | **Curly quotes** | “…” | Cap — only a tell stacked with others; most editors curl automatically |
 
 **On em dashes — a contradiction in the source, resolved here.** The upstream skill bans em dashes outright (§14) *and* lists them as a false positive ("many editors and journalists use them often; evidence only when paired with formulaic rhythm"). Both cannot hold. This framework keeps the contextual rule: **a lone em dash is not evidence; em dashes plus short-sentence drama plus a rule of three is.** In short copy (headline, subhead, CTA, subject line) treat them as banned, because there is no room for a genuine editorial aside.
@@ -202,6 +204,8 @@ These appear in copy that has **already been de-slopped**. The banned words and 
 
 **If a fix needs information you do not have** (a number, a customer, a mechanism), flag it rather than writing around it.
 
+**Five-question surgical edit filter** *(prevents over-correction during editorial passes)*: before cutting a flagged phrase, ask in order — (1) Does cutting it lose real meaning? (2) Is it a formulaic reflex or a defensible authorial choice? (3) Does it merely announce a point instead of delivering it? (4) Does it add heat (intensifier/flourish) or light (information)? (5) Would a skeptical reader trust the sentence more without it? If a phrase passes all five, keep it.
+
 ---
 
 ## 10.1 What NOT to flag (false positives)
@@ -257,6 +261,17 @@ For copy (headlines, microcopy, subject lines), the self-check above is necessar
 3. **Would this line survive alone on a billboard, or does it only sound good next to the other variants?** A line that needs its siblings to make sense is not a line.
 
 **Delivering variants**: lead with the pick, one line of commentary per variant at most, and justify by the reader's feeling — never "this one is punchier".
+
+---
+
+## 10.4 Procedural technical writing (runbooks, READMEs, manuals & errors)
+
+> **Source**: Adapted from `AminBlg/SimpleEnglish` (MIT, inspired by ASD-STE100). Apply to **facts and instructions** (`README.md`, `RUNBOOK_LOCAL.md`, `USER_MANUAL.md`, error copy, incident reports) — **never** to marketing or brand persuasion copy, where it strips voice.
+
+- **Classify each passage & cap sentence length**: procedural steps use imperative mood, **≤ 20 words/sentence**, one instruction per sentence; descriptive explanations use simple tenses, **≤ 25 words/sentence**, one topic and ≤ 6 sentences per paragraph.
+- **Condition before command; command/condition before warning risk**: write *"If the build fails, read the log."* (not *"Read the log if the build fails."*), and *"Do not run this against production. The command deletes rows."*
+- **Strict modals & active voice**: prefer `must` (required), `can`, and `will`; replace required `should` with `must` and delete optional `should`/`may`/`might`. Avoid present perfect (`has completed` → `completed`) and trailing `, making it...` clauses.
+- **One word, one meaning & complete prerequisites**: keep terminology uniform across the document (`configuration` instead of rotating config/settings/options), break noun chains over three words with prepositions, define each concept term in < 10 words before the step that needs it, and name the exact host, flag, or prior step a command depends on.
 
 ---
 

@@ -1,0 +1,123 @@
+/* Layered Neutral Elevation & Accessible Frosted Glass Tokens
+ * Companion asset to templates/ui/motion-tokens.css.
+ *
+ * Usage:
+ *   - Use ONE elevation tier per surface state (--shadow-surface-sm / md / lg).
+ *   - Never nest .surface-glass inside another .surface-glass (quadratic re-blur cost).
+ *   - Always pair glass surfaces with a textured/layered backdrop and verify >= 4.5:1 text contrast
+ *     against the brightest part of the underlying backdrop.
+ */
+
+:root {
+  /* 1px hairline ring + stepped neutral ambient elevation (light surfaces) */
+  --shadow-surface-sm:
+    0 2px 3px -1px rgba(0, 0, 0, 0.09),
+    0 1px 0 0 rgba(20, 24, 31, 0.03),
+    0 0 0 1px rgba(20, 24, 31, 0.08);
+
+  --shadow-surface-md:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 1px 1px -0.5px rgba(0, 0, 0, 0.06),
+    0 3px 3px -1.5px rgba(0, 0, 0, 0.06),
+    0 6px 6px -3px rgba(0, 0, 0, 0.06),
+    0 12px 12px -6px rgba(0, 0, 0, 0.06),
+    0 24px 24px -12px rgba(0, 0, 0, 0.06);
+
+  --shadow-surface-lg:
+    0 2.8px 2.2px rgba(0, 0, 0, 0.034),
+    0 6.7px 5.3px rgba(0, 0, 0, 0.048),
+    0 12.5px 10px rgba(0, 0, 0, 0.06),
+    0 22.3px 17.9px rgba(0, 0, 0, 0.072),
+    0 41.8px 33.4px rgba(0, 0, 0, 0.086),
+    0 100px 80px rgba(0, 0, 0, 0.12);
+
+  /* Glass surface tokens */
+  --glass-bg: rgba(255, 255, 255, 0.14);
+  --glass-bg-heavy: rgba(255, 255, 255, 0.22);
+  --glass-bg-opaque-fallback: rgba(248, 250, 252, 0.94);
+  --glass-border: rgba(255, 255, 255, 0.28);
+  --glass-highlight-top: rgba(255, 255, 255, 0.42);
+  --glass-shade-bottom: rgba(0, 0, 0, 0.12);
+}
+
+[data-theme='dark'],
+.dark {
+  --glass-bg: rgba(15, 20, 28, 0.42);
+  --glass-bg-heavy: rgba(15, 20, 28, 0.62);
+  --glass-bg-opaque-fallback: rgba(15, 20, 28, 0.96);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-highlight-top: rgba(255, 255, 255, 0.22);
+  --glass-shade-bottom: rgba(0, 0, 0, 0.35);
+}
+
+.elevation-sm {
+  box-shadow: var(--shadow-surface-sm);
+}
+
+.elevation-md {
+  box-shadow: var(--shadow-surface-md);
+}
+
+.elevation-lg {
+  box-shadow: var(--shadow-surface-lg);
+}
+
+.surface-glass,
+.surface-glass-heavy {
+  position: relative;
+  isolation: isolate;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(14px) saturate(155%);
+  backdrop-filter: blur(14px) saturate(155%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 var(--glass-highlight-top),
+    inset 0 -1px 0 var(--glass-shade-bottom);
+}
+
+.surface-glass-heavy {
+  background: var(--glass-bg-heavy);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+}
+
+/* Subtle noise grain overlay to suppress color banding under heavy blur */
+.surface-glass::after,
+.surface-glass-heavy::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Mandatory fallbacks: no backdrop-filter support, reduced transparency, reduced motion */
+@supports not (backdrop-filter: blur(1px)) {
+  .surface-glass,
+  .surface-glass-heavy {
+    background: var(--glass-bg-opaque-fallback);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .surface-glass,
+  .surface-glass-heavy {
+    background: var(--glass-bg-opaque-fallback);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .surface-glass::after,
+  .surface-glass-heavy::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface-glass,
+  .surface-glass-heavy {
+    transition: none;
+  }
+}

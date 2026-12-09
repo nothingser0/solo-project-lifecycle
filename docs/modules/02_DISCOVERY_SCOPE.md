@@ -2,7 +2,7 @@
 
 > **Templates**: `templates/01-discovery-commercial/SCOPE_STATEMENT_TEMPLATE.md` · `USE_CASE_SPECIFICATION_TEMPLATE.md` (scope first: coffee-break test + goal level, then the 14 fields, then the 20-point check) · `STAKEHOLDER_MAP_TEMPLATE.md` (client/Medium+ → `docs/pm/STAKEHOLDER_MAP.md`) · `MEETING_NOTES_TEMPLATE.md` (→ `docs/pm/meetings/YYYY-MM-DD_<topic>.md`; decisions, action items and open questions kept separate, never fabricated) · companion registers when needed: `BUSINESS_RULES_REGISTER` · `ASSUMPTIONS_CONSTRAINTS` · `REQUIREMENTS_REGISTER` (→ `docs/pm/`, same base name).
 > **Pushback applies here**: scope creep and vanity P0s are pushed back on, not absorbed — protocol in `references/process/ANTI_YES_MAN.md`.
-> **Decision ledger**: `templates/03-governance/DECISION_LOG_TEMPLATE.md` (→ `docs/DECISION_LOG.md`) — every decision, every phase, appended and superseded, never rewritten.
+> **Decision ledger**: `templates/03-governance/DECISION_LOG_TEMPLATE.md` (→ `docs/governance/DECISION_LOG.md`) — every decision, every phase, appended and superseded, never rewritten.
 > **Optional refs** (do NOT preload): `references/checklists/MODULE_02_EVALUATION_CHECKLIST.md` · `references/ba/USE_CASE_SPECIFICATION_CRAFT_GUIDE.md` · `references/ba/REQUIREMENTS_TRACEABILITY_AND_RTM_GUIDE.md` · `references/pm/EPIC_BREAKDOWN_PATTERNS.md` (only when an epic is too large to slice) · `patterns/product/BUSINESS_ANALYSIS_DISCOVERY_PATTERN.md` (elicitation mix, ambiguity classes, review passes).
 
 **Purpose**: extract real requirements, define technical boundaries, and lock **In/Out-of-Scope** into `SCOPE_STATEMENT.md` **before** contracts or design.
@@ -26,15 +26,15 @@
 - **Story slicing**: each story delivers testable user value. Split on workflow boundary, rule/data variation or external dependency when it cannot be estimated or carries several flows; never split a user story into frontend/backend tickets — technical breakdown belongs to implementation.
 - **Epic hypotheses** (strategic epics only): target user and outcome, `If [change] for [user], then [measurable outcome], because [evidence]`, the leading signal with target and window, and the decision if it moves or not. Link to existing outcome evidence; no second roadmap, no hypothesis per atomic requirement.
 - **Oversized epic breakdown**: when a story still cannot be delivered as one user-valued slice, use the workflow / business-rule / data / CRUD / spike pattern in `references/pm/EPIC_BREAKDOWN_PATTERNS.md`, keeping an end-to-end user result per M02 release slice. Implementation breakdown stays in M06.
-- **Prioritization**: MoSCoW sets the scope boundary and the P0 count. Derive it in two passes, not one: **first the category baseline** — the features 3 real products in this category all have (a POS without receipt printing is not a POS), recorded as `Triage-Domain-Baseline` at Intake or from M00's feature matrix — **then the differentiator**. A baseline feature missing from P0 is an incomplete product, not a lean one; a differentiator at P0 without a baseline is a product nobody can adopt. Do not stack RICE/ICE on top of the same decision; if P1/P2 order is still open, pick one method that fits the evidence, and never let a score outrank legal, security or mandatory dependencies.
+- **Prioritization**: MoSCoW sets the scope boundary and the P0 count. Derive it in two passes, not one: **first the category baseline** — the features 3 real products in this category all have (a POS without receipt printing is not a POS), recorded as `Triage-Domain-Baseline` at Intake or from M00's feature matrix — **then the differentiator**. A baseline feature missing from P0 is an incomplete product, not a lean one; a differentiator at P0 without a baseline is a product nobody can adopt. Do not stack RICE/ICE on top of the same decision; if P1/P2 order is still open, pick one method matching your available data (never fabricate RICE inputs — fall back to ICE; gate Kano on real user research), check sensitivity near the cut line (`BUSINESS_ANALYSIS_DISCOVERY_PATTERN.md` §4.6), and never let a score outrank legal, security or mandatory dependencies.
 - **Type before wording** (`BUSINESS_ANALYSIS_DISCOVERY_PATTERN.md` §4): classify as functional / non-functional / business rule / constraint first — changing when the UI is redesigned is functional, must-hold-regardless is a business rule. Ambiguity classes (§4.1) name the fix; banned words: `REQUIREMENTS_AMBIGUITY_CHECKLIST.md`.
-- **Given-When-Then**: every P0 Must-Have story carries ≥1 concrete BDD scenario. "The system allows users to cancel orders" is invalid and blocks scope lock.
+- **Given-When-Then & Recovery Paths**: every P0 Must-Have story carries ≥1 concrete BDD scenario covering happy path plus key error/recovery paths (`REQUIREMENTS_AMBIGUITY_CHECKLIST.md` §2: Empty, Extreme, Network, Concurrency, Boundary/Recovery). "The system allows users to cancel orders" is invalid and blocks scope lock. Any probabilistic/AI-output requirement specifies an evaluation sample, pass threshold, and fallback behavior instead of a single binary GWT.
 - **Scope red-team before lock**: challenge unsupported features, missing or excluded users, outcomes with no observable measure, contradictory priorities, unpriced dependencies, weak acceptance criteria and hidden legal/operational obligations. Record each challenge with affected ID, evidence and disposition (change / defer with reason / reject with reason). The human scope owner resolves trade-offs and approves; the red-team never silently changes scope.
 - **Test traceability**: give each acceptance criterion a stable requirement/story ID and map it to a test scenario. For interactive flows reference the canonical M04 wireflow `WFxx` IDs instead of copying the scenario again. M07 must trace every in-scope criterion to an executed test with evidence; uncovered criteria stay open.
 - **NFR baseline** (quantitative): max concurrent sessions for MVP (e.g. 50–100), latency SLA (API p95 ≤500ms, page TTI ≤3s on 4G), supported platforms (evergreen Chrome/Safari; legacy browser optimisation explicitly Out-of-Scope).
 - Segment audit: if the MVP withholds a capability a persona needs for core value (e.g. BOM for cafés), **drop the segment or upgrade the feature**.
 - Dependency contradiction: deferring expense tracking ⇒ "Gross Profit (Laba Kotor)" only.
-- MoSCoW P0 limits: Small 1–5 · Medium 6–15 · Large 16–25 (solo only with a signed `SOLO-CAPACITY-RISK-ACCEPTANCE.md`; a non-delegable obligation routes to A-Series) · >25 → A-Series advisory.
+- MoSCoW P0 limits: Small 1–5 · Medium 6–15 · Large 16–25 (solo with signed `SOLO-CAPACITY-RISK-ACCEPTANCE.md`, or `Team-Size: 2+` with human `Team-Confirmed-By:`) · Enterprise >25 P0 (**Phased Build** along `M00–M13` in Release Waves `≤15 P0/wave` + risk acceptance or human-confirmed `Team-Size: 2+`; a **non-delegable** obligation at any size routes to `A00–A04` advisory).
 - **Mandatory SaaS revenue P0s** (internal tools excepted): billing and basic subscription/access check. Thermal receipt printing and complex admin overrides stay P1/P2 unless the business model demands them.
 
 ### Step 3 — RBAC Matrix & Approval Tree
@@ -71,9 +71,9 @@ Register the client inputs — sandbox keys, email credentials, master data CSV/
 
 | Aspect | Spike / PoC & Small | Medium (Solo SaaS / Client) | Large | Enterprise |
 |---|---|---|---|---|
-| Path | SKIPPED (`PROJECT_LITE.md` / direct build) | Full M02 mandatory | Full M02, solo under a signed risk acceptance | A01 (WBS) — non-delegable |
-| RBAC | 1–2 roles | 3–5 roles + matrix | Corporate catalog |
-| Stakeholder docs | Waived | MAP + PLAN (client/internal) | Corporate RACI |
+| Path | SKIPPED (`PROJECT_LITE.md` / direct build) | Full M02 mandatory | Full M02, solo under signed risk acceptance (exit 5) or human-confirmed `Team-Size: 2+` (`Team-Confirmed-By:`, exit 0) | **Phased Build** (>25 P0 in waves ≤15 P0/wave along `M00–M13`) **or** `A01` WBS Advisory (if non-delegable, exit 2) |
+| RBAC | 1–2 roles | 3–5 roles + matrix | Multi-tenant / multi-branch matrix | Wave RBAC catalog (Phased Build) or Corporate catalog (`A01`) |
+| Stakeholder docs | Waived | MAP + PLAN (client/internal; 1-page for Solo SaaS) | Full MAP + PLAN + `docs/governance/RACI_MATRIX.md` | Wave RACI (Phased Build) or Corporate RACI (`A01`/`A04`) |
 
 ---
 
@@ -83,7 +83,7 @@ Register the client inputs — sandbox keys, email credentials, master data CSV/
 
 All in **`docs/pm/`**:
 1. **`SCOPE_STATEMENT.md`** (mandatory): objectives, outcome hypotheses for strategic epics, MoSCoW, stories, RBAC, In/Out-of-Scope, dependencies, SLA, red-team dispositions. Stub-checked only (<40B fails); quality is judged by the Gate Exit Protocol below, not byte count.
-2. **`STAKEHOLDER_MAP.md`**, **`COMMUNICATION_PLAN.md`**, **`RACI_MATRIX.md`** — client/internal; one page for solo.
+2. **`STAKEHOLDER_MAP.md`**, **`COMMUNICATION_PLAN.md`** (in `docs/pm/`) and **`docs/governance/RACI_MATRIX.md`** — client/internal; one page for solo.
 3. Conditional: `RISK_REGISTER.md`, `REQUIREMENT_MATRIX.md`, `BACKLOG.md`, `OKR.md`.
 4. **Use cases** where actor-level detail is needed: `docs/pm/use-cases/UC-<MODULE>-<NN>_<name>.md`, one file per use case, each UC ID cited from `REQUIREMENTS_REGISTER.md`.
 5. **Type-separated registers**, only when needed (rules in `BUSINESS_ANALYSIS_DISCOVERY_PATTERN.md` §4): `BUSINESS_RULES_REGISTER.md` (each rule cites source + enforcement point — a rule enforced by nothing is an **orphan rule**) · `ASSUMPTIONS_CONSTRAINTS.md` (each assumption owned and testable; each constraint hard/soft with its design impact) · `REQUIREMENTS_REGISTER.md` (`FR-`/`NFR-`/`BR-`/`CON-` separated, each with source and acceptance criterion).
@@ -117,7 +117,7 @@ All in **`docs/pm/`**:
 [PASTE RAW OUTPUT OF: ./scripts/gates/validate-gate.sh M02 (or .\scripts\gates\validate-gate.ps1 M02)]
 ```
 
-**MANDATORY**: execute `./scripts/gates/validate-gate.sh M02` (or `.ps1`). Exit 1 = incomplete — fix and re-run before declaring completion.
+**MANDATORY**: execute `./scripts/gates/validate-gate.sh M02` (or `.ps1`). Exit `0` = passed · `1` = incomplete (fix and re-run) · `2` = hard block (non-delegable Enterprise scope or unconfirmed `Team-Size >= 2`) · `5` = `CAPACITY_OVERRIDE` accepted (capacity-only `Large` / `Enterprise Phased Build` with signed risk acceptance).
 
 ### STEP 3 — Report & Continue
-Present the scope summary. Client projects pause for approval before M03 (a [GATE]); Solo SaaS / Small continue to M04 once the gate passes.
+Present the scope summary. On Client projects, confirm scope lock before M03 (a `[GATE]`); on Solo SaaS (once the human scope owner confirms `Scope-Lock-Decision: LOCKED` and M02 exits `0`/`5`), continue to M04.

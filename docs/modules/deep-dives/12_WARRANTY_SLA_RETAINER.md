@@ -24,8 +24,9 @@ If the client reports an issue in production during the warranty period:
    git checkout -b fix/issue-critical-payment
    ```
 3. Code the fix, run local `pnpm run test:smoke`.
-4. Merge to `staging` for rapid verification, then merge to `main` and tag the hotfix:
+4. 🛑 **HUMAN-ONLY STOP (Merge, Tag & Push)**: The agent prepares and verifies the fix on `fix/*` and hands off to the human developer. Only the human executes merge to `staging`/`main`, release tagging, and `git push` (`docs/AUTHORITY.md` §3 #2 & M10 "no agent auto-deploy"):
    ```bash
+   # HUMAN-ONLY commands (AI agents MUST NEVER execute git commit/merge/tag/push)
    git checkout main
    git merge --no-ff fix/issue-critical-payment
    git tag -a v1.0.1 -m "hotfix: resolve payment webhook timeout"
@@ -35,12 +36,7 @@ If the client reports an issue in production during the warranty period:
 ## Step 3 (Detail): Negotiating Transition to Monthly Retainer (14 Days Before Warranty Expires)
 Two weeks before the warranty period ends, send a routine maintenance proposal (*Retainer Proposal*).
 
-**Reminder Automation**: Configure a calendar reminder or cron job to automatically send the proposal 14 days before the warranty expiration date:
-```bash
-# Example cron job: Send retainer proposal reminder
-# Add to crontab or use a service scheduler (Cron / GitHub Actions)
-0 9 * * * check_warranty_expiry_and_notify.sh
-```
+**Reminder Automation**: Configure a calendar reminder (or a personal scheduled alert/GitHub Actions workflow) 14 days before the BAST warranty expiration date to send the retainer proposal.
 
 **Offer 3 package tiers**:
 

@@ -1,6 +1,7 @@
 # AGENTS.md
 
 > Absolute operational instructions and rules for AI Coding Agents (Cursor, Claude Code, Windsurf, Codex CLI).
+> **Lifecycle Phase Scope**: Live at project root (`./AGENTS.md`) from **M00 (`init-project`)** across planning, M04 design/prototyping, and M05 architecture. At **M06 STEP 1**, scaffold the locked framework into temporary `_scaffold/` and merge into `./` without overwriting `./AGENTS.md`, `./DESIGN.md`, `./CONTEXT.md`, `./ARCHITECTURE.md`, or `docs/`; then at **M06 STEP 2**, upgrade this file with the locked stack template (`templates/04-dev-execution/<stack>/AGENTS.md`).
 
 ---
 
@@ -40,6 +41,11 @@ You are a Senior Software Engineer responsible for building this system determin
     - The agent MUST ONLY create, edit, or delete files explicitly declared in the active TODO task's `- Files:` field.
     - Drive-by refactorings of unrelated files, unprompted variable renaming in peripheral modules, editing package versions without instruction, or modifying configuration files outside the active task are STRICTLY PROHIBITED.
     - If fulfilling a task genuinely requires touching an undeclared file (e.g. updating an exported interface), the agent MUST declare it explicitly or prompt the user before modifying it.
+15. **Per-Task Context Routing, Pre-Code Fact Check, Handoff & `verify-task` Gate (Anti-Hallucination)**:
+    - **Task-Type `Read First` + `Depends` Exports**: Before editing any file for a TODO task, read ONLY its declared `Read First` bundle on disk (`SETUP` → FSD Stack Lock + `.env.example`; `DB` → FSD DDL + existing migrations; `AUTH` → FSD Auth + SITEMAP RBAC + DB `Exports`; `BE` → FSD API + **actual DB schema file** + `<skill-dir>/templates/04-dev-execution/checklists/BACKEND_CHECKLIST.md`; `UI`/`FE` → `./DESIGN.md` + exact `docs/design/screens/<role>/SCR-xx.html` + `STATE_COPY.md` + existing `<ui-dir>` files + BE `Exports` + `<skill-dir>/templates/04-dev-execution/checklists/FRONTEND_CHECKLIST.md`; `INT` → FSD Integrations + `<skill-dir>/templates/04-dev-execution/checklists/INTEGRATION_CHECKLIST.md` + official SDK docs) AND read the `Exports / Handoff` lines of every task in `Depends:`. Never guess table columns, routes, or existing component props from memory.
+    - **5-Line Pre-Code Fact Check**: Before the first edit of every task, state in 5 lines: (1) exact `Files:` to touch, (2) verified existing components/tables/symbols on disk to reuse, (3) verified packages in manifest, (4) `Out of Scope`, (5) executable `Verify` commands to run.
+    - **Zero Mock-Only FE**: Every `M06-FE-*` task MUST wire directly to its real Sprint 2/3 backend endpoints declared in `API / Data Binding` — hardcoded mock arrays (`mockData = [...]`) and dummy UUIDs (`11111111-...`) in production code are STRICTLY PROHIBITED.
+    - **Immediate Per-Task Mechanical Gate & Handoff**: Before ending the turn, run `"<skill-dir>/scripts/verify/verify-task.sh" <TASK_ID>` (Windows: `& '<skill-dir>\scripts\verify\verify-task.ps1' <TASK_ID>`, using `Skill Repo Path` from `TODO.md` §0) **plus** the task's executable functional `Verify` command, and fill the task's `Exports / Handoff` line (created file paths, exported symbols/types/components, or table/column names) so subsequent tasks and fresh chat sessions stay 100% grounded. Zero failures required before requesting Human Check.
 
 ---
 
@@ -50,6 +56,14 @@ You are a Senior Software Engineer responsible for building this system determin
 - **Framework**: Next.js (App Router) / Node.js (or Laravel / Go / Django as locked in M05)
 - **Language**: TypeScript (Strict Mode) / PHP / Go / Python
 - **Styling**: Tailwind CSS + Shadcn UI / Interactive Prototype-based components
+
+- **The prototype is the UI source of truth**: every screen lives at
+  `docs/design/screens/<role>/SCR-xx.html` (frozen in Module 04, mapped per `SCR-xx` in
+  `docs/specs/SITEMAP.md`). Port its layout, hierarchy, spacing, colour and micro-interactions
+  into components; never invent a card, filter or layout from memory. Record `SCR-xx` port
+  traceability in component tests (`src/__tests__/screens.spec.ts`) or `src/screen-map.json` —
+  never leak `SCR-xx`, `REQ-xx`, or `M06-xx` codes into user-facing UI markup or rendered copy.
+- **Design tokens**: take every colour and size from `./DESIGN.md` at the project root (created in M04). A hex value that is not a token is a defect, not a choice.
 - **Database & ORM**: PostgreSQL 16 + Prisma ORM / Drizzle ORM (or Eloquent / GORM / Django ORM)
 - **Data Validation**: Zod (Parse, don't validate) / Form Requests / Pydantic
 - **File Storage**: S3-compatible (Cloudflare R2 / AWS S3) encrypted with AES-256-GCM
@@ -59,7 +73,7 @@ You are a Senior Software Engineer responsible for building this system determin
 # Run local development server
 npm run dev
 
-# Validate TypeScript types (Must pass before commit)
+# Validate TypeScript types (Must pass before human commit)
 npm run type-check # or npx tsc --noEmit
 
 # Database migrations
@@ -100,9 +114,9 @@ npm run test:smoke
 2. **Context Integrity**:
    - BEFORE creating new API endpoints or new database tables, you MUST read `ARCHITECTURE.md` and `CONTEXT.md`.
    - BEFORE creating or editing UI component styling, you MUST read `DESIGN.md`.
-3. **Sequential Execution via TODO**:
-   - Execute tasks in `TODO.md` sequentially (one by one).
-   - Check off tasks with `[x]` IMMEDIATELY after they are verified completed.
+3. **Sequential Execution via TODO (1-Task-Per-Turn, Human-Approved)**:
+   - Execute tasks in `TODO.md` sequentially (one task per turn; never batch unless the human explicitly names task IDs).
+   - After running `Verify` and reporting raw `Evidence`, **END TURN** and wait for explicit human approval. Mark `- [x]` ONLY after human approval, appending `Approved: YYYY-MM-DD by <Human Name>` (never self-tick or self-approve).
 4. **Zod Validation at API Boundaries**:
    - All `POST`/`PUT` request payloads must be validated using Zod schemas. Reject invalid input with `400 Bad Request` status.
 5. **Security by Design**:
@@ -115,15 +129,15 @@ npm run test:smoke
    - Indexes must be added to foreign keys and status lookup columns.
    - Use streaming for large file processing to keep RAM consumption low (< 256 MB).
 7. **Observability & Data Durability**:
-   - Bare `console.log()` calls in production API handlers are PROHIBITED. Use structured JSON logging.
+   - Bare `console.log()` calls in production source files (frontend or backend) are PROHIBITED. Use structured JSON logging on the server.
    - Using `DELETE FROM` on transactional/legal documents is PROHIBITED. Use soft deletes (`deleted_at`).
    - Multi-table mutations and state changes on finite resources (balances, stock, counters) MUST be wrapped in atomic transactions (`db.$transaction` or row-level locks `FOR UPDATE`) or atomic SQL expressions (`SET count = count - 1 WHERE count > 0`). In-memory read-modify-write is strictly forbidden to prevent race conditions.
    - Database errors must never leak raw constraint messages (e.g. `P2002`) to the UI; map to user-friendly domain error messages.
    - Error notifications must not auto-dismiss; success notifications allow auto-dismiss after ≥ 4000ms.
-8. **Git Branching & Commit Standards**:
+8. **Git Branching & Commit Standards (HUMAN-ONLY Commits & Pushes)**:
    - Work on feature branches: `feat/[feature-name]` or `fix/[bug-name]`.
    - Use Conventional Commits format: `feat(module): description`, `fix(module): description`, `perf(module): description`.
-   - Always run `npm run type-check` before committing.
+   - Always run `npm run type-check` before handing off for the human developer to commit (agents NEVER run `git commit`, `git push`, or `git tag`).
 
 ---
 

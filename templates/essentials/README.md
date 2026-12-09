@@ -95,15 +95,14 @@
 **Purpose**: AI agent instructions (coding standards, context)  
 **Time**: 15 minutes  
 **Must-use**: Every project with AI assistance  
-**Output**: `docs/harness-root/AGENTS.md` (staged, deployed to root after scaffold)
+**Output**: `./AGENTS.md` (live at project root from M00; upgraded with locked stack rules at M06 STEP 2)
 
 ```bash
-# Stage during M01-M05 (before scaffold)
-mkdir -p docs/harness-root
-cp templates/04-dev-execution/AGENTS_TEMPLATE.md docs/harness-root/AGENTS.md
+# Placed at project root during M00 init-project
+cp templates/04-dev-execution/AGENTS_TEMPLATE.md ./AGENTS.md
 
-# Deploy after scaffold (M06)
-cp docs/harness-root/AGENTS.md ./AGENTS.md
+# Upgraded with locked stack rules after M06 _scaffold/ merge
+cp templates/04-dev-execution/<stack>/AGENTS.md ./AGENTS.md
 ```
 
 ---
@@ -112,11 +111,10 @@ cp docs/harness-root/AGENTS.md ./AGENTS.md
 **Path**: `../04-dev-execution/ARCHITECTURE_TEMPLATE.md`  
 **Purpose**: Tech architecture summary for AI/new developers  
 **Time**: 15 minutes  
-**Output**: `docs/harness-root/ARCHITECTURE.md` (staged, deployed to root after scaffold)
+**Output**: `./ARCHITECTURE.md` (live at project root from M05 / M06 STEP 2)
 
 ```bash
-mkdir -p docs/harness-root
-cp templates/04-dev-execution/ARCHITECTURE_TEMPLATE.md docs/harness-root/ARCHITECTURE.md
+cp templates/04-dev-execution/ARCHITECTURE_TEMPLATE.md ./ARCHITECTURE.md
 ```
 
 ---
@@ -139,11 +137,10 @@ cp templates/07-release-handover/BAST_TEMPLATE.md contracts/BAST.md
 **Path**: `../04-dev-execution/CONTEXT_TEMPLATE.md`  
 **Purpose**: Business context, user roles, out-of-scope boundaries  
 **Time**: 10 minutes  
-**Output**: `docs/harness-root/CONTEXT.md` (staged, deployed to root after scaffold)
+**Output**: `./CONTEXT.md` (live at project root from M05 / M06 STEP 2)
 
 ```bash
-mkdir -p docs/harness-root
-cp templates/04-dev-execution/CONTEXT_TEMPLATE.md docs/harness-root/CONTEXT.md
+cp templates/04-dev-execution/CONTEXT_TEMPLATE.md ./CONTEXT.md
 ```
 
 ---
@@ -152,11 +149,10 @@ cp templates/04-dev-execution/CONTEXT_TEMPLATE.md docs/harness-root/CONTEXT.md
 **Path**: `../04-dev-execution/CONVENTIONS_TEMPLATE.md`  
 **Purpose**: Code style rules (naming, formatting, patterns)  
 **Time**: 10 minutes  
-**Output**: `docs/harness-root/CONVENTIONS.md` (staged, deployed to root after scaffold)
+**Output**: `./CONVENTIONS.md` (created at project root at M06 STEP 2)
 
 ```bash
-mkdir -p docs/harness-root
-cp templates/04-dev-execution/CONVENTIONS_TEMPLATE.md docs/harness-root/CONVENTIONS.md
+cp templates/04-dev-execution/CONVENTIONS_TEMPLATE.md ./CONVENTIONS.md
 ```
 
 ---
@@ -180,11 +176,10 @@ cp templates/07-release-handover/DEPLOYMENT_PROTOCOL_TEMPLATE.md docs/DEPLOYMENT
 **Purpose**: Design tokens for AI (colors, fonts, spacing)  
 **Time**: 30 minutes  
 **Must-use**: Every project  
-**Output**: `docs/harness-root/DESIGN.md` (staged, deployed to root after scaffold)
+**Output**: `./DESIGN.md` (live at project root from M04)
 
 ```bash
-mkdir -p docs/harness-root
-cp templates/02-design/DESIGN_MD_TEMPLATE.md docs/harness-root/DESIGN.md
+cp templates/02-design/DESIGN_MD_TEMPLATE.md ./DESIGN.md
 ```
 
 ---
@@ -303,11 +298,10 @@ cp templates/01-discovery-commercial/SOW_CONTRACT_CONSOLIDATED_TEMPLATE.md contr
 **Purpose**: Atomic task queue for AI agents  
 **Time**: 20 minutes  
 **Must-use**: AI-assisted development  
-**Output**: `docs/harness-root/TODO.md` (staged, deployed to root after scaffold)
+**Output**: `./TODO.md` (generated at project root at M06 STEP 5)
 
 ```bash
-mkdir -p docs/harness-root
-cp templates/04-dev-execution/TODO_TEMPLATE.md docs/harness-root/TODO.md
+cp templates/04-dev-execution/TODO_TEMPLATE.md ./TODO.md
 ```
 
 ---
@@ -331,11 +325,11 @@ cp templates/06-qa-uat/UAT_WORKBOOK_TEMPLATE.md docs/qa/UAT_WORKBOOK.md
 **Purpose**: Post-launch support terms (60-day bug fixes)  
 **Time**: 30 minutes  
 **Must-use**: Client projects  
-**Output**: `contracts/WARRANTY_POLICY.md`
+**Output**: `docs/pm/WARRANTY_POLICY.md`
 
 ```bash
-mkdir -p contracts
-cp templates/08-maintenance-ops/WARRANTY_POLICY_TEMPLATE.md contracts/WARRANTY_POLICY.md
+mkdir -p docs/pm
+cp templates/08-maintenance-ops/WARRANTY_POLICY_TEMPLATE.md docs/pm/WARRANTY_POLICY.md
 ```
 
 ---
@@ -345,11 +339,10 @@ cp templates/08-maintenance-ops/WARRANTY_POLICY_TEMPLATE.md contracts/WARRANTY_P
 **Purpose**: Environment variable template  
 **Time**: 10 minutes  
 **Must-use**: Every project  
-**Output**: `docs/harness-root/.env.example` (staged, deployed to root after scaffold)
+**Output**: `./.env.example` (created at project root at M06 STEP 2)
 
 ```bash
-mkdir -p docs/harness-root
-cp templates/04-dev-execution/ENV_EXAMPLE_TEMPLATE.md docs/harness-root/.env.example
+cp templates/04-dev-execution/ENV_EXAMPLE_TEMPLATE.md ./.env.example
 ```
 
 ---

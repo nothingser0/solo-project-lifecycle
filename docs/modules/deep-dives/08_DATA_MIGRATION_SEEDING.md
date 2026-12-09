@@ -56,7 +56,7 @@ Write a standalone execution script (e.g., `scripts/runtime/migrate-data.ts` or 
 | **PII Sanitization** | N/A (pure synthetic data) | Auto masking script for NIK, phone no., email | UU PDP No. 27/2022 anonymization engine | Corporate privacy audit & data processing contract |
 | **Sign-Off Document** | Waived | `MIGRATION_RECONCILIATION_REPORT.md` sheet signed | Official Data Reconciliation Act (BAST Data) | Migration audit recommendation & data committee sign-off |
 
-**Guardrails**: 1) Small projects never handle client legacy data — such projects auto-escalate to Large per the high-water mark (`SKILL.md:156`). 2) Client production dumps containing PII are strictly forbidden from being restored directly to Staging/local without masking first (UU PDP No. 27/2022 Art. 35). 3) Solo developers must not migrate enterprise systems alone — route to Series A Advisory (A02 Data Architecture & Governance).
+**Guardrails**: 1) Small projects never handle client legacy data — such projects reclassify upward to Medium/Large per the High-Water Mark rule (`SKILL.md` Scale Router). 2) Client production dumps containing PII are strictly forbidden from being restored directly to Staging/local without masking first (UU PDP No. 27/2022 Art. 35). 3) Solo developers must not migrate non-delegable legacy-core enterprise systems alone — route to Series A Advisory (`A02 · Enterprise Advisory: Architecture, Threat Modeling & Quality Scenarios`).
 
 ---
 ## Appendix: Gate Step 0 — File Existence Verification (moved from runbook)

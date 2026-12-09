@@ -38,7 +38,7 @@ Finance departments delay final payments once they control the repo/servers; the
 
 ## 4. Scale & Waiver Rules
 
-Small → 1 optional Meet session, quickstart guide, `BAST_EMAIL_SMALL.md`. Medium → 2 sessions, formal `USER_MANUAL.md`, stamped BAST. Large → per-department sessions + LMS, `HANDOVER_PROTOCOL.md` mandatory, cloud tenant transfer. Enterprise → A00 advisory dossier. **`Delivery: solo | internal` (Solo SaaS): client BAST handover WAIVED** — retain repo ownership & credentials; the gate validator accepts this automatically.
+Small → 1 optional Meet session, quickstart guide, `BAST_EMAIL_SMALL.md`. Medium → 2 sessions, formal `USER_MANUAL.md`, stamped BAST. Large & Enterprise (Phased Build) → per-department / per-wave sessions + LMS, `HANDOVER_PROTOCOL.md` mandatory, cloud tenant transfer. Enterprise (Non-Delegable) → `A00`/`A04` advisory dossier. **`Delivery: solo | internal` (Solo SaaS): client BAST handover WAIVED** — retain repo ownership & credentials; the gate validator accepts this automatically.
 
 ## 5. Post-Project Retrospective (optional, internal)
 

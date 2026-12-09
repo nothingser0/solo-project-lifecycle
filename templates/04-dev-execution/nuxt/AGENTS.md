@@ -2,13 +2,16 @@
 
 ## 0. Execution Protocol — One Task Per Turn (NON-NEGOTIABLE)
 
-- **`TODO.md` is the queue.** Work its task list **one task at a time**.
-- **Per task**: implement ONLY that task → run that task's `Verify` command → paste the raw output → report task ID + files touched + result → 🛑 **END TURN**.
+- **`TODO.md` is the queue.** Work its task list **one task at a time** (check `§0.1 Live Execution Pointer` when starting a fresh chat).
+- **Read First + `Depends` Exports (BEFORE editing)**: Open ONLY the active task's `Read First` files + the `Exports / Handoff` lines of every task listed in `Depends:`, and inspect existing files on disk (schema, components, manifest). Never guess table columns, routes, or component props from memory.
+- **5-Line Pre-Code Fact Check (BEFORE the first edit)**: State (1) exact `Files:` to touch, (2) verified existing components/tables/symbols on disk to reuse, (3) verified packages in manifest, (4) `Out of Scope`, (5) executable `Verify` commands.
+- **Change Fence & Zero Mock-Only FE**: Edit ONLY files declared in the task's `Files:` line. Every `M06-FE-*` task MUST wire directly to its real backend endpoints in `API / Data Binding` — hardcoded mock arrays (`mockData = [...]`) and dummy UUIDs (`11111111-...`) in production code are strictly forbidden.
+- **Per-Task Mechanical Gate & Handoff**: Set status `- [~]` → implement ONLY this task → run `<skill-dir>/scripts/verify/verify-task.sh <TASK_ID>` (Windows: `.ps1`, using `Skill Repo Path` from `TODO.md` §0) + the task's functional `Verify` command → paste raw output → fill `Exports / Handoff` & update `§0.1 Live Execution Pointer` → 🛑 **END TURN**.
 - **Do NOT** start the next task, open a new sprint, or batch task IDs — unless the human names the specific task IDs to run in one instruction.
-- **`[x]` is the human's mark, never yours.** Only after the human confirms may you record `Approved: <date> by <name>` in that task's `Evidence`.
+- **`[x]` is the human's mark, never yours.** Only after the human confirms ("acc" / "approve" / "ok lanjut") may you tick `- [x]` and record `Approved: YYYY-MM-DD by <name>` in that task's `Evidence`.
+- **3-Attempt Circuit Breaker**: If the same task fails `Verify` or is rejected by the human 3 times, STOP patching blindly — re-read `FSD.md`/`DESIGN.md` and diagnose the architectural root cause with the user.
 - **If a spec, schema, or requirement is missing, STOP and ask** — never invent it to keep the queue moving.
 - **Never run `git commit`, `git push`, or `git tag`** — hand the change to the human for review and commit.
-
 ---
 
 ## CRITICAL: Read Official Documentation First
@@ -20,7 +23,7 @@
 - **Nitro (server engine)**: https://nitro.build/guide
 - **Pinia**: https://pinia.vuejs.org/
 
-**Why**: Nuxt 3/4 changed auto-imports, `useFetch`/`useAsyncData` semantics, Nitro presets, and module APIs. Verify against the installed version, not memory.
+**Why**: Nuxt 3/4/5 changed directory layout (`app/` `srcDir`), auto-imports, `useFetch`/`useAsyncData` semantics, Nitro presets (Nitro v3 / h3 v2 in Nuxt 5), and module APIs. Verify against the installed version, not memory.
 
 ---
 
@@ -39,10 +42,10 @@
 1. **Type Safety**: TypeScript strict mode. Typed props with `defineProps<Props>()`, typed emits with `defineEmits<…>()`. No `any`, no `@ts-ignore`, no `as unknown as`.
 2. **Composition API Only**: `<script setup lang="ts">`. Options API is not used in new code.
 3. **Auto-imports Are Not a Guess**: rely on Nuxt auto-imports only for documented composables/components. Import everything else explicitly — never invent a composable name.
-4. **Data Fetching**: `useFetch` for URL-based fetches, `useAsyncData` when the key or handler is custom. Always handle `pending`, `error`, and empty results — a bare `data.value.map()` hides all three.
-5. **Server Routes**: privileged logic lives in `server/api/**` or `server/utils/**`. Never import server-only modules into client components; guard with `import.meta.server` checks for shared code.
-6. **State**: Pinia stores for cross-page state; `useState` for lightweight SSR-safe shared state. Never keep auth/session in a plain module-level variable.
-7. **No Layout Drift**: one `layouts/default.vue`; never duplicate head/meta blocks per page — use `useHead`/`useSeoMeta`.
+4. **Data Fetching (No Double-Fetch)**: Never call bare `await $fetch()` in `<script setup>` for initial page data (it fetches twice: server + client). Use `useFetch` / `useAsyncData` for initial component data — with **explicit getter/computed keys** (`() => \`post-${route.params.id}\``) whenever route, locale, or filter inputs can change without remounting — `$fetch` only for user interactions (clicks/forms), `lazy: true` / `useLazyFetch` for non-critical below-the-fold data so navigation is not blocked, and `Promise.all` inside one `useAsyncData` for parallel requests. Always handle `status === 'pending'`, `error`, and empty results — a bare `data.value.map()` hides all three.
+5. **Directory Layout & Server Routes**: In Nuxt 4+, app code lives under `app/` (`~`/`@` aliases `app/`; `~~`/`@@` aliases project root), while `server/`, `shared/`, `public/`, `modules/`, and `layers/` stay at root. Privileged logic lives in `server/api/**` or `server/utils/**` *(on Nuxt 5 / Nitro v3, import server helpers explicitly from `nuxt/server` and use Web-standard `Request`/`Response`)*. Never import server-only modules into client components; guard shared code with `import.meta.server` / `import.meta.client`.
+6. **SSR Composable & State Safety** *(adapted from `antfu/skills` `nuxt`, MIT)*: Never invoke Nuxt composables (`useRuntimeConfig`, `useRoute`, `useState`) at module top-level or *after* an `await` in `<script setup>` (context is lost after `await` -> `"Nuxt instance unavailable"`) — capture all composables synchronously *before* the first `await`. Use Pinia or `useState` for SSR-safe per-request state; never keep user/auth state in a module-level `ref` (leaks across requests on the server).
+7. **Hybrid Rendering & Layout Discipline**: Prefer per-route `routeRules` (`prerender`, `isr`, `swr`, `ssr: false`) over forcing the entire app into SPA mode. Keep one `layouts/default.vue`; never duplicate head/meta blocks per page — use `useHead`/`useSeoMeta` (and set `format-detection: telephone=no, date=no, email=no, address=no` in `app.head.meta` to prevent iOS Safari auto-link hydration mismatches).
 8. **Hydration-Free Rendering**: the same component runs on server and client — its markup must not depend on where it runs. Never read `localStorage`/`window`/`matchMedia` in the component body or a `computed` (use `onMounted`, or a server-readable cookie). Never render `Date.now()`, `new Date()`, `Math.random()`, or bare `toLocaleString()`/`toLocaleDateString()`; format with an explicit locale **and** `timeZone` (`Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta' })`) or pass the server value down as a prop. `useAsyncData`/`useFetch` need a stable `key` so both sides cache the same payload. Use `<ClientOnly>` for a genuinely client-only block — not to hide a mismatch. Full ladder: `references/technical/HYDRATION_FREE_RENDERING.md`.
 
 ---
@@ -94,3 +97,10 @@
 - Report: task ID · files touched · raw output · blockers. Then 🛑 **END TURN**.
 
 **Escalate, never guess silently**: if the spec is ambiguous, a business rule would break, or you cannot justify a file/route, stop and ask.
+
+---
+
+## Prototype & Design Token Fidelity (M04 -> M06)
+
+- **Prototype source of truth**: Every screen frozen in M04 lives under `docs/design/screens/<role>/` (mapped in `docs/specs/SITEMAP.md` and `docs/specs/DESIGN_SPEC.md`). Port its layout, hierarchy, spacing, colors, and micro-interactions verbatim — never invent layouts from memory.
+- **Design tokens**: Take every color, font size, radius, and spacing value from root `./DESIGN.md` (created in M04). Record `SCR-xx` port traceability in component tests or a screen manifest; never leak `SCR-xx`, `REQ-xx`, or `M06-xx` codes into user-facing UI markup.

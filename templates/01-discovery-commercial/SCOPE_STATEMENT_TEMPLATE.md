@@ -147,7 +147,7 @@ Satu story menyatakan satu hasil bernilai bagi pengguna. Bila story terlalu besa
   - [ ] Given [completed transaction], when cashier submits payment, then stock balance decrements atomically and receipt data is emitted.
   - [ ] Edge Case: Given [offline network state], when transaction is completed, then payload is queued in local IndexedDB with unique UUIDv7 idempotency key.
 - **Rule**: every **P0 (Must)** row in the feature table needs at least one criterion here, in
-  `Given …, when …, then <measurable outcome>` form. The gate counts Must-Have rows against
+  `Given …, when …, then <measurable outcome>` form, covering happy path plus key error/recovery paths (`REQUIREMENTS_AMBIGUITY_CHECKLIST.md` §2). Any probabilistic/AI-output feature must specify an evaluation sample, pass threshold, and fallback behavior instead of one binary GWT. The gate counts Must-Have rows against
   criterion lines, so a feature with no criterion blocks the scope lock.
 
 #### Feature F-03: [Feature Name, e.g., Primary Operational Workflow]

@@ -4,7 +4,7 @@
 >
 > Two kinds are kept: **Indonesia/regulatory** patterns (payment rails, UU PDP, PPh/PPN, IDR) and **decision-model** patterns (threat modeling, API versioning choice, CI gate enforcement, ASO indexing) that resolve a question rather than recite a library's API.
 >
-> The generic patterns that failed that test (Zod, caching, N+1, auth, testing, CI/CD, git, observability, API conventions, DB seeding, error boundaries, GraphQL, design patterns) have been pruned from the active catalog and are preserved in git history to reduce context bloat.
+> Earlier syntax-only boilerplate guides (basic Zod/auth/git/error-boundary/GraphQL tutorials) were retired into git history to reduce context bloat; the patterns below encode concrete **decision rules**, **domain guardrails**, or **gate-relevant methodologies** and must be loaded on-demand only when a module step names them.
 
 | Pattern | File |
 |:---|:---|
@@ -59,5 +59,6 @@
 | UAT Testing & the Untrusted Output Boundary (agent-driven browser runs) | [`qa/UAT_UNTRUSTED_OUTPUT_BOUNDARY_PATTERN.md`](./qa/UAT_UNTRUSTED_OUTPUT_BOUNDARY_PATTERN.md) |
 | Test Suite Curation & Pruning (coverage-equality trap, mutation proof, quarantine) | [`qa/TEST_SUITE_CURATION_PATTERN.md`](./qa/TEST_SUITE_CURATION_PATTERN.md) |
 | Exact-Build Verification & Closed-Loop QA (Artifact Pinning & 4-State Lifecycle) | [`qa/EXACT_BUILD_VERIFICATION_PATTERN.md`](./qa/EXACT_BUILD_VERIFICATION_PATTERN.md) |
+| Evidence-Led Web Quality Audit (CrUX/RUM vs Lab, INP/LCP, Trusted Types/SRI, Agentic Browsing) | [`qa/WEB_QUALITY_EVIDENCE_PATTERN.md`](./qa/WEB_QUALITY_EVIDENCE_PATTERN.md) |
 
 Archived generic patterns remain preserved in git history if a rare case needs them.

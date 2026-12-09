@@ -95,6 +95,7 @@
 🔍 Validating Gate: M03
 ============================================================
 === M03: Legal SOW & Charter Checklist ===
+  ✅ Intake Gate: all 9 mandatory fields answered
   ❌ contracts/SOW_CONTRACT.md (MISSING)
   [INFO] Medium+ client delivery: NDA is MANDATORY before client data access.
   ❌ contracts/NDA.md (MISSING)
@@ -112,6 +113,7 @@
   ✅ Intake Gate: all 9 mandatory fields answered
   ❌ assets/logo/logo.svg (TOO SMALL: 120B < 200B minimum required)
   ❌ assets/logo/logo.svg is not parseable SVG — a placeholder or mislabelled file is not a logo asset.
+  ✅ Favicon present and parseable (docs/design/brand/favicon.svg)
   ✅ Design references: 1 human-supplied reference file(s) present
   ✅ notes.md cites a reference filename that exists in docs/design/inspiration/
   ✅ docs/design/inspiration/notes.md (Benchmark selection verified)
@@ -127,6 +129,7 @@
   ✅ docs/specs/LOGO_DESIGN_BRIEF.md (348B)
   ✅ docs/design/inspiration/notes.md (77B)
   ✅ DESIGN.md (1266B)
+  ✅ docs/specs/STATE_COPY.md (377B)
   ✅ docs/specs/DESIGN_SPEC.md (1425B)
   ✅ docs/specs/DESIGN_SPEC.md core section headings verified (1 headings present)
   ❌ DESIGN.md missing mathematically computed contrast ratios (e.g. >= 4.5:1, >= 7.0:1)!
@@ -149,6 +152,7 @@
   ✅ Every screen has a complete <head> (charset, unique title, resolving icon)
   ⚠️  2 screen(s) have no <meta name="description"> (advisory: needed for SEO, not for prototyping).
   ✅ Accessibility basics present (html lang, img alt, unique ids)
+  ⚠️  No [data-state-trigger] state toggles found in docs/design/screens/ (recommended by Step 2 for Default/Loading/Empty/Error/Success switching).
   ✅ Mechanical UI/UX consistency audit PASSED
   ✅ Screen count match verified (SITEMAP 2 vs DESIGN_SPEC 2, tolerance ±0)
   ❌ DESIGN_SPEC.md still holds blank/placeholder sign-off fields (underscores, [YYYY-MM-DD], [Name]). The human signs the Design Freeze before M06.
@@ -242,8 +246,8 @@
   ✅ CONTEXT.md (663B)
   ✅ STEP 0: locked stack decision present in PROJECT_LITE.md
   ❌ STEP 2: harness file(s) missing from project root: .env.example
-     Staging is transit, not a destination: copy the missing files above from docs/harness-root/
-     (or templates/04-dev-execution/<stack>/) to the project root, verify, THEN delete staging.
+     Create/copy the missing files directly into the project root from templates/04-dev-execution/
+     (and templates/02-design/DESIGN_MD_TEMPLATE.md for DESIGN.md), then complete them per M06 STEP 2.
   ❌ VERIFY_LOCAL.md lists no human-only checks - the gate cannot see runtime contrast, opening dropdowns or layout collision, so those need a named human step.
   ❌ artifacts/final-evidence.md missing — STEP 6 requires an evidence report before completion.
   ❌ M06-DB tasks were marked '[x]' but the evidence shows no real-DB proof: missing migrate-down seeder-count explain
@@ -300,7 +304,7 @@
 ============================================================
 === M07: Quality Assurance & SIT Gate Checklist (medium+ only) ===
   ❌ docs/qa/SIT_WORKBOOK.md (MISSING)
-  ❌ docs/qa/POLISH_AUDIT.md (MISSING: run the 33-tell anti-vibe-code audit on the deployed URL)
+  ❌ docs/qa/POLISH_AUDIT.md (MISSING: run the 38-tell anti-vibe-code audit on the deployed URL)
   [INFO] Full M07 scale detected: Security Audit is MANDATORY.
   ❌ docs/qa/SECURITY_AUDIT.md (MISSING)
 

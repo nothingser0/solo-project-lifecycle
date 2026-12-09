@@ -185,4 +185,4 @@ graph LR
 **See also**:
 - `../mvp-fast-track/` - For PROJECT_LITE.md alternative
 - `../operations/` - For deployment & maintenance templates
-- `../../TEMPLATE_INDEX.md` - Complete template catalog
+- `../../README.md` - Complete template catalog

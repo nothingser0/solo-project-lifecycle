@@ -53,6 +53,15 @@ fi
 . "$LIB_DIR/checks.sh"
 
 # --- route to the gate module --------------------------------------------------
+case "$GATE_MODULE" in
+    M0[0-9]|M1[0-3]|A0[0-4]) ;;
+    *)
+        echo "❌ Unknown gate: $GATE_MODULE"
+        echo "Available gates: M00..M13 (SDLC Modules) | A00..A04 (Enterprise Advisory Series)"
+        exit 1
+        ;;
+esac
+
 MODULE_FILE="$MODULES_DIR/$GATE_MODULE.sh"
 if [ ! -f "$MODULE_FILE" ]; then
     echo "❌ Unknown gate: $GATE_MODULE"

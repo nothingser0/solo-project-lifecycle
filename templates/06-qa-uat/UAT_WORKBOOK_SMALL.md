@@ -23,7 +23,7 @@
 
 ---
 
-## Critical User Flows (10-15 Test Cases)
+## Critical User Flows — UAT Requirement / AC ID & Evidence (10-15 Test Cases)
 
 Before testing, map every in-scope P0 acceptance criterion to one or more test cases. For each case, record the requirement/AC ID, preconditions, user steps, expected and actual result, tester, status, and evidence. Adapt or remove example flows that do not apply; do not copy them as evidence. Use Given/When/Then when it makes the behavior clearer.
 

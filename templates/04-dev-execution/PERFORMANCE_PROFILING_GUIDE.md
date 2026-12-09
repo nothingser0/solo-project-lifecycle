@@ -2,7 +2,8 @@
 
 > **Purpose**: Identify and fix performance bottlenecks  
 > **When**: M07 QA or post-launch optimization  
-> **Target**: Large/Enterprise projects with performance requirements
+> **Target**: Large/Enterprise projects with performance requirements  
+> **Evidence & Core Web Vitals rules**: See `patterns/qa/WEB_QUALITY_EVIDENCE_PATTERN.md` for Evidence Tier separation (CrUX/RUM p75 vs DevTools trace vs Lighthouse lab vs static hypothesis), the Lab-vs-Field Reconciliation Matrix, Lighthouse 13+ Performance Insights, and INP 3-phase diagnosis.
 
 ---
 
@@ -22,15 +23,15 @@
 ### Frontend Performance
 
 **Chrome DevTools**:
-- Lighthouse (overall score)
-- Performance tab (flame graph)
+- Performance tab / DevTools MCP trace (`performance_start_trace` + `performance_analyze_insight`) + Lighthouse 13+ Performance Insights (`LCPBreakdown`, `LCPDiscovery`, `DocumentLatency`, `RenderBlocking`, `ThirdParties`)
+- Lighthouse (navigation, timespan, or snapshot mode for authenticated views — never treat aggregate score alone as field proof)
 - Network tab (waterfall)
 - Coverage tab (unused code)
 
-**Web Vitals**:
-- LCP (Largest Contentful Paint): <2.5s
-- FID (First Input Delay): <100ms
-- CLS (Cumulative Layout Shift): <0.1
+**Core Web Vitals (p75 field thresholds; lab results are preliminary only)**:
+- LCP (Largest Contentful Paint): ≤ 2.5s
+- INP (Interaction to Next Paint — replaced FID): ≤ 200ms
+- CLS (Cumulative Layout Shift): ≤ 0.1
 
 ---
 
@@ -81,31 +82,39 @@ EXPLAIN ANALYZE SELECT * FROM users WHERE email = 'test@example.com';
 
 ### Step 2: Profile Frontend
 
-#### Lighthouse Audit
+#### Lighthouse Audit & Repeatable Lab Baseline
 
-1. Open Chrome DevTools → Lighthouse tab
-2. Select categories: Performance, Accessibility, Best Practices
-3. Click "Analyze page load"
-4. Review scores (aim for 90+)
+1. Open Chrome DevTools → Lighthouse tab (or run `lighthouse_audit` / CLI)
+2. Select categories: Performance, Accessibility, Best Practices, SEO
+3. Record exact test conditions (URL, viewport, CPU/network throttle, cold vs warm cache, auth/consent state) and take the **median of 3 runs** before and after changes
+4. Inspect **Performance Insights** (`LCPBreakdown`, `LCPDiscovery`, `RenderBlocking`, `ThirdParties`) and raw metrics (LCP, TBT/INP, CLS) rather than relying on the aggregate score alone
 
 **Common Issues**:
-- Unoptimized images (use WebP, lazy loading)
+- Unoptimized or lazy-loaded LCP/hero image (hero must load **eagerly** with `fetchpriority="high"`; lazy-load only below-the-fold images)
 - Render-blocking CSS/JS (defer non-critical)
-- Unused JavaScript (code splitting)
-- No caching headers
+- Unused JavaScript and long tasks >50ms blocking INP (code splitting, `scheduler.yield()`)
+- Missing caching headers or unreserved image dimensions causing CLS
 
 **Example Fixes**:
 ```jsx
-// Before: Eager load all images
-<img src="/hero.jpg" alt="Hero" />
-
-// After: Lazy load + WebP
+// Above-the-fold LCP/Hero image: NEVER lazy-load; prioritize discovery & fetch
 <img
   src="/hero.webp"
   alt="Hero"
-  loading="lazy"
+  loading="eager"
+  fetchpriority="high"
   width="800"
   height="600"
+/>
+
+// Below-the-fold image: lazy-load + explicit dimensions to prevent CLS
+<img
+  src="/feature-card.webp"
+  alt="Feature preview"
+  loading="lazy"
+  decoding="async"
+  width="600"
+  height="400"
 />
 ```
 
@@ -396,7 +405,7 @@ app.get('/stream', (req, res) => {
 
 ### Frontend Optimization
 
-- [ ] **Images**: WebP format, lazy loading, responsive sizes
+- [ ] **Images**: WebP/AVIF format, explicit `width`/`height` (CLS), `loading="eager" fetchpriority="high"` on LCP/hero, `loading="lazy"` on below-the-fold only
 - [ ] **JavaScript**: Code splitting, tree shaking, minification
 - [ ] **CSS**: Critical CSS inline, defer non-critical
 - [ ] **Fonts**: Preload, font-display: swap
@@ -477,7 +486,8 @@ CREATE INDEX idx_orders_status_created ON orders(status, created_at DESC);
   {
     "path": "/*",
     "timings": [
-      { "metric": "interactive", "budget": 3000 },
+      { "metric": "largest-contentful-paint", "budget": 2500 },
+      { "metric": "total-blocking-time", "budget": 200 },
       { "metric": "first-contentful-paint", "budget": 1000 }
     ],
     "resourceSizes": [
@@ -508,10 +518,11 @@ fi
 
 ## Monitoring (Post-Launch)
 
-**Track in production**:
-- **APM**: Datadog, New Relic (server-side metrics)
-- **RUM**: Google Analytics, Sentry Performance (client-side)
-- **Synthetic**: Pingdom, UptimeRobot (health checks)
+**Track in production** *(human authorization required before adding client telemetry or cookies)*:
+- **APM**: Datadog, New Relic, OpenTelemetry (server-side traces & DB latency)
+- **First-Party RUM**: `web-vitals` library (`onLCP`, `onINP`, `onCLS`, `onTTFB`) sent via `navigator.sendBeacon` / `fetch(..., { keepalive: true })` — aggregate by **p75**, group by **route template** (`/orders/:id`), strip query strings/PII, and tag with immutable release SHA + device class (`mobile`/`desktop`)
+- **Public Field Baseline**: CrUX 28-day p75 (when origin has sufficient public Chrome traffic)
+- **Synthetic**: Pingdom, UptimeRobot, or scheduled Playwright/Lighthouse checks (health & regression guardrails)
 
 **Alerts**:
 - API response time p(95) > 300ms
@@ -534,15 +545,15 @@ npx lighthouse https://app.com/reports
 
 ### Step 2: Profile Frontend
 
-- LCP: 4.2s (image loading)
-- FID: 150ms (JavaScript blocking)
-- CLS: 0.3 (layout shift)
+- LCP: 4.2s (hero image lazy-loaded + oversized PNG)
+- INP: 340ms (long task >200ms in filter handler blocking main thread)
+- CLS: 0.3 (layout shift from unreserved image dimensions)
 
 ### Step 3: Fix Frontend
 
-1. Convert PNG images to WebP (-60% size)
-2. Add lazy loading to below-fold images
-3. Code split reports page bundle (-40% JS)
+1. Convert hero PNG to WebP, set `loading="eager" fetchpriority="high"` + explicit `width`/`height`
+2. Add `loading="lazy"` strictly to below-the-fold images
+3. Code split reports page bundle (-40% JS) and break up filter long task via `scheduler.yield()`
 4. Defer non-critical CSS
 
 ### Step 4: Profile Backend

@@ -2,6 +2,7 @@
 
 > **Module**: M04 (UI/UX Design & Prototyping) — consulted during Step 0.5 (`notes.md`) and Step 1 (`DESIGN.md §3`).
 > **Purpose**: Eliminate generic `Inter`/`Segoe UI` fallbacks and mismatched font weights by mapping each **Style Family** (`WEB_STYLE_MOVEMENTS_ATLAS.md`) and product domain to verified, webfont-ready pairings.
+> **Source**: Curated webfont matrix + rendering & CSS typography rules adapted from `jakubkrehel/skills` (`better-typography`, MIT).
 
 ---
 
@@ -91,6 +92,16 @@
 - [ ] `tabular-nums` is active on tables, prices, counters, and live readouts.
 - [ ] Micro-labels stay `≥ 12px` (`0.75rem`) and all form inputs stay `≥ 16px` (`1rem`).
 
+### 4.1 Typography Rendering & CSS Discipline
+
+| Rule | Exact Standard / Fix |
+| :--- | :--- |
+| **CSS properties over raw tags** | Use `font-weight: 650` (not `font-variation-settings: "wght"`), `font-variant-numeric: tabular-nums` / `slashed-zero` (not `font-feature-settings: "tnum"`), and keep `font-optical-sizing: auto`. Only disable `font-synthesis` narrowly (specific longhand) after checking fallback stacks. |
+| **Weight, unit & leading floors** | Weight `400+` below `18px` (`100`–`300` only at `≥ 28px`). Body `font-size` in `rem` (never `px`). **Unitless `line-height`**: display `1.1`, headings `1.2–1.3`, body `1.5–1.6`, and `≥ 1.4` on any text wrapping ≥ 3 lines. `letter-spacing` in `em` (never `px`; headings `≥ 24px` `-0.01em` to `-0.02em`, uppercase labels `≤ 14px` `+0.05em`, body `0`; never `font-kerning: none`). |
+| **Wrapping, alignment & truncation** | `text-wrap: balance` on headings/short lines only (never paragraphs; Chromium ignores > 6 lines); `text-wrap: pretty` on paragraphs; `text-align: start` (never `justify` in app UI); `overflow-wrap: break-word` for long IDs/URLs. Every truncated value (`truncate` / `line-clamp`) MUST provide a way to read the full value. |
+| **Natural case, punctuation & bidi** | Store copy in natural case and apply uppercase via CSS `text-transform`. Use real typographic characters (`…`, `—`, `–`, curly quotes) in prose and straight quotes in code. Wrap mixed-direction values (names, numbers, URLs in RTL/LTR text) in `<bdi>`. |
+| **Underlines, smoothing & selection** | Use `text-underline-position: from-font` and `text-decoration-thickness: from-font` (never `text-decoration-skip-ink: none`). Apply `-webkit-font-smoothing: antialiased` once on root (never per component). Never put `user-select: none` on layout roots or readable text (drag/gesture surfaces only). Optional progressive enhancement: `text-box: trim-both cap alphabetic` for tight buttons/badges. |
+
 ---
 
 ## 5. Screenshot-to-Font CLI Workflow (`match_fonts.py`)
@@ -116,4 +127,6 @@ Every external or generated asset bundled into `docs/design/` or production MUST
 | **Images & Video** | Unsplash (`Unsplash License`), Pexels (`Pexels License`), Pixabay (`Pixabay Content License`), Wikimedia Commons (`CC0` / Public Domain only), or custom/project-owned assets | Watermarked stock (Getty, Shutterstock, iStock), unverified Pinterest/Google Image grabs |
 | **Icons** | Lucide (`ISC`), Tabler (`MIT`), Heroicons (`MIT`), Phosphor (`MIT`), Remix Icon (`Apache 2.0`), or bespoke project SVGs | Unlicensed paid icon packs or mixed third-party icon rips |
 | **Music & Audio / SFX** | Freesound (`CC0` filter only), Kenney Audio (`CC0`), OpenGameArt (`CC0` filter only), Mixkit Free Audio, or procedural Web Audio synthesis | Copyrighted tracks, uncredited `CC-BY` / `NC` (non-commercial) audio files |
+
+> **Derivative / custom font guardrail**: Never trace, convert, or clone glyph outlines or kerning tables from commercial fonts. When subsetting or modifying an `SIL OFL 1.1` font, keep the OFL license intact and assign a new family name whenever the upstream font declares a Reserved Font Name (RFN).
 

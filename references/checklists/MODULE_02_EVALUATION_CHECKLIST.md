@@ -10,7 +10,7 @@
 
 ### ✅ PASS Criteria
 
-- [ ] **Must-Have features strictly adhere to scale limits**: Small (3–7 items), Medium (8–15 items), Large (16–25 items), covering the core 3-step user loop (Input → Process → Output)
+- [ ] **Must-Have features strictly adhere to scale limits**: Small (`1–5` P0), Medium / Solo SaaS (`6–15` P0), Large (`16–25` P0), Enterprise Phased Build (`>25` P0 in waves `≤15` P0/wave), covering the core 3-step user loop (Input → Process → Output)
 - [ ] **Should-Have features (Phase 1.5)** have clear reasons for deferral (complexity, time, cost, external dependency)
 - [ ] **Could-Have features (2-4 items)** are nice-to-have, Premium/Pro tier candidates
 - [ ] **Won't-Have features (Out-of-Scope)** are explicit with rationale (mobile app, multi-language, third-party integration)
@@ -18,7 +18,7 @@
 
 ### ❌ RED FLAGS
 
-- ❌ Must-Have exceeds scale limits (>7 for Small, >15 for Medium) → **Overscoped, prune to core features**
+- ❌ Must-Have exceeds scale limits (`>5` for Small, `>15` for Medium) → **Overscoped, prune to core features or reclassify via High-Water Mark**
 - ❌ Must-Have <3 features → **Underscoped, lacks core value**
 - ❌ Won't-Have empty → **High scope creep risk** (all features categorized as "Maybe", lacking firm boundaries)
 - ❌ Should-Have == Could-Have (distinction unclear) → **Weak prioritization, rework MoSCoW**

@@ -71,7 +71,7 @@ Copy sections from `docs/specs/PRD.md` or `docs/pm/SCOPE_STATEMENT.md` directly 
 
 ## 3. Figma Design System & Token Synchronization
 
-Bridge `docs/harness-root/DESIGN.md` tokens into Figma Variables and Dev Mode.
+Bridge `./DESIGN.md` tokens into Figma Variables and Dev Mode.
 
 ### 3.1 Figma Variable Collection Setup
 1. **Primitives Collection**:

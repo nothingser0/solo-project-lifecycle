@@ -18,6 +18,11 @@ Review the actual diff against its TODO task, source requirement IDs, and locked
 
 Blockers and in-scope defects must be fixed before merge. Route behavior or scope changes through the project's Change Request flow. Record accepted risks with an owner and review date; do not silently waive them.
 
+### Smallest-Complete-Change & Beyond-the-Diff Review Protocol
+- **Smallest-complete-change ladder** (never cut trust-boundary validation, error handling, security, or accessibility): **(1)** Delete/skip unrequested flexibility -> **(2)** Reuse an existing repo helper/component -> **(3)** Use the standard library or native browser primitive (e.g. `<input type="date">` inside the house `<Input>`, not a 300-line hand-rolled calendar) -> **(4)** Use an already-installed dependency (never add a package for a few lines) -> **(5)** Write the minimum clear code. Document deliberate shortcuts inline with `shortcut: <limit>, <when to upgrade>`.
+- **Inspect callers beyond the diff**: Whenever a signature, return shape, or side effect changes, grep every caller across the repository so untouched files do not break silently. Judge concurrency and memory against real expected load (check-then-write races, unbounded growth, per-process state that must be shared).
+- **Concrete finding bar**: Split functions by distinct job (never arbitrarily by line count). Every reported finding must name a **concrete failing input/case**, what breaks, the smallest fix, and the consequence if skipped — no vague style nitpicks. Require at least one targeted regression test for risky new logic (parsers, branching business rules, money, auth, data writes, bug fixes).
+
 ---
 
 ## Pre-Review: Automated Checks
@@ -46,6 +51,13 @@ pnpm build
 ---
 
 ## 1. Security Review (MANDATORY)
+
+### 1.0 Diff-Risk Triage & Trust-Boundary Regressions
+
+- [ ] **Classify diff by risk, not line count**: Treat any edit touching auth/RBAC/RLS, cryptography/signing, financial/balance mutations, raw SQL, file uploads, external network/webhook calls, or deleted validation as **HIGH risk** even if the diff is only a few lines.
+- [ ] **Audit removed guards & historical security fixes**: Run `git blame` / `git log -S` on any deleted permission check, rate limit, sanitizer, or policy to confirm it was not originally added to close a vulnerability; never approve removal without a verified replacement.
+- [ ] **Trace transitive blast radius**: When a shared auth helper, middleware, or schema parser changes, grep all callers across the repo so indirect paths do not lose enforcement silently.
+- [ ] **Strict CSP baseline**: Never introduce `'unsafe-inline'` or `'unsafe-eval'` in Content Security Policy headers by default; if legacy compatibility requires a temporary exception, document the exact scope and removal plan.
 
 ### 1.1 Authentication & Authorization
 
@@ -105,6 +117,12 @@ pnpm build
   
 - [ ] **Logging without secrets**: Logs don't contain passwords, tokens
   - Check: Search logs for `password`, `token` keys
+
+### 1.5 Supply-Chain & Package-Manager Hardening (`pnpm` v11+ / JS Workspaces)
+
+- [ ] **Build-script approval (`allowBuilds`)**: Never enable `dangerouslyAllowAllBuilds: true`; keep `strictDepBuilds: true` and explicitly approve only verified native build packages via `pnpm approve-builds`.
+- [ ] **Release-age, trust & exotic-subdep guards**: Prefer `minimumReleaseAge: 1440` (24h delay on newly published releases), `trustPolicy: no-downgrade`, and `blockExoticSubdeps: true` (blocks transitive git/tarball dependencies) in `pnpm-workspace.yaml`.
+- [ ] **Lockfile integrity & scanner parity**: Treat `ERR_PNPM_TARBALL_INTEGRITY` as a stop-and-verify signal (never blindly `--update-checksums`); pin multi-registry packages via `namedRegistries`; confirm vulnerability/SBOM scanners parse multi-document `pnpm-lock.yaml` files rather than reporting zero dependencies.
 
 **Security Notes**: [Any security concerns or exceptions]
 
@@ -295,8 +313,11 @@ Coverage counts what exists. These three decide whether it is **worth existing**
 - [ ] **Tests are readable**: Test names describe what they test
   - Check: Test names use `it('should ...')` or `test('...')` format
   
-- [ ] **No flaky tests**: Tests pass consistently, no race conditions
-  - Run: Tests 3 times, all pass
+- [ ] **No flaky tests (condition-based waiting)**: Tests pass consistently with no timing guesses or race conditions
+  - Check: Async tests wait for explicit conditions/events with bounded timeouts rather than arbitrary `sleep`/`setTimeout` delays (unless testing actual timing behavior with an inline rationale); run modified tests multiple times to confirm stability
+  
+- [ ] **Full-suite verification**: Run the full project test command, not only the single new test file
+  - Check: A green single-file run does not prove zero regressions; any failing test in the suite must be reported explicitly by name
   
 - [ ] **Proper mocking**: External dependencies mocked, not hitting real APIs
   - Check: Tests use MSW or similar for API mocking

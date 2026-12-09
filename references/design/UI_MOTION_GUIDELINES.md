@@ -1,7 +1,7 @@
 # UI Motion & Micro-Interaction Guidelines
 
 > **Module**: M04 (UI/UX Design & Prototyping) & M06 (Development Execution)  
-> **Source**: Adapted from Disney animation principles for digital UI (`LottieFiles`), `ibelick/ui-skills`, and `Jakubantalik/transitions.dev` (motion-token scale and usage-matching doctrine; values free to use, library not redistributable).  
+> **Source**: Adapted from Disney animation principles for digital UI (`LottieFiles`), `ibelick/ui-skills`, `Jakubantalik/transitions.dev` (motion-token scale and usage-matching doctrine; values free to use, library not redistributable), `iart-ai/web-animation-skills` (`accessible-animation`, MIT — tiered reduced-motion model & WCAG 2.2.2/2.3.3 rules), `emilkowalski/skills` (`animation-performance` & `gestures`, MIT — frame-budget, jank diagnosis & direct-manipulation physics), `pbakaus/impeccable` (`animate`, Apache-2.0 — visitor-mode & hover hit-target stability), and `MengTo/Skills` (`animation-on-scroll`, MIT — one-shot scroll trigger hygiene).  
 > **Objective**: Eliminate sluggish, distracting, or jittery animations; enforce physics-based, performant, and accessible motion across interfaces.
 
 ---
@@ -26,7 +26,7 @@ Animations must feel instantaneous and purposeful, never delaying user workflows
 Animate **ONLY** properties handled directly by the GPU compositor thread:
 * ✅ `transform: translate3d(...)` / `translateX` / `translateY`
 * ✅ `transform: scale(...)`
-* ✅ `transform: rotate(...)`
+* ✅ `transform: rotate(...)` *(for SVG elements, apply transforms on a `<g>` wrapper with `transform-box: fill-box; transform-origin: center`)*
 * ✅ `opacity`
 
 ### The Banned Animated Properties
@@ -73,32 +73,25 @@ Adapted from production context-adaptation motion scaling standards:
 
 ---
 
-## 6. Mandatory Accessibility Gate (`prefers-reduced-motion`)
+## 6. Mandatory Accessibility Gate (`prefers-reduced-motion` — Tiered, Not a Kill Switch)
 
-To prevent motion sickness and vestibular disorders, every CSS transition and animation block MUST honor system accessibility preferences:
+Treat `prefers-reduced-motion: reduce` (WCAG **2.3.3** / CSS **C39**) as **tiered graceful degradation**, never a blunt kill switch. Deleting *all* animation causes disorienting teleportation and strips helpful affordances (focus rings, loading progress). Sort every animation into three tiers:
 
-```css
-/* Global Reset for Reduced Motion */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-```
-In React / Framer Motion / Tailwind:
-```tsx
-// Respect reduced motion in motion components
-<motion.div
-  initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
-/>
-```
+| Reduced-Motion Tier | Examples | Required Behavior Under `reduce` |
+| :--- | :--- | :--- |
+| **Tier 1 — Remove (Vestibular Triggers)** | Parallax, large viewport slides/translates, large scale/zoom, 3D rotation/spin, smooth-scroll hijacking (Lenis/Locomotive), scroll-pinned scenes, auto-carousels/marquees | **Remove completely** (`transform: none`, `animation: none`, do not instantiate smooth-scroll libraries) |
+| **Tier 2 — Soften / Shorten** | Small card entrances, slide-ups, pop-ins, drawer/modal displacement | Strip spatial displacement and replace with a short **opacity cross-fade ≤ 200ms** (`150ms` default) |
+| **Tier 3 — Always Keep** | Opacity fades, color/background shifts, focus-ring transitions, essential loading/progress indicators | **Keep** (shorten if > 300ms); these imply no self-motion and preserve orientation |
+
+**Implementation & Runtime Guardrails**:
+1. **CSS Safety Net + Targeted Overrides**: Use `0.01ms` (never `0s`) and `animation-iteration-count: 1` in any global fallback so JS waiting on `transitionend`/`animationend` still fires and infinite loops actually stop; layer explicit Tier 2/3 overrides or opt elaborate effects *in* with `@media (prefers-reduced-motion: no-preference)`.
+2. **JS / Canvas / WebGL / Library Gating**: CSS media queries do not pause JS loops (GSAP, Framer Motion, Lenis, Canvas/WebGL). Gate them via `window.matchMedia('(prefers-reduced-motion: reduce)')` **with a live `change` listener** (OS toggles fire no page reload):
+   - **Framer Motion**: wrap app root in `<MotionConfig reducedMotion="user">` (auto-drops transform/layout motion while keeping opacity) and use `useReducedMotion()` for custom variants (`duration: 0.15` opacity fade, not `0s` teleport).
+   - **GSAP**: use `gsap.matchMedia()` so tweens and inline styles revert automatically on toggle.
+   - **Smooth-scroll (Lenis, etc.)**: never instantiate when reduced; destroy and restore native scroll on live toggle.
+   - **SSR safety**: never read `window.matchMedia` during server render; initialize safely and sync inside `useEffect` to avoid hydration mismatch.
+3. **Auto-Playing Motion > 5s (WCAG 2.2.2 — Level A)**: Any auto-playing carousel, marquee, or looping background motion lasting > 5 seconds **must** provide a visible Pause/Stop control for **all** users (even when reduced motion is off), and muted decorative video/CSS loops must start paused or stopped when `prefers-reduced-motion: reduce` is active.
+4. **Dual-State Verification**: In M07/QA, verify animations under both normal motion and emulated reduced motion (e.g. Playwright `--reduced-motion=reduce` or DevTools Rendering emulation) and compare computed `transitionDuration` / `animationName` under both preferences — identical values under both prove the stylesheet ignores reduced motion (`vercel-labs/modern-web-guidance`, Apache-2.0).
 
 ---
 
@@ -211,5 +204,71 @@ An earlier rule in this guide says *"if an animation takes longer than 400 ms, i
 A 500 ms **modal open** is a defect. A 500 ms **success check** is the point of the success check. The distinguishing test: *is the user waiting to do something, or is the interface telling them something happened?* If they are waiting, 400 ms is the ceiling and 250 ms is usually better.
 
 Repeated-daily interactions should sit at the low end regardless of intent — see the 100th-viewing test in §4.
+
+---
+
+## 10. Frame-Budget, Hover Stability & Jank Diagnosis
+
+*(Adapted from `emilkowalski/skills` `animation-performance`, MIT; `pbakaus/impeccable` `animate`, Apache-2.0; and `MengTo/Skills` `animation-on-scroll`, MIT.)*
+
+### 10.1 Visitor Mode, Hover Stability & Scroll-Reveal Safety
+- **Visitor-mode split**: On *Persuade + Experience* (marketing/landing) surfaces, prefer **one rehearsed focal sequence** over repeating generic fade-and-rise reveals on every section. On *Operate + Read* (product/app) surfaces, keep motion strictly to fast feedback, state, and continuity — zero page-load choreography.
+- **Hover hit-target stability**: Never move the hovered element itself near its edge (causes pointer-leave flicker). Keep the parent stationary and animate an inner surface (`.card:hover .card-surface { transform: translateY(-2px); }`). Set hover-preview `transition-delay` on `:hover` only so hover-out exits instantaneously.
+- **Default-visible & offscreen pause**: Keep content visible in the default state so failed/slow JS never leaves blank sections. For one-shot scroll reveals (`IntersectionObserver`, ~20% `threshold`, `rootMargin: '0px 0px -10% 0px'`), unobserve immediately after first reveal (`once: true`) and pause any non-essential ambient loops when offscreen or hidden.
+
+### 10.2 Frame Budget & Compositor Rules
+- **Design for 8ms (120Hz), never 16.7ms on a dev laptop**: Never judge smoothness from a fast desktop machine — verify with a DevTools Performance trace and a mid-range mobile device (CPU throttling alone does not model weak GPUs or tight memory budgets).
+- **Never `transition: all`**: List exact animated properties (`transition: transform 200ms, opacity 200ms`); `all` silently animates unintended layout properties.
+- **Keep busy-page motion off the main thread**: JS/`requestAnimationFrame` loops (GSAP, Framer Motion `layout`/`layoutId`, `onUpdate`, drag motion values) drop frames when the main thread is busy (route transitions, hydration, data fetching). Move animations that run alongside heavy page work to **CSS transitions/keyframes or WAAPI** (in Framer Motion < 14.2, animate full `transform` strings rather than `x`/`y` shorthands to stay compositor-accelerated).
+- **Never animate through React `setState`**: Writing state inside `requestAnimationFrame`, `pointermove`, `scroll`, or drag handlers triggers a React re-render every frame — write directly to `ref.current.style` or a motion value instead.
+- **Hidden `transform` & paint traps**:
+  1. *Inherited CSS variables*: updating a custom property (e.g. `--swipe-amount`) on a parent every frame forces style recalculation across all descendants and degrades as list size grows — set `transform` directly on the moving node.
+  2. *Animated `box-shadow` & heavy `filter: blur()`*: `box-shadow` repaints every frame — for elevated hover cards, rasterize the target shadow once on a `::after` pseudo-element at `opacity: 0` and transition only `opacity` on hover (or use `filter: drop-shadow()`); keep animated `blur()` under `20px` (`2–5px` for crossfades; heavy blur stalls Safari).
+  3. *FLIP for layout/size transitions*: Never animate `width`/`height` directly or stretch text containers with raw `scaleX`; use **FLIP (First, Last, Invert, Play)** — measure start/end rects, invert with `transform`, then play back to `transform: none` on the compositor.
+  4. *`will-change` last, not first*: add `will-change: transform` only **after** observing a 1px subpixel shift or measured frame drops, scoped strictly to the animating element (never on `*` or large containers).
+
+### 10.3 Cost-Ordered Jank Diagnosis Ladder
+Before editing code, name which root cause from this ordered checklist produces the dropped frames:
+1. Non-composited property animated (`width`/`height`/`margin`/`padding`/`top`/`left`, `transition: all`, `box-shadow`, `border-radius`).
+2. Animation runs on the main thread during navigation, hydration, or data fetch → move to CSS/WAAPI.
+3. Per-frame React `setState` inside rAF/scroll/pointer/drag handler.
+4. Drag/scroll jank worsens as child count grows → inherited CSS variable mutated per frame.
+5. Animated `filter: blur()` > 20px or Framer Motion < 14.2 shorthands on busy frames.
+6. Only if 1–5 are clean and a 1px layer-handoff shift remains → add targeted `will-change: transform`.
+
+**Automated multi-state verification**: run `node scripts/design/capture_states.mjs --url <dev-or-staging-url> --out-dir <dir>` to capture `375x812` & `1280x800` evidence across `default`, `dark`, `reduced-motion`, and `forced-colors` (with optional `--freeze-time <sec>` for deterministic animation frames).
+
+---
+
+## 11. Gesture-Driven UI & Direct Manipulation Physics
+
+*(Adapted from `emilkowalski/skills` `gestures`, MIT — applies to drawers, bottom sheets, swipe-to-dismiss cards/toasts, drag-to-reorder, and hold-to-confirm controls.)*
+
+- **Use Proven Sheet Primitives First**: Default to `@base-ui/react/drawer` (or Vaul if already installed) for drawers/sheets (momentum, velocity dismissal, snap points, focus trap, Escape-to-close); hand-roll gestures only when no library fits.
+- **Two-Phase Split (Track vs Release)**:
+  - **Track phase (pointer down)**: map position **1:1 to the pointer** via a motion value or direct `transform` write — **zero easing, zero spring, zero CSS transition** (`[data-swiping] { transition: none; }`), zero React `setState` per move, and zero inherited CSS variables on parents. Apply rubber-band resistance (`dragElastic ~ 0.2`) past boundaries instead of hard stops.
+  - **Release phase (pointer up)**: finish custom drags with a **velocity-seeded spring** (for CSS-only full-width edge sheets, use `cubic-bezier(0.32, 0.72, 0, 1)` at `500ms`; override small floating drawers to `~200ms`). Dismiss on **distance (~40–50%) OR velocity flick** — never distance alone. Reserve subtle bounce (`0.1–0.3`) strictly for physical drag release (zero bounce when closed via a button), and keep snap-back fast.
+- **Interruptibility & Linked Values**: **Never use CSS `@keyframes`** on anything a gesture can touch (`@keyframes` restart from zero and cannot be caught mid-flight; use springs or CSS transitions only). Derive linked backdrop opacity or background scale from the single drag progress value (`useTransform`) so mid-gesture reversal never drifts them apart.
+- **Spatial Consistency, Hold Asymmetry & Touch Hygiene**:
+  - Dismiss along the **same axis** the element entered (e.g. slides up from bottom -> swipe down to dismiss).
+  - **Hold-to-delete / hold-to-confirm is asymmetric**: use **`linear`** timing while holding (honest time elapsed) and fast `ease-out` snap-back on early release.
+  - Set axis-specific `touch-action` (`touch-action: pan-x` for vertical drag), exempt nested interactive/scroll children from initiating drag, enlarge small visual hit targets with an invisible `::before` hitbox (`>= 44×44px`), gate hover styles behind `@media (hover: hover) and (pointer: fine)` (prevents phantom touch hovers), and test on a real phone.
+  - **Reduced motion**: keep 1:1 direct tracking (user-produced motion), but remove fling momentum, bounce, and decorative motion on release.
+
+---
+
+## 12. Route & Page Transitions (View Transitions API & App Router)
+
+- **Prefer native View Transitions API for simple fades & shared-element morphs**: Use `@view-transition { navigation: auto; }` (MPA) or guard SPA updates with `if (document.startViewTransition)` (always keeping a direct navigation fallback where unsupported), and bind matching shared elements with `view-transition-name`.
+- **Next.js App Router `AnimatePresence` exit pitfall**: `layout.tsx` persists across routes while `template.tsx` remounts per navigation. Framer Motion `exit` animations silently skip unless **(a)** `AnimatePresence` stays mounted above the changing route, **(b)** its direct `motion.*` child carries `key={pathname}`, and **(c)** the outgoing subtree freezes its `LayoutRouterContext` snapshot (note: internal Next.js context import paths can shift across upgrades) so the exiting view does not flash the incoming route's content mid-exit.
+- **Pacing & reduced motion**: Keep `mode="wait"` route exits brisk (`200–350ms`) so navigation never feels blocked, skip enter animation on initial load (`initial={false}`), and degrade directional slides to a brief opacity crossfade under `prefers-reduced-motion: reduce`.
+
+---
+
+## 13. SVG Motion Craft
+
+- **Zero-JS stroke draw-on**: Normalize stroked paths with `pathLength="1"` and animate `stroke-dasharray: 1; stroke-dashoffset: 1 -> 0` (no `getTotalLength()` measurement needed). Confirm exported icons/illustrations use genuine strokes (`fill="none"`) rather than outlined filled shapes, which cannot draw along a centerline.
+- **Morphing & motion-along-path**: Only use CSS `d: path(...)` morphing when both shapes share identical command structure and point count; for arbitrary mismatched shapes, use a dedicated path interpolator (e.g. `flubber` or GSAP `MorphSVG`). For travel along curves, prefer CSS `offset-path` + `offset-rotate: auto` before reaching for JS frame loops.
+- **DOM access & SVGO hygiene**: Inline `<svg>` directly in the DOM whenever CSS or JS targets internal elements (`<img>` blocks external CSS/JS control). When running SVGO on vectors slated for animation, explicitly disable `cleanupIds`, `removeViewBox`, `mergePaths`, and `convertShapeToPath` so animation hooks, coordinate boxes, and morphable paths are not stripped.
 
 ---

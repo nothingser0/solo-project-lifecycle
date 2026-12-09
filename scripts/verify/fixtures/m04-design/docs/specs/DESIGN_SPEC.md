@@ -1,7 +1,7 @@
 # Design Specification & UI Wireflow (WCAG 2.2 AA)
 
 > **Purpose**: Full screen wireflows, interaction state definitions, responsive layout architectures, visual design tokens, and logic defense to freeze the user interface before entering Module 05 (Architecture & Specs).
-> **Input**: `docs/specs/COMPONENT_REQUIREMENTS.md`, `docs/specs/SITEMAP.md`, `docs/harness-root/DESIGN.md`
+> **Input**: `docs/specs/COMPONENT_REQUIREMENTS.md`, `docs/specs/SITEMAP.md`, `./DESIGN.md`
 > **Output**: `docs/specs/DESIGN_SPEC.md`
 
 ### Project Metadata

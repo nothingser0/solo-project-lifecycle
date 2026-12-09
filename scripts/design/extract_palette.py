@@ -138,7 +138,7 @@ def main():
     print(f"Secondary Accent   : {palette['secondary_accent']} (Gauges / secondary badge)")
     print(f"Primary Text       : {palette['text_primary']} (Headings & body)")
     print("-" * 65)
-    print("Copy directly into docs/design/inspiration/notes.md & docs/harness-root/DESIGN.md:")
+    print("Copy directly into docs/design/inspiration/notes.md & ./DESIGN.md:")
     print(f"  --background: {palette['canvas_background']};")
     print(f"  --card: {palette['card_surface']};")
     print(f"  --primary: {palette['primary_accent']};")

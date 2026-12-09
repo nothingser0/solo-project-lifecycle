@@ -65,39 +65,42 @@ gate_M13() {
         fi
         # For Large scale, RICE-scored growth experiment backlog is MANDATORY
         m13_scale="$(get_field Scale docs/pm/PROJECT_STATE.md | tr '[:upper:]' '[:lower:]')"
-        if [ "$m13_scale" = "large" ] || [ "$m13_scale" = "enterprise" ]; then
-            echo "  [INFO] Large / Enterprise scale detected: Growth Experiments Backlog is MANDATORY."
-            check_required "docs/pm/GROWTH_EXPERIMENTS_BACKLOG.md" "" 500
-            # Reject unresolved template placeholders in growth experiments backlog
-            if [ -f "docs/pm/GROWTH_EXPERIMENTS_BACKLOG.md" ]; then
-                if grep -qE "\[Product Name\]|\[YYYY-MM-DD\]|\[Feature Name\]|\[Brief description\]" "docs/pm/GROWTH_EXPERIMENTS_BACKLOG.md"; then
-                    echo "  ❌ docs/pm/GROWTH_EXPERIMENTS_BACKLOG.md still contains unresolved template placeholders ([...])!"
-                    GATE_FAILED=1
-                fi
-                # Naming the framework is not using it: "we will prioritise using RICE" passed while
-                # not a single experiment carried a reach / impact / confidence / effort score.
-                rice_rows=$(grep -E "^[[:space:]]*\|" "docs/pm/GROWTH_EXPERIMENTS_BACKLOG.md" 2>/dev/null \
-                    | grep -viE "^[[:space:]]*\|[[:space:]]*:?-{2,}" \
-                    | awk -F'|' '{
-                        cells = NF - 2;
-                        if (cells >= 6) {
-                            scored = 0;
-                            for (i = 2; i < NF; i++) {
-                                v = $(i); gsub(/[[:space:]*]/, "", v);
-                                if (v ~ /^[0-9]+([.][0-9]+)?%?$/) scored++;
+        case "$m13_scale" in
+            *large*|*enterprise*)
+                echo "  [INFO] Large / Enterprise scale detected: Growth Experiments Backlog is MANDATORY."
+                check_required "docs/pm/GROWTH_EXPERIMENTS_BACKLOG.md" "" 500
+                # Reject unresolved template placeholders in growth experiments backlog
+                if [ -f "docs/pm/GROWTH_EXPERIMENTS_BACKLOG.md" ]; then
+                    if grep -qE "\[Product Name\]|\[YYYY-MM-DD\]|\[Feature Name\]|\[Brief description\]" "docs/pm/GROWTH_EXPERIMENTS_BACKLOG.md"; then
+                        echo "  ❌ docs/pm/GROWTH_EXPERIMENTS_BACKLOG.md still contains unresolved template placeholders ([...])!"
+                        GATE_FAILED=1
+                    fi
+                    # Naming the framework is not using it: "we will prioritise using RICE" passed while
+                    # not a single experiment carried a reach / impact / confidence / effort score.
+                    rice_rows=$(grep -E "^[[:space:]]*\|" "docs/pm/GROWTH_EXPERIMENTS_BACKLOG.md" 2>/dev/null \
+                        | grep -viE "^[[:space:]]*\|[[:space:]]*:?-{2,}" \
+                        | awk -F'|' '{
+                            cells = NF - 2;
+                            if (cells >= 6) {
+                                scored = 0;
+                                for (i = 2; i < NF; i++) {
+                                    v = $(i); gsub(/[[:space:]*]/, "", v);
+                                    if (v ~ /^[0-9]+([.][0-9]+)?%?$/) scored++;
+                                }
+                                if (scored >= 3) print
                             }
-                            if (scored >= 3) print
-                        }
-                    }' | head -1)
-                if [ -n "$rice_rows" ]; then
-                    echo "  ✅ RICE scoring verified in Growth Experiments Backlog (scored experiment rows present)"
-                else
-                    echo "  ❌ docs/pm/GROWTH_EXPERIMENTS_BACKLOG.md names RICE but has no scored experiment row (reach / impact / confidence / effort as numbers)."
-                    GATE_FAILED=1
+                        }' | head -1)
+                    if [ -n "$rice_rows" ]; then
+                        echo "  ✅ RICE scoring verified in Growth Experiments Backlog (scored experiment rows present)"
+                    else
+                        echo "  ❌ docs/pm/GROWTH_EXPERIMENTS_BACKLOG.md names RICE but has no scored experiment row (reach / impact / confidence / effort as numbers)."
+                        GATE_FAILED=1
+                    fi
                 fi
-            fi
-        else
-            check_optional "docs/pm/GROWTH_EXPERIMENTS_BACKLOG.md"
-        fi
+                ;;
+            *)
+                check_optional "docs/pm/GROWTH_EXPERIMENTS_BACKLOG.md"
+                ;;
+        esac
     fi
 }

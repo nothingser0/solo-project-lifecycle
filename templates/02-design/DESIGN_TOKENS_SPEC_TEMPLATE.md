@@ -205,6 +205,17 @@ This document defines the single source of truth for all design tokens used acro
 }
 ```
 
+### 1.4 Color System & Contrast Guardrails
+
+> Curated from `jakubkrehel/skills` (`better-colors`, MIT).
+
+- **Consistent notation & OKLCH ramps**: Match the project's established notation (never scatter stray `oklch()` inside a hex codebase); for greenfield systems prefer `oklch()` so perceptual lightness (`L`) behaves predictably. Hold one hue end-to-end, step light stops (`50`–`200`) finely (`~0.04–0.05` `L`), and scale chroma per hue's own gamut rather than copying one chroma number across hues.
+- **Role-only semantic tokens**: Components reference **semantic tokens only** — never raw primitives (`var(--blue-600)` or `bg-blue-600`). Name semantics by role (`--color-accent-solid`, `--color-bg-surface`), never by hue or component (`--color-blue-button`). Never borrow a border/separator token for text `color:` or vice versa; add the missing role token instead.
+- **One color, one meaning**: Keep status hues at least `15°` OKLCH hue away from the brand accent, and do not generate unused status ramps. Fill **one** primary action per view (put color on the button background, not just its label).
+- **Dark mode is NOT an inverted light ramp**: Lower accent chroma, widen dark-end contrast steps, pick **one** switching mechanism (`prefers-color-scheme` OR `.dark` class, never both competing), and give light and dark modes separate `prefers-contrast: more` overrides.
+- **Measure rendered contrast, fix lightness**: Measure text against its **actual rendered background** (including alpha, `rgba()`, or `color-mix(..., transparent)` overlays; never assume `text-white` passes 4.5:1 on Tailwind `500`/`600` fills). Fix failing pairs by adjusting **lightness**, not hue.
+- **Wide gamut & gradients**: Declare an sRGB fallback before any wide-gamut `oklch()` value inside `@media (color-gamut: p3)`. Default gradient interpolation to `in oklab`, switching to `in oklch` only when a two-hue gradient turns gray in the middle.
+
 ---
 
 ## 2. Typography Tokens
@@ -425,6 +436,8 @@ This document defines the single source of truth for all design tokens used acro
   }
 }
 ```
+
+**Layered Neutral Elevation Recipe**: When default 1-2 layer shadows look blunt on light surfaces, replace them with a subtle `1px` hairline ring (`0 0 0 1px rgba(0,0,0,0.06-0.08)`) plus progressively softer stepped ambient layers — keeping neutral black/charcoal alpha (never colored neon glow) and using one strength per elevation tier (`sm` for compact controls/pills, `md` for cards/popovers, `lg` for modals/hero media) without mixing with default shadow utilities or substituting for real borders in low-contrast layouts. **Ready-to-import asset**: `templates/ui/glass-and-elevation.css`. **Automated token & contrast audit**: `python3 scripts/design/audit_tokens.py <tokens.css|tokens.json>`.
 
 ---
 
@@ -737,5 +750,23 @@ A token system is only the source of truth if nothing overrides it. The common f
 **Why it matters more than it looks**: an inline `style` override survives a theme change, a dark mode, and a rebrand. The token gets updated, the page keeps the old colour, and nobody notices until a client screenshots it. Treat a hard-coded value in a component as a defect with the same weight as a hard-coded API URL.
 
 **Check**: grep the components for hex codes, `rgba(`, and `style=` attributes. Every hit is either a token that should exist or a value that should be deleted.
+
+### Color System Calibration *(adapted from `pbakaus/impeccable` `colorize`, Apache-2.0)*
+
+- **OKLCH ramp chroma tapering**: when building palettes in OKLCH, vary lightness and **reduce chroma near white and black** instead of forcing uniform high chroma at extreme lightness; prefer explicit opaque colors over chains of translucent overlays where alpha makes contrast context-dependent.
+- **Role dosage & colored surfaces**: in Operate/Read surfaces, spend color strictly on action, selection, status, wayfinding, and hierarchy (never spend the primary CTA hue on decoration). On colored surfaces, derive secondary text from the foreground or surface hue rather than washed-out neutral gray.
+- **Compose dark mode explicitly**: never mechanically invert light-mode luminance; tune dark surface elevation and text contrast deliberately, and tint neutrals only when the brand hue creates real cohesion.
+
+### Read-Only Token Mapping & Audit Protocol *(adapted from `arla6ka/skills` `token-mapping`, MIT)*
+
+When auditing hardcoded values in a file, page, or branch diff against the project's token list (read-only — never invent new token names during an audit):
+1. **Use only the team's real token source**: never substitute a framework default theme (Tailwind/Geist/MUI defaults) as the project's token list. Stop and report if no token list exists or two sources disagree without a precedence rule.
+2. **Match purpose first, value second**: a value matching a token with a different job is **never** a match (e.g., `#6b7280` on body text must not map to `color.border.default`; list that border token under **Do not use**). Semantic tokens always win over primitives when a semantic role covers the job.
+3. **Classify every row once per mode**:
+   - **Exact**: job fits and normalized values match (OKLab ΔE < 0.5; alpha must also match — mismatched alpha is never Exact).
+   - **Semantic**: job fits within tolerance (OKLab ΔE ≤ 2 · spacing/size/radius ≤ 2px · font-size ≤ 1px · line-height ≤ 0.05 · opacity ≤ 0.02 · duration ≤ 30ms; border-width/weight/family/easing require exact match).
+   - **Ambiguous**: two or more fitting tokens exist — name every candidate.
+   - **Gap**: no fitting token exists within tolerance (count raw hex/px separately from palette utility classes like `text-gray-500`).
+4. **Gap threshold & coverage line**: if Gaps exceed **30% of rows and ≥ 12 rows**, lead with `Status: not actionable (gap threshold)` (likely the wrong token list). Close every report with `Coverage:` stating exactly what was scanned and what was skipped.
 
 **Contact**: design-system@company.com

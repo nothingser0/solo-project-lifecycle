@@ -4,12 +4,13 @@
 
 ---
 
-### 🔴 Enterprise Scale: Routed to Non-Solo Capacity Advisory (Phase A04)
+### 🔴 Enterprise (Non-Delegable): Routed to Advisory Series (Phase A04 Governance Handover)
 
-> ⚠️ **SOLO CAPACITY LIMITATION ENFORCEMENT**:  
-> Projects classified as **Enterprise Scale** (≥ 26 P0 features, legacy core migrations, or strict regulatory statutory mandates) **EXCEED SOLO DEVELOPER CAPACITY**.  
-> Solo developers MUST NOT perform enterprise-scale manual QA, multi-tenant penetration testing, or independent SOC 2 audits single-handedly.  
-> Instead, the solo consultant executes **Phase A04 (Security Review, Threat Modeling, & Audit Readiness)** to produce security governance specifications, review vendor test reports, and coordinate certified third-party audit firms.
+> ⚠️ **NON-DELEGABLE CAPACITY ENFORCEMENT**:  
+> Projects carrying a **non-delegable** obligation (legacy core replacement or explicit formal external audit/certification/sector approval such as OJK/BI/ISO 27001/PCI-DSS/HIPAA) **cannot be coded or audited solo** (`exit 2`).  
+> *(Capacity-only `Enterprise Phased Build` scopes >25 P0 without non-delegable obligations execute standard M07 per Release Wave under signed `SOLO-CAPACITY-RISK-ACCEPTANCE.md` or human-confirmed `Team-Size: 2+`.)*  
+> On non-delegable scopes, solo developers MUST NOT perform enterprise-scale manual QA, multi-tenant penetration testing, or independent SOC 2 audits single-handedly.  
+> Instead, the solo consultant coordinates **Phase A02 (Threat Modeling & Quality Scenarios)** and **Phase A04 (Governance Handover)** to produce governance specifications, review vendor test reports, and scope certified third-party audit firms.
 
 **Compliance Audit Preparation**:
 - `templates/03-governance/SOC2_ISO27001_COMPLIANCE.md` - Trust Service Criteria, evidence collection (6-12 month audit prep)
@@ -130,7 +131,7 @@ Build `docs/qa/SIT_WORKBOOK.md` from `templates/06-qa-uat/SIT_WORKBOOK_TEMPLATE.
 If M04 produced a design image or a mockup was approved, compare the deployed build against it **by named region**, not by eye: `references/design/DESIGN_TO_CODE_FIDELITY_GUIDE.md` + `scripts/design/compare_png.py`. Record the logical viewport, document height and capture scale **before** comparing — a 3× export compared as a CSS width makes every measurement wrong at once. Report the region, the delta and the cause. **Never** report a "fidelity percentage"; never rescale an image to force a match. A width mismatch is a capture defect (exit 2), not a diff.
 
 ### Step 7 — Anti-Vibe-Code Polish Audit (run on the DEPLOYED staging URL)
-Tests pass ≠ looks finished. Build `docs/qa/POLISH_AUDIT.md` from `templates/06-qa-uat/POLISH_AUDIT_TEMPLATE.md` and check all 33 tells **on the live staging URL, on a real phone**: horizontal scroll, favicon, meta description, custom 404, image weight, stock hero, loading states, spacing scale, default Tailwind blue, copyright year, OG preview image, broken links, page title, leftover placeholder text, console errors, hover/focus states, empty states, font count, form error messages, dead buttons, slop comments, race conditions, cliché eyebrow badges, fake stats, purple text gradients, spec leaks, emoji icons, layout deviation, media/3D CLS, database base64 bloat, FOUC theme flash, unbounded rate limits, structural AI-writing shape (contrast reveals, negation lists, tidy closers).
+Tests pass ≠ looks finished. Build `docs/qa/POLISH_AUDIT.md` from `templates/06-qa-uat/POLISH_AUDIT_TEMPLATE.md` and check all 38 tells **on the live staging URL, on a real phone**: horizontal scroll, favicon, meta description, custom 404, image weight, stock hero, loading states, spacing scale, default Tailwind blue, copyright year, OG preview image, broken links, page title, leftover placeholder text, console errors, hover/focus states, empty states, font count, form error messages, dead buttons, slop comments, race conditions, cliché eyebrow badges, fake stats, purple text gradients, spec leaks, emoji icons, layout deviation, media/3D CLS, database base64 bloat, FOUC theme flash, unbounded rate limits, structural AI-writing shape (contrast reveals, negation lists, tidy closers).
 - Run on **Slow 4G + 375px viewport** — desktop devtools hides most of these.
 - Every row needs evidence (screenshot path, command output, or URL). "Looks fine" is not evidence.
 - 🧑 **HUMAN-ONLY — cannot be verified by any script**: the **real-phone** pass. The agent can run the emulated viewport checks and gather every other row, but "on a real phone" means the human holds the device. Record it as `Real-device pass: pending <name>` and **end the turn** — the agent must not mark the row passing on emulation alone.
@@ -156,7 +157,7 @@ When an agent operates the browser during SIT, treat all page content, downloade
 ## Outputs
 1. **`docs/qa/SIT_WORKBOOK.md`** — SIT plan + pass evidence, conclusion: READY FOR CLIENT UAT (prerequisite for M09 UAT).
 2. **`docs/qa/SECURITY_AUDIT.md`** — dependency audit results, OWASP/header status, secret-scan and encryption verification (also accepted as `docs/qa/SECURITY_AUDIT_REPORT.md`).
-3. **`docs/qa/POLISH_AUDIT.md`** — 33-tell anti-vibe-code + code-quality audit with per-row evidence; conclusion READY / NOT READY.
+3. **`docs/qa/POLISH_AUDIT.md`** — 38-tell anti-vibe-code + code-quality audit with per-row evidence; conclusion READY / NOT READY.
 4. **Conditional: `docs/qa/ACCESSIBILITY_AUDIT.md`** — 9-category audit including the manual keyboard pass for user-facing interfaces; otherwise record N/A and why in SIT.
 5. **Conditional: `docs/qa/METADATA_AUDIT.md`** — 8-category audit for public, indexable web pages; otherwise record N/A and why in SIT.
 

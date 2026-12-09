@@ -85,28 +85,28 @@ gate_M04() {
                 ;;
         esac
     else
-        # 0A-bis. The runbook requires a favicon alongside the logo; nothing checked for it, so
-        #     a prototype could ship without a tab icon and the gap would follow it into M06.
-        favicon=""
-        for cand in docs/design/brand/favicon.svg docs/design/brand/logo-icon.svg assets/logo/favicon.svg; do
-            [ -f "$cand" ] && favicon="$cand" && break
-        done
-        if [ -n "$favicon" ]; then
-            fv_sz=$(wc -c < "$favicon" 2>/dev/null | tr -d ' ')
-            if [ "${fv_sz:-0}" -lt 50 ]; then
-                echo "  ❌ $favicon is ${fv_sz}B — too small to be a real icon (>= 50B)."
-                GATE_FAILED=1
-            elif ! grep -qiE "<svg" "$favicon" 2>/dev/null; then
-                echo "  ❌ $favicon is not parseable SVG — a placeholder or mislabelled file is not an icon."
-                GATE_FAILED=1
-            else
-                echo "  ✅ Favicon present and parseable ($favicon)"
-            fi
-        else
-            echo "  ❌ Favicon missing: docs/design/brand/favicon.svg (or logo-icon.svg) required by M04 Step 0A."
-            GATE_FAILED=1
-        fi
         echo "  ❌ Logo missing: logo.svg or logo.png required in docs/design/brand/ (or assets/logo/) before DESIGN.md can be generated"
+        GATE_FAILED=1
+    fi
+    # 0A-bis. The runbook requires a favicon alongside the logo; run regardless of whether
+    #     logo.svg exists so a prototype cannot ship without a tab icon into M06.
+    favicon=""
+    for cand in docs/design/brand/favicon.svg docs/design/brand/logo-icon.svg assets/logo/favicon.svg; do
+        [ -f "$cand" ] && favicon="$cand" && break
+    done
+    if [ -n "$favicon" ]; then
+        fv_sz=$(wc -c < "$favicon" 2>/dev/null | tr -d ' ')
+        if [ "${fv_sz:-0}" -lt 50 ]; then
+            echo "  ❌ $favicon is ${fv_sz}B — too small to be a real icon (>= 50B)."
+            GATE_FAILED=1
+        elif ! grep -qiE "<svg" "$favicon" 2>/dev/null; then
+            echo "  ❌ $favicon is not parseable SVG — a placeholder or mislabelled file is not an icon."
+            GATE_FAILED=1
+        else
+            echo "  ✅ Favicon present and parseable ($favicon)"
+        fi
+    else
+        echo "  ❌ Favicon missing: docs/design/brand/favicon.svg (or logo-icon.svg) required by M04 Step 0A."
         GATE_FAILED=1
     fi
 
@@ -142,6 +142,7 @@ gate_M04() {
     check_required "docs/design/brand/LOGO_DESIGN_BRIEF.md" "docs/specs/LOGO_DESIGN_BRIEF.md" 200
     check_required "docs/design/inspiration/notes.md" "" 200
     check_required "DESIGN.md" "docs/harness-root/DESIGN.md" 1000
+    check_required "docs/specs/STATE_COPY.md" "" 200
     check_required "docs/specs/DESIGN_SPEC.md" "" $min_design_spec
     check_sections "docs/specs/DESIGN_SPEC.md" "Motion|Transition|Interaction"
 
@@ -578,6 +579,10 @@ PYCOLLAPSE
                 else
                     echo "  ✅ Accessibility basics present (html lang, img alt, unique ids)"
                 fi
+                # 6f-sexies. Interactive state-toggle presence (advisory).
+                if ! grep -rqE 'data-state-trigger' docs/design/screens 2>/dev/null; then
+                    echo "  ⚠️  No [data-state-trigger] state toggles found in docs/design/screens/ (recommended by Step 2 for Default/Loading/Empty/Error/Success switching)."
+                fi
             fi
             # 6g. Mechanical UI/UX Consistency Audit
             uiux_audit_script="${SCRIPT_DIR:-scripts/gates}/../design/uiux_audit.py"
@@ -594,7 +599,7 @@ PYCOLLAPSE
                 if [ $uiux_ec -eq 0 ]; then
                     echo "  ✅ Mechanical UI/UX consistency audit PASSED"
                 else
-                    echo "  ⚠️  UI/UX consistency audit found items to fix. Run: python3 scripts/design/uiux_audit.py docs/design/screens/ --fix"
+                    echo "  ⚠️  UI/UX consistency audit found items to fix. Run: python3 scripts/design/uiux_audit.py docs/design/screens/ --fix (and --mode app --style <profile>)"
                 fi
             fi
         else
@@ -688,16 +693,22 @@ PYCOLLAPSE
                 fi
             fi
         else
-            echo "  ❌ Component showcase missing — STEP 1.5 requires docs/design/components/index.html before screen assembly."
-            GATE_FAILED=1
+            if is_small_scale; then
+                echo "  ⚠️  Component showcase not staged (optional on M04-LITE / Small; required for Medium+)"
+            else
+                echo "  ❌ Component showcase missing — Step 1B requires docs/design/components/index.html before screen assembly."
+                GATE_FAILED=1
+            fi
         fi
 
         # 10. Wireflow Interaction Scenarios (docs/specs/wireflows/*.md)
         scenario_count=$(find docs/specs/wireflows docs/design/scenarios -type f -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
         if [ "${scenario_count:-0}" -ge 1 ]; then
             echo "  ✅ Wireflow Interaction Scenarios verified (found ${scenario_count} scenario runbook(s) in docs/specs/wireflows/)"
+        elif is_small_scale; then
+            echo "  ⚠️  Wireflow Interaction Scenarios not staged (optional on M04-LITE / Small; required for Medium+)"
         else
-            echo "  ❌ Wireflow Interaction Scenarios missing — STEP 2.5 requires a SCENARIOS_WFxx.md per wireflow screen."
+            echo "  ❌ Wireflow Interaction Scenarios missing — Step 2.5 requires a SCENARIOS_WFxx.md per wireflow screen."
             GATE_FAILED=1
         fi
     fi

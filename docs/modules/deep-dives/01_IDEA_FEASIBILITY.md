@@ -156,7 +156,7 @@ The gate reconciles both directions: `GO` at avg <3.5 fails; `CONDITIONAL_GO` wi
 **Kill**: velocity <30% of milestone scope after 4 wks · ≥50% beta testers wouldn't use it free · COGS/user >50% ARPU · regulatory dead-end. **Pivot**: beta churn >50%/30d · timeline slip >30% · sync corruption → online-first · price war → niche repositioning. Review at M06 Week 4 & 8 and M07 beta week 2 (Small: M06 Day 10).
 
 ### Step 5 — Scale Classification (High-Water Mark) & Routing
-P0-only counting; highest single dimension tier wins. Small (1–5 P0, <4wk) → `PROJECT_LITE.md`. Solo SaaS (6–15 P0, billing) → M00-lite first, skips M03/M11. Client Medium (6–15 P0, contract, 1 PIC) → M03 SOW+DP mandatory. Large (16–25 P0, migration) → full PRD/FSD/M08, solo under a signed `docs/pm/SOLO-CAPACITY-RISK-ACCEPTANCE.md` (classifier exit 5). Enterprise (>25 P0, explicit non-delegable formal assurance, or legacy-core) → **no solo coding, A-Series**. Baseline privacy duties (including UU PDP) alone do not trigger Enterprise. Routing/timelines: `references/playbooks/SCALE_WORKFLOWS.md`.
+P0-only counting; highest single dimension tier wins. Small (1–5 P0, <4wk; standard `auth-only` login permitted without financial mutations/high-risk PII) → `PROJECT_LITE.md`. Solo SaaS (6–15 P0, billing) → M00-lite first, skips M03/M11. Client Medium (6–15 P0, contract, 1 PIC) → M03 SOW+DP mandatory. Large (16–25 P0, migration) → full PRD/FSD/M08, solo under signed `docs/pm/SOLO-CAPACITY-RISK-ACCEPTANCE.md` (exit 5) or `Team-Size: 2+` with human `Team-Confirmed-By:` (exit 0). Enterprise splits by cause: `>25 P0` capacity-only (no non-delegable obligation) → **Phased Build** in Release Waves `≤15 P0/wave` along `M00–M13`; explicit non-delegable formal assurance or legacy-core at any size → **no solo coding, A-Series (`A00–A04`, exit 2)**. Baseline privacy duties (including UU PDP) alone do not trigger Enterprise. Routing/timelines: `references/playbooks/SCALE_WORKFLOWS.md`.
 
 Post-gate (`GO`/`CONDITIONAL_GO`, carrying its `Mitigation:`), using the shipped templates: `docs/pm/RISK_REGISTER.md` (`RISK_REGISTER_TEMPLATE.md`; mitigate ≥6, also accepted as M03's risk artefact) · `docs/pm/BACKLOG.md` (`BACKLOG_TEMPLATE.md`; RICE) · `docs/pm/OKR.md` (`OKR_TEMPLATE.md`). Roadmap, milestones, resource allocation (70-20-10) → `PROJECT_STATE.md` §1–§2.
 
@@ -182,7 +182,7 @@ M01 is **not** a stop point: after the brief passes the gate, chain into Module 
 - [ ] Legal compliance planned; commercial model uses discounted intent + COGS benchmarks
 - [ ] Assumption register with kill thresholds; 5–7 competitors, uniqueness checked
 - [ ] Decision-critical assumptions tagged by risk lens and ranked; each planned experiment has a falsifiable threshold; pre-mortem's top causes link to assumptions or mitigations
-- [ ] `PROJECT_STATE.md` updated; all 8 Intake fields answered (`Intake-Status: ANSWERED`)
+- [ ] `PROJECT_STATE.md` updated; all 9 Intake fields answered (6 core + 3 escalation; `Intake-Status: ANSWERED`)
 
 **Gate verification (MANDATORY)**: paste the raw output of `./scripts/gates/validate-gate.sh M01`. Exit 0 = passed · 1 = incomplete, fix and re-run · 4 = `PROVISIONAL_PENDING_M00` (M00 research outstanding — not passed, do not chain onward).
 

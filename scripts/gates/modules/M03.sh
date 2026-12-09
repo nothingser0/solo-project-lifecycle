@@ -7,6 +7,7 @@
 # --- gate_M03 ------------------------------------------------------
 gate_M03() {
     echo "=== M03: Legal SOW & Charter Checklist ==="
+    check_intake_gate || true
     target_sow="contracts/SOW_CONTRACT.md"
     [ -f "$target_sow" ] || target_sow="docs/pm/SOW_CONTRACT.md"
     [ -f "$target_sow" ] || target_sow="contracts/SOW_SMB.md"
@@ -70,7 +71,7 @@ gate_M03() {
     nda_file="contracts/NDA.md"
     [ -f "$nda_file" ] || nda_file="docs/pm/NDA.md"
     if [ -f "$nda_file" ]; then
-        if grep -iE "(signed by|signed|party|disclosing|receiving)[[:space:]]*:" "$nda_file" | grep -qiE "(claude|chatgpt|gpt[0-9._-]*|openai|anthropic|copilot|gemini|llama|assistant|agent|bot|llm|ai assistant)"; then
+        if grep -iE "(signed by|signed|party|disclosing|receiving)[[:space:]]*:" "$nda_file" | grep -qiE "$AI_MODEL_NAME_RE"; then
             echo "  ❌ $nda_file names a model as a signing party - the agent may draft the NDA, never sign it."
             GATE_FAILED=1
         fi
@@ -199,9 +200,8 @@ gate_M03() {
             sig_blank=$(grep -cE "^[[:space:]]*(Signature|Signed|Name|Title|Date)[[:space:]]*:[[:space:]]*(_+|-+|\.+|\[[[:space:]]*\][[:space:]]*)?$" "$target_sow" 2>/dev/null || true)
             # A model may draft the contract, never be a party to it. Same rule as the NDA check
             # above and as M09/M10/M11/A00/A01/A04.
-            m03_model='(claude|chatgpt|gpt[-_.0-9]|openai|anthropic|copilot|gemini|deepseek|llama|bard|ai agent|llm)'
             m03_model_signer=$(grep -iE "^[[:space:]]*(Signature|Signed|Signed by|Name|Party)[[:space:]]*:" "$target_sow" 2>/dev/null \
-                | grep -iE "$m03_model" | head -2 || true)
+                | grep -iE "$AI_MODEL_NAME_RE" | head -2 || true)
             if [ -n "$m03_model_signer" ]; then
                 echo "  ❌ The SOW names a model as a signing party - the agent may draft the contract, never sign it."
                 printf '%s\n' "$m03_model_signer" | sed 's/^/       /' | cut -c1-110
@@ -211,7 +211,7 @@ gate_M03() {
             # one side only is not a contract; a date left as YYYY-MM-DD is not a date.
             m03_human_sigs=0
             m03_no_date=""
-            for party in DEVELOPER CLIENT "Solo Dev" "Klien" "Client" "Developer"; do
+            for party in DEVELOPER CLIENT "Solo Dev" "Klien"; do
                 block=$(awk -v who="$party" '
                     tolower($0) ~ ("^[#*[:space:]]*" tolower(who) "[[:space:]]*$") { inside = 1; next }
                     inside && (/^#{1,4} / || $0 ~ "^[#*[:space:]]*(DEVELOPER|CLIENT|Solo Dev|Client|Developer|Klien)[[:space:]]*$") { inside = 0 }
@@ -225,7 +225,7 @@ gate_M03() {
                     | sed -E 's/[[:space:]]{2,}.*$//' | tr -d '*')
                 date=$(printf '%s' "$block" | grep -oE "[0-9]{4}-[0-9]{2}-[0-9]{2}" | head -1 || true)
                 [ -z "$name" ] && continue
-                printf '%s' "$name" | grep -qiE "$m03_model" && continue
+                printf '%s' "$name" | grep -qiE "$AI_MODEL_NAME_RE" && continue
                 if printf '%s' "$date" | grep -qE "[0-9]{4}-[0-9]{2}-[0-9]{2}" || printf '%s' "$date" | grep -qiE "[0-9]{1,2}[[:space:]]*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)"; then
                     m03_human_sigs=$((m03_human_sigs + 1))
                 else

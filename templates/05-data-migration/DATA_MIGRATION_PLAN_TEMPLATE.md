@@ -71,6 +71,15 @@ To preserve personal data confidentiality in accordance with UU PDP No. 27/2022 
 - **Pre-Flight Dry Run Mode**:
   - The migration script must support `--dry-run` flag to execute data validation, parse checking, and FK integrity verification without issuing `COMMIT`.
   - Staging/Production logs must demonstrate a successful dry-run run prior to actual batch write execution.
+- **Idempotency, Resumable Batching & Sequence Reset**:
+  - Keep schema DDL and data DML in separate scripts; never mix table alterations with bulk data loads.
+  - Enforce natural-key idempotency (`UNIQUE (legacy_id)` with `ON CONFLICT (legacy_id) DO UPDATE`) so re-running the ETL after a partial failure never duplicates rows.
+  - Load large datasets in bounded primary-key chunks (500–1,000 rows per transaction with `SET LOCAL lock_timeout = '2s'`), writing checkpoints only **after** each batch commits.
+  - After bulk inserts that preserve explicit integer/serial IDs, reset target sequences (`SELECT setval(pg_get_serial_sequence(...), COALESCE(MAX(id), 1))`) so subsequent app inserts never collide.
+- **Cutover & Delta-Sync Window (M08 Staging → M10 Production)**:
+  - Cutover mode: `[Freeze Window (hard cutover) / Incremental Delta-Sync (updated_at > watermark)]`
+  - Freeze / delta watermark timestamp & owner: `[YYYY-MM-DD HH:MM TZ — Client PIC]`
+  - Keep legacy system read-only or retain raw export archives for 30 days post-cutover as an audit fallback.
 - **Rollback & Snapshot Protocol**:
   - Point-in-time database snapshot/dump command: `pg_dump -Fc ... > pre_migration_backup.dump`
   - Rollback execution command: `pg_restore --clean ... pre_migration_backup.dump`

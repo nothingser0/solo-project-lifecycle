@@ -120,7 +120,7 @@ M04 Step 0 - AI agent workflow:
 2. Read files: docs/design/inspiration/*.png
    Visual confirmation: patterns match notes.md analysis
 
-3. Generate file: DESIGN.md (staged at docs/harness-root/DESIGN.md)
+3. Generate file: DESIGN.md (live at project root ./DESIGN.md)
    Content: colors, typography, spacing from extracted patterns
    Format: Matches reference aesthetic
 

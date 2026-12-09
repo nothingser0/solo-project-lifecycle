@@ -34,10 +34,8 @@ w("docs/specs/FSD.md",
   "# FSD\n\n- REQ-01 login\n- REQ-02 create order\n- REQ-03 receipt\n"
   "\n| SCR-001 | login |\n| SCR-002 | orders |\n| SCR-003 | receipt |\n")
 
-# ---- POLISH: check the ready box, drop the not-ready option ---------------------------------
-polish = polish.replace(
-    "**Conclusion**: [ ] READY (0 blocking tells) · [ ] NOT READY ([X] blocking tells open)",
-    "**Conclusion**: [x] READY (0 blocking tells)")
+# ---- POLISH: check the ready box, drop the not-ready / pending option -----------------------
+polish = re.sub(r"\*\*Conclusion\*\*:[^\n]*", "**Conclusion**: READY (0 blocking tells)", polish)
 polish = re.sub(r"\[([^\]]*)\]", lambda m: "N/A" if "blocking" in m.group(1) else "done", polish)
 
 # ---- SECURITY: tick SECURITY PASS, drop the rejected option ---------------------------------

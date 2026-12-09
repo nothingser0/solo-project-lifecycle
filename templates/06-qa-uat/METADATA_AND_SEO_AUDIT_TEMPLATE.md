@@ -4,7 +4,7 @@
 > **Purpose**: Metadata is the part of the product users see *before* they arrive. A wrong canonical, a duplicate title, or a missing `og:image` is invisible in local dev and expensive in production.
 > **Output Location**: `docs/qa/METADATA_AUDIT.md`
 > **Rule**: every row is PASS/FAIL with **evidence** (the exact tag, the debugger output, or a screenshot). "Looks fine" is not evidence.
-> **Source**: Adapted from `ibelick/ui-skills` (MIT) — the 8-category priority model.
+> **Source**: Adapted from `ibelick/ui-skills` (MIT) — the 8-category priority model — with AI crawler policy and title-link nuance curated from `addyosmani/web-quality-skills` (MIT).
 
 **Project**: [name] · **Environment**: staging / production · **Auditor**: [name] · **Date**: [YYYY-MM-DD]
 
@@ -69,6 +69,8 @@ the page reads like every other page.
 
 Fix the template, not the pages: a CTA appended site-wide is a template artifact, and rewriting 200 descriptions by hand reproduces it.
 
+> **Length heuristic note**: 50–60 characters (title) and 150–160 characters (description) are rough lint proxies, not rigid pass/fail rules. Search engines measure pixel width and dynamically rewrite snippets or title links from on-page headings/content when the declared tag is vague or stuffed — prioritize clarity, specificity, and page-unique value over chasing exact character counts.
+
 ## 3. Canonical & indexing (high)
 
 | # | Check | Evidence | Status |
@@ -78,6 +80,17 @@ Fix the template, not the pages: a CTA appended site-wide is a template artifact
 | 3.3 | Robots meta matches actual access intent | | [ ] |
 | 3.4 | Preview/staging deployments are `noindex` by default | | [ ] |
 | 3.5 | Paginated pages have correct canonical behaviour (self-canonical, not all pointing at page 1) | | [ ] |
+| 3.6 | **Product-specific AI crawler policy** (`robots.txt`) matches documented client intent (see matrix below — no blanket AI-bot rules without confirming search vs training intent) | | [ ] |
+| 3.7 | `robots.txt` does **not** block rendering-critical assets (CSS, JS, fonts, or `/static/` bundles needed for crawlers to render the page) | | [ ] |
+
+**AI Crawler Control Matrix** *(verify current user-agent names against vendor docs before deploying)*:
+
+| Crawler Category | Representative User-Agents | Impact of `Disallow: /` |
+| :--- | :--- | :--- |
+| **Search / Live Retrieval** | `OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `Claude-User` | Removes or degrades visibility in AI search answers & live citations |
+| **Model Training** | `GPTBot`, `ClaudeBot`, `Google-Extended` | Opts out of model training (`Google-Extended` does **not** affect standard Google Search indexing) |
+
+Never block Search/Retrieval crawlers accidentally when the client only wanted to opt out of model training (or vice versa). Record the client's explicit policy decision here.
 
 ## 4. Social cards (high)
 
@@ -142,8 +155,9 @@ Search guidance changes, and several widely-repeated recommendations are dead. T
 | "Add `<meta name="geo.position">` / HTML geotargeting" | Google **ignores** locational meta tags and geotargeting attributes. |
 | "hreflang is a ranking signal" | It is a **hint**, not a directive. Present it as annotation, never as ranking weight. |
 | "`llms.txt` / chunking / AI-rephrasing improves AI-search visibility" | Rejected by Google's own guidance. Treat community advice that contradicts a primary source as unproven. |
+| "Lighthouse Agentic Browsing / WebMCP boosts search ranking" | Agentic Browsing signals (accessibility tree, optional `llms.txt`, WebMCP) are technical agent-interoperability checks, **not** search-ranking or AI-citation guarantees (see `patterns/execution/CLAUDE_SEO_GENERATIVE_ENGINE_OPTIMIZATION_PATTERN.md` and `patterns/qa/WEB_QUALITY_EVIDENCE_PATTERN.md`). |
 
-**Every statistic in this report carries its source and the date you checked it.** A figure with no date cannot be distinguished from a figure that was true three years ago — and SEO reports are full of both.
+**Every statistic in this report carries its source and the date you checked it.** A figure with no date cannot be distinguished from a figure that was true three years ago — and SEO reports are full of both. Keep technical crawl/index checks strictly separate from ranking authority: never fabricate ranking scores or promise ranking gains, and mark indexation/ranking outcomes as pending search-engine validation after deploy.
 
 ## 8. Tool boundaries (critical)
 

@@ -263,6 +263,9 @@ Client decision: Approved / Deferred to Phase 2
 - Open-source libraries remain under original licenses
 - Listed in `package.json` / `composer.json`
 
+**Pre-Existing / Background Developer IP**:
+- Reusable boilerplates, utility scripts, and pre-existing tools created by the Vendor outside this project remain Vendor property; Client receives a perpetual, non-exclusive, royalty-free license to use them as embedded in the delivered software upon final payment.
+
 **Vendor Portfolio Rights**:
 - Vendor may showcase project in portfolio (with client permission)
 - Client logo/name usage requires written approval
@@ -352,21 +355,22 @@ If terminated mid-M2: Client pays 30% + pro-rated M2 work
 
 ## Signatures
 
-**CLIENT**:
+#### CLIENT
+Name: [Client PIC Name]
+Title: [Client Title]
+Company: [Client Company Name]
+Date: [YYYY-MM-DD]
+Signature: [Client Signature / e-Meterai Reference]
 
-Name: _________________________________  
-Title: _________________________________  
-Company: _________________________________  
-Date: _________________________________  
-Signature: _________________________________
+#### DEVELOPER
+Name: [Your Name]
+Title: [Developer Title]
+Company: [Developer / Studio Name]
+Date: [YYYY-MM-DD]
+Signature: [Developer Signature / e-Meterai Reference]
 
-**VENDOR**:
-
-Name: _________________________________  
-Title: _________________________________  
-Company: _________________________________  
-Date: _________________________________  
-Signature: _________________________________
+### M03 Commercial Gate Confirmation (Human-Only)
+- [ ] DP (Milestone 1) received in bank account — Date/Time: [YYYY-MM-DD] HH:MM WIB — Amount: Rp [Amount] — Confirmed By: [Your Name]
 
 ---
 
@@ -520,18 +524,18 @@ Invoice: 7 days payment terms
 SIGNATURES
 
 CLIENT:
-Name: John Doe
+Name: Budi Santoso
 Title: Operations Manager
 Company: ABC Retail Sdn Bhd
-Date: October 4, 2024
-Signature: ___________________
+Date: 2026-10-04
+Signature: Signed via e-Meterai (REF-001)
 
-VENDOR:
-Name: Jane Smith
+DEVELOPER:
+Name: Sari Rahma
 Title: Founder
 Company: XYZ Tech
-Date: October 4, 2024
-Signature: ___________________
+Date: 2026-10-04
+Signature: Signed via e-Meterai (REF-002)
 ```
 
 ---

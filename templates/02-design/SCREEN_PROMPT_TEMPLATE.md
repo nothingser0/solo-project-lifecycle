@@ -1,7 +1,7 @@
 # UI Generation Prompt: [SCREEN_ID] — [SCREEN_TITLE]
 
 > **Purpose**: Standalone generation prompt to copy-paste into AI prototyping tools (v0.dev, Google Stitch, Bolt.new, Claude Artifacts) or feed to an autonomous frontend agent.
-> **Source Documents**: `docs/specs/DESIGN_SPEC.md` and `docs/harness-root/DESIGN.md`
+> **Source Documents**: `docs/specs/DESIGN_SPEC.md` and `./DESIGN.md`
 > **Artifact Storage**: Save exported code/components into `docs/design/screens/[screen-id-lowercase]/`
 
 ---

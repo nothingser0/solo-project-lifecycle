@@ -3,7 +3,7 @@
 > **Module**: M02 (Discovery & Scope) — turn raw interview / workshop / kickoff notes into records that survive
 > **Output Location**: `docs/pm/meetings/YYYY-MM-DD_<topic>.md`
 > **Source**: Adapted from `luckybajaj22031996/pm-ba-claude-skills` (MIT) — the decisions / action items / open questions separation and the "never fabricate a decision" rule. Rewritten for this framework.
-> **Companion**: `MEETING_CADENCE_GUIDE.md` (which meetings exist) · `INTERVIEW_GUIDE_TEMPLATE.md` (the instrument that produces these notes) · `COMMUNICATION_PLAN_TEMPLATE.md`
+> **Companion**: `templates/03-governance/COMMUNICATION_PLAN.md` (meeting cadence & channels) · `INTERVIEW_GUIDE_TEMPLATE.md` (the instrument that produces these notes) · `templates/03-governance/DECISION_LOG_TEMPLATE.md`
 
 ---
 

@@ -28,9 +28,9 @@ List only integrations and critical user journeys in the locked FSD, threat mode
 
 ### 3. SIT Test Matrix
 
-| Test ID | Requirement / risk ID | Module / Service | Test Scenario | Expected Result | Applicability (Y/N + reason) | Result (PASS / FAIL / BLOCKED / N/A) | Evidence |
-
 > **Coverage rule (gate-enforced)**: every `REQ-xx` from the PRD/FSD and every `SCR-xx` from `SITEMAP.md` must appear in the Requirement column, so nothing ships untested. At least one row must exercise a sad/edge path (invalid input, unauthorised access, empty state, timeout) — a suite of happy paths signs off the happy path only.
+
+| Test ID | Requirement / risk ID | Module / Service | Test Scenario | Expected Result | Applicability (Y/N + reason) | Result (PASS / FAIL / BLOCKED / N/A) | Evidence |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
 | SIT-01 | [ID] | [API / core flow] | [Valid and invalid contract cases] | [FSD / acceptance criteria] | [Y/N + reason] | [record after execution] | [command / artifact] |
 | SIT-02 | [ID] | [Authorization boundary] | [Access as a distinct unauthorized principal, if applicable] | [No unauthorized data or side effect] | [Y/N + reason] | [record after execution] | [command / artifact] |
@@ -39,6 +39,22 @@ List only integrations and critical user journeys in the locked FSD, threat mode
 | SIT-05 | [ID] | [Data lifecycle] | [Create/read/update/delete and boundary cases] | [Expected state and data isolation] | [Y/N + reason] | [record after execution] | [query / assertion] |
 
 Add rows for every in-scope P0 acceptance criterion and material threat scenario. Every N/A needs a reason; a blocked or untested applicable row prevents SIT PASS. Never pre-mark a template row as passed.
+
+### 3b. UI Component Edge-Case Stress Harness *(optional — M06/M07, adapted from `jakubkrehel/skills` `break`, MIT)*
+
+For high-risk or reusable UI components (cards, tables, forms, modals, nav strips), render one isolated component on a temporary client-only scratch route (`"use client"` in Next.js) inheriting the app's real fonts, CSS, and providers — zero simulated token swaps, zero live production state — and stress only the axes whose cue matches the component's props (record dropped axes):
+
+- **Content length** *(when rendering external/user/CMS text)*: empty string, 1 word, typical copy, multi-sentence wrap, and 1 unbreakable 60-char URL/compound token.
+- **Content shape** *(user/multi-locale text)*: solo & inline emoji, RTL text, mixed LTR/RTL, diacritics/tall scripts, and aligned tabular numerals.
+- **Quantity** *(repeating lists/grids/tags)*: `0` items (empty state), `1` item, realistic count, and `10x` realistic count (scroll/pagination/sticky survival).
+- **Container** *(always — use fixed-width boxes on one page rather than resizing the viewport one by one)*: `320px` narrow, squeezed flex/grid sibling (`min-content` blowout), and very wide unbounded container.
+- **State** *(only states accepted as props)*: loading, error, disabled — let the reviewer test hover/Tab focus live rather than simulating it.
+- **Environment** *(toggled live by reviewer, never faked with extra CSS classes)*: OS dark mode, 200% browser zoom, `prefers-reduced-motion`.
+- **Interrupted gestures** *(custom sliders, drag handles, horizontal control strips)*: add a second finger mid-drag, trigger `pointercancel` / `lostpointercapture` / window `blur`, or release outside the control — dragging state must clear cleanly so the **very next tap/drag works without a reload**, and every confirmed gesture fix gets a behavioral regression test.
+
+Report only **visibly observed** breaks (`"Text escapes right edge"`, never `"feels tight"` or predicted failures) and delete the scratch route + fixtures once reviewed.
+
+**Variant-Canvas & Preview Isolation Guardrails**: Never modify component source, exports, styles, or portal roots to make a preview harness work. Compare **one prop at a time** while holding wrapper, sample text, icons, theme, and spacing constant (e.g. vary `size` only on the default `variant`). Wrap interactive previews in mock providers/fixtures so previews never trigger live API calls or production writes (omit live examples when safe isolation is unavailable), and verify portals in their native roots across zoom levels. **Starter harness**: `templates/ui/component-stress-harness.tsx`.
 
 ---
 
@@ -116,6 +132,15 @@ For an iOS/Android app, list supported platforms and representative OS/device co
 | :--- | :--- | :--- | :---: | :--- |
 | [iOS / Android or N/A with reason] | [scenario] | [tool + command/version] | [PASS / FAIL / BLOCKED / N/A] | [artifact / run link] |
 
+### 4e. Accessibility & Metadata Audits (Step 7b)
+
+Record the status of `docs/qa/ACCESSIBILITY_AUDIT.md` (user-facing interfaces, including manual keyboard pass) and `docs/qa/METADATA_AUDIT.md` (public indexable web pages), or record `N/A` with a concrete reason when the surface is not applicable:
+
+| Audit | Artifact Path / Scope | Status (PASS / N/A + reason) | Evidence / Notes |
+| :--- | :--- | :---: | :--- |
+| **Accessibility Audit** | `docs/qa/ACCESSIBILITY_AUDIT.md` | [PASS / N/A + reason] | [manual keyboard pass + axe/Lighthouse evidence] |
+| **Metadata & SEO Audit** | `docs/qa/METADATA_AUDIT.md` | [PASS / N/A + reason] | [real staging URL social card + metadata evidence] |
+
 ---
 
 ### 5. Gate Recommendation
@@ -129,6 +154,8 @@ If and only if the conclusion is SIT PASS and all applicable exit criteria are e
 ---
 
 ### 6. SIT Sign-Off Sheet
+
+> **Signatory rule**: Client projects require both **Solo Lead Engineer** and **Client Single PIC** human signatures. **Solo SaaS / self-delivered (`Delivery: self`)** projects require the human **Solo Lead Engineer** signature and may mark Client Single PIC as `N/A (Solo SaaS)`. AI models/agents are never valid signatories.
 
 | Solo Lead Engineer | Client Single PIC (Review) |
 | :--- | :--- |

@@ -22,9 +22,9 @@ Never accept vague adjectives from clients or yourself. Replace each with measur
 
 ---
 
-## 2. The Edge-Case Triad (Mandatory for Every Feature)
+## 2. The 5-Surface Edge-Case & Recovery Catalog (Mandatory for Every Feature)
 
-Before marking any feature as "Scope Locked", verify how the system handles the 3 boundary states:
+Before marking any feature as "Scope Locked", verify how the system handles all 5 failure surfaces — specifying **not just error detection, but the exact user-facing message, data-preservation rule, and recovery path**, prioritized by `likelihood × impact`:
 
 ### A. Zero / Empty State
 - [ ] What does the user see when they have 0 records? (Clear empty state graphic + Call-to-Action button, not a blank white screen).
@@ -39,6 +39,18 @@ Before marking any feature as "Scope Locked", verify how the system handles the 
 - [ ] What happens if the user loses connection mid-transaction? (Client idempotency key prevents duplicate charges).
 - [ ] What happens if a third-party webhook fails or arrives out of order? (HMAC verification + deduplication table with replay defense).
 
+### D. Concurrency & Race State
+- [ ] What happens when a user double-clicks submit or two users edit the same record simultaneously? (Optimistic locking / version check, button disable during flight, explicit conflict resolution UX).
+- [ ] What happens if underlying data changes between page load and save? (Server re-validates authoritative state; never trust stale client totals or stock counts).
+
+### E. Boundary Offsets, Auth Expiry & Recovery Paths
+- [ ] Are exact range boundaries tested (`0`, `1`, `max`, `max + 1`, negative values, timezone/DST rollover, pagination end)?
+- [ ] What happens on expired session or permission revoked mid-form? (Preserve draft or re-auth cleanly without silent data loss).
+- [ ] Does every error state define **(1)** plain user message, **(2)** whether user input is preserved, and **(3)** the exact retry/recovery action?
+
+### F. Probabilistic / AI-Output Acceptance Criteria Guardrail
+- Deterministic rules use binary Given/When/Then scenarios. Any **rate-based or LLM-output requirement** (e.g. *"≥ 90% of summaries cite real fields"*) CANNOT be signed off with one GWT example — record the **named evaluation sample/dataset, pass threshold, and deterministic fallback behavior** before scope lock.
+
 ---
 
 ## 3. Ambiguity Sign-Off Gate
@@ -46,5 +58,5 @@ Before marking any feature as "Scope Locked", verify how the system handles the 
 | Check | Status | Notes |
 | :--- | :--- | :--- |
 | **Zero banned vague words in SOW / FSD** | `[PASS / FAIL]` | All performance, search, and export specs are quantified. |
-| **Empty, Extreme, and Network states defined** | `[PASS / FAIL]` | Edge-case behavior explicitly mapped per CRUD screen. |
+| **All 5 edge-case surfaces + recovery paths defined** | `[PASS / FAIL]` | Empty, Extreme, Network, Concurrency, and Boundary/Recovery mapped per flow; AI/probabilistic features carry an eval threshold. |
 | **Verified By** | `[Solo Dev]` | Date: `YYYY-MM-DD` |

@@ -67,30 +67,20 @@ Record the project-specific PRD/FSD acceptance-criterion IDs in the UAT workbook
 
 ---
 
-## Client Sign-Off
+## Signatures of the Parties (Client Sign-Off & Developer Acknowledgment)
 
 I, the undersigned, confirm that:
 1. I reviewed the recorded UAT results for the tested build and listed acceptance criteria
 2. I understand the remaining defects, residual risks, and approved exceptions recorded above
-3. My decision is the GO / NO-GO / PENDING decision selected above
-4. A GO permits progression to M10 release approval; this UAT record alone does not authorize production deployment
+3. My decision is recorded below; an APPROVED decision permits progression to M10 release approval (this UAT record alone does not authorize production deployment)
 
-**Client PIC Name**: _________________________________  
-**Signature**: _________________________________  
-**Date**: _________________________________
+- **UAT Decision**: `[PENDING — replace with APPROVED once signed]`
+- **Signed via**: `[meeting | email | WhatsApp]`
 
----
-
-## Developer Acknowledgment
-
-I confirm that:
-1. All S1/S2 bugs identified during UAT have been fixed
-2. The recorded UAT decision and residual risks are accurately reflected above
-3. Any deferred defect has an owner, target date, and authorized disposition; deployment still requires M10 approval
-
-**Developer Name**: _________________________________  
-**Signature**: _________________________________  
-**Date**: _________________________________
+| Role | Name | Title | Date | Signature |
+| :--- | :--- | :--- | :--- | :--- |
+| Client Single PIC | [Client PIC Full Name] | [Client Title] | [YYYY-MM-DD] | [Signed via channel] |
+| Solo Developer | [Your Name] | Independent Developer | [YYYY-MM-DD] | [Signed] |
 
 ---
 
@@ -172,21 +162,19 @@ Once UAT is approved:
 > Use this section INSTEAD of Client Sign-Off when `Delivery: solo` or `portfolio` (no external client).
 > **Rule (M09-LITE)**: Follow M09 scale/delivery routing. For solo/internal delivery, record one named self-tester; an external tester is recommended when available. Client delivery still requires the Client Single PIC's approval.
 
-**External Tester Name**: _________________________________
-**Relationship**: [colleague / friend / target-user proxy]
+**Solo / Self-Tester Name**: [Full Name]
+**Relationship**: [Self-tester (founder/developer) | colleague | target-user proxy]
 **Test Date**: [YYYY-MM-DD]
 
 **Solo Test Summary**:
-- Total Test Cases: _____
-- Test Cases Passed: _____
-- Critical (S1) Bugs Remaining: _____ (must be 0)
+- Total Test Cases: [N]
+- Test Cases Passed: [N]
+- Critical (S1) Bugs Remaining: [0] (must be 0)
 
-**Solo UAT Decision**:
-- [ ] **GO** - In-scope P0 criteria pass, no unresolved blocker, residual risks dispositioned
-- [ ] **NO-GO / PENDING** - Gaps remain; production release stays blocked
+**Solo UAT Decision**: `[PENDING — replace with APPROVED once self-test passes]`
 
-**Machine Validation Line** (required for M09-LITE gate):
+**Machine Validation Line** (for optional M09-LITE self-record; note `Delivery: solo|portfolio|internal` is waived automatically by `M09.sh`):
 ```
-UAT-Decision: PASS
-External-Tester: [Full Name]
+UAT-Decision: PENDING
+Self-Tester: [Full Name]
 ```

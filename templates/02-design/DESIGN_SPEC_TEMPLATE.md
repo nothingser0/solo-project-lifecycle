@@ -1,7 +1,7 @@
 # Design Specification & UI Wireflow (WCAG 2.2 AA)
 
 > **Purpose**: Full screen wireflows, interaction state definitions, responsive layout architectures, visual design tokens, and logic defense to freeze the user interface before entering Module 05 (Architecture & Specs).
-> **Input**: `docs/specs/COMPONENT_REQUIREMENTS.md`, `docs/specs/SITEMAP.md`, `docs/harness-root/DESIGN.md`
+> **Input**: `docs/specs/COMPONENT_REQUIREMENTS.md`, `docs/specs/SITEMAP.md`, `./DESIGN.md`
 > **Output**: `docs/specs/DESIGN_SPEC.md`
 
 ### Project Metadata
@@ -236,7 +236,7 @@ For landing, signup, onboarding, or paywall flows with an explicit conversion go
 | **Role**: [Client PIC / Product Owner / Founder] | **Role**: Solo Software Engineer |
 | **Date**: [YYYY-MM-DD] | **Date**: [YYYY-MM-DD] |
 
-⚠️ Remove every `_____` blank line above before declaring M04 complete — the gate rejects residual placeholder signatures.
+⚠️ Replace every bracketed placeholder and remove any blank signature underscores above before declaring M04 complete — the gate rejects residual placeholder signatures.
 
 ---
 

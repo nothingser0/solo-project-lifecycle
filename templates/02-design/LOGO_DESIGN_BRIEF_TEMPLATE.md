@@ -95,15 +95,14 @@ User handles logo generation and asset extraction:
    - [ ] **3:1 Contrast Shelf Test**: Verified against both light and dark surfaces.
    - [ ] **Anti-Slop Ban**: Free of generic category clichés (no shields/charts/piggybanks).
    - [ ] **Optical corrections applied** (§3): overshoot on curves, bone effect fixed on capsules, reversed variant thinned for irradiation, optical centring nudged up
-   - [ ] **Mechanical audit clean**: `python3 scripts/design/svg_audit.py assets/logo/*.svg` — zero FAIL, and every WARN either fixed or explained
+   - [ ] **Mechanical audit clean**: `python3 scripts/design/svg_audit.py docs/design/brand/*.svg` — zero FAIL, and every WARN either fixed or explained
    - [ ] **Real holes, not white paint**: negative-space counters use `fill-rule="evenodd"`, not white shapes on top
-5. Save SVG and PNG exports to `/assets/logo/`:
-   - `logo.svg` (Primary lockup)
-   - `logo-icon.svg` (Standalone mark)
-   - `logo-icon-small.svg` (Simplified small-size cut, if the main icon fails at 16px)
-   - `icon-512.png`
-   - `icon-192.png`
-   - `favicon.ico`
+5. Save production vector SVGs to `docs/design/brand/` (and optional PNG/ICO exports to `assets/logo/`):
+   - `docs/design/brand/logo.svg` (Primary lockup — required by M04 gate)
+   - `docs/design/brand/favicon.svg` (Standalone 16–32px vector favicon mark — required by M04 gate)
+   - `docs/design/brand/logo-horizontal.svg` (Horizontal lockup for topbars)
+   - `docs/design/brand/logo-dark.svg` (Dark-mode / reversed variant)
+   - Optional raster exports in `assets/logo/`: `icon-512.png`, `icon-192.png`, `favicon.ico`
 
 ---
 

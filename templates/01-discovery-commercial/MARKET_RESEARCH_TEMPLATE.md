@@ -139,6 +139,27 @@ Targeting 500 paying customers by Month 12:
 Is this target realistic with available marketing channels? [Yes/No]
 ```
 
+### 2.4 Multi-Framework Triangulation, Sensitivity & Source Calibration
+
+Market sizing is a calibrated range, never a single definitive number. Define the exact market boundary first (what is **included** vs **excluded**), triangulate across methods, and never present TAM as a revenue projection (projections derive strictly from SOM).
+
+| Method | Estimated Range (TAM / SAM / SOM) | Primary Driver / Source | Confidence |
+| :--- | :--- | :--- | :---: |
+| **Top-Down** | [Range] | [Official agency / industry report + year] | [High / Med / Low] |
+| **Bottom-Up** | [Range] | [Target units × annual ARPU] | [High / Med / Low] |
+| **Comparable / Analogous** *(optional)* | [Range] | [Public peer benchmark or adjacent market] | [High / Med / Low] |
+
+- **Convergence / Divergence Signal**: [Explain agreement; if Top-Down and Bottom-Up diverge by **≥ 10×**, diagnose the cause — scope mismatch, missing filter, or flawed source — never silently average them.]
+
+**Sensitivity Bounds**:
+
+| Varied Assumption | Low Case | Base Case | High Case |
+| :--- | :--- | :--- | :--- |
+| Active software budgeter rate (%) | [X]% → SAM: [Rp A] | [Y]% → SAM: [Rp B] | [Z]% → SAM: [Rp C] |
+| Year-1 obtainable share (% of SAM) | [X]% → SOM: [Rp A] | [Y]% → SOM: [Rp B] | [Z]% → SOM: [Rp C] |
+
+> **Source-Calibrated Confidence Rule**: **High** = statistical agencies (BPS, BI, OJK) or audited company filings; **Medium** = dated analyst reports or trade associations; **Low** = secondary aggregators, uncited blogs, or anecdotal quotes (always downgrade to `🔶 ASSUMPTION` and refuse unbounded fabrication when inputs are missing).
+
 ---
 
 ## 3. Industry Trend Analysis

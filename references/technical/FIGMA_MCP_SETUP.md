@@ -167,7 +167,7 @@ AI: get_design_context(nodeId from URL)
     → Extracts colors, typography, spacing, components
     
 # Auto-generates DESIGN.md
-DESIGN.md (staged at docs/harness-root/, deployed to root in M06):
+DESIGN.md (live at project root ./DESIGN.md from M04):
   - Color palette (from Figma variables)
   - Typography scale (from text styles)
   - Spacing system (from layout)

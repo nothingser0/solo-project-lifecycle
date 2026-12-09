@@ -28,7 +28,7 @@
    - Placing the `'use client'` directive at the top level of a page is PROHIBITED.
 3. **Isolating `'use client'` to Leaf Components**:
    - Use `'use client'` only on the smallest components that genuinely require browser interaction (`useState`, `useEffect` hooks, or `onClick` events), such as interactive buttons or signature canvases.
-3. **Disciplined State Management**:
+4. **Disciplined State Management**:
    - Use *Discriminated Unions* to manage mutation/data states:
      ```typescript
      type RequestState<T> =
@@ -37,13 +37,13 @@
        | { status: "error"; message: string }
        | { status: "success"; data: T };
      ```
-4. **Hydration-Free First (Server-First Rendering)**:
+5. **Hydration-Free First (Server-First Rendering)**:
    - If a view is correct without hydration, it MUST NOT be hydrated. `'use client'` is an exception recorded per leaf component in `VERIFY_LOCAL.md` §4C, never the default.
    - No non-deterministic value may be produced during the initial render: `Date.now()`, `new Date()`, `Math.random()`, `crypto.randomUUID()`.
    - `localStorage` / `sessionStorage` / `window` / `matchMedia` are read **after** mount (`useEffect`) or, preferably, never — server-readable cookies/session replace them.
    - Every date/number formatter passes an explicit `locale` **and** `timeZone` (`new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta' })`); bare `toLocaleString()` is PROHIBITED because server and client ICU builds disagree.
    - Prefer server round-trips over client state for sorting, filtering, and pagination (URL search params).
-   - `suppressHydrationWarning` is permitted only for a single known-unknowable node — never to silence an undiagnosed mismatch or an entire subtree.
+   - `suppressHydrationWarning` is permitted only for a single known-unknowable node accompanied by an inline `// hydration-exempt: <reason>` marker — never to silence an undiagnosed mismatch or an entire subtree.
    - Full decision ladder: `references/technical/HYDRATION_FREE_RENDERING.md`.
 
 ---
@@ -135,12 +135,11 @@
 10. **Zero Tech Stack Leaks in UI Copy**:
     - End users care about solving their domain problem, not your software dependencies. Never include internal tech stack names (`Supabase Auth`, `Next.js 16`, `Prisma`, `PostgreSQL`, `Tailwind CSS`) in customer-facing UI badges, footers, tooltips, or form helper text. Speak strictly in authentic domain language.
 11. **Prohibited Raw Native `<select>` for Filter Pills & Rich Dropdowns**:
-    - Using native unstyled `<select>` tags for interactive filter pills, floor pickers, or action menus is STRICTLY PROHIBITED. Native options cannot be rounded by CSS and render as crude, sharp-cornered 90-degree OS rectangles with zero shadows.
-    - All filter selectors and dropdown menus MUST be authored as custom floating Popover/DropdownMenu components (e.g. Radix UI, Headless UI, or custom floating `<div>`) featuring:
-      - `rounded-2xl` matching the system border radius
-      - Soft multi-layer elevation shadow (`shadow-xl shadow-slate-200/50`)
-      - Clean floating offset (`mt-2`) and subtle border (`border border-slate-100`)
-      - Smooth enter/exit transition (`duration-150 ease-out`) and soft hover items (`hover:bg-slate-50 rounded-xl px-3 py-2`).
+    - Using native unstyled `<select>` tags for interactive filter pills, category pickers, or action menus is STRICTLY PROHIBITED. Native options cannot be styled consistently across OSes and break the locked design system.
+    - All filter selectors and dropdown menus MUST be authored as custom floating Popover/DropdownMenu components (e.g. Radix UI, Headless UI, or custom floating `<div>`) using semantic tokens from `DESIGN.md`:
+      - Border radius locked to `DESIGN.md` (`var(--radius-md)` / `var(--radius-sm)`)
+      - Elevation shadow and border locked to `DESIGN.md` semantic tokens (`bg-popover`, `border-border`)
+      - Clean floating offset (`mt-2`) and smooth enter/exit transition (`duration-150 ease-out`) with semantic hover states (`hover:bg-accent`).
 12. **Mandatory Micro-Interactions & Motion Transitions**:
     - Every interactive element MUST implement tactile micro-interactions (per `references/design/UI_MOTION_GUIDELINES.md` and `templates/ui/motion-tokens.css`):
       - **Hover**: Subtle background tint and elevation change (`transition-all duration-150 ease-out`).
@@ -154,16 +153,16 @@
 14. **Authentic Authentication vs Fake Link Navigation**:
     - Login, registration, and password recovery forms must execute genuine authentication actions (calling Supabase Auth / NextAuth / API handlers, managing session tokens/cookies, handling invalid credential states, and displaying loading spinners).
     - Wrapping a submit button in a client `<Link href="/dashboard">` without validating credentials is a CRITICAL SECURITY & LOGIC DEFECT that leads to infinite redirect loops in production.
-    - Login screens MUST include "Ingat Saya" (Remember Me checkbox) and "Lupa Kata Sandi" (Forgot Password link).
+    - Login screens SHOULD include "Remember Me" and "Forgot Password" links whenever required by `FSD.md` / `SITEMAP.md`.
 15. **Interactive Control Integrity (Zero Dead Buttons)**:
     - Every button rendered in topbars, headers, cards, and toolbars MUST be wired to an authentic event handler (`onClick`, form submit, or state toggle).
-    - Notification bells: MUST toggle an interactive popover/dropdown displaying recent alerts or a clean empty state; rendering an unresponsive icon button is PROHIBITED.
-    - Quick action buttons (e.g. "Catat Meter"): MUST open the designated action modal directly instead of redirecting awkwardly.
-    - Desktop navigation shell: MUST support responsive expand/collapse toggle for screen efficiency.
+    - Notification bells (if in scope): MUST toggle an interactive popover/dropdown displaying recent alerts or a clean empty state; rendering an unresponsive icon button is PROHIBITED.
+    - Primary quick action buttons: MUST open the designated action modal or route directly per `DESIGN_SPEC.md`.
+    - Desktop navigation shell: MUST support responsive expand/collapse toggle when specified by the locked shell archetype.
 16. **Authentic Media & Document Previews (Zero `example.com` Links)**:
     - Receipts, proof of payment, and document attachments must render within an in-app lightbox/modal previewer.
     - Hardcoding or seeding broken mock URLs (`https://example.com/receipts/...` or `placeholder.com`) is PROHIBITED.
-    - Creation modals for expenses/invoices must provide authentic file upload handling (or local base64/file object simulation), never bare text inputs for manual URL typing.
+    - Creation modals for records with attachments must provide authentic multipart/presigned upload handling to object storage (storing only the resulting object URL — **never** storing raw base64 data URLs in database columns, per `AGENTS.md` §1 #9), never bare text inputs for manual URL typing.
 17. **Modern SaaS Landing Page Standard (The 6-Section Mandate)**:
     - A public landing page (`SCR-01`) must never be a hollow 100-line hero with 3 static text cards. It must deliver an engaging, modern presentation comprising:
       1. High-impact Hero with value proposition, subheadline, dynamic CTA, and trust signal badge.
@@ -176,7 +175,7 @@
     - Every role (Owner, Manager, Staff, Member/Tenant) defined in `FSD.md` Section 4.0 must have strictly segregated capabilities:
       - **Backend Defense-in-Depth**: Every Server Action, Route Handler, or API mutation must verify the caller's role before execution. Unauthorized attempts must reject immediately with `403 Forbidden` (or throw an unauthorized error). Never rely solely on frontend element hiding.
       - **Sensitive UI Masking**: Lower roles (e.g. Staff/Operator) MUST NOT see executive financial figures (gross revenue, net profit, occupancy financial yield), settings, bank account configurations, or staff management. These components must be conditionally masked or hidden based on session role.
-      - **Dedicated Operational Views**: Staff members must be routed to their dedicated operational workspace (e.g. `/staff` or `/ops/workspace`) focused on daily tasks, meter logs, and maintenance tickets, rather than viewing a crippled, disabled-state Owner dashboard.
+      - **Dedicated Operational Views**: Staff members must be routed to their dedicated operational workspace (e.g. `/staff` or `/ops/workspace`) focused on daily tasks and assigned workflows, rather than viewing a crippled, disabled-state Owner dashboard.
 19. **Visual Asset & Card Imagery Preservation**:
     - When inspiration benchmarks display photographic cards (e.g. room photo thumbnails, property covers, product cards, user profile pictures), the implemented frontend components MUST retain matching image elements (`<img>` or Next.js `<Image>`) with proper aspect ratios (`aspect-video`, `aspect-[4/3]`, `aspect-square`) and `object-cover`.
     - Flattening media-rich cards into text-only boxes or substituting photographic user avatars with raw monochrome initial text circles (`PK`, `BS`) is STRICTLY PROHIBITED as Card Slop. Use curated high-resolution photo URLs or local assets in `public/images/`.

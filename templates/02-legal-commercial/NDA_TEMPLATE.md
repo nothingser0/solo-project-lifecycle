@@ -53,6 +53,9 @@ Confidential Information does not include information that:
 2. Was already in the rightful possession of the Receiving Party prior to disclosure.
 3. Is independently developed by the Receiving Party without reference to or reliance upon the Disclosing Party's Confidential Information.
 4. Is rightfully received from a third party without duty of confidentiality.
+5. Must be disclosed pursuant to a valid court order, statute, or regulatory demand, provided the Receiving Party gives prompt prior written notice (where legally permitted) to allow the Disclosing Party to seek protective relief.
+
+*No Implied Rights or Hidden Restrictions*: Nothing in this Agreement grants any intellectual property license or assignment, nor creates any exclusivity, non-compete, or non-solicitation obligation between the Parties.
 
 ---
 
@@ -61,6 +64,7 @@ Confidential Information does not include information that:
 Upon written request by the Disclosing Party or upon termination of the business engagement:
 1. The Receiving Party shall promptly return or permanently delete all copies of Confidential Information stored on local workstations, staging servers, or development databases.
 2. If personal data is involved, data deletion and anonymization must comply with Article 8 of Law No. 27 of 2022 (UU PDP).
+3. Notwithstanding the above, the Receiving Party may retain copies solely as required by applicable law, tax/audit compliance, or automated encrypted archival backups, provided such retained copies remain subject to the confidentiality obligations of this Agreement.
 
 ---
 
@@ -74,18 +78,24 @@ Upon written request by the Disclosing Party or upon termination of the business
 ## 7. Governing Law & Dispute Resolution
 
 1. This Agreement is governed by and construed in accordance with the laws of the Republic of Indonesia.
-2. Any dispute arising from this Agreement shall first be resolved through good-faith amicable negotiation within 30 calendar days, failing which the dispute shall be submitted to the jurisdiction of the District Court of [Jakarta / Client Domicile].
+2. Any dispute arising from this Agreement shall first be resolved through good-faith amicable negotiation within 30 calendar days, failing which the dispute shall be submitted to the jurisdiction of the District Court (Pengadilan Negeri) of [Developer's Domicile / Agreed Jurisdiction].
 
 ---
 
 ## 8. Signatures
 
-Executed in duplicate, each holding equal legal force.
+Executed in duplicate, each holding equal legal force *(Duty Stamp Rp 10,000 / e-Meterai)*.
 
-| Disclosing / Receiving Party (Client) | Disclosing / Receiving Party (Developer) |
-| :---: | :---: |
-| [Client Company Name] | Independent Software Consultant |
-| *(Duty Stamp Rp 10,000 / e-Meterai)* | *(Duty Stamp Rp 10,000 / e-Meterai)* |
-| **Name**: [Client Authorized Name] | **Name**: [Your Name] |
-| **Title**: [Director / Title] | **Title**: Lead Software Consultant |
-| Date: _____________________ | Date: _____________________ |
+#### CLIENT
+Party: [Client Company Name] (Disclosing / Receiving Party)
+Signed by: [Client Authorized Name]
+Title: [Director / Title]
+Date: [YYYY-MM-DD]
+Signature: [Client Signature / e-Meterai Reference]
+
+#### DEVELOPER
+Party: Independent Software Consultant (Disclosing / Receiving Party)
+Signed by: [Your Name]
+Title: Lead Software Consultant
+Date: [YYYY-MM-DD]
+Signature: [Developer Signature / e-Meterai Reference]

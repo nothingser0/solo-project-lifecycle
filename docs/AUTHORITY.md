@@ -28,14 +28,14 @@
 ### M00 — Product Discovery
 | Agent | Human decides | Human only |
 |---|---|---|
-| Market/competitor research, TAM/SAM/SOM **with cited sources**, unit economics, GTM draft | — | **5–10 real user interviews** (`00:63`), 30–50 surveys, waitlist, **refundable deposits / signed LOIs** |
+| Market/competitor research, TAM/SAM/SOM **with cited sources**, unit economics, GTM draft | — | **5–10 real user interviews** (`00:70`), 30–50 surveys, waitlist, **refundable deposits / signed LOIs** |
 
 > 🧑 Marked `HUMAN-ONLY` inline: the agent cannot verify interviews happened. It records `PENDING_PRIMARY_RESEARCH` and ends the turn.
 
 ### M01 — Idea Feasibility
 | Agent | Human decides |
 |---|---|
-| 4D scorecard, risk register, roadmap, RICE, archetype classification, mitigation plan for a CONDITIONAL_GO | **GO / CONDITIONAL_GO / PIVOT / KILL** (`01:40`) |
+| 4D scorecard, risk register, roadmap, RICE, archetype classification, mitigation plan for a CONDITIONAL_GO | **GO / CONDITIONAL_GO / PIVOT / KILL** (`01:43`) |
 
 > ✅ **Gate-enforced**: the declared Scale never overrides the classifier — a project
 > declaring `Small` whose own Intake answers evaluate higher (payment webhook, sensitive
@@ -62,7 +62,7 @@
 ### M04 — UI/UX & Prototype
 | Agent | Human decides | Human only |
 |---|---|---|
-| Sitemap, component requirements, `DESIGN.md` tokens + WCAG, screen spec, AI prompts | Design approval | **Design Freeze sign-off** (`04:111`), real brand assets, and **Step 0.5: the reference material itself** (`04:12`) |
+| Sitemap, component requirements, `DESIGN.md` tokens + WCAG, screen spec, AI prompts | Design approval | **Design Freeze sign-off** (`04:185`), real brand assets, and **Step 0.5: the reference material itself** (`04:12`) |
 
 > ✅ **Gate-enforced** (two independent blockers): (1) Step 0.5 — `docs/design/inspiration/` must hold ≥1 file the agent could not have authored (`notes.md`, `README.md`, `NOTES_TEMPLATE.md`, dotfiles excluded), and `notes.md` must cite a reference filename that exists there; the agent may not supply the reference itself. Nothing visual (logo, components, SITEMAP, `DESIGN.md`, screen prompts) may be produced before it — folder empty means STOP AND ASK, END TURN. `validate-gate.sh M06` re-checks the same rule for projects that began before it existed. (2) The freeze must carry a named approver and a real date, with no residual `_____` blank fields.
 
@@ -87,14 +87,14 @@
 ### M07 — QA & SIT
 | Agent | Human only |
 |---|---|
-| Tests, OWASP, load test, SIT workbook, polish audit rows | **Approval to proceed** (`07:95`), **real-phone pass** (`07:63`), third-party pentest (`07:48`) |
+| Tests, OWASP, load test, SIT workbook, polish audit rows | **Approval to proceed** (`07:109`), **real-phone pass** (`07:62`), third-party pentest (`07:40`) |
 
 > 🧑 Marked `HUMAN-ONLY` inline: the real-device pass.
 
 ### M08 — Data Migration
 | Agent | Human only |
 |---|---|
-| Audit, mapping matrix, PII masking, ETL script, reconciliation | **Client agrees the mapping** (`08:14`), `rejected-rows.csv` → client ops, **Data Sign-Off** (`08:18`) |
+| Audit, mapping matrix, PII masking, ETL script, reconciliation | **Client agrees the mapping** (`08:14`), `rejected-rows.csv` → client ops, **Data Sign-Off** (`08:21`) |
 
 > ✅ **Gate-enforced**: `validate-gate.sh M08` requires an `Inputs-Received:` record — the client's source data and credentials are never invented or simulated.
 
@@ -106,7 +106,7 @@
 ### M10 — Deployment
 | Agent | Human only |
 |---|---|
-| Build, snapshot, verification, protocol documents | **🚫 The deploy itself** (`10:14` "no agent auto-deploy"), Go/No-Go, DNS pointing, **real Rp-10.000 production payment** (`10:37`), invoice (`10:82`) |
+| Build, snapshot, verification, protocol documents | **🚫 The deploy itself** (`10_DEPLOYMENT_PRODUCTION.md`: "no agent auto-deploy"), Go/No-Go, DNS pointing, **live production smoke / optional real payment verification** (when payment gateway is in scope), invoice |
 
 > ✅ **Gate-enforced**: `Inputs-Received:` record for production access.
 
@@ -142,7 +142,8 @@ The advisory series is **never solo coding**. The agent drafts; a licensed profe
 
 ## 3. Global FORBIDDEN list (any scale)
 
-1. **Never sign or self-approve anything.** Design Freeze, FSD sign-off, UAT, BAST, task `[x]`. An approver is always a human name.
+1. **Never sign or self-approve anything.** Design Freeze, FSD sign-off, UAT, BAST, task `[x]`, `SOLO-CAPACITY-RISK-ACCEPTANCE.md`, or `Team-Confirmed-By:`. An approver is always a real human name (AI model names are gate-rejected).
+11. **Never self-declare multi-dev capacity (`Team-Size >= 2`) to bypass the Solo Capacity Gate.** Multi-dev capacity requires an explicit human `Team-Confirmed-By:` / roster entry in `docs/pm/PROJECT_STATE.md`.
 2. **Never commit, push, or tag.** Hand changes over for human review. Pushing to `main` is a production deploy.
 3. **Never deploy to production.** M10 reserves it to the human.
 4. **Never hold or use production credentials,** or transfer repo/root access (M11 "No Pay, No Root").
@@ -159,13 +160,13 @@ The advisory series is **never solo coding**. The agent drafts; a licensed profe
 
 | Check | Where | Status |
 | :--- | :--- | :--- |
-| Intake file + 9 mandatory fields answered | `validate-gate.sh` every module | ✅ script |
-| Solo capacity / High-Water Mark | `validate-gate.sh` M01, M02, M05, M06 | ✅ script |
+| Intake file + 9 mandatory fields answered | `validate-gate.sh` M01, M02, M03, M04, M05, M06 | ✅ script |
+| Solo capacity / High-Water Mark (incl. human confirmation for `Team-Size >= 2` & unified AI-model denylist) | `validate-gate.sh` M01, M02, M05, M06 + `classify-scale.sh` | ✅ script |
 | Per-task human approval | `validate-gate.sh` M06 | ✅ script |
 | M06 output artifacts present (`AI_REVIEW_LOG.md`, `DEVELOPMENT_PROGRESS_TRACKER.md`, `RUNBOOK_LOCAL.md`, `VERIFY_LOCAL.md`) | `validate-gate.sh` M06 + `TODO.md` tasks `M06-GATE-03/04` | 🧑 prose only (checklist + template); only RUNBOOK/VERIFY_LOCAL are hard-checked |
 | Locked stack + Module 04 Handoff present before coding | `verify-framework-version.sh` + `validate-gate.sh` M06/M05 | ✅ script |
 | Scaffold framework type matches FSD (no wrong-framework scaffold) | `verify-framework-version.sh` | ✅ script |
-| 9-file root harness complete (Medium+) | `validate-gate.sh` M06 | ✅ script |
+| Root harness complete (9 files on Medium+; 3 files `AGENTS.md + TODO.md + DESIGN.md` on Small) | `validate-gate.sh` M06 | ✅ script |
 | Design Freeze signed | `validate-gate.sh` M04 | ✅ script |
 | 8 questionnaire answers recorded (real, not placeholders) + human `Stack-Locked-by` | `validate-gate.sh` M05 | ✅ script |
 | Security blueprint + Module 04 handoff recorded | `validate-gate.sh` M05 | ✅ script |

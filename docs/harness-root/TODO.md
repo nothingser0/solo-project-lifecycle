@@ -95,10 +95,10 @@ The framework defines the following standard task categories across all project 
 
 - [ ] **M06-SETUP-01: Project Scaffolding & Local Environment Staging**
   - **Files**: `package.json` (or stack equivalent), `.env.local` (from `.env.example`)
-  - **Action**: Run framework scaffold command locked in M05 (e.g. `pnpm create next-app@latest`). Copy root harness files from `docs/harness-root/` (`AGENTS.md`, `TODO.md`, `DESIGN.md`). Fill local DB credentials, secrets, API keys.
+  - **Action**: Run framework scaffold command locked in M05 (e.g. `pnpm create next-app@latest`). Copy staged root harness files from `docs/harness-root/` to root (Medium+: all 9 files including `.env.example`; Small: `AGENTS.md`, `TODO.md`, `DESIGN.md`), verify every required file exists in root, then delete `docs/harness-root/`. Fill local DB credentials, secrets, API keys.
   - **Out of Scope**: No custom business logic or UI application code.
   - **Verify**: `npm run dev` (or stack equivalent: `php artisan serve` / `go run .`) boots clean and `./scripts/verify/verify-framework-version.sh` passes.
-  - **Expected**: Project running cleanly locally, lockfile matching M05 locked versions.
+  - **Expected**: Project running cleanly locally, lockfile matching M05 locked versions, root harness deployed and staging removed.
   - **Human Check**: run `npm run dev` (or the stack equivalent) in your own terminal and open
     `http://localhost:3000` — the default page loads, the terminal shows no error, and stopping it
     with Ctrl-C is clean. Confirm `.env.local` has every key listed in `.env.example` (values may
@@ -107,14 +107,16 @@ The framework defines the following standard task categories across all project 
 
 - [ ] **M06-SETUP-02: Design Assets & Visual Identity Audit**
   - **Files**: `public/` or `src/assets/`, `docs/design/inspiration/`
-  - **Action**: Copy real brand logo, favicon, fonts, theme colors. No generic monochrome placeholder layouts.
-  - **Verify**: Assets importable from UI components.
+  - **Action**: Copy real brand logo (`docs/design/brand/logo.svg`, `favicon.svg`), fonts, theme colors. No generic monochrome placeholder layouts.
+  - **Verify**: Assets importable from UI components and `python3 scripts/design/svg_audit.py docs/design/brand/logo.svg` reports zero FAIL.
   - **Expected**: Valid brand assets, no rigid placeholder icons.
+  - **Human Check**: confirm the brand logo and favicon render crisply in the browser tab and header (no broken images or fallback icons).
 
 - [ ] **M06-SETUP-03: Specs Pre-Read Sign-Off (ALL SCALES)**
   - **Action**: Read in full BEFORE the first line of code — all scales: `AGENTS.md`, `CONTEXT.md`, `DESIGN.md`, `SITEMAP.md`, `DESIGN_SPEC.md`. Small: `PROJECT_LITE.md` §5 (schema + API list) replaces FSD/PRD. Medium+: `FSD.md` (DDL, RLS, API, idempotency) + `PRD.md` (traceability, BDD).
   - **Verify**: Record status model, idempotency rules, RLS policy, and Screen ID list to implement.
   - **Expected**: Full spec understanding before touching schema or UI files.
+  - **Human Check**: verify the recorded status model, RBAC boundaries, and Screen ID inventory match the approved M04/M05 specs before Sprint 1 starts.
 
 ---
 
@@ -139,21 +141,22 @@ The framework defines the following standard task categories across all project 
 ## Sprint 2: Database Foundation (skip if no DB — mark N/A)
 
 - [ ] **M06-DB-01: Relational Schema & FK Indexing**
-  - **Files**: `supabase/migrations/001_initial_schema.sql` (or Prisma/Drizzle/Laravel/Django/Go migrations)
+  - **Files**: `supabase/migrations/001_initial_schema.sql` (or Prisma/Drizzle/Laravel/Django/Go migrations), `artifacts/final-evidence.md`
   - **Depends**: `M06-SETUP-01`
   - **Action**: Define all FSD tables. Money as `BIGINT`/`NUMERIC(15,2)` (never float), fractional qty `NUMERIC(12,3)`. Explicit `CREATE INDEX` on every FK column + arithmetic CHECK constraints.
   - **Out of Scope**: No server actions, API routes, or UI.
-  - **Verify**: Run migration locally (stack equivalent: `pnpm db:migrate` / `supabase db push` / `php artisan migrate` / `python manage.py migrate` / `goose up`).
-  - **Expected**: Exit 0; all tables, indexes, constraints created.
-  - **Evidence**: `<command output>`
-    `Approved: [YYYY-MM-DD] by [Your Name]`
+  - **Verify**: Run 3 real-DB probes against the configured DB target (never a mock) and paste raw output into `artifacts/final-evidence.md`: (1) reversible migration (`migrate up` → `migrate down` → `migrate up`), (2) idempotent seed (`COUNT(*)` before/after 2 runs), (3) `EXPLAIN` on a key query confirming index scan.
+  - **Expected**: Exit 0; all tables, indexes, constraints created and reversible against the real configured DB.
+  - **Human Check**: inspect the migration SQL and raw probe output in `artifacts/final-evidence.md` confirming the real configured DB target (not an in-memory mock) ran `migrate down`/`up` and `EXPLAIN` cleanly.
+  - **Evidence**: `artifacts/final-evidence.md` | Approved: [YYYY-MM-DD] by [Your Name]
 
 - [ ] **M06-DB-02: Idempotent Database Seeding**
-  - **Files**: `prisma/seed.ts` (or stack seeder class)
+  - **Files**: `prisma/seed.ts` (or stack seeder class), `artifacts/final-evidence.md`
   - **Depends**: `M06-DB-01`
   - **Action**: Implement idempotent seed data using static UUIDs and UPSERT / `ON CONFLICT DO NOTHING`.
-  - **Verify**: Run seed script twice; confirm zero unique constraint errors and identical row counts.
-  - **Expected**: 100% re-runnable without duplicates.
+  - **Verify**: Run seed script twice against the configured DB; record `COUNT(*)` before/after both runs in `artifacts/final-evidence.md`.
+  - **Expected**: 100% re-runnable without unique constraint errors or duplicate rows.
+  - **Human Check**: confirm the two consecutive seed runs produced identical `COUNT(*)` totals and realistic domain records (zero `example.com` / `Lorem ipsum`).
 
 ---
 
@@ -204,7 +207,7 @@ The framework defines the following standard task categories across all project 
     side by side and compare — grid and section order, header, sidebar, every card, spacing scale,
     colours, type sizes, then the empty/loading/error states. They must match the frozen prototype;
     an invented layout, extra card or missing section is a rejection, not a style choice.
-  - **Evidence**: `<command output>` | Approved: [YYYY-MM-DD] by [Your Name]`
+  - **Evidence**: `<command output>` | Approved: [YYYY-MM-DD] by [Your Name]
 
 - [ ] **M06-FE-02: Screen View [SCR-02] Authentication Portal**
   - **Files**: `src/app/(auth)/login/page.tsx`
@@ -217,7 +220,7 @@ The framework defines the following standard task categories across all project 
     order, labels, button placement, error position and colours must match. Then try three inputs
     yourself: correct credentials, wrong password (inline error, no redirect) and an empty submit
     (no crash). Ask the agent for the screenshot of each state if you cannot run it locally.
-  - **Evidence**: `<command output>` | Approved: [YYYY-MM-DD] by [Your Name]`
+  - **Evidence**: `<command output>` | Approved: [YYYY-MM-DD] by [Your Name]
 
 *(Repeat M06-FE-03..N for all remaining SCR screens from SITEMAP.md)*
 
@@ -229,12 +232,11 @@ The framework defines the following standard task categories across all project 
   - **Files**: `src/app/api/webhooks/*`
   - **Action**: Implement signature verification, replay defense, and idempotency key guards.
   - **Verify**: Send simulated webhook payload; verify cashflow ledger auto-credited and duplicate event rejected.
-  - **Expected**: 100% idempotent webhook processing.
-  - **Expected**: Red error toast with real server message; no success modal.
+  - **Expected**: 100% idempotent webhook processing; failed requests show an error toast with real server message (no success modal).
 
 *(Conditional: payment webhooks with HMAC verification + idempotency keys; thermal printing fallbacks.)*
 
-## Sprint 5: Testing (M07 entry)
+## Sprint 7: Testing (M07 entry)
 
 - [ ] **M06-TEST-01: SIT Core Business Calculations**
   - **Files**: `tests/sit/*`
@@ -244,12 +246,13 @@ The framework defines the following standard task categories across all project 
 
 *(Repeat for E2E user-journey automation — Playwright or stack equivalent.)*
 
-## Sprint 6: Hard Release Gate
+## Sprint 8: Hard Release Gate
 
-- [ ] **M06-GATE-01: Production Build & Type Integrity**
-  - **Action**: Run production build + typecheck (stack equivalent: `pnpm build && tsc --noEmit` / `artisan build` / `pytest` / `go build`). No `@ts-ignore`, no `as any`.
-  - **Verify**: Terminal build output.
-  - **Expected**: Exit 0, zero type/lint errors.
+- [ ] **M06-GATE-01: Production Build, Evidence Manifest & Type Integrity**
+  - **Files**: `artifacts/final-evidence.md`, `VERIFY_LOCAL.md`
+  - **Action**: Run production build + typecheck (stack equivalent: `pnpm build && tsc --noEmit` / `artisan build` / `pytest` / `go build`), verify `python3 scripts/verify/check_evidence.py . --report artifacts/final-evidence.md`, and complete `VERIFY_LOCAL.md`. No `@ts-ignore`, no `as any`.
+  - **Verify**: Terminal build output + `check_evidence.py` exit 0.
+  - **Expected**: Exit 0, zero type/lint errors, every task evidence path resolves.
 
 - [ ] **M06-GATE-02: Human-Only Commit & Handoff**
   - **Action**: AI agents/harness MUST NOT run `git commit` or `git push`. Hand changes to the human developer with `RUNBOOK_LOCAL.md` instructions.

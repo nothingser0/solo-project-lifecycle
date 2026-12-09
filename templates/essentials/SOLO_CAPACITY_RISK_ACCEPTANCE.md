@@ -1,9 +1,9 @@
 # Solo Capacity Risk Acceptance
 
 > **When**: `scripts/gates/classify-scale.sh` evaluates the project to **Large** (16–25 P0
-> features / multi-service) with **no** non-delegable obligation — i.e. no
+> features / multi-service) or **Enterprise Phased Build** (>25 P0 features) with **no** non-delegable obligation — i.e. no
 > formal external audit/certification/sector approval obligation and no legacy-core replacement. Baseline privacy duties (including UU PDP) are still required where applicable, but are not a non-delegable assurance obligation.
-> Without this file the gate blocks with exit 2.
+> Without this file (unless `Team-Size >= 2` with human `Team-Confirmed-By:` is declared in `PROJECT_STATE.md`) the gate blocks with exit 2.
 > **Where**: `docs/pm/SOLO-CAPACITY-RISK-ACCEPTANCE.md`
 > **Who**: a real human. The AI agent may draft every field, but **`Accepted-By` and `Accepted-On`
 > must be the human's own** — the agent may never accept delivery risk on the human's behalf
@@ -13,8 +13,8 @@
 
 ## What this accepts — and what it cannot
 
-Large-scope solo delivery is a **schedule and quality risk**, not a legal one. This file records
-that the human chose to carry it. The gate then continues (exit 5) but the override is **always
+Large-scope (16–25 P0) or Enterprise Phased Build (>25 P0, capacity-only) solo delivery is a **schedule and quality risk**, not a legal one. This file records
+that the human chose to carry it by breaking the build into phased Release Waves (≤15 P0 per wave). The gate then continues (exit 5) but the override is **always
 surfaced** — it never reads as a clean pass.
 
 **This file cannot open the non-delegable block.** Formal external assurance obligations and legacy-core
@@ -26,7 +26,7 @@ signature can manufacture. Those stay hard-blocked (exit 2) regardless of this f
 ## 1. Capacity evidence (be concrete — these are the numbers being wagered)
 
 ```
-- Evaluated-Scale: large
+- Evaluated-Scale: [large | enterprise]
 - P0-Feature-Count: [N — from Intake-P0-Features]
 - Integrations: [count + names — from Intake-Integrations]
 - Solo-Hours-per-Week: [realistic sustained hours; the classifier assumes 28]
@@ -68,6 +68,6 @@ signature can manufacture. Those stay hard-blocked (exit 2) regardless of this f
 - Re-Accept-If: [e.g. scope grows past 25 P0, or a compliance obligation appears]
 ```
 
-> **Re-check trigger**: any growth past 25 P0 features, any new statutory-compliance or
-> legacy-core answer in the Intake, or a change beyond the recorded `Scope-Version`, invalidates
+> **Re-check trigger**: any growth beyond the accepted wave plan, any new explicit formal assurance
+> (OJK/BI/ISO 27001/PCI-DSS/HIPAA/external audit) or legacy-core answer in the Intake, or a change beyond the recorded `Scope-Version`, invalidates
 > this acceptance — re-run the classifier and re-accept.

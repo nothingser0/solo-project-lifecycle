@@ -11,8 +11,9 @@
 - **Project Name**: [Project Name]
 - **Current Active Module**: [e.g., M00 / M01 / M02 / M04 / M05 / M06]
 - **Scale**: [small | medium | large | enterprise]
-- **Delivery**: [solo | portfolio | client | internal]
-- **Lifecycle Path**: [Small Fast-Track / Solo SaaS / Client Commercial / Enterprise]
+- **Team-Size**: [1 | 2+]   # optional; default 1 (solo)
+- **Team-Confirmed-By**: [real human name — required when Team-Size >= 2 on Large/Enterprise]
+- **Lifecycle Path**: [Small Fast-Track / Solo SaaS / Client Commercial / Large / Enterprise Phased Build / Enterprise Advisory]
 - **Primary Tech Stack**: [e.g., Next.js 15 + Supabase + Tailwind CSS]
 - **Project Language**: [Indonesian / English]
 - **Last Active Session Date**: [YYYY-MM-DD]
@@ -48,10 +49,10 @@ without anyone asking whether it should exist. Not gate-enforced; keep it honest
 - Intake-P0-Features: [N] (list)
 - Intake-Non-Features: [explicit exclusions]
 - Intake-Time-Capacity: [X hrs/week x Y weeks = Z hrs]
-- Intake-Sensitive-Data: [yes | no]
+- Intake-Sensitive-Data: [no | auth-only | yes]
 - Intake-Integrations: [none | comma-separated list]
 - Intake-Branch-Hierarchy: [no | yes]
-- Intake-Compliance: [none | OJK | BI | UU PDP | ISO 27001 | ...]
+- Intake-Compliance: [none | UU PDP (baseline) | OJK | BI | ISO 27001 | PCI-DSS | HIPAA | formal external audit]
 - Intake-Legacy-Core: [yes | no]
 - Intake-Status: [ANSWERED | UNKNOWN]
 ```
@@ -84,7 +85,7 @@ without anyone asking whether it should exist. Not gate-enforced; keep it honest
 | **M02** | Discovery & Scope | `docs/pm/SCOPE_STATEMENT.md` | MoSCoW locked, RBAC defined, 0 ambiguous P0s | [Status] | [YYYY-MM-DD] |
 | **M03** | Legal SOW & Charter | `docs/pm/SOW_CONTRACT.md` (or `contracts/`) | Commercial Gate: DP received, Single PIC locked (WAIVED for Solo SaaS) | [Status] | [YYYY-MM-DD] |
 | **M04** | UI/UX & Information Architecture | `docs/specs/SITEMAP.md`, `DESIGN.md` | SITEMAP multi-role coverage, contrast ≥ 4.5:1 | [Status] | [YYYY-MM-DD] |
-| **M05** | Architecture Specs & PRD/FSD | `docs/specs/PRD.md`, `docs/specs/FSD.md` (Small: `PROJECT_LITE.md` §5); Medium+ also `docs/governance/ADR.md` | `Stack Decision LOCKED:` + 8 answers, DDL present, ≥10 endpoint headings, idempotency_keys iff sensitive data, RLS iff multi-branch; scale classifier clean | [Status] | [YYYY-MM-DD] |
+| **M05** | Architecture Specs & PRD/FSD | `docs/specs/PRD.md`, `docs/specs/FSD.md` (Small: `PROJECT_LITE.md` §5); Medium+ also `docs/governance/ADR.md` | `Stack Decision LOCKED:` + 8 answers + `Stack-Locked-by:`, DDL present, ≥1 endpoint heading or `N/A`, idempotency_keys iff sensitive data, RLS iff multi-branch; scale classifier clean | [Status] | [YYYY-MM-DD] |
 | **M06** | Development Execution | Root harness files deployed, `TODO.md` | 100% TODO completed, unit tests pass | [Status] | [YYYY-MM-DD] |
 | **M07** | Quality Assurance (SIT/Security) | `docs/qa/SIT_WORKBOOK.md` | P0/P1 bugs = 0, security audit clean | [Status] | [YYYY-MM-DD] |
 | **M08** | Data Migration & Seeding | `docs/pm/MIGRATION_RECONCILIATION_REPORT.md` | Row counts match, data hash verified | [Status] | [YYYY-MM-DD] |
@@ -106,7 +107,7 @@ without anyone asking whether it should exist. Not gate-enforced; keep it honest
 | `SCOPE_STATEMENT.md` (RBAC Matrix) | `SITEMAP.md` & `COMPONENT_REQUIREMENTS.md` | All declared roles have corresponding route guards & component visibility states | [OK / Drift Detected] | [YYYY-MM-DD] |
 | `SCOPE_STATEMENT.md` (Features) | `PRD.md` & `FSD.md` | Exact parity in feature numbering (F-01..F-NN) and acceptance criteria | [OK / Drift Detected] | [YYYY-MM-DD] |
 | `FSD.md` (Data Models) | Database Schema / Migrations | Table names, relations, enum variants, and indexes match FSD exactly | [OK / Drift Detected] | [YYYY-MM-DD] |
-| `PRD.md` & `FSD.md` | `docs/harness-root/TODO.md` | 100% of P0/P1 features are mapped into sprint tasks in TODO.md | [OK / Drift Detected] | [YYYY-MM-DD] |
+| `PRD.md` & `FSD.md` | `./TODO.md` | 100% of P0/P1 features are mapped into sprint tasks in TODO.md | [OK / Drift Detected] | [YYYY-MM-DD] |
 | `FSD.md` (Pinned Versions) | `package.json` / Lockfile | Pinned packages match auto-check script output (`./scripts/verify/check-package-versions.sh`) | [OK / Drift Detected] | [YYYY-MM-DD] |
 
 ---

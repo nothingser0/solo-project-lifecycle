@@ -1,10 +1,26 @@
-# Incident Response & Post-Mortem Report
+# Incident Response Plan & Post-Mortem Report
 
-> Root Cause Analysis (RCA) document, recovery timeline, and permanent preventive actions following an operational disruption on production servers.
+> Production Incident Response SOP (severity tiers, response time SLA, escalation contacts, and stakeholder communication channel) plus Root Cause Analysis (RCA) post-mortem template. Mandatory at Large / Enterprise (Phased Build) scale (`docs/pm/INCIDENT_RESPONSE.md`).
 
 ---
 
-## 1. Incident Metadata
+## 0. Incident Response SOP, Severity & Escalation (Mandatory M12 Baseline)
+
+- **Incident Response Owner (Human)**: [Your Name] *(AI agents may assist triage/drafting, never own incident response)*
+- **Primary Escalation / On-Call Contact**: [Name, Role, Official Email / Dedicated Incident Channel]
+- **Backup Escalation Contact**: [Backup Name / Client IT PIC Contact]
+- **Stakeholder Communication Channel**: [Status page URL / Official Client Email / Dedicated Incident Slack/WhatsApp Group]
+- **Notification Cadence**: Initial acknowledgment within SLA below, status updates every 60 minutes during active Sev 1, and written post-mortem within 48 hours of resolution.
+
+| Severity | Definition | Response Time (SLA) | Target Resolution | Escalation & Communication |
+| :--- | :--- | :---: | :---: | :--- |
+| **SEV1 (Critical)** | Production down, payment/checkout broken, data corruption or security breach | Within 2 hours | Within 24 hours | Immediate alert to Lead Responder + notify Client Single PIC via official channel |
+| **SEV2 (Major)** | Core workflow degraded, workaround available | Within 8 hours | Within 48 hours | Log ticket + notify Client PIC via email/channel during working hours |
+| **SEV3 (Minor)** | Cosmetic defect or non-critical edge case | Next business day | Within 5 business days | Log in warranty/retainer queue + notify at weekly update |
+
+---
+
+## 1. Incident Post-Mortem Metadata (Fill Per Incident)
 - **Incident ID**: `INC-[YYYYMMDD]-001`
 - **Severity Level**: [Severity 1 (Critical) / Severity 2 (Major)]
 - **Affected Components**: [Example: Payment Gateway / PDF Rendering Vault / Database Connection]

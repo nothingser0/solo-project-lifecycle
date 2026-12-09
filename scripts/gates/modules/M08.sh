@@ -38,7 +38,7 @@ gate_M08() {
             # The Inputs-Received line carries its own dedicated check (check_client_inputs,
             # which names the exact fix). Grepping it here too would report one omission twice.
             if grep -vE "Inputs[- ]Received|Client[- ]Provided|Received from client|Handover received" "$plan_file" \
-                | grep -qE "\[Your Name\]|\[Application Name\]|\[Client Company|\[YYYY-MM-DD\]"; then
+                | grep -qE "\[Your Name\]|\[Application Name\]|\[Client Company|\[YYYY-MM-DD|\[Freeze Window"; then
                 echo "  ❌ $plan_file still contains unresolved template placeholders ([...])!"
                 GATE_FAILED=1
             fi
@@ -46,6 +46,13 @@ gate_M08() {
             if [ "$plan_file" = "docs/pm/DATA_MIGRATION_PLAN.md" ]; then
                 check_sections "$plan_file" "Data Hygiene" "Mapping Matrix" "Masking Protocol"
                 check_section_content "$plan_file" "Data Hygiene" "Mapping Matrix" "Masking Protocol"
+                plan_bytes=$(wc -c < "$plan_file" 2>/dev/null | tr -d '[:space:]')
+                if [ "${plan_bytes:-0}" -ge 1000 ]; then
+                    if ! grep -qiE -- "--dry-run|dry[- ]run" "$plan_file" || ! grep -qiE "rollback|snapshot|pg_dump|pg_restore|backup" "$plan_file"; then
+                        echo "  ❌ $plan_file missing required Dry-Run / Rollback Snapshot safety protocol!"
+                        GATE_FAILED=1
+                    fi
+                fi
             fi
         fi
 
@@ -60,11 +67,13 @@ gate_M08() {
                 # loaded or matched counts differ is an unresolved discrepancy, even if the document
                 # says PASSED beside it - one lost row is invisible to every other check here.
                 m08_mismatch=""
+                m08_counted=0
                 while IFS='|' read -r _ tbl src loaded matched _rest; do
                     tbl=$(printf '%s' "$tbl" | tr -d ' *_`' | sed 's/[[:space:]]*$//')
                     src=$(printf '%s' "$src" | tr -d ' *_`,'); loaded=$(printf '%s' "$loaded" | tr -d ' *_`,'); matched=$(printf '%s' "$matched" | tr -d ' *_`,' 2>/dev/null)
                     case "$src$loaded$matched" in *[!0-9]*|"") continue ;; esac
                     [ -z "$src" ] && continue
+                    m08_counted=$((m08_counted + 1))
                     if [ "$src" != "$loaded" ] || [ "$src" != "$matched" ]; then
                         m08_mismatch="$m08_mismatch ${tbl:-?}(src=$src loaded=$loaded matched=$matched)"
                     fi
@@ -73,7 +82,7 @@ gate_M08() {
                     echo "  ❌ MIGRATION_RECONCILIATION_REPORT.md has row counts that do not agree:$m08_mismatch"
                     echo "     Source, loaded and matched must be equal per table; a difference is an unresolved discrepancy."
                     GATE_FAILED=1
-                elif [ -z "$(grep -E '^[[:space:]]*\|[[:space:]]*[A-Za-z]' docs/pm/MIGRATION_RECONCILIATION_REPORT.md | grep -E '\|[[:space:]]*[0-9]+[[:space:]]*\|' || true)" ]; then
+                elif [ "$m08_counted" -lt 1 ]; then
                     echo "  ❌ MIGRATION_RECONCILIATION_REPORT.md has no table row with numeric counts."
                     echo "     Add: | Table | Source rows | Loaded rows | Matched | with the measured numbers."
                     GATE_FAILED=1
@@ -129,7 +138,7 @@ gate_M08() {
     fi
     if [ -f "docs/pm/MIGRATION_RECONCILIATION_REPORT.md" ]; then
         # Content verification: reject raw template placeholders in reconciliation report
-        if grep -qE "\[Your Name\]|\[Application Name\]|\[YYYY-MM-DD\]|\[Source_File_Name" "docs/pm/MIGRATION_RECONCILIATION_REPORT.md"; then
+        if grep -qE "\[Your Name\]|\[Application Name\]|\[YYYY-MM-DD|\[Source_File_Name|\[table_1\]|\[N\]|\[RECONCILED\]|\[PENDING|\[Client PIC Full Name\]|\[Signed via|\[Exception Category|\[source sum\]|\[target sum\]|\[MATCH / N/A\]|\[e\.g\." "docs/pm/MIGRATION_RECONCILIATION_REPORT.md"; then
             echo "  ❌ docs/pm/MIGRATION_RECONCILIATION_REPORT.md still contains unresolved template placeholders ([...])!"
             GATE_FAILED=1
         fi
@@ -137,7 +146,7 @@ gate_M08() {
         if grep -qiE "FAILED|RECONCILIATION DISCREPANCY|UNRESOLVED DISCREPANCY|Status[[:space:]]*:[[:space:]]*FAIL" "docs/pm/MIGRATION_RECONCILIATION_REPORT.md"; then
             echo "  ❌ docs/pm/MIGRATION_RECONCILIATION_REPORT.md reports migration failure or discrepancy! Cannot close M08."
             GATE_FAILED=1
-        elif grep -qiE "PASSED|RECONCILED|100%|SUCCESS|Zero Discrepancy|RECONCILIATION PASS" "docs/pm/MIGRATION_RECONCILIATION_REPORT.md"; then
+        elif grep -vE "\[PENDING" "docs/pm/MIGRATION_RECONCILIATION_REPORT.md" | grep -qiE "PASSED|RECONCILED|100%|SUCCESS|Zero Discrepancy|RECONCILIATION PASS"; then
             echo "  ✅ Data migration reconciliation verified (Audit PASSED)"
         else
             echo "  ❌ Migration reconciliation report missing explicit PASSED/RECONCILED attestation!"
@@ -153,9 +162,14 @@ gate_M08() {
             echo "     A migration the client has not accepted is not reconciled; add the PIC sign-off sheet."
             GATE_FAILED=1
         else
+            m08_sign_block=$(awk '/^#+[[:space:]]/ { insig = ($0 ~ /[Ss]ign-?[Oo]ff|[Pp][Ii][Cc]|[Aa]uthori[sz]ed by [Cc]lient/) ? 1 : 0 }
+                                   insig {print}' docs/pm/MIGRATION_RECONCILIATION_REPORT.md || true)
             m08_blank=$(grep -nE '(_{3,}|\[ *\]|\.\.\.)' docs/pm/MIGRATION_RECONCILIATION_REPORT.md \
                         | grep -iE 'name|signature|PIC|date' || true)
-            if [ -n "$m08_blank" ]; then
+            if echo "$m08_sign_block" | grep -qiE "(claude|chatgpt|gpt[-_.0-9]*|openai|anthropic|copilot|gemini|codex|cursor|windsurf|antigravity|deepseek|llama|bard|assistant|ai agent|\b(llm|agent|bot)\b)"; then
+                echo "  ❌ MIGRATION_RECONCILIATION_REPORT.md sign-off names an AI model/agent — a human client PIC must sign!"
+                GATE_FAILED=1
+            elif [ -n "$m08_blank" ]; then
                 echo "  ❌ MIGRATION_RECONCILIATION_REPORT.md sign-off is UNSIGNED: a name, signature or date is blank."
                 echo "     $(printf '%s' "$m08_blank" | head -1 | cut -c1-90)"
                 GATE_FAILED=1
@@ -163,30 +177,31 @@ gate_M08() {
                 # A person must be named in a DATA row. Matching any row with two wordy cells
                 # accepted the header itself (`| Role | Name | Signature | Date |`), so a table
                 # whose only filled data row was `| Reviewer | | | |` still passed. Compare the
-                # cells against the column words and require a name that is not a column title.
+                # cells against the column/role words and require a human name.
                 m08_named=0
                 while IFS='|' read -r _ c1 c2 c3 c4 _rest; do
                     for cell in "$c1" "$c2" "$c3" "$c4"; do
                         cell=$(printf '%s' "$cell" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//' | tr -d '*_`')
                         [ -z "$cell" ] && continue
                         case "$(printf '%s' "$cell" | tr '[:upper:]' '[:lower:]')" in
-                            role|name|signature|date|title|reviewer|signed"") continue ;;
+                            role|name|signature|date|title|reviewer|signed|"client single pic"|"solo developer"|"independent lead engineer"|"lead developer"|developer|engineer|pic|client|"n/a"|tbd|pending|"") continue ;;
                         esac
                         if printf '%s' "$cell" | grep -qE '^[A-Za-z][A-Za-z.,'"'"' -]{2,}$'; then
                             m08_named=1
                         fi
                     done
-                done < <(awk '/^#+[[:space:]]/ { insig = ($0 ~ /[Ss]ign-?[Oo]ff|[Pp][Ii][Cc]|[Aa]uthori[sz]ed by [Cc]lient/) ? 1 : 0 }
-                               insig && /^[[:space:]]*\|/ {print}' \
-                          docs/pm/MIGRATION_RECONCILIATION_REPORT.md || true)
+                done < <(printf '%s\n' "$m08_sign_block" | grep -E '^[[:space:]]*\|' || true)
                 if [ "$m08_named" -ne 1 ]; then
                     echo "  ❌ MIGRATION_RECONCILIATION_REPORT.md sign-off names nobody: no person is recorded."
                     echo "     Name the client PIC who accepted the data; a header row is not a signatory."
                     GATE_FAILED=1
+                elif ! printf '%s\n' "$m08_sign_block" | grep -qE '([0-9]{4}-[0-9]{2}-[0-9]{2}|[0-9]{1,2}[/-][0-9]{1,2}[/-][0-9]{2,4})'; then
+                    echo "  ❌ MIGRATION_RECONCILIATION_REPORT.md sign-off is UNDATED: record the sign-off date (YYYY-MM-DD)."
+                    GATE_FAILED=1
                 else
                     echo "  ✅ Client Data Sign-Off records a named signatory with a signature"
                 fi
-        fi
+            fi
         fi
     else
         echo "  [INFO] Data migration plan verified. Run reconciliation after seeding."

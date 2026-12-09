@@ -1,7 +1,7 @@
 # RESTful API Design & Resource Modeling Pattern
 
 > **Module**: M05 (Architecture & Specs) & M06 (Development Execution)  
-> **Source**: Adapted from Roy Fielding's REST Dissertation, Richardson Maturity Model, and industrial REST API design reference collections.  
+> **Source**: Adapted from Roy Fielding's REST Dissertation, Richardson Maturity Model, industrial REST API design references, and `addyosmani/agent-skills` (`api-and-interface-design`, MIT — Hyrum's Law, untrusted third-party response boundary, and atomic Idempotency-Key implementation rules).  
 > **Scope**: Authoritative engineering rules for designing clean, predictable, resource-oriented RESTful APIs. Covers noun-based resource paths, HTTP method semantics, pagination/filtering query parameters, and robust error handling contracts.
 
 ---
@@ -104,3 +104,32 @@ All API error responses must adhere to a predictable JSON structure (RFC 7807 Pr
   }
 }
 ```
+
+---
+
+## 5. Honouring `Idempotency-Key`, Boundaries & Hyrum's Law
+
+Accepting an `Idempotency-Key` header is only the contract; honouring it carelessly is worse than not supporting it because callers assume retries are safe (retries spike precisely during outages, making duplicates correlated, not rare).
+
+| Rule | Standard / Anti-Pattern to Reject |
+| :--- | :--- |
+| **Derive from intent, not attempt** | Key comes from the client or initiating immutable ID (`charge:v1:{orderId}`). Never generate `randomUUID()` per retry, never append `Date.now()`, and never key on `{userId}:{amount}` (collapses two legitimate identical charges). |
+| **Claim atomically (zero TOCTOU)** | Claim via a **database unique constraint** (`INSERT { key, state: 'in_progress', requestHash }`), catching unique violations to replay/reject. Never `SELECT` then `INSERT` — concurrent retries will both pass the read and double-execute. |
+| **Guard the payload (`requestHash`)** | Reusing an existing key with a different request body MUST fail loudly (`422` `IDEMPOTENCY_KEY_REUSED`), never silently return the first response. |
+| **Explicit in-flight duplicate policy** | Choose intentionally when a duplicate arrives while request #1 is still running: **`409 Conflict`** (simplest/safest), bounded wait, or **`202` + status URL**. Never let request #2 execute because #1 "looks stuck". |
+| **Three outcomes (`success`, `failure`, `unknown`)** | A provider timeout means fate is *unknown*, not failed. Persist the intent *before* calling out so crash recovery reconciles rather than blindly double-charging. |
+| **Retention > longest retry chain** | Key TTL must outlive every re-delivery path (including DLQ replays and provider dispute windows — a 24h TTL behind a 7-day DLQ guarantees duplicates). |
+
+**Boundary & Evolution Guardrails**:
+- **Validate at edges — including third-party API responses**: treat every external/third-party response as **untrusted data** (validate shape and sanitize before using in logic or UI; a drifting or compromised upstream can return wrong types or injection payloads). Avoid redundant re-validation between already-typed internal functions.
+- **Hyrum's Law**: any observable behavior (undocumented quirks, ordering, error phrasing) becomes a de facto consumer contract — never leak internal implementation details, and prefer additive optional fields over breaking modifications.
+
+---
+
+## 6. Inbound Webhook Security & Reliability Contract
+
+When accepting third-party webhooks (payments, messaging, KYC, SaaS sync):
+
+- **Verify signatures over exact raw request bytes**: compute HMAC/signature digests on the unparsed raw request body (never re-serialized JSON, which breaks key order and whitespace), compare digests or shared secret headers in **constant time** (`crypto.timingSafeEqual`), and support secret rotation when the provider issues versioned headers (e.g., Standard Webhooks / Svix `webhook-id`, `webhook-timestamp`, `webhook-signature`).
+- **Replay & duplicate defense**: enforce a strict **timestamp freshness window** (typically ±5 minutes) to reject replayed requests, and claim each delivery's provider event ID via a **unique database constraint** before mutating domain state.
+- **Fast `2xx` acknowledgement**: persist the verified event and return `2xx` quickly, handing slow work (PDFs, emails, external API calls) off to an async queue/worker so provider timeouts never trigger retry storms.

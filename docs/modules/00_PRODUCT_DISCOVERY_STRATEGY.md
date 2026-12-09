@@ -9,10 +9,11 @@
 
 **Routing (bound to `Delivery:` and `Scale:` in `docs/pm/PROJECT_STATE.md`)**:
 - `solo` (Solo SaaS): **MANDATORY** user validation (`docs/pm/MARKET_VALIDATION.md` or `M00_LITE.md`). Human interviews (>=3 verified) required.
-- `Spike / PoC` or `Small / MVP`: **SKIPPED** — rapid validation via Pre-Intake Spike or direct Intake Gate. Proceed to M04-LITE or M06.
-- `client`: **SKIPPED** — scope and commercial terms are client-defined. Proceed to M01 or M03.
+- `Spike / PoC`: **SKIPPED** — rapid validation via Pre-Intake Spike (`spike/`) or direct build.
+- `Small / MVP`: **SKIPPED** — proceed through Intake Gate (`docs/pm/PROJECT_STATE.md`) → M04-LITE → M05 (`PROJECT_LITE.md`) → `[STOP]` → M06.
+- `client`: **SKIPPED** — scope and commercial terms are client-defined. Proceed to M01 → M02 → M03 `[GATE]`.
 - `internal` / `portfolio`: **SKIPPED**. Proceed to M01 or Fast-Track Intake.
-- `enterprise`: **ADVISORY ONLY** — routes to A00 (Bid/No-Bid & Paid Discovery). Never perform free multi-week discovery.
+- `enterprise` (Non-Delegable / Client Advisory): **ADVISORY ONLY** — routes to A00 (Bid/No-Bid & Paid Discovery). Never perform free multi-week discovery. *(Note: `>25 P0` without non-delegable obligations may execute as a **Phased Build** in Release Waves `≤15 P0/wave` along `M00–M13`.)*
 
 ---
 
@@ -56,7 +57,7 @@ fails on any mismatch with the §5 arithmetic). Research not yet run → `PENDIN
 ## 2. Execution Rules (Condensed)
 
 ### Step 1 — Market Research (`docs/pm/MARKET_RESEARCH.md`)
-- TAM/SAM/SOM with **Assumption IDs** and realistic funnel ranges; never naive top-down ("64M MSMEs x price"). Cross-check top-down against bottom-up.
+- TAM/SAM/SOM with **Assumption IDs**, explicit market boundaries (included vs excluded), sensitivity ranges (Low/Mid/High), and realistic funnel math; never naive top-down ("64M MSMEs x price") and never present TAM as a revenue projection. Triangulate top-down vs bottom-up (diagnose any **≥10× divergence** rather than averaging it away) and calibrate confidence by source tier (official stats/filings = High, dated analyst reports = Medium, uncited blogs = Low/assumption).
 - Indonesia regulatory check: PSE registration, VAT/PPh (UU HPP, PP 55/2022 jo. PP 20/2026), KBLI/NIB, DJKI trademark, UU PDP, payment licensing (never hold user funds — Midtrans/Xendit), sector rules (healthtech/PSrE).
 - Cite live source URLs with verification dates. Search/crawl tools (SerpApi, Firecrawl) are discovery aids, not evidence: follow every result to the primary source and record publisher, direct URL, access date and the claim it supports. Never bypass an access control, never treat a snippet as a confirmed fact; connector notes are valid only while their source citations survive.
 
@@ -73,7 +74,7 @@ fails on any mismatch with the §5 arithmetic). Research not yet run → `PENDIN
 - **ICP vs generic persona**: state the qualification triggers (business size, recurring volume, quantifiable financial leak) that separate eager buyers from polite feedback.
 - **Opportunity Solution Tree**: one measurable Desired Outcome → evidence-backed opportunities → ≥2 candidate solutions per priority opportunity → the riskiest assumption test and its decision. Full workflow: `patterns/product/SOLO_DISCOVERY_PLAYBOOK.md`.
 - **Assumption order**: one ledger across M00–M05; rank open assumptions by impact-if-false × uncertainty and test the riskiest first with the smallest credible experiment (interview, behavioural test, concierge trial, waitlist/deposit, spike). Record sample, evidence and decision; an unrun or inconclusive test stays open.
-- Survey funnel: screener → pain severity (Likert) → Van Westendorp WTP → intent-to-buy; the gate bar is §1b (any one PASS closes it).
+- Survey funnel: screener → pain severity (Likert) → Van Westendorp WTP → intent-to-buy; the gate bar is §1b (any one PASS closes it). Always pair percentages with raw counts, treat `n < 100` (`n < 30`/segment) as directional only, audit leading-question/recruitment bias, and include an explicit **"What This Data Does NOT Show"** block.
 - Output: anonymised summaries with verbatim quotes and stated WTP, ICP rules, survey charts, personas, journey map, pain Impact-Effort matrix, OST diagram.
 
 ### Step 4 — Product Strategy (`docs/pm/PRODUCT_STRATEGY.md`)
@@ -82,7 +83,8 @@ fails on any mismatch with the §5 arithmetic). Research not yet run → `PENDIN
 - **Positioning before identity** (`BRAND_STRATEGY_AND_IDENTITY_PATTERN.md` §2): challenge the stated vs actual vs opportunity category and record **4–5 proof points + 3–4 refusals** in `docs/pm/BRAND_POSITIONING.md`. A position excluding nobody attracts nobody. Human signs.
 - **Naming** (if open): seven tests plus a domain/trademark **risk column** in `docs/pm/BRAND_NAMING.md`. Clearance is not agent work; for Indonesian brands check Bahasa Indonesia *and* the regional language for unintended meanings.
 - **Beachhead & first 100 users**: compare up to three segments on evidenced pain, willingness to pay, buyer reachability and solo-serviceability; pick one and cite the interview/market/competitor evidence. Then compare up to three channels on reach, time/cost of a first test, repeatability and attribution; pick one low-cost organic/direct channel and define its first test. No credible channel → record the gap and test it before any MVP commitment.
-- **Riskiest Assumption Test**: reuse the highest-priority open assumption, classify it (Desirability / Feasibility / Viability / Usability) and link its experiment and decision in the shared ledger — never a second register.
+- **Riskiest Assumption Test & Pretotyping**: reuse the highest-priority open assumption across the 8 new-venture risk lenses (Desirability / Feasibility / Viability / Usability + Go-to-Market / Strategy / Ethics / Solo-Capacity), write a falsifiable **XYZ Hypothesis** (*"At least X% of Y will do Z"* with Skin-in-the-Game / Your Own Data), and link its experiment and decision in the shared ledger — never a second register.
+- **Adversarial Strategy Red-Team & Pre-Mortem**: before locking M00, steelman then attack the top 3–5 load-bearing claims as `"Fails if ___"` ranked by `impact × likelihood × cheapness-to-test`, and triage launch failure modes into **Tigers** (Blocking / Fast-Follow / Track), **Paper Tigers**, and **Elephants** (`patterns/product/SOLO_DISCOVERY_PLAYBOOK.md` §4b). On any RETEST miss, run a structured **Pivot-or-Persevere** comparison (Persevere + ≥2 distinct pivot options).
 - **Moat (7 Powers)**: name at least one durable moat (switching costs, network effects, counter-positioning, scale economies, process power, branding, cornered resource).
 - Unit economics: target price, CAC, LTV, gateway fees, PPN (I18N §3) + PPh 0.5%, gross margin ≥70%.
 - **Kill criteria**: market (all §1b KILL signals), economic (CAC > LTV/3), solo-feasibility (architecture beyond one developer).
@@ -96,11 +98,11 @@ it, or change the framework during the review. Full procedure: `deep-dives/00_PR
 
 ## 3. Scale Adaptation
 
-| Aspect | Spike / PoC & Small (MVP) | Solo SaaS (Medium) | Client (Medium) | Enterprise / Non-Solo (A-Series) |
+| Aspect | Spike / PoC & Small (MVP) | Solo SaaS (Medium) | Client (Medium) | Enterprise (Phased Build / A-Series) |
 |---|---|---|---|---|
-| Path | M00 SKIPPED (Direct Build / Intake Gate) | M00-lite mandatory | M00 SKIPPED (Client-scoped) | Routed to A00 (Bid/No-Bid) & Paid Discovery |
-| Deliverable | None / `PROJECT_STATE.md` intake only | `docs/pm/M00_LITE.md` (1 page) | Client Brief / SOW in M03 | Paid Discovery Engagement Pack / Tender Pack |
-| Stopping rule | None / Intake Gate | `Gate-Decision: PASS` per §1b (exit 0) | None (routes to M01/M03) | Paid Discovery Invoice or Formal Bid/No-Bid |
+| Path | M00 SKIPPED (Direct Build / Intake Gate) | M00-lite mandatory | M00 SKIPPED (Client-scoped) | **Phased Build** (`M00–M13` per Release Wave if capacity-only) · **Advisory** (`A00` Bid/No-Bid & Paid Discovery if non-delegable) |
+| Deliverable | None / `PROJECT_STATE.md` intake only | `docs/pm/M00_LITE.md` (1 page) | Client Brief / SOW in M03 | Phased `M00`/`M00_LITE` per wave OR Paid Discovery Engagement Pack / Tender Pack |
+| Stopping rule | None / Intake Gate | `Gate-Decision: PASS` per §1b (exit 0) | None (routes to M01/M02) | `SOLO-CAPACITY-RISK-ACCEPTANCE.md` (exit 5) / `Team-Size: 2+` with human `Team-Confirmed-By:` (exit 0) OR Paid Discovery Invoice / Formal Bid-No-Bid |
 
 **Enterprise Discovery Rule (Anti-Unpaid Discovery Trap)**: For enterprise clients requiring extensive stakeholder discovery, architecture workshops, or compliance assessments, **never provide custom multi-week discovery for free**. Scope as an upfront **Paid Discovery Sprint** (Advisory Engagement under `A00_ENTERPRISE_ADVISORY_SERIES.md`) with a standalone invoice before committing deep architectural effort.
 

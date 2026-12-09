@@ -100,6 +100,18 @@ A bug report that stops at "steps to reproduce" produces a patch, not a fix. Rec
 
 **Fix and regression**: <what changed, and the test that fails before the fix and passes after. If no regression test was added, say why.>
 
+### Diagnosis Protocol (Hard Bugs & Perf Regressions)
+
+Use this 6-phase gated protocol *(adapted from `mattpocock/skills` `diagnosing-bugs`, MIT)* for non-obvious defects, intermittent flakes, or performance regressions — skip it for trivial one-look typos or proactive codebase-wide audits. **Do not enter the next phase until the current gate passes.**
+
+- **Redaction Gate (always on)**: Before pasting any command, log, HAR, trace, or payload into this report, chat, or PR, replace every credential, token, cookie, or secret with `<REDACTED>` and source secrets via environment variables only.
+- **Phase 1 — Build a Tight Red-Capable Feedback Loop (before theorizing)**: Construct one fast (seconds), deterministic, repeatable command that goes red on the *exact reported symptom* (not merely "didn't crash"). Prefer the tightest loop that reaches the bug: failing test at the nearest seam -> HTTP/`curl` check -> CLI fixture diff -> headless browser assertion -> replayed capture/trace -> minimal throwaway harness -> property/fuzz loop -> `git bisect run` harness -> differential old-vs-new loop -> human-in-the-loop script (last resort). For intermittent flakes, amplify reproduction rate first (repeated loop, parallel load, controlled timing). If no red-capable command can be built, **stop and request** environment access, a redacted capture, or temporary instrumentation — never guess theories blind.
+- **Phase 2 — Reproduce & Minimise**: Run the loop and confirm the failure matches the reported symptom. Strip inputs, config flags, and steps one at a time until every remaining element is load-bearing (this narrows the hypothesis space and doubles as the regression fixture).
+- **Phase 3 — 3-5 Ranked Falsifiable Hypotheses**: Write 3-5 ranked hypotheses *before testing any*, each with an explicit falsifiable prediction (`"If X is the cause, changing Y makes it disappear / changing Z makes it worse"`). Discard unfalsifiable hunches.
+- **Phase 4 — Targeted Probes & Perf Branch**: Map every probe to one prediction and change one variable at a time. Prefer a debugger/REPL over log dumps; tag every temporary debug log with a unique prefix such as `[DEBUG-a4f2]` so one grep finds them all. For **performance regressions**, capture a repeatable baseline, inspect profiler/query-plan output, and bisect *before* changing code (never diagnose latency with ad-hoc logs).
+- **Phase 5 — Correct-Seam Regression Test & Fix**: Write the failing regression test before the fix *only* when a real seam exercises the actual bug pattern at the call site. If no honest seam exists, document that missing seam as an architectural finding instead of shipping a shallow test that gives false confidence. After applying the fix, re-run both the minimised test and the original un-minimised Phase 1 loop.
+- **Phase 6 — Cleanup & Traceability**: Grep-verify zero `[DEBUG-...]` leftovers remain, remove throwaway harnesses/temp artifacts, and name the confirmed root-cause hypothesis in the commit or PR message.
+
 ## Additional Context
 
 **Related Features**: _________________________________  

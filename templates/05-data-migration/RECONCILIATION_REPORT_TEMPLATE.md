@@ -15,33 +15,47 @@
 
 ## 2. Quantitative Data Reconciliation Table
 
-| Data Entity / Table | Total Source Rows (N_{src}) | Successfully Imported (N_{imp}) | Failed / Rejected (N_{rej}) | Duplicates Ignored | Success Rate |
+*(M08 gate enforces that `Source rows`, `Loaded rows`, and `Matched` agree per table once cleaned data is loaded; rows quarantined prior to load are listed separately in `rejected-rows.csv`.)*
+
+| Table | Source rows | Loaded rows | Matched | Quarantined (`rejected-rows.csv`) | Reconciliation Status |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Users (`users`)** | 450 | 442 | 8 | 0 | **98.2%** |
-| **Documents (`documents`)**| 1,200 | 1,185 | 15 | 0 | **98.8%** |
-| **Region Master** | 100 | 100 | 0 | 0 | **100.0%** |
-| **TOTAL** | **1,750** | **1,727** | **23** | **0** | **98.7%** |
+| **`[table_1]`** | `[N]` | `[N]` | `[N]` | `[0]` | `[RECONCILED]` |
+| **`[table_2]`** | `[N]` | `[N]` | `[N]` | `[0]` | `[RECONCILED]` |
+| **TOTAL** | **`[N]`** | **`[N]`** | **`[N]`** | **`[0]`** | **`[RECONCILED]`** |
+
+**Reconciliation Attestation**: `[PENDING — replace with RECONCILIATION PASSED (Zero Discrepancy) once all tables match]`
+
+### 2b. Aggregate, Date-Range & Referential Integrity Checks
+
+*(Row counts alone can still hide decimal/currency parsing errors, swapped `DD/MM` vs `MM/DD` dates, or silent enum coercion. Record at least one aggregate check per financial/transactional table plus orphan FK verification.)*
+
+| Check | Target Table / Column | Source Value | Target Value | Variance | Status |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **Financial / Qty SUM** | `[e.g. invoices.total_amount]` | `[source sum]` | `[target sum]` | `[0]` | `[MATCH / N/A]` |
+| **Date Range (MIN / MAX)** | `[e.g. orders.created_at]` | `[min..max]` | `[min..max]` | `[0]` | `[MATCH / N/A]` |
+| **Status / Enum Distribution** | `[e.g. orders.status counts]` | `[counts]` | `[counts]` | `[0]` | `[MATCH / N/A]` |
+| **Orphan Foreign Keys** | `[all child FK columns]` | `0` | `[0]` | `0` | `[PASS]` |
 
 ---
 
-## 3. Rejected Rows Breakdown & Remediation
+## 3. Quarantined Rows Breakdown & Remediation
 
-All rows that failed to import have been automatically separated into the attachment file **`rejected-rows.csv`**.
+Any source rows that did not pass schema validation prior to load have been separated into **`rejected-rows.csv`** for client remediation.
 
-### Failure Reason Categories:
-1. **Malformed Email Format (8 Rows)**: Email address missing the `@` symbol or having an invalid domain (e.g., `"budi.santoso.gmail"`).
-2. **Missing Foreign Key Dependency (15 Rows)**: Legacy document references an owner name not registered in any user list.
+### Validation Exception Categories:
+1. **[Exception Category 1, e.g. Malformed Email Format ([N] Rows)]**: [Describe reason and remediation guidance.]
+2. **[Exception Category 2, e.g. Missing Foreign Key Reference ([N] Rows)]**: [Describe reason and remediation guidance.]
 
-> **Follow-up Action**: The `rejected-rows.csv` file has been handed over to the Client operational team. Corrected data can be manually inputted via application forms after system go-live.
+> **Follow-up Action**: The `rejected-rows.csv` file has been handed over to the Client operational team. Corrected data can be re-imported or entered via application forms after sign-off.
 
 ---
 
 ## 4. Data Integrity Spot-Check
 
 The Developer and Client PIC conducted random spot-checks on 10 data entries in the Staging interface:
-- [x] Full name, identification number, and document status match original data.
-- [x] Transaction dates and nominal values converted precisely without numeric distortion.
-- [x] Sample account login permissions function according to roles defined in the PRD.
+- [ ] Full name, identification number, and document status match original data (PII masked on staging per UU PDP).
+- [ ] Transaction dates and nominal values converted precisely without numeric distortion.
+- [ ] Sample account login permissions function according to roles defined in the PRD.
 
 ---
 
@@ -49,14 +63,12 @@ The Developer and Client PIC conducted random spot-checks on 10 data entries in 
 
 By signing this document, the Client states that they have reviewed the data reconciliation results above and agree that:
 1. Successfully imported data is accurate and valid for use in **User Acceptance Testing (UAT)** sessions.
-2. Rejected rows remain the Client's responsibility to correct or complete independently.
+2. Quarantined rows in `rejected-rows.csv` remain the Client's responsibility to correct or complete independently.
 
-| Authorized by Client Single PIC | Reported by Solo Developer |
-| :--- | :--- |
-| **Name**: _________________________ | **Name**: _________________________ |
-| **Title / Role**: _________________ | **Title / Role**: Independent Lead Engineer |
-| **Date**: _________________________ | **Date**: _________________________ |
-| **Signature**: | **Signature**: |
+| Role | Name | Title | Date | Signature |
+| :--- | :--- | :--- | :--- | :--- |
+| Client Single PIC | [Client PIC Full Name] | [Client PIC Title] | [YYYY-MM-DD] | [Signed via email / meeting] |
+| Solo Developer | [Your Name] | Independent Lead Engineer | [YYYY-MM-DD] | [Signed] |
 
 ---
 

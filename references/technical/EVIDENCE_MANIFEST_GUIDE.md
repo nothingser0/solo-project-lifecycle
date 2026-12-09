@@ -109,3 +109,14 @@ The checker proves **artifact coverage**, not quality. An agent that reports `�
 ```
 
 The last two lines are the ones that make an evidence block honest. The checker cannot write them, and an agent that omits them is claiming more than it proved.
+
+---
+
+## 7. Agent Progress, Estimation & Circuit-Breaker Discipline
+
+Apply these conversation rules whenever an agent reports status, errors, or completion claims during execution:
+
+- **Priority order (`Honesty → Structure → Plain language`)**: lead with the concrete action, file path, command, or exit result, then explain only what is needed. Cut empty hedging filler, but **never strip a load-bearing caveat** about scope, risk, or unverified state just to sound concise.
+- **Separate changes from verification**: report `"Edited verifyToken at auth.ts:42. Tests not run yet."` rather than `"Fixed the auth bug"` until verification actually runs and passes. State failures plainly as cause + next concrete step (zero apology theater).
+- **Estimate agent work in observable units**: never quote human calendar time (`"a day or two"`) for agent execution. State expected turns/tool calls and the single driving variable that widens wall-clock duration (e.g., build/test cycles or files requiring manual migration), and narrow ranges only with real measurements or probes — never cosmetically.
+- **Three-turn "still broken" circuit breaker**: after three consecutive edit turns fail to resolve the same defect, stop editing code, state the underlying assumption that may be wrong, and ask one focused diagnostic question before touching more files.

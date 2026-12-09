@@ -14,8 +14,8 @@
   → STEP 1: Convert PRD acceptance criteria to layman test steps; provision client tester accounts
   → STEP 2: Kickoff; name testers, approver, and any veto authority; agree the test window and decision process in the SOW/project plan
   → STEP 3: Triage — real bugs (Sev 1–3) vs scope creep (→ Change Request)
-  → STEP 4: Fix valid bugs on fix/* → merge staging → PIC retests → RESOLVED in UAT_DEFECT_LOG.md
-  → STEP 5: Sign UAT_SIGNOFF_REPORT.md → [GATE] Module 10
+  → STEP 4: Fix valid bugs on fix/* → human merges to staging → PIC retests → RESOLVED in UAT_DEFECT_LOG.md
+  → STEP 5: Sign UAT_SIGNOFF.md (or UAT_SIGNOFF_REPORT.md) → [GATE] Module 10
 ```
 
 ---
@@ -27,7 +27,7 @@
 3. **Iteration limit**: record any contractual cycle limit; do not invent a default. Sev 3/4 cosmetic defects may be deferred only with the Client Single PIC's documented approval and an owner/target date.
 4. **Conditional Sign-Off with Punch List (Defect Containment)**:
    - If non-critical defects (normally Sev 3/4; Sev 2 only if release policy allows) remain at the end of the UAT window, the Client Single PIC may execute a **Conditional Sign-Off** containing an explicit **Punch List**.
-   - A Punch List binds the Developer to resolve listed minor items during the 30-day warranty period (M12) without blocking production deployment or milestone payment release.
+   - A Punch List binds the Developer to resolve listed minor items during the contractual warranty period (M12: 30d Small / 60d Medium / 90d Large) without blocking production deployment or milestone payment release.
 5. **Defect Verification Evidence**:
    - Client defect submissions MUST include verifiable reproduction evidence (exact input payload, timestamp, screenshot, or video recording).
    - If a report is not yet reproducible, record it as `NEEDS REPRODUCTION`, capture the missing evidence, and agree who will investigate. Lack of a repro alone does not prove the issue harmless or set its severity; the PIC decides disposition under the release policy.
@@ -43,15 +43,15 @@
 
 ## 4. Scale Adaptation (detail in deep dive)
 
-- **Small**: M09-LITE (`docs/qa/UAT_SIGNOFF_SMALL.md`), 2–3 days. **Tester rule**: for `Scale: small` + `Delivery: solo|portfolio|internal`, the external-tester requirement is **replaced by 1 named self-tester** (the founder/developer testing as an end user), recorded by name in `UAT_SIGNOFF_SMALL.md` — matching gate behavior. An external tester is still recommended when one is available, never mandatory at this scale.
-- **Medium**: full `docs/pm/UAT_SIGNOFF_REPORT.md`, 5–7 days, PIC + staff.
-- **Large**: full + per-division workbook, 10–14 days, client QA team.
-- **Enterprise**: routed to A04/A00. **`Delivery: solo | internal` (Solo SaaS): UAT WAIVED** — self-test on staging; the gate validator accepts this automatically.
+- **Small (`Delivery: client`)**: M09-LITE (`docs/qa/UAT_SIGNOFF_SMALL.md`), 2–3 days, client PIC signs off. For **`Delivery: solo | portfolio | internal` (at Small or Medium/Solo SaaS)**: client UAT gate M09 is **WAIVED** by `validate-gate.sh M09` (no external client); if you optionally record a self-test pass in `docs/qa/UAT_SIGNOFF_SMALL.md` before Small's pre-M10 `[STOP]`, record 1 named self-tester (founder/developer) by name.
+- **Medium**: full `docs/qa/UAT_SIGNOFF.md` (alias `docs/pm/UAT_SIGNOFF_REPORT.md`), 5–7 days, PIC + staff.
+- **Large & Enterprise (Phased Build)**: full + per-division / per-wave workbook, 10–14 days, client QA team.
+- **Enterprise (Non-Delegable)**: routed to `A04`/`A00` advisory.
 
-## 5. Deliverables (in `docs/pm/`)
+## 5. Deliverables (preferred in `docs/qa/`, alias `docs/pm/`)
 
-1. **`docs/pm/UAT_WORKBOOK.md`** — scenario workbook + defect log (`UAT_WORKBOOK_TEMPLATE.md`; light: `UAT_WORKBOOK_SMALL.md`).
-2. **`docs/pm/UAT_SIGNOFF_REPORT.md`** — signed acceptance report (`UAT_SIGNOFF_TEMPLATE.md`; Small: `docs/qa/UAT_SIGNOFF_SMALL.md`).
+1. **`docs/qa/UAT_WORKBOOK.md`** (or `docs/pm/UAT_WORKBOOK.md`) — scenario workbook + defect log (`UAT_WORKBOOK_TEMPLATE.md`; light: `UAT_WORKBOOK_SMALL.md`).
+2. **`docs/qa/UAT_SIGNOFF.md`** (accepted alias: `docs/pm/UAT_SIGNOFF_REPORT.md`; Small: `docs/qa/UAT_SIGNOFF_SMALL.md`) — signed acceptance report (`UAT_SIGNOFF_TEMPLATE.md`). Pick one path only (see `docs/WHERE_THINGS_GO.md`).
 
 The workbook maps every in-scope acceptance criterion to one or more test scenarios. Each scenario records its requirement/AC ID, preconditions, business-language steps, expected result, tester, observed result, status, and evidence. Use Given/When/Then when it clarifies the behavior; it is optional for manual UAT.
 
@@ -69,7 +69,7 @@ The workbook maps every in-scope acceptance criterion to one or more test scenar
 ## 🛑 [GATE] EXIT & MANDATORY STOP PROTOCOL
 
 ### STEP 0 — File Existence (BLOCKING)
-`test -f docs/pm/UAT_SIGNOFF_REPORT.md` (Small: `docs/qa/UAT_SIGNOFF_SMALL.md`). Missing → **STOP**, report `CRITICAL ERROR: File UAT_SIGNOFF_REPORT.md was not created. Module 09 FAILED - cannot proceed to Module 10 (Production Deployment).` END TURN.
+For client delivery, one of `docs/qa/UAT_SIGNOFF.md`, `docs/pm/UAT_SIGNOFF_REPORT.md`, or (Small) `docs/qa/UAT_SIGNOFF_SMALL.md` must exist. Missing → **STOP**, report `CRITICAL ERROR: UAT sign-off file was not created. Module 09 FAILED - cannot proceed to Module 10 (Production Deployment).` END TURN. (`Delivery: solo | portfolio | internal` is waived by `M09.sh`.)
 
 ### STEP 1 — Content Validation
 1. No merge to `main` or production deploy before this [GATE] passes — production deployment is prohibited until UAT is signed (SKILL.md rule 3; contractual stop).
@@ -86,4 +86,4 @@ Execute `./scripts/gates/validate-gate.sh M09` (or `.ps1`). Exit 1 = incomplete;
 ### STEP 3 — STOP & Wait for Approval
 Present UAT closure status and **END TURN**, asking:
 
-> *"The UAT Sign-Off Report (`docs/pm/UAT_SIGNOFF_REPORT.md`) has been officially signed. The system is authorized to merge into the `main` branch. Are you ready to execute the official launch to the Production server in Module 10 (Deployment & Production Go-Live)?"*
+> *"The UAT Sign-Off Report (`docs/qa/UAT_SIGNOFF.md` / `docs/pm/UAT_SIGNOFF_REPORT.md`) has been officially signed. The human developer is authorized to merge into the `main` branch (`HUMAN-ONLY`). Are you ready to execute the official launch to the Production server in Module 10 (Deployment & Production Go-Live)?"*

@@ -1,8 +1,8 @@
-# Worked Example: Large-Scale Multi-System Integration
+# Worked Example: Multi-System Healthcare Integration (5-Person Team)
 
 > **Type**: Hypothetical worked example (not a real project)  
-> **Purpose**: Demonstrate framework usage for Large Scale (16-24 weeks)  
-> **Scope**: Enterprise system integration with legacy modernization, data migration, compliance requirements
+> **Purpose**: Demonstrate full M00–M13 + M05B lifecycle execution for a **multi-role 5-person team** with external compliance audit (25 weeks)  
+> **Solo Capacity Gate Note**: Under `SKILL.md`, a **solo developer** faced with hospital legacy-core integration + HIPAA-equivalent formal assurance + third-party audit is **HARD-BLOCKED (`exit 2`, Enterprise Non-Delegable)** and MUST route to **Advisory Series `A00–A04`** (`docs/modules/A00_ENTERPRISE_ADVISORY_SERIES.md`, no solo coding). This example assumes a full 5-person team (`Team-Size: 5` with human `Team-Confirmed-By:`, plus licensed compliance counsel & accredited external auditor).
 
 ---
 
@@ -11,12 +11,12 @@
 **Hypothetical Scenario**:
 A regional hospital needs to integrate their legacy patient management system (built in 2010) with a new billing platform, electronic health records (EHR) API, and government reporting requirements. The project requires data migration, API integrations, compliance with health data regulations, and zero downtime during cutover.
 
-**Scale Classification**: Large
+**Scale Classification**: Enterprise (Non-Delegable for solo → `A00–A04` Advisory; executed here via multi-role 5-person team + accredited external auditor)
 - Duration: 25 weeks elapsed (team of 5 with parallel work streams)
 - Systems: 4 (legacy patient DB, new billing API, EHR system, government reporting)
 - Data migration: 500K patient records, 2M transaction history
-- Compliance: HIPAA-equivalent local regulations
-- Team: 2 developers + 1 DevOps + 1 QA + 1 compliance consultant
+- Compliance: HIPAA-equivalent local regulations + third-party audit
+- Team: 2 developers + 1 DevOps + 1 QA + 1 compliance consultant (`Team-Size: 5`, human-confirmed)
 
 ---
 
@@ -36,7 +36,7 @@ A regional hospital needs to integrate their legacy patient management system (b
 - ✅ M09 (UAT & Client Sign-Off) - 10 days (hospital staff training)
 - ✅ M10 (Deployment & Go-Live) - 3 days (phased rollout)
 - ✅ M11 (Handover & BAST) - 2 days
-- ✅ M12 (Warranty & Maintenance) - Ongoing (6-month warranty)
+- ✅ M12 (Warranty & Maintenance) - 90-day warranty + paid SLA retainer (months 4–6)
 - ✅ M13 (Product Operations & Iteration) - Post-launch baseline metrics & SLA tracking
 
 **Total**: 25 weeks implementation + ongoing M12-M13 operations (team working in parallel: 2 devs + DevOps + QA + compliance consultant)
@@ -317,36 +317,39 @@ async function syncInvoiceToBilling(invoiceId: string) {
 }
 ```
 
-**Data Encryption**:
+**Data Encryption (Authenticated AES-256-GCM)**:
 
 ```typescript
 import crypto from 'crypto';
 
-const ENCRYPTION_KEY = process.env.PATIENT_DATA_KEY; // 256-bit key
+const ENCRYPTION_KEY = Buffer.from(process.env.PATIENT_DATA_KEY ?? '', 'hex'); // 32-byte (256-bit) key
 
 function encryptPatientData(data: PatientRecord): Buffer {
-  const iv = crypto.randomBytes(16);
-  const cipher = crypto.createCipheriv('aes-256-cbc', ENCRYPTION_KEY, iv);
-  
+  const iv = crypto.randomBytes(12); // 96-bit nonce for GCM
+  const cipher = crypto.createCipheriv('aes-256-gcm', ENCRYPTION_KEY, iv);
+
   const encrypted = Buffer.concat([
     cipher.update(JSON.stringify(data), 'utf8'),
     cipher.final()
   ]);
-  
-  // Prepend IV to encrypted data
-  return Buffer.concat([iv, encrypted]);
+  const authTag = cipher.getAuthTag(); // 16-byte authentication tag
+
+  // Store [12B IV | 16B AuthTag | Ciphertext]
+  return Buffer.concat([iv, authTag, encrypted]);
 }
 
-function decryptPatientData(encrypted: Buffer): PatientRecord {
-  const iv = encrypted.subarray(0, 16);
-  const data = encrypted.subarray(16);
-  
-  const decipher = crypto.createDecipheriv('aes-256-cbc', ENCRYPTION_KEY, iv);
+function decryptPatientData(payload: Buffer): PatientRecord {
+  const iv = payload.subarray(0, 12);
+  const authTag = payload.subarray(12, 28);
+  const ciphertext = payload.subarray(28);
+
+  const decipher = crypto.createDecipheriv('aes-256-gcm', ENCRYPTION_KEY, iv);
+  decipher.setAuthTag(authTag);
   const decrypted = Buffer.concat([
-    decipher.update(data),
+    decipher.update(ciphertext),
     decipher.final()
   ]);
-  
+
   return JSON.parse(decrypted.toString('utf8'));
 }
 ```
@@ -618,7 +621,7 @@ node scripts/import-batches.js --workers=5 --batches=./batches/
 
 **BAST Signed**: Day 114 ✅
 
-**Warranty Period**: 6 months (24/7 on-call first 30 days, then business hours)
+**Warranty & Retainer**: 90-day contractual warranty (M12 Large/Enterprise standard) followed by a paid 3-month SLA retainer (rotating team on-call — never solo 24/7 on-call)
 
 ---
 
@@ -640,7 +643,7 @@ node scripts/import-batches.js --workers=5 --batches=./batches/
 - **Used M00**: Regulatory research critical for Large Scale
 - **Extended M07**: 7 days SIT (vs 3 days Medium Scale) for security tests
 - **Extended M09**: 10 days UAT (vs 5 days) for staff training
-- **Used M12**: 6-month warranty (vs 30-day for Medium Scale)
+- **Used M12**: 90-day warranty + paid SLA retainer (vs 60-day warranty for Medium Scale)
 
 ---
 

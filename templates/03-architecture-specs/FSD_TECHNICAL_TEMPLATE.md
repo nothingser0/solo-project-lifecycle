@@ -184,26 +184,7 @@ Stack-Locked-by: [Human Name] on [YYYY-MM-DD]
 - **State Management & Query Cache**: [e.g., TanStack Query ^5.x / Zustand / Pinia / React Context]
 - **UI & Motion Component Suite**: [e.g., shadcn/ui + Radix UI + Lucide React + Framer Motion (per `patterns/ui/UI_COMPONENT_TAXONOMY.md` and `patterns/ui/MOTION_DESIGN_TAXONOMY.md`)]
 
-
-### Module 04 Handoff Strategy
-
-> **Why this section exists**: `validate-gate.sh M06` refuses to start coding without
-> it. It records how the **frozen** Module 04 prototype becomes real code, so no one
-> re-invents screens during development. The prototype is the UI source of truth.
-
-**Compatibility Level**: [Level 1 | Level 2 | Level 3 | Level 4]
-
-| Level | Meaning | Conversion effort |
-| :---: | :--- | :--- |
-| **1** | Interactive prototype code — HTML/component export in `docs/design/screens/`, cleaned and wired | Low: refactor to conventions |
-
-**Conversion Plan**:
-1. [Source artifact → target path, e.g. "Extract 12 components from `docs/design/screens/` → `src/components/`"]
-2. [Route mapping, e.g. "Create one route per SITEMAP screen (SCR-01…SCR-NN)"]
-3. [Rejected prototype code / stubs to delete, e.g. "Drop prototype mock data; bind to FSD endpoints"]
-
-**Estimated Conversion Time**: [N days]
-**Screen Coverage**: [SITEMAP route count] routes == [DESIGN_SPEC SCR count] frozen screens
+*(Prototype conversion & `Compatibility Level` live in a single canonical section: **§8 Module 04 Handoff Strategy** below — do not duplicate it here.)*
 
 ---
 
@@ -214,6 +195,10 @@ Stack-Locked-by: [Human Name] on [YYYY-MM-DD]
 2. **Quantity Precision**: Quantities supporting fractional measurements (weights, volumes, hours) MUST use `NUMERIC(12, 3)`. Whole items use `INTEGER`.
 3. **100% Foreign Key Indexing**: Every column with a `REFERENCES` constraint **MUST** have an explicit `CREATE INDEX` to prevent sequential table scans under load.
 4. **Strict CHECK Constraints**: Enforce domain invariants and arithmetic correctness directly in the database engine.
+5. **Primary Key Locality & Column Types**: Prefer `BIGINT GENERATED ALWAYS AS IDENTITY` for single-database tables or time-ordered `UUIDv7` / ULID for exposed/distributed IDs (avoid random `UUIDv4` on large append-heavy tables to prevent B-tree index fragmentation). Use `TEXT` over arbitrary `VARCHAR(255)` and `TIMESTAMPTZ` (never naive `TIMESTAMP`).
+6. **Composite, Partial & Queue Indexes**: Order composite index columns **equality first, range last** (`(status, created_at)`); use partial indexes (`WHERE deleted_at IS NULL`) and covering indexes (`INCLUDE (...)`) for hot reads; use `FOR UPDATE SKIP LOCKED` when implementing Postgres-backed job queues.
+7. **RLS Performance & Short Transactions**: Wrap auth functions in **`(SELECT auth.uid())`** inside RLS policies so Postgres caches the call once per query instead of per row, and index every RLS predicate column. Keep complex `SECURITY DEFINER` helpers in a non-exposed private schema with `SET search_path = ''`, an explicit `(SELECT auth.uid())` check inside the body, and `REVOKE EXECUTE` from `PUBLIC`/`anon`/`authenticated`. **Never hold an open DB transaction across external HTTP/payment calls** — configure `statement_timeout`, `idle_in_transaction_session_timeout`, and `lock_timeout`.
+8. **Zero-Downtime Migration Discipline**: Production migrations are immutable and forward-only; separate DDL schema changes from DML data backfills. Add indexes on populated tables with `CREATE INDEX CONCURRENTLY` (outside transaction blocks), bound `ALTER TABLE` waits with `SET LOCAL lock_timeout = '2s'` (avoid volatile defaults like `clock_timestamp()` that trigger full table rewrites), and execute breaking renames/type changes via **Expand–Contract** (add column → dual-write + drain old writers → bounded PK-range backfill with `IS DISTINCT FROM` → verify zero mismatches → switch reads while keeping dual-write through the rollback window → drop old column after draining old readers).
 
 ```sql
 -- Extensions
@@ -759,7 +744,7 @@ Map each consumed threat and security requirement to its design control and plan
 
 - **Locked stack**: same value as `Stack Decision LOCKED:` in §2 (must match verbatim).
 - **Source artifacts**: `docs/specs/DESIGN_SPEC.md` (screens + 5-state matrix),
-  `docs/harness-root/DESIGN.md` (tokens), `docs/specs/COMPONENT_REQUIREMENTS.md` (inventory).
+  `./DESIGN.md` (tokens), `docs/specs/COMPONENT_REQUIREMENTS.md` (inventory).
 - **Screen → route → component map**:
 
   | Screen ID | Route | Target components | Conversion notes |
@@ -773,8 +758,11 @@ Map each consumed threat and security requirement to its design control and plan
   WCAG ratios preserved).
 - **Component mapping**: [React → Vue / Svelte / Blade / Jetpack Compose, or `N/A — prototype
   already produced framework-native components`]. One row per primitive that changes shape.
-- **Prototyping in M04**: Interactive code prototype in `docs/design/screens/` with shared `css/styles.css` and `js/app.js`.
-- **Compatibility level for M06 STEP 0**: [1–4, with the one-line reason M06 reads].
+- **Prototyping in M04**: Interactive code prototype in `docs/design/screens/` with shared `docs/design/shared/css/styles.css` and `docs/design/shared/js/app.js`.
+- **Compatibility Level**: Level [1 | 2 | 3 | 4]
+- **Compatibility Rationale**: [one-line reason M06 reads — e.g. "Level 1: interactive HTML/CSS prototype in docs/design/screens/ ported into Next.js + Tailwind components"]
+- **Estimated Conversion Time**: [N days]
+- **Screen Coverage**: [SITEMAP route count] routes == [DESIGN_SPEC SCR count] frozen screens
 
 ---
 

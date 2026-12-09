@@ -806,7 +806,7 @@ Map each consumed threat and security requirement to its design control and plan
 
 - **Locked stack**: same value as `Stack Decision LOCKED:` in §2 (must match verbatim).
 - **Source artifacts**: `docs/specs/DESIGN_SPEC.md` (screens + 5-state matrix),
-  `docs/harness-root/DESIGN.md` (tokens), `docs/specs/COMPONENT_REQUIREMENTS.md` (inventory).
+  `./DESIGN.md` (tokens), `docs/specs/COMPONENT_REQUIREMENTS.md` (inventory).
 - **Screen → route → component map**:
 
   | Screen ID | Route | Target components | Conversion notes |

@@ -75,7 +75,7 @@ pnpm run lint                # Linter check (0 errors)
 pnpm run type-check           # TypeScript compiler check (0 errors)
 pnpm run test:unit            # Unit test suite
 pnpm run test:smoke           # Critical user flow smoke tests
-node scripts/verify-links.js  # Documentation integrity
+node scripts/verify/verify-links.js  # Documentation integrity
 ```
 
 ---

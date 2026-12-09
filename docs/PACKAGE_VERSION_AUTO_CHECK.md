@@ -31,11 +31,13 @@ Run auto-check to get current ecosystem state:
 
 ---
 
-**Supported Framework Stacks**:
+**Supported Framework Stacks (16)**:
 - `nextjs` (Next.js, React, Tailwind, Zod, Supabase)
 - `laravel` (Laravel, PHP, Packagist)
 - `django` (Django, Python, PyPI)
+- `fastapi` (FastAPI, Uvicorn, Pydantic, PyPI)
 - `go` (Go runtime, Gin, Gorm, pgx)
+- `expo` (Expo, React Native, EAS)
 - `rails`, `mern`, `aspnet`, `spring`, `serverless`, `flutter`, `remix`, `astro`
 - `sveltekit`, `nuxt`
 
@@ -117,8 +119,8 @@ pnpm add next@15 react@18 -D tailwindcss@3
 **Pros**:
 - Always up-to-date (queries live npm registry)
 - Catches deprecations immediately
-- Zero maintenance (npm is source of truth)
-- Works offline (fails gracefully)
+- Zero maintenance (official package registries are source of truth)
+- Explicit failure when offline (exits non-zero rather than silently guessing stale versions)
 
 **Cons**:
 - Requires npm installed
@@ -151,8 +153,8 @@ pnpm add next@15 react@18 -D tailwindcss@3
 
 ### 1. Run Before Every New Project
 ```bash
-# Add to project initialization workflow
-./scripts/verify/check-package-versions.sh nextjs > docs/versions-$(date +%Y%m%d).txt
+# Capture version output in a temp file before transcribing pinned versions into docs/specs/FSD.md
+./scripts/verify/check-package-versions.sh nextjs > /tmp/versions-$(date +%Y%m%d).txt
 ```
 
 ### 2. Update FSD.md With Output
@@ -188,11 +190,11 @@ npx create-next-app@latest my-app
 
 ---
 
-## Future Enhancements
+## Integration & Automation Notes
 
-### 1. Auto-Update FSD.md Template
+### 1. Generate FSD.md Starter (Available Script)
 ```bash
-# Generate FSD.md from script output
+# Generate an FSD.md starter populated from live version checks
 ./scripts/scaffold/generate-fsd.sh nextjs > docs/specs/FSD.md
 ```
 

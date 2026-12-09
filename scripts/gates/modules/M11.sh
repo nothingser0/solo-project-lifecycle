@@ -50,7 +50,7 @@ gate_M11() {
             for party in "CLIENT PIC NAME" "DEVELOPER NAME" "FIRST PARTY" "SECOND PARTY"; do
                 # The label can sit anywhere on the line: "Signed by FIRST PARTY: Claude Agent" is the
                 # shipped form, so anchoring at the start of the line silently stopped catching it.
-                party_line=$(echo "$bast_content" | grep -iE "$party[^:]*:" | grep -iE "(claude|chatgpt|gpt[0-9._-]*|openai|anthropic|copilot|gemini|llama|assistant|agent|bot|llm|ai assistant)" | head -1)
+                party_line=$(echo "$bast_content" | grep -iE "$party[^:]*:" | grep -iE "$AI_MODEL_NAME_RE" | head -1)
                 if [ -n "$party_line" ]; then
                     echo "  ❌ $target_bast names a model as $party - the agent may draft the BAST, never sign it."
                     GATE_FAILED=1
@@ -92,7 +92,7 @@ gate_M11() {
                 if echo "$bast_content" | grep -qiE "_{5,}"; then
                     echo "  ❌ $target_bast has unfulfilled blank signature lines (______ / unassigned PIC)!"
                     GATE_FAILED=1
-                elif echo "$bast_content" | grep -iE "(FIRST|SECOND) PARTY[^:]*:" | grep -qiE "(claude|chatgpt|gpt[0-9._-]*|openai|anthropic|copilot|gemini|llama|assistant|agent|bot|llm|ai assistant)"; then
+                elif echo "$bast_content" | grep -iE "(FIRST|SECOND) PARTY[^:]*:" | grep -qiE "$AI_MODEL_NAME_RE"; then
                     # Do not print a pass next to the model-signature failure above: a gate that
                     # says "signed by both parties" and "a model signed" in the same report is
                     # the same contradiction the harness sections were fixed for.
@@ -111,20 +111,25 @@ gate_M11() {
 
         # User manual is mandatory for Medium+ client projects
         m11_scale="$(get_field Scale docs/pm/PROJECT_STATE.md | tr '[:upper:]' '[:lower:]')"
-        if [ "$m11_scale" = "medium" ] || [ "$m11_scale" = "large" ] || [ "$m11_scale" = "enterprise" ]; then
-            check_required "docs/USER_MANUAL.md" "docs/pm/USER_MANUAL.md" 500
-        else
-            check_optional "docs/USER_MANUAL.md" "docs/pm/USER_MANUAL.md"
-        fi
+        case "$m11_scale" in
+            *medium*|*large*|*enterprise*)
+                check_required "docs/USER_MANUAL.md" "docs/pm/USER_MANUAL.md" 500
+                ;;
+            *)
+                check_optional "docs/USER_MANUAL.md" "docs/pm/USER_MANUAL.md"
+                ;;
+        esac
 
         # For Large scale, technical handover protocol is MANDATORY
-        if [ "$(get_field Scale docs/pm/PROJECT_STATE.md | tr '[:upper:]' '[:lower:]')" = "large" ] \
-            || [ "$(get_field Scale docs/pm/PROJECT_STATE.md | tr '[:upper:]' '[:lower:]')" = "enterprise" ]; then
-            echo "  [INFO] Large / Enterprise scale detected: Technical Handover Protocol is MANDATORY."
-            check_required "docs/pm/HANDOVER_PROTOCOL.md" "docs/HANDOVER_PROTOCOL.md" 500
-        else
-            check_optional "docs/pm/HANDOVER_PROTOCOL.md" "docs/HANDOVER_PROTOCOL.md"
-        fi
+        case "$m11_scale" in
+            *large*|*enterprise*)
+                echo "  [INFO] Large / Enterprise scale detected: Technical Handover Protocol is MANDATORY."
+                check_required "docs/pm/HANDOVER_PROTOCOL.md" "docs/HANDOVER_PROTOCOL.md" 500
+                ;;
+            *)
+                check_optional "docs/pm/HANDOVER_PROTOCOL.md" "docs/HANDOVER_PROTOCOL.md"
+                ;;
+        esac
     fi
     check_optional "docs/pm/GO_LIVE_REPORT.md"
     echo ""

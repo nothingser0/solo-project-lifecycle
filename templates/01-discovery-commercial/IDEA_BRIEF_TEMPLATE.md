@@ -39,7 +39,9 @@ Rank each premise on **Impact if false** and **Uncertainty** (High / Medium / Lo
 
 An experiment is ready only when it names the assumption ID, falsifiable hypothesis, target/sample and context, probe, timebox, success and failure thresholds, and the decision each result would trigger. Record observed evidence and the decision against the same ID. An inconclusive result remains open; a prototype or test plan alone is not evidence.
 
-> **Gate rule**: If a high-priority premise crosses its stated kill threshold, stop or pivot before architecture. Do not change the threshold after seeing the result.
+> **Gate rule**: If a high-priority premise crosses its stated kill threshold, stop or pivot before architecture. Do not change the threshold after seeing the result. Always separate **"can be built"** from **"should be built"** and name **one primary kill-risk (`R1`)** above supporting risks.
+>
+> **Demand Strength Ladder (for feature / scope-change proposals)**: `L0` founder anxiety or competitor-copying · `L1` single user ask · `L2` repeated asks with no behavior proof · `L3` verified workflow blocker · `L4` revenue or retention blocker. Immediate build commitment is normally justified only at **L3–L4** (likes, compliments, and TAM headlines are not demand).
 
 ---
 
@@ -103,15 +105,6 @@ An experiment is ready only when it names the assumption ID, falsifiable hypothe
 | <e.g., acquisition channel cannot reach qualified buyers> | <Signal and time window> | <PREM-xx / ASM-xx> | <Test a fallback channel> |
 | <e.g., external approval blocks launch> | <Approval milestone missed> | <PREM-xx / ASM-xx> | <Fallback or early application> |
 
-### 3.6 Pre-mortem (Before Feasibility Decision)
-*Imagine this project failed within 12 months. Name plausible causes before committing to the build; link each cause to an assumption or mitigation.*
-
-| Plausible failure cause | Earliest observable warning | Linked assumption ID | Prevention / mitigation |
-|:--|:--|:--|:--|
-| [e.g., target users keep using their workaround] | [Behavior that would appear first] | [PREM-xx / ASM-xx] | [Smallest action that reduces exposure] |
-| [e.g., acquisition channel cannot reach qualified buyers] | [Signal and time window] | [PREM-xx / ASM-xx] | [Test a fallback channel] |
-| [e.g., external approval blocks launch] | [Approval milestone missed] | [PREM-xx / ASM-xx] | [Fallback or early application] |
-
 ---
 
 ## 4. Solo Developer Feasibility Scorecard (Stricter Reality Scoring)
@@ -172,6 +165,8 @@ Mitigation: <what you will do about the weakest dimension; required when the dec
 | Transactional Notifications | Commodity | BUY / ADOPT | <Resend / Twilio / WA Gateway> | Off-the-shelf delivery avoids SMTP IP warmup overhead |
 | Core Business Calculation Engine | Core Differentiator | BUILD | <Custom In-House TypeScript Engine> | Primary intellectual property and market moat |
 
+*Vendor & Lock-In Check (for every `BUY / ADOPT` row)*: verify **7 checks** before locking M01/M02 — functional edge-case fit, API/export portability, support responsiveness (check real docs/tickets), security & sub-processors (UU PDP alignment), vendor longevity, true TCO (subscription + integration + switching cost), and a clean **exit path** (standard export format, no blind multi-year auto-renew).
+
 ### 5.1c External Platform Approval & Lead-Time Audit
 *Identify third-party approvals with ≥7 business days review lag to prevent launch blocking:*
 
@@ -182,10 +177,13 @@ Mitigation: <what you will do about the weakest dimension; required when the dec
 | Apple Developer Program (iOS App Store) | Apple Developer ID / D-U-N-S Number | 7–14 business days | M01 / M02 | Responsive PWA installed via Safari browser |
 
 ### 5.1d Technical Spike & Sandbox POC Verification (If Novel/Unfamiliar Tech)
-*When evaluating unfamiliar libraries, novel third-party APIs, or complex sync protocols, document the spike outcome:*
+*When evaluating unfamiliar libraries, novel third-party APIs, or complex sync protocols, document the completed spike so the exploration is never re-litigated (the spike informs; an ADR decides):*
 - **Spike Directory**: `spike/<spike-name>` or `poc/<poc-name>` (or `N/A - Standard Boring Stack`)
-- **Hypothesis Tested**: <e.g. Can Fabric.js handle 500 simultaneous vector shapes without frame drop on mobile?>
-- **Spike Outcome**: <PASSED / FAILED / DEFERRED> - <Summary of benchmark / latency proof>
+- **Specific Question Tested**: <e.g. Can Fabric.js handle 500 simultaneous vector shapes without frame drop on mobile?>
+- **Time-Box (Allocated vs Actual)**: <e.g. 1 day allocated / 6 hours actual>
+- **Approach & Evidence**: <What was tested + concrete code snippet, latency benchmark, or live API payload>
+- **Spike Verdict**: <PROCEED / PROCEED WITH CONDITIONS / DO NOT PROCEED> — <Direct answer to the question>
+- **Remaining Open Unknowns**: <What the spike did not prove yet>
 
 ### 5.2 Legal Compliance Checklist (UU PDP No. 27/2022 & Solo Guardrails)
 - [ ] **Privacy Policy (Kebijakan Privasi)** planned (data collection, retention, deletion rights)

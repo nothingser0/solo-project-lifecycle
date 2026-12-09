@@ -68,6 +68,12 @@ Before drawing or prompting any mark, select the exact mark archetype matching p
 
 **Explore at least two different types** before committing. A concept that only exists in one type was never tested against alternatives.
 
+### 2.1 Brand Cohesion: Mechanism, Expression Move & Colour × Type *(adapted from `fatihaydost/brand-identity-skill`, MIT)*
+
+- **One mechanism + one expression move**: before picking a mark, typeface, and palette, write a **single one-sentence mechanism** that generates all three together (e.g., *"a ledger's ruled line: hairline-cut wordmark, rule-thin symbol, ink-on-paper palette"*). Give each brand route **exactly one loud expression move** (expressive mark → quiet type & palette; expressive palette → plain mark; expressive type → minimal graphics).
+- **Differentiate across ≥ 2 strategic axes**: evaluate routes on 2–4 bipolar axes (`warm↔cool`, `classic↔contemporary`, `playful↔serious`, `premium↔accessible`, `quiet↔loud`, `friend↔authority`). Present at most **3 routes with 1 recommended** sitting at distinct poles (three routes in the middle are one idea three times). If a client mixes parts across routes ("Frankencomp"), re-colour the mark to the chosen palette and re-check cohesion explicitly.
+- **Colour × Type optical traps**: thin weights (`≤ 300`) or hairline serifs render fainter than their luminance — require **4.5:1 contrast even at large sizes**; light text on dark surfaces reads optically bolder (drop weight slightly or use negative `GRAD` if variable); reserve saturated accents for display sizes and fills because they vibrate in small body copy.
+
 ---
 
 ## 3. Optical Corrections (the craft layer)
@@ -235,3 +241,4 @@ assets/logo/
 2. **You cannot guarantee trademark clearance.** Recommend a professional search (trademark databases, reverse image search).
 3. **Font licences must allow logo use.** State which fonts you assumed, and that outlines were constructed or must be made.
 4. **Never trace a reference.** Studying a competitor's construction is legitimate; reproducing its geometry is not.
+5. **Never claim a colour or typeface "converts" or "builds trust".** Colour and font associations are weak and contextual; label aesthetic rationale honestly as judgement, not measured conversion proof.

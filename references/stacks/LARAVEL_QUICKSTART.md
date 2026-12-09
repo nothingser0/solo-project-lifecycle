@@ -400,8 +400,8 @@ protected $policies = [
                                               method="POST" class="inline">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit"
-                                                    onclick="return confirm('Are you sure?')">
+                                            <button type="button"
+                                                    x-on:click="$dispatch('open-confirm-delete', { action: '{{ route('documents.destroy', $document) }}' })">
                                                 Delete
                                             </button>
                                         </form>
@@ -600,10 +600,25 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $users = User::factory(10)->create();
+        // Idempotent seeding (re-runnable without creating duplicate rows):
+        $seedUsers = [
+            ['email' => 'admin@project.local', 'name' => 'Admin Demo', 'role' => 'admin'],
+            ['email' => 'staff@project.local', 'name' => 'Staff Demo', 'role' => 'staff'],
+        ];
 
-        foreach ($users as $user) {
-            Document::factory(5)->create(['user_id' => $user->id]);
+        foreach ($seedUsers as $attrs) {
+            $user = User::updateOrCreate(
+                ['email' => $attrs['email']],
+                [
+                    'name' => $attrs['name'],
+                    'password' => bcrypt(env('LOCAL_SEED_PASSWORD', 'ChangeMeLocalOnly!1')),
+                ]
+            );
+
+            Document::firstOrCreate(
+                ['user_id' => $user->id, 'title' => "Starter Document for {$user->name}"],
+                ['content' => 'Initial seeded record for local development verification.']
+            );
         }
     }
 }
@@ -799,4 +814,4 @@ DB::select('SELECT * FROM documents WHERE user_id = ?', [$userId]);
 - [Laravel Breeze](https://laravel.com/docs/11.x/starter-kits#laravel-breeze)
 - [Laravel Sanctum](https://laravel.com/docs/11.x/sanctum)
 
-> Generic engineering patterns (validation, auth, caching) were archived to `archive/patterns/` — implement from stack knowledge or consult the archive on demand.
+> Generic syntax-only tutorials were retired to git history; active security and architecture decision patterns live in `patterns/`.

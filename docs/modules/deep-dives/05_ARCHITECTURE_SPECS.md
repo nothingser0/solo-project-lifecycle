@@ -266,6 +266,7 @@ if ($answeredQuestions -lt 8) {
     Write-Error "Resolve missing architecture inputs before locking the stack."
     exit 1
 }
+```
 
 **Gate-enforced** (the machine-checkable markers): recorded architecture inputs + a human `Stack-Locked-by:`,
 encryption/password-hashing/OWASP/rate-limit coverage (+UU PDP on Medium+), the `Module 04 Handoff Strategy`

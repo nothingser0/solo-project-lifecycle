@@ -16,22 +16,12 @@ SCAFFOLD="$REPO/scripts/scaffold/init-project.sh"
 PASS=0
 FAIL=0
 
-# Small deliberately skips the nine-file harness (SKILL.md). Every other scale = 9.
-# A `case` rather than an associative array: macOS ships bash 3.2, which has no
-# `declare -A`, and this test must run on the maintainer's machine as well as CI.
-expected_for() {
-    case "$1" in
-        small) echo 2 ;;
-        medium|large|enterprise) echo 9 ;;
-        *) echo 0 ;;
-    esac
-}
-
+# Option A — Live Root Harness: every scale places live ./AGENTS.md directly at project root
+# from M00 and NEVER creates a docs/harness-root/ staging directory.
 note() { printf '  %s %s\n' "$1" "$2"; }
 
-for scale in small medium large enterprise; do
+for scale in small solo-saas medium large enterprise; do
     dir="$(mktemp -d)" || { note "❌" "$scale: mktemp failed"; FAIL=$((FAIL + 1)); continue; }
-    want="$(expected_for "$scale")"
 
     if ! ( cd "$REPO" && bash "$SCAFFOLD" "$dir" "$scale" >/dev/null 2>&1 ); then
         note "❌" "$scale: scaffold exited non-zero"
@@ -40,19 +30,12 @@ for scale in small medium large enterprise; do
         continue
     fi
 
-    harness="$dir/docs/harness-root"
-    if [ -d "$harness" ]; then
-        got=$(ls -A "$harness" | wc -l | tr -d ' ')
-    else
-        got=0
-    fi
-
-    if [ "$got" -eq "$want" ]; then
-        note "✓" "$scale: $got/$want harness files"
+    if [ -s "$dir/AGENTS.md" ] && [ ! -d "$dir/docs/harness-root" ]; then
+        note "✓" "$scale: live ./AGENTS.md at root (no docs/harness-root/ staging)"
         PASS=$((PASS + 1))
     else
-        note "❌" "$scale: $got/$want harness files"
-        [ -d "$harness" ] && ls -A "$harness" | sed 's/^/       /'
+        [ -s "$dir/AGENTS.md" ] || note "❌" "$scale: missing live ./AGENTS.md at root"
+        [ ! -d "$dir/docs/harness-root" ] || note "❌" "$scale: unexpected docs/harness-root/ directory created"
         FAIL=$((FAIL + 1))
     fi
     rm -rf "$dir"

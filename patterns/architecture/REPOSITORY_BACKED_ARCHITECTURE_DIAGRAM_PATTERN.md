@@ -1,7 +1,7 @@
 # Repository-Backed Architecture Diagram Pattern
 
 > **Module**: M05 (Architecture & Technical Specifications) & M06 (Development Execution)  
-> **Source**: Adapted from a published architecture-visualization tool's production standards.  
+> **Source**: Adapted from published architecture-visualization production standards and `tt-a1i/archify` (`references/repository-authoring.md`, Apache-2.0 — frozen revision identity, call-site ownership tracing, explicit unknowns, and reader-answer verification).  
 > **Scope**: Authoritative engineering rules for creating verifiable, source-backed architecture diagrams and system topologies. Eliminates hand-waving architecture diagrams, hallucinated microservices, and ungrounded box-and-arrow diagrams.
 
 ---
@@ -67,6 +67,13 @@ For each component depicted in the architecture, the specification in `docs/spec
   - `Redis Session Cache` via TCP on port `6379`
 - **Failure Mode & Fallback**: If Redis unreachable, fallback to direct DB lookup with exponential backoff.
 ```
+
+### Source-Evidence Rigor Rules (No Phantom Edges)
+
+1. **Freeze identity & strip credentials**: Pin the 40-character `git rev-parse HEAD` and credential-free origin URL (strip any HTTP(S) `user:pass@` or tokens before recording). Verify citations against committed bytes at `HEAD` — never cite uncommitted working-tree edits as `HEAD` evidence without flagging dirty paths explicitly.
+2. **Call-site ownership over prose labels**: A comment saying *"maintains tasks"* does not prove direct DB/file I/O — cite the actual reader/writer call site. Distinguish the **controller requesting an operation**, the **runtime executing it**, and the **store receiving bytes**; label accurately whether a component is a *configured provider*, *injected adapter*, *local stub*, or *durable service*. An exported/configured function unused on the normal path is an optional capability, not a required runtime edge.
+3. **Preserve enabling conditions & trace round trips**: Never draw a conditional fallback or optional branch as an unconditional arrow — state the enabling condition on the edge. Trace request and return/update channels separately (e.g. if UI state arrives via SSE/webhook/polling rather than the write response, draw that channel explicitly).
+4. **Name uncertainty explicitly**: If code calls an I/O primitive without proving durability, locking, or retry guarantees, record the unknown beside the claim instead of inventing infrastructure from a package name or config key.
 
 ---
 
@@ -139,3 +146,4 @@ Before locking M05 FSD or deploying root `ARCHITECTURE.md`, verify:
 - [ ] **No Naked Arrows**: Every connection specifies protocol and purpose (no vague lines).
 - [ ] **Database Connection Pooler Explicit**: Direct connections to port `5432` from serverless functions are flagged as antipatterns; pooler (`6543`) is explicitly shown.
 - [ ] **4-Boundary Layout Maintained**: Components are properly categorized into Edge, Runtime, Storage, and Third-Party.
+- [ ] **Reader-Answer Check Passed**: Answer the primary architectural question using **only** what a reader can see in the rendered diagram (initiator, receiver, payload, branch condition) and verify it against the source — a footnote cannot fix an arrow pointing at the wrong process.

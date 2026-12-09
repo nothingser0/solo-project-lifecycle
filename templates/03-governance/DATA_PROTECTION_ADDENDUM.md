@@ -96,6 +96,10 @@
 
 ## Checklist (before signature)
 
+- [ ] **Direction confirmed** *(recommendations invert by role)*:
+  - *Reviewing a Client's DPA (Developer = Processor)*: guard against client veto on standard cloud sub-processors, short-notice on-site audits, breach notice triggered before confirmation, impossible deletion windows lacking a backup-rotation carve-out, and uncapped breach liability.
+  - *Reviewing a Vendor's DPA (Project = Controller)*: require published sub-processor list + advance notice, concrete security annex (never vague `"industry standard"`), explicit breach clock, deletion certification, and strike any `"service improvement"` / model-training carve-out.
+- [ ] **DPA ↔ Privacy Policy consistency checked**: processing purposes, retention windows, and sub-processor categories match the published Privacy Policy (plus explicit sectoral overlay check for finance, health, education, or minors — mark `N/A` if none).
 - [ ] Roles (controller/processor) and sub-processors listed
 - [ ] Processing locations, data access regions, and any cross-border access or transfer recorded for review
 - [ ] Categories of data subjects and personal data recorded

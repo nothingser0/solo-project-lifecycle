@@ -1,8 +1,8 @@
 ---
 name: solo-project-lifecycle
 description: Structured, gate-controlled SDLC framework for solo devs and lean teams, from idea to release. Use for new projects (MVP, SaaS, client work) that need phase structure, document templates, quality gates, and post-launch A/B test analysis. Do NOT use for one-off throwaway scripts, single-file bug fixes, or routine coding syntax questions.
-version: 0.1.1
-updated: 2026-11-08
+version: 0.1.4
+updated: 2026-12-08
 ---
 
 # Solo Project Lifecycle
@@ -19,13 +19,14 @@ The framework repo is **read-only**. Project documents are written into the user
 | Scale | Profile | Path | Stops |
 |---|---|---|---|
 | **Spike / PoC** | 1–3 days, technical feasibility or throwaway prototype | Optional `spike/` → direct build; formal specs, intake gate & gate scripts waived | No stops |
-| **Small / MVP** | 1–5 P0 features, no financial mutations, 1 decision maker, <4 weeks | Optional Pre-Intake Spike (`spike/`) → Intake (9 fields — 6 core + 3 escalation; record in `docs/pm/PROJECT_STATE.md`, halt until answered) → M04-LITE → M05 → [STOP] → M06+security → M09-LITE → [STOP] → M10 → M12-LITE (`RUNBOOK_OPS.md`) — M01/M02 are WAIVED here, but the scale classifier still runs | 2 stops — step-by-step day plan: `docs/QUICKSTART.md` § "The Small-Path MVP Flow" |
-| **Solo SaaS** | 6–15 P0, billing, 1 founder | M00-lite → M01 → M02 → M04 → M05 → M06 → M07 → M10 → M12 → M13 | M05 stack lock + M07 |
-| **Client (Medium)** | 6–15 P0, API/payment webhooks, contract, 99% SLA | M01 → M02 → **M03 SOW+DP [GATE]** → M04 → M05 → M06 → M07 → **M09 UAT [GATE]** → M10 → **M11 BAST+final payment [GATE]** → M12 | gates M03/M09/M11 + M05 stack lock, M07, M08 |
-| **Large** | 16–25 P0, multi-service, **no** non-delegable obligation | **Solo coding + advisor** — the capacity risk must be accepted in writing (`docs/pm/SOLO-CAPACITY-RISK-ACCEPTANCE.md`, human-signed) → classifier exit **5**. An explicit formal-assurance answer or legacy-core replacement re-routes to A00–A04. | per phase |
-| **Enterprise** | >25 P0, or any explicit non-delegable formal assurance obligation / legacy-core replacement | ⛔ no solo coding — advisory only: A00–A04 in `docs/modules/A00_ENTERPRISE_ADVISORY_SERIES.md`. Baseline privacy duties (including UU PDP) require safeguards but do not alone trigger Enterprise. | per phase |
+| **Small / MVP** | 1–5 P0 features, basic login (`auth-only`) ok, no financial mutations or high-risk PII, 1 decision maker, <4 weeks | Optional Pre-Intake Spike (`spike/`) → Intake (9 fields — 6 core + 3 escalation; record in `docs/pm/PROJECT_STATE.md`, halt until answered) → M04-LITE → M05 → [STOP] → M06+security → M09-LITE → [STOP] → M10 → M12-LITE (`RUNBOOK_OPS.md`) — M01/M02 are WAIVED here, but the scale classifier still runs | 2 phase stops (after M05, before M10) + Core Rule 3 ask-first stops — day plan: `docs/QUICKSTART.md` § "The Small-Path MVP Flow" |
+| **Solo SaaS** | 6–15 P0, billing/webhooks, 1 founder (industry lean standard) | M00-lite → M01 → M02 → M04 → M05 → M06 → M07 → M10 → M12 → M13 | M05 stack lock + M07 + Core Rule 3 ask-first stops |
+| **Client (Medium)** | 6–15 P0, API/payment webhooks, contract, 99% SLA (industry standard) | M01 → M02 → **M03 SOW+DP [GATE]** → M04 → M05 → M06 → M07 → **M09 UAT [GATE]** → M10 → **M11 BAST+final payment [GATE]** → M12 | gates M03/M09/M11 + M05 stack lock, M07, M08 + Core Rule 3 ask-first stops |
+| **Large** | 16–25 P0, multi-service / multi-branch, **no** non-delegable obligation (industry full-platform standard) | **Phased M00–M13** — if solo (`Team-Size: 1`), record written capacity acceptance (`docs/pm/SOLO-CAPACITY-RISK-ACCEPTANCE.md`, human-signed → classifier exit **5**); if multi-dev (`Team-Size: 2+` with human `Team-Confirmed-By:`), exits **0** directly | per phase |
+| **Enterprise (Phased Build)** | >25 P0, **no** non-delegable formal assurance / legacy-core obligation | **Build allowed in Release Waves (≤15 P0/wave)** along `M00–M13` (+ `M04B`/`M05B`/`M06B` extensions) — solo requires signed `SOLO-CAPACITY-RISK-ACCEPTANCE.md` (exit **5**); `Team-Size: 2+` with human `Team-Confirmed-By:` clears directly (exit **0**) | per wave / phase |
+| **Enterprise (Non-Delegable)** | Explicit formal assurance obligation (OJK/BI/ISO 27001/PCI-DSS/HIPAA/external audit) or legacy-core replacement at any size | ⛔ no solo coding — advisory only: A00–A04 in `docs/modules/A00_ENTERPRISE_ADVISORY_SERIES.md`. Baseline privacy duties (including UU PDP) and standard login (`auth-only`) do not alone trigger Enterprise. | per phase |
 
-High-water mark: if any single dimension is higher (e.g., 3 features but payment webhooks), classify at the highest tier. Legacy data = NOT "Small + M08"; reclassify upward. The Solo Capacity Gate has **two predicates**: a *non-delegable* obligation (explicit formal assurance, legacy-core) is a permanent hard block (exit 2), while a *capacity-only* Large scope may be accepted in writing (exit 5).
+High-water mark: if any single dimension is higher (e.g., 3 features with payment webhooks or sensitive PII), classify at the highest tier. Standard login (`auth-only`) without financial mutations or sensitive PII stays Small-compatible. Legacy data = NOT "Small + M08"; reclassify upward. The Solo Capacity Gate has **two predicates**: a *non-delegable* obligation (explicit formal assurance, legacy-core) is a permanent hard block (exit 2), while a *capacity-only* scope (`Large` 16–25 P0 or `Enterprise` >25 P0 without non-delegable obligations) may run as a phased build via signed risk acceptance (exit 5) or `Team-Size: 2+` with human `Team-Confirmed-By:` (exit 0).
 
 ## Phase names (required in user-facing status and project documents)
 
@@ -59,7 +60,7 @@ Example: write `M00 · Product Research & Discovery` and `M01 · Idea Feasibilit
 
 ## File map (load only what's relevant)
 
-- Modules M00–M13, A-series: `docs/modules/NN_*.md` — compact runbooks (≤~2k tokens): inputs → steps → outputs → gate criteria. Extended material in `docs/modules/deep-dives/` (open only when a step requires depth).
+- Modules M00–M13, A-series: `docs/modules/NN_*.md` — compact runbooks (≤~4.5k tokens): inputs → steps → outputs → gate criteria. Extended material in `docs/modules/deep-dives/` (open only when a step requires depth).
 - Templates: `templates/` — fast-track: `templates/essentials/`
 - References: `references/` (stacks, solo patterns, checklists, `references/pm/AB_TEST_ANALYSIS_GUIDE.md`) — load when entering the related phase
 - Code patterns: `patterns/` (Indonesia-specific: payment gateways, UU PDP, i18n/IDR, offline-first) — load only when relevant
@@ -78,6 +79,7 @@ The repo is ~1.2M tokens. Anything beyond these limits means you are loading the
 
 Rules:
 - Enter a phase by reading its module (`docs/modules/NN_*.md`), then the one template you are filling. Load a second reference only when a step names it.
+- **Smallest-context routing** *(adapted from `ibelick/skills` `ui-skills-root`, MIT)*: route by **Topic → Stack → Specificity** — prefer 1 narrow reference/skill, load 2 only for two distinct angles, hard-cap at 3 even for broad redesign/review, and never load broad overview docs for narrow cleanup.
 - Never pre-load the next phase's module, the whole `templates/` tree, or a deep-dive "for background".
 - A small path (SKILL.md + intake + 6 modules) is ~25k tokens. If your context is over ~50% used mid-phase, stop loading docs: re-read `docs/pm/PROJECT_STATE.md` and continue from there (see Core rule 6).
 - A runbook budget is **~4.5k tokens** (`scripts/verify/verify-all.sh` warns above it). Read the condensed step, then open only the specific deep-dive section pointed to.
@@ -111,10 +113,12 @@ Rules:
 10. **Language matching**: match the user's conversational language in replies and explanatory prose in `.md` project files (Indonesian for Indonesian users). Keep code, identifiers, schema names, and standard technical tokens in English. Indonesian commercial/regulatory standards (SOW/SPK, DP milestones, BAST, UU PDP, e-Meterai, PPN, QRIS/Midtrans/Xendit) are natively supported.
 11. **Next action brevity**: state only the immediate next action and owner in `docs/pm/PROJECT_STATE.md` (one concise sentence).
 
-## Harness root (9 files) — client / non-Small projects only
+## Harness root (progressive — live at project root from M00)
 
-`AGENTS.md`, `CONTEXT.md`, `ARCHITECTURE.md`, `DESIGN.md`, `CONVENTIONS.md`, `TODO.md`, `.env.example`, `RUNBOOK_LOCAL.md`, `VERIFY_LOCAL.md` → stage in `docs/harness-root/`, copy to root **after** scaffold completes, verify, then delete staging. Small path needs root `AGENTS.md`, `TODO.md`, and `DESIGN.md` only.
+- **M00 (`init-project`)**: live `./AGENTS.md` is placed directly at project root from Day 1 (all scales) so coding agents auto-load rules during planning & prototyping — no `docs/harness-root/` staging folder.
+- **M04**: `./DESIGN.md` written directly at project root · **M05 (Medium+)**: `./CONTEXT.md` & `./ARCHITECTURE.md` at project root.
+- **M06 STEP 1–2**: scaffold framework into temporary `_scaffold/`, merge into `./` **without overwriting** existing root harness files or `docs/`, delete `_scaffold/`, then upgrade `./AGENTS.md` with locked `<stack>` rules and complete root harness (Medium+: 9 files `AGENTS.md`, `CONTEXT.md`, `ARCHITECTURE.md`, `DESIGN.md`, `CONVENTIONS.md`, `TODO.md`, `.env.example`, `RUNBOOK_LOCAL.md`, `VERIFY_LOCAL.md`; Small: 3 files `AGENTS.md`, `DESIGN.md`, `TODO.md`).
 
 ## Scripts
 
-`./scripts/gates/validate-gate.sh <MODULE>` (or `.ps1`) · `./scripts/scaffold/init-project.sh <dir> <scale>` (or `.ps1`) · `./scripts/scaffold/template-picker.sh` (or `.ps1`) · `python scripts/runtime/analyze_ab_test.py` · see `scripts/` for more.
+`./scripts/gates/validate-gate.sh <MODULE>` (or `.ps1`) · `./scripts/verify/verify-task.sh <TASK_ID>` (or `.ps1`) · `./scripts/scaffold/init-project.sh <dir> <scale>` (or `.ps1`) · `./scripts/scaffold/template-picker.sh` (or `.ps1`) · `python scripts/runtime/analyze_ab_test.py` · see `scripts/` for more.

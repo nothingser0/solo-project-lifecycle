@@ -162,11 +162,11 @@ import { CreateDocumentSchema } from '@/lib/schemas/documents';
 import { requireAuth } from '@/lib/middleware/auth';
 
 export async function GET(req: NextRequest) {
-  const authError = await requireAuth(req);
-  if (authError) return authError;
+  const auth = await requireAuth(req);
+  if ('error' in auth) return auth.error;
 
-  const user = (req as any).user;
-  
+  const { user } = auth;
+
   const documents = await db.document.findMany({
     where: { userId: user.userId },
     orderBy: { createdAt: 'desc' },
@@ -176,13 +176,13 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const authError = await requireAuth(req);
-  if (authError) return authError;
+  const auth = await requireAuth(req);
+  if ('error' in auth) return auth.error;
 
   const body = await req.json();
   const validatedData = CreateDocumentSchema.parse(body);
 
-  const user = (req as any).user;
+  const { user } = auth;
   const document = await db.document.create({
     data: {
       ...validatedData,
@@ -205,8 +205,8 @@ import { cookies } from 'next/headers';
 import { verifyAccessToken } from '@/lib/auth/jwt';
 
 export default async function DocumentsPage() {
-  // Server-side auth check
-  const cookieStore = cookies();
+  // Server-side auth check (Next.js 15+: cookies() is async)
+  const cookieStore = await cookies();
   const accessToken = cookieStore.get('accessToken')?.value;
   
   if (!accessToken) {
@@ -239,13 +239,13 @@ export default async function DocumentsPage() {
 
 ### Middleware for Route Protection
 
-**proxy.ts**:
+**proxy.ts** *(Next.js 16 exports `proxy`; Next.js 15 uses `middleware.ts` exporting `middleware`)*:
 ```typescript
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { verifyAccessToken } from '@/lib/auth/jwt';
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const accessToken = request.cookies.get('accessToken')?.value;
 
   // Protected routes
@@ -316,7 +316,7 @@ export function DocumentForm() {
     });
 
     if (res.ok) {
-      alert('Document created!');
+      toast.success('Document created.'); // Use design-system Toast (e.g. Sonner), never window.alert()
       form.reset();
     }
   };
@@ -351,9 +351,10 @@ export function DocumentForm() {
 
 ## Deployment (Vercel)
 
-### 1. Push to GitHub
+### 1. Push to GitHub (`HUMAN-ONLY` — AI agents NEVER run `git commit` or `git push`)
 
 ```bash
+# HUMAN-ONLY commands (run from your own terminal after M09/M10 readiness check):
 git init
 git add .
 git commit -m "chore: initial commit"
@@ -499,7 +500,7 @@ Check `proxy.ts` `matcher` config
 
 ## Next Steps
 
-1. **Auth**: Implement full auth flow (see `archive/patterns/security/authentication.md`)
+1. **Auth**: Implement full auth flow (see `patterns/security/ACCESS_CONTROL_PATTERNS.md` and official framework docs)
 2. **File uploads**: Add S3/R2 integration
 3. **Email**: Add Resend for transactional emails
 4. **Payment**: Integrate Stripe/Midtrans
@@ -514,4 +515,4 @@ Check `proxy.ts` `matcher` config
 - [Prisma Docs](https://www.prisma.io/docs)
 - [shadcn/ui](https://ui.shadcn.com)
 
-> Generic engineering patterns (validation, auth, caching) were archived to `archive/patterns/` — implement from stack knowledge or consult the archive on demand.
+> Generic syntax-only tutorials were retired to git history; active security and architecture decision patterns live in `patterns/`.

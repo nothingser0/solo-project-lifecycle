@@ -4,11 +4,11 @@ Real-world implementations and hypothetical examples demonstrating framework usa
 
 ---
 
-## Real Project Case Studies
+## Case Studies & Worked Examples
 
 ### 1. [MVP SaaS: Inventory Management](./01_MVP_SAAS_INVENTORY.md)
 **Scale**: Small (4 weeks)  
-**Type**: Self-funded MVP  
+**Type**: Self-funded MVP (real project case study)  
 **Stack**: Laravel 11 + Livewire + MySQL  
 **Outcome**: 23 paying users, Rp 1.15M MRR after 3 months  
 
@@ -22,10 +22,10 @@ Real-world implementations and hypothetical examples demonstrating framework usa
 ---
 
 ### 2. [E-commerce Fashion MVP](./02_ECOMMERCE_FASHION_MVP.md)
-**Scale**: Small (3 weeks / 21 working days)
-**Type**: Client commercial project
-**Stack**: Next.js 15 + Prisma + PostgreSQL + Midtrans
-**Outcome**: Launched in 21 days; 340 orders and Rp 52.1M GMV by Month 3; 3.2% conversion rate.
+**Scale**: Medium (Client — High-Water Mark triggered by 6 P0 features + Midtrans payment gateway; delivered lean in 3 weeks / 21 working days)  
+**Type**: Worked example / Client commercial project  
+**Stack**: Next.js 15 + Prisma + PostgreSQL + Midtrans  
+**Outcome**: Illustrative 21-day commercial sprint; demonstrates payment webhook idempotency & SOW CR clauses.
 
 **Key Lessons**:
 - Scope discipline: Cut customer reviews and multi-currency for v1 to guarantee on-time launch
@@ -35,10 +35,10 @@ Real-world implementations and hypothetical examples demonstrating framework usa
 ---
 
 ### 3. [CRM for Real Estate (Internal Tool)](./03_CRM_REAL_ESTATE_INTERNAL.md)
-**Scale**: Small-Medium (4 weeks / 28 working days)
-**Type**: Internal commercial agency tool
-**Stack**: Laravel 11 + MySQL + Livewire + Filament Admin
-**Outcome**: Launched in 28 days for 10 users; 420 leads managed; conversion increased from 12% to 18% (+50%); follow-up response time reduced by 75%.
+**Scale**: Small–Medium (4 weeks / 28 working days)  
+**Type**: Worked example / Internal commercial agency tool  
+**Stack**: Laravel 11 + MySQL + Livewire + Filament Admin  
+**Outcome**: Illustrative 28-day internal CRM delivery for 10 agents.
 
 **Key Lessons**:
 - Boring tech ladder (Filament + Laravel) saved 10+ days compared to building a custom React admin panel
@@ -66,7 +66,7 @@ Real-world implementations and hypothetical examples demonstrating framework usa
 
 **Framework Coverage**:
 - ✅ Used: M01, M02, M03, M04, M05, M06, M07, M09, M10, M11
-- ⏭️ Skipped: M00 (client requirements provided), M08 (no legacy data), M12 (30-day warranty only)
+- ⏭️ Skipped: M00 (client requirements provided), M08 (no legacy data) · M12 uses standard 60-day Medium warranty
 
 **Key Takeaways**:
 - Out-of-scope list (M02) prevents feature creep
@@ -75,8 +75,8 @@ Real-world implementations and hypothetical examples demonstrating framework usa
 
 ---
 
-### 5. [Large-Scale Multi-System Integration](./05_LARGE_SYSTEM_INTEGRATION_WORKED_EXAMPLE.md)
-**Scale**: Large (25 weeks)  
+### 5. [Large / Enterprise Multi-System Integration (5-Person Team)](./05_LARGE_SYSTEM_INTEGRATION_WORKED_EXAMPLE.md)
+**Scale**: Enterprise (Non-Delegable for solo → `A00–A04` Advisory; shown here as a 5-person multi-role delivery team with external compliance audit, 25 weeks)  
 **Type**: Hypothetical worked example  
 **Scenario**: Hospital legacy system integration with billing, EHR, and government reporting  
 **Stack**: Node.js + Bull (job queue) + PostgreSQL + Redis
@@ -162,7 +162,7 @@ M00 → M01-M03 → M04 + M05/M05B → M06 → M07-M08 → M09 → M10-M11 → M
 - ✅ M00 Research (regulatory/compliance requirements)
 - ✅ M05B extension (system design: retry logic, error handling, scalability)
 - ✅ M08 Migration (phased approach, validation, rollback)
-- ✅ M12 Warranty (6-12 month support critical)
+- ✅ M12 Warranty (90-day contractual warranty; extended 6–12 month support via paid SLA Retainer)
 
 **Extended phases**:
 - M07: 5-7 days (vs 3 days) for security/load testing
@@ -226,5 +226,5 @@ M00 → M01-M03 → M04 + M05/M05B → M06 → M07-M08 → M09 → M10-M11 → M
 
 ---
 
-**Last Updated**: 2026-10-04  
-**Total Case Studies**: 3 real + 2 worked examples
+**Last Updated**: 2026-12-08  
+**Total Case Studies**: 1 real case study + 4 worked examples

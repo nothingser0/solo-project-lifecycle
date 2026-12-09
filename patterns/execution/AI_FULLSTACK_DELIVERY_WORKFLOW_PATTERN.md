@@ -15,13 +15,15 @@ When executing complex end-to-end software delivery, tasks are never handled by 
 Input → Classify → Route → Execute → Verify → Document → Learn
 ```
 
-1. **Intake & Classification**: Receive task input, check completeness, and identify missing prerequisites.
-2. **Master Control Routing (`routing.md`)**: Match task intent/keywords to the appropriate technical role workflow (`workflows/<role>/WORKFLOW.md`).
-3. **Role Check-in**: Declare role identity in first-person ("Product Manager reporting", "Backend Engineer reporting").
-4. **Field-Journal Query**: Check past project experience (`field-journal/`) for reusable patterns or known pitfalls.
-5. **Tool & Environment Bootstrap**: Verify tool requirements against `tool-index.json` / `tool-index.md` and bootstrap if missing.
-6. **Execution & Collaboration**: Execute design, coding, testing, or deployment. Cross-role handoffs use explicit `@role` tagging.
-7. **Acceptance & Self-Evolution**: Validate against delivery criteria (`templates/06-qa-uat/UAT_SIGNOFF_TEMPLATE.md`), write completion reports, and feed insights back into `EVOLUTION.md` and `field-journal/`.
+> **Authority guardrail**: Conceptual multi-role routing pattern only. Within `solo-project-lifecycle`, **human-only boundaries in `docs/AUTHORITY.md` always win** — AI agents NEVER commit/push, deploy to production, self-sign UAT, or invent files outside the project's `docs/WHERE_THINGS_GO.md` layout.
+
+1. **Intake & Classification**: Receive task input, check completeness, and identify missing prerequisites (`docs/pm/PROJECT_STATE.md`).
+2. **Role Routing**: Match task intent/keywords to the appropriate lifecycle module (`docs/modules/NN_*.md`) and active `TODO.md` task.
+3. **Role Check-in**: Declare active engineering lens clearly before acting.
+4. **Gotchas & Learnings Query**: Check `AGENTS.md` §3A (Project Gotchas) and `CONTEXT.md` Decision Log for known pitfalls.
+5. **Tool & Environment Bootstrap**: Verify tool requirements against `RUNBOOK_LOCAL.md` and the locked M05 stack before running commands.
+6. **Execution & Collaboration**: Execute design, coding, or testing **within agent authority only** (production deployment, git push, and commercial sign-offs remain `HUMAN-ONLY`).
+7. **Acceptance & Handoff**: Prepare UAT packets (`templates/06-qa-uat/UAT_SIGNOFF_TEMPLATE.md`) for **human/client sign-off** (never self-approve), and log post-task gotchas in `AGENTS.md` §3A / `LEARNINGS.md`.
 
 ---
 
@@ -31,7 +33,7 @@ Input → Classify → Route → Execute → Verify → Document → Learn
 | :--- | :--- |
 | **Product Manager** | PRD, user stories, feature triage, acceptance criteria. |
 | **Project Manager** | Sprint planning, risk tracking, milestone breakdown. |
-| **UI/UX Designer** | Wireframes, design systems, accessibility checks. |
+| **UI/UX Designer** | High-fidelity interactive HTML/CSS prototypes (`docs/design/screens/`), design systems, accessibility checks (never low-fi wireframes). |
 | **API Designer** | OpenAPI/Swagger specs, RESTful resource modeling. |
 | **Frontend Engineer** | Component architecture, responsive UI, client state. |
 | **Backend Engineer** | Server business logic, ORM/DB queries, controllers. |

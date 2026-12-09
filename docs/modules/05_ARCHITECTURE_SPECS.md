@@ -12,7 +12,8 @@
 **Scale Routing**:
 - **Spike / PoC**: **SKIPPED** — technical feasibility or throwaway prototype, direct build without formal specs.
 - **Small (Fast-Track)**: NO `PRD.md`/`FSD.md` — stack lock, DDL, API list, security blueprint, Module 04 handoff pinned into **Section 5 of `PROJECT_LITE.md`**.
-- **Enterprise**: routed to **A-Series Phase A02** + mandatory `docs/governance/ADR.md` and `docs/governance/AUDIT_TRAIL_REQUIREMENTS.md`; solo coding prohibited.
+- **Enterprise (Phased Build, >25 P0 capacity-only)**: executes `M05` per Release Wave (`≤15 P0/wave`) under signed `SOLO-CAPACITY-RISK-ACCEPTANCE.md` (`exit 5`) or human-confirmed `Team-Size: 2+` (`Team-Confirmed-By:`, `exit 0`), plus `M05B` templates below as needed.
+- **Enterprise (Non-Delegable — formal assurance / legacy-core at any size)**: routed to **A-Series Phase A02** + mandatory `docs/governance/ADR.md` and `docs/governance/AUDIT_TRAIL_REQUIREMENTS.md`; solo coding prohibited (`exit 2`).
 - **Large (optional) / Enterprise path**: `M05B` in `references/playbooks/SCALE_WORKFLOWS.md` produces `SYSTEM_DESIGN_DOC.md`, `CAPACITY_PLANNING.md`, `DISASTER_RECOVERY_PLAN.md` from the templates in `templates/03-architecture-specs/`. M05B is a playbook work package, **not** a separate `validate-gate.sh` gate — the M05 gate itself verifies the stack lock, blueprint, handoff, and the High-Water-Mark/solo-capacity classifier.
 
 ---
@@ -48,14 +49,15 @@ Justify the chosen stack, name the **alternatives rejected with reasons**, and a
 - **Ecosystem libraries & auth**: lock only the companions M06 will install, per product need — auth/session, validation, state & data fetching, access control (`patterns/security/ACCESS_CONTROL_PATTERNS.md`), UI primitives. UI primitives derive from the approved M04 inventory; never introduce a second UI system. Candidate lists per framework: `templates/03-architecture-specs/FSD_TECHNICAL_TEMPLATE.md`.
 - **Prefer the framework's own capability** where it suffices; record `N/A — <reason>` for categories the product does not need.
 
-**Risk-triggered security & vendor refs**: load `patterns/security/THREAT_MODELING_STRIDE_PATTERN.md` and the matching pattern when the product touches personal data, payments, public APIs, multi-tenancy or privileged roles, and pick controls from the data classification and threat model. For a third-party service, assess data handled, failure impact, exit path and cost before deciding. Consult the provider's own docs for integration details; they never replace your threat model.
+**Risk-triggered security & vendor refs**: load `patterns/security/THREAT_MODELING_STRIDE_PATTERN.md` (including its conditional §3.6 LLM/RAG/agentic tool-boundary overlay when the product embeds AI inference or tool calls) and the matching pattern when the product touches personal data, payments, public APIs, multi-tenancy or privileged roles, and pick controls from the data classification and threat model. For a third-party service, assess data handled, failure impact, exit path and cost before deciding. Consult the provider's own docs for integration details; they never replace your threat model.
 
 **C4 views (conditional)**: add System Context and/or Container when several deployable services, stores, external systems or trust boundaries make the shape hard to read from the DFD; Component only when one container needs it. Keep them consistent with stack, DFD and threat model, otherwise `N/A — DFD is sufficient`.
 
 ### STEP 3: Database Schema & Object Storage Design (ERD, DDL & Media)
 
 - **Visual ERD (Mermaid)**: `erDiagram` with cardinality (one-to-many, many-to-many) across the core entities.
-- **DDL & indexes**: tables, PK/FK, CHECK constraints, composite indexes (`idx_*`) on query columns and foreign keys — syntax per the chosen DB.
+- **DDL, indexes & zero-downtime migrations**: tables, PK/FK (`BIGINT IDENTITY` or time-ordered `UUIDv7`/ULID over random `UUIDv4` on large tables), `TIMESTAMPTZ`, CHECK constraints, composite indexes (`idx_*`, equality columns before range columns) on query columns and foreign keys — syntax per the chosen DB. Separate schema DDL from data backfills, use `CREATE INDEX CONCURRENTLY` + `lock_timeout` on populated tables, and apply **Expand–Contract** for breaking renames/type changes (`FSD_TECHNICAL_TEMPLATE.md` §3.1).
+- **Short transactions & RLS performance**: wrap auth calls in `(SELECT auth.uid())` inside RLS policies (cached once per query), isolate `SECURITY DEFINER` helpers in a private schema with `SET search_path = ''` and revoked public execute, index RLS columns, never call external HTTP/payment APIs inside an open DB transaction, and set `statement_timeout` + `idle_in_transaction_session_timeout`.
 - **Object storage & media**: if users upload media, choose the store and define access, size/type validation, retention and delivery; otherwise `N/A — no user-uploaded media` (recorded in the FSD `Object storage decision`, and in `PROJECT_LITE.md` for Small). Set size limits from product + provider + abuse risk, validate type and size server-side, pick cache headers by access level (private data must not inherit public immutable caching), and keep large binaries out of relational columns unless you document why inline is right.
 - **Deletion & retention**: define retention/deletion per data class. Soft-delete only when restoration or a tombstone is required; immutable financial/audit records get explicit reversal records. Add a partial unique index only when a value may be reused after soft-delete.
 - **Connection management**: for serverless or high-concurrency runtimes follow the provider's current pooling guidance; document migration and runtime connection paths separately when they differ.
@@ -72,6 +74,7 @@ Justify the chosen stack, name the **alternatives rejected with reasons**, and a
 - **Bounded pagination, always**: every collection endpoint enforces a cap (default `limit=20`, hard max `MAX_LIMIT=100`); unbounded `SELECT *` without `LIMIT` is prohibited (OOM). High-volume feeds (activity, transactions, chat history) use cursor pagination, not deep offsets.
 - **Rate limit & cost ceilings**: auth, OTP email, AI inference and file upload declare limits (e.g. 5/min per IP/user) so a third-party bill cannot spike.
 - **Realtime & offline transport** (when applicable): an explicit protocol — WebSocket / Supabase Realtime / SSE — never `setInterval` polling loops for realtime flows — plus reconnection and state-recovery behaviour.
+- **Inbound webhooks (when applicable)**: verify signatures on the **exact raw request bytes** using constant-time comparison, enforce timestamp freshness (±5 min) + unique event-ID deduplication, and acknowledge `2xx` fast before heavy async processing (`patterns/architecture/RESTFUL_API_DESIGN_PATTERN.md` §6).
 - One heading per HTTP endpoint (`#### POST /api/v1/...`) so each contract reviews independently.
 
 ### STEP 5: Security Blueprint, Secrets Validation & Module 04 Handoff (gate-enforced)
@@ -92,7 +95,7 @@ Justify the chosen stack, name the **alternatives rejected with reasons**, and a
 
 Before sign-off, review the FSD (or Section 5 of `PROJECT_LITE.md` for Small) against approved requirements/scope, any PRD, and the M04 handoff: confirm traceability, consistent decisions and diagrams, explicit assumptions/open items, and enough data/API/security/failure behavior for implementation without guessing. Resolve blockers or record an owner and decision point for non-blocking items. For existing repositories, verify the proposed changes account for the observed codebase constraints.
 
-The **human** signs (Client Single PIC, or on solo work the developer); an AI agent is never a valid approver. The gate **fails** on residual `____` / `[YYYY-MM-DD]` / `[Your Name]` fields — a real name + date is required (same false-green the M04 Design Freeze guard closes). M05 is **not** a stop point: after sign-off, chain to M06 for Small/Solo SaaS; on Client work pause for explicit "Proceed to Module 06". Changes requested → revise and re-run.
+The **human** signs (Client Single PIC, or on solo work the developer); an AI agent is never a valid approver. The gate **fails** on residual `____` / `[YYYY-MM-DD]` / `[Your Name]` fields — a real name + date is required (same false-green the M04 Design Freeze guard closes). After human sign-off and a passing gate, **STOP AND END TURN** for explicit approval before M06 (`SKILL.md` Rule 3: Small's first `[STOP]` is after M05; Solo SaaS and Client projects also confirm stack/spec lock before coding). Changes requested → revise and re-run.
 
 ---
 
@@ -128,7 +131,7 @@ or Windows:
 .\scripts\gates\validate-gate.ps1 M05
 ```
 
-If it exits FAILED: fix artifacts and re-run — never declare completion on failure. Only after `✅ Gate validation PASSED` present the handoff prompt (deep dive) and END TURN for approval.
+If it exits `1` (FAILED) or `2` (HARD BLOCK — non-delegable Enterprise scope or unconfirmed `Team-Size >= 2`): fix artifacts/routing and re-run — never declare completion on failure. Exit `5` = `CAPACITY_OVERRIDE` accepted (capacity-only `Large` / `Enterprise Phased Build` with human-signed risk acceptance). Only after `✅ Gate validation PASSED` (exit `0` or `5`) present the handoff prompt (deep dive) and **END TURN** for explicit approval before M06.
 
 The live gate is the source of truth (`scripts/gates/modules/M05.sh` + M05 helpers in `lib/checks.sh`); where prose and script disagree, the script wins.
 
