@@ -14,6 +14,13 @@ gate_M10() {
     # '|| true' keeps the checklist running under 'set -e' so ALL failures print.
     m10_protocol="docs/DEPLOYMENT_PROTOCOL.md"
     [ -f "$m10_protocol" ] || m10_protocol="docs/pm/DEPLOYMENT_PROTOCOL.md"
+    if [ -f "$m10_protocol" ]; then
+        if grep -vE "Inputs[- ]Received|Client[- ]Provided|Received from client|Handover received" "$m10_protocol" \
+            | grep -qE "\[name / version|\[immutable identifiers\]|\[decision maker, GO/NO-GO, date\]|\[human name\]|\[measurable thresholds\]|\[applicable check\]"; then
+            echo "  ❌ $m10_protocol still contains unresolved template placeholders ([...])! Complete the deployment runbook."
+            GATE_FAILED=1
+        fi
+    fi
     check_client_inputs "$m10_protocol" "M10 Deployment" || true
     # Probe a public production URL only as a supplemental check; explicit human decision and PVT evidence are still required.
     live_report="docs/pm/GO_LIVE_REPORT.md"
@@ -67,7 +74,7 @@ gate_M10() {
         fi
         # 4b. The model may prepare the go-live report, never sign it. "Lead Engineer: Claude
         # Agent" was accepted as "attestation verified" - and this is the production cutover.
-        if printf '%s\n' "$report_content" | grep -iE "^(Lead Engineer|Verification performed by|Release owner / human operator|Decision maker)[[:space:]]*:|Lead Engineer:" \
+        if printf '%s\n' "$report_content" | grep -iE "(^|\|[[:space:]]*\**)(Lead Engineer|Verification performed by|Release owner / human operator|Decision maker( and date)?)\**[[:space:]]*[:|]|Lead Engineer:" \
                 | grep -qiE "${AI_MODEL_NAME_RE}|AI-assisted"; then
             echo "  ❌ $live_report names a model as Lead Engineer - the agent may prepare this report, never sign it."
             echo "     The human who ran the cutover signs, with their own name and the date."
@@ -94,20 +101,25 @@ gate_M10() {
             fi
         fi
     fi
-    if [ "$(get_field Scale docs/pm/PROJECT_STATE.md | tr '[:upper:]' '[:lower:]')" = "enterprise" ]; then
-        echo "  [INFO] Enterprise scale detected: CAB Approval is MANDATORY."
-        check_required "docs/governance/CAB_APPROVAL.md" "docs/pm/CAB_APPROVAL.md"
-    fi
-    # For Large scale, emergency rollback plan is MANDATORY
     m10_scale="$(get_field Scale docs/pm/PROJECT_STATE.md | tr '[:upper:]' '[:lower:]')"
+    case "$m10_scale" in
+        *enterprise*)
+            echo "  [INFO] Enterprise scale detected: CAB Approval is MANDATORY."
+            check_required "docs/governance/CAB_APPROVAL.md" "docs/pm/CAB_APPROVAL.md"
+            ;;
+    esac
+    # For Large scale, emergency rollback plan is MANDATORY
     if [ -z "$m10_scale" ]; then
         echo "  ❌ Scale is not recorded in docs/pm/PROJECT_STATE.md - M10 cannot judge rollback requirements."
         GATE_FAILED=1
     fi
-    if [ "$m10_scale" = "large" ] || [ "$m10_scale" = "enterprise" ]; then
-        echo "  [INFO] Large / Enterprise scale detected: Emergency Rollback Plan is MANDATORY."
-        check_required "docs/pm/ROLLBACK_PLAN.md" "docs/ROLLBACK_PLAN.md" 500
-    else
-        check_optional "docs/ROLLBACK_PLAN.md" "docs/pm/ROLLBACK_PLAN.md"
-    fi
+    case "$m10_scale" in
+        *large*|*enterprise*)
+            echo "  [INFO] Large / Enterprise scale detected: Emergency Rollback Plan is MANDATORY."
+            check_required "docs/pm/ROLLBACK_PLAN.md" "docs/ROLLBACK_PLAN.md" 500
+            ;;
+        *)
+            check_optional "docs/ROLLBACK_PLAN.md" "docs/pm/ROLLBACK_PLAN.md"
+            ;;
+    esac
 }

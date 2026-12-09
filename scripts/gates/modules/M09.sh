@@ -44,6 +44,10 @@ gate_M09() {
     if [ $is_m09_solo -eq 0 ] && [ -f "$target_workbook" ]; then
         check_sections "$target_workbook" "Requirement / AC ID" "Evidence" "UAT"
         check_section_content "$target_workbook" "Requirement / AC ID" "Evidence" "UAT"
+        if grep -qE "\[PRD/FSD AC ID\]|\[unexecuted\]|\[fill after execution\]|\[GO / NO-GO / PENDING\]|\[Application Name\]|\[Client PIC Name\]|\[Your Name\]|\[Start Date\]|\[End Date\]|\[approved staging URL\]" "$target_workbook"; then
+            echo "  ❌ $target_workbook still contains unresolved template placeholders ([...])! Record real UAT execution results."
+            GATE_FAILED=1
+        fi
         if grep -qiE "UAT Approved[^:]*:[[:space:]]*(yes|true)|Pass Rate.*90%" "$target_workbook"; then
             echo "  ❌ $target_workbook contains a fixed approval/pass-rate assumption; base UAT decision on applicable P0 criteria and authorized risk disposition."
             GATE_FAILED=1
@@ -55,7 +59,7 @@ gate_M09() {
         [ -f "$target_uat" ] || target_uat="docs/qa/UAT_SIGNOFF_SMALL.md"
         [ -f "$target_uat" ] || target_uat="docs/pm/UAT_SIGNOFF_SMALL.md"
         # 1. Reject unresolved template placeholders [...]
-        if grep -qE "\[Application Name\]|\[Client Company|\[Client PIC|\[Your Name\]|\[YYYY-MM-DD\]|\[git-hash\]" "$target_uat"; then
+        if grep -qE "\[Application Name\]|\[Client Company|\[Client PIC|\[Your Name\]|\[YYYY-MM-DD\]|\[git-hash\]|\[in-scope module|\[count\]|\[name\]|\[date\]|\[GO / NO-GO / PENDING\]|\[PENDING" "$target_uat"; then
             echo "  ❌ $target_uat still contains unresolved template placeholders ([...])! Fill in actual UAT outcomes."
             GATE_FAILED=1
         fi
@@ -109,8 +113,13 @@ gate_M09() {
             GATE_FAILED=1
         fi
         if [ "$has_sign_block" -eq 1 ]; then
-            sig_lines=$(grep -iE "Client Single PIC|Approved by Client|Signature" "$target_uat")
-            if is_ai_model_name "$sig_lines"; then
+            sign_area=$(awk '/^##+[[:space:]]/ { sec = ($0 ~ /[Ss]ignatures|[Ss]ignature[[:space:]]*[|:]|Signatures of the Parties|Approved by Client|Disetujui oleh/) ? 1 : 0 }
+                             sec { print }' "$target_uat")
+            # A section titled "Sign-Off Metadata" holds the request details, not the signature, so
+            # it is deliberately not a match: the signatory must appear where a signature is asked for.
+            [ -z "$sign_area" ] && sign_area=$(grep -iE "Client Single PIC|Approved by Client|Signature" "$target_uat")
+            sig_lines=$(grep -iE "Client Single PIC|Approved by Client|Signature" "$target_uat" || true)
+            if is_ai_model_name "$sig_lines" || is_ai_model_name "$sign_area"; then
                 echo "  ❌ $target_uat names a model as the client signatory — the agent may prepare the pack, never sign it."
                 GATE_FAILED=1
             fi
@@ -126,14 +135,9 @@ gate_M09() {
             # A section can exist and still name nobody: `| Reviewer | | | 2026-11-06 |` satisfied
             # every check above. The client side must carry a person, and a filler word is not one -
             # filling the shipped template with a single placeholder produced "recorded" as the name.
-            sign_area=$(awk '/^##+[[:space:]]/ { sec = ($0 ~ /[Ss]ignatures|[Ss]ignature[[:space:]]*[|:]|Signatures of the Parties|Approved by Client|Disetujui oleh/) ? 1 : 0 }
-                             sec { print }' "$target_uat")
-            # A section titled "Sign-Off Metadata" holds the request details, not the signature, so
-            # it is deliberately not a match: the signatory must appear where a signature is asked for.
-            [ -z "$sign_area" ] && sign_area=$(grep -iE "Client Single PIC|Approved by Client|Signature" "$target_uat")
             client_named=0
             client_row_seen=0
-            while IFS='|' read -r _ c1 c2 c3 c4 _rest; do
+            while IFS='|' read -r _ c1 c2 c3 c4 c5 _rest; do
                 # Only client-side rows can carry the client's acceptance. A row naming the solo
                 # engineer (or any other internal party) must not satisfy this check.
                 row_party=$(printf '%s' "$c1" | tr -d '*_`' | tr '[:upper:]' '[:lower:]')
@@ -141,12 +145,13 @@ gate_M09() {
                     *client*|*pic*|*customer*|*klien*|*pelanggan*|*reviewer*) client_row_seen=1 ;;
                     *) continue ;;
                 esac
-                for cell in "$c1" "$c2" "$c3" "$c4"; do
+                # Never treat the Role/Party column ($c1, e.g. "Client Single PIC") as a person's name.
+                for cell in "$c2" "$c3" "$c4" "$c5"; do
                     cell=$(printf '%s' "$cell" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//' | tr -d '*_`')
                     [ -z "$cell" ] && continue
                     low=$(printf '%s' "$cell" | tr '[:upper:]' '[:lower:]')
                     case "$low" in
-                        party|name|signature|sign|date|role|title|pic|client|reviewer|recorded|done|filled|n/a|na|x|xxx|tbd|todo) continue ;;
+                        party|name|signature|sign|date|role|title|pic|client|reviewer|recorded|done|filled|n/a|na|x|xxx|tbd|todo|"client single pic"|"client single pic approver"|"approved by client"|"product owner"|"it manager"|"signed via channel"|"signed via email"|"signed via meeting") continue ;;
                     esac
                     # a person's name is at least two words, each starting with a letter
                     if printf '%s' "$cell" | grep -qE "^[A-Za-z][A-Za-z.'-]*([[:space:]]+[A-Za-z][A-Za-z.'-]*)+$"; then

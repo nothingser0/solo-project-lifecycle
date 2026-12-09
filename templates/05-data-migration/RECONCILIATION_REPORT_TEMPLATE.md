@@ -25,6 +25,17 @@
 
 **Reconciliation Attestation**: `[PENDING — replace with RECONCILIATION PASSED (Zero Discrepancy) once all tables match]`
 
+### 2b. Aggregate, Date-Range & Referential Integrity Checks
+
+*(Row counts alone can still hide decimal/currency parsing errors, swapped `DD/MM` vs `MM/DD` dates, or silent enum coercion. Record at least one aggregate check per financial/transactional table plus orphan FK verification.)*
+
+| Check | Target Table / Column | Source Value | Target Value | Variance | Status |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **Financial / Qty SUM** | `[e.g. invoices.total_amount]` | `[source sum]` | `[target sum]` | `[0]` | `[MATCH / N/A]` |
+| **Date Range (MIN / MAX)** | `[e.g. orders.created_at]` | `[min..max]` | `[min..max]` | `[0]` | `[MATCH / N/A]` |
+| **Status / Enum Distribution** | `[e.g. orders.status counts]` | `[counts]` | `[counts]` | `[0]` | `[MATCH / N/A]` |
+| **Orphan Foreign Keys** | `[all child FK columns]` | `0` | `[0]` | `0` | `[PASS]` |
+
 ---
 
 ## 3. Quarantined Rows Breakdown & Remediation

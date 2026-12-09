@@ -111,20 +111,25 @@ gate_M11() {
 
         # User manual is mandatory for Medium+ client projects
         m11_scale="$(get_field Scale docs/pm/PROJECT_STATE.md | tr '[:upper:]' '[:lower:]')"
-        if [ "$m11_scale" = "medium" ] || [ "$m11_scale" = "large" ] || [ "$m11_scale" = "enterprise" ]; then
-            check_required "docs/USER_MANUAL.md" "docs/pm/USER_MANUAL.md" 500
-        else
-            check_optional "docs/USER_MANUAL.md" "docs/pm/USER_MANUAL.md"
-        fi
+        case "$m11_scale" in
+            *medium*|*large*|*enterprise*)
+                check_required "docs/USER_MANUAL.md" "docs/pm/USER_MANUAL.md" 500
+                ;;
+            *)
+                check_optional "docs/USER_MANUAL.md" "docs/pm/USER_MANUAL.md"
+                ;;
+        esac
 
         # For Large scale, technical handover protocol is MANDATORY
-        if [ "$(get_field Scale docs/pm/PROJECT_STATE.md | tr '[:upper:]' '[:lower:]')" = "large" ] \
-            || [ "$(get_field Scale docs/pm/PROJECT_STATE.md | tr '[:upper:]' '[:lower:]')" = "enterprise" ]; then
-            echo "  [INFO] Large / Enterprise scale detected: Technical Handover Protocol is MANDATORY."
-            check_required "docs/pm/HANDOVER_PROTOCOL.md" "docs/HANDOVER_PROTOCOL.md" 500
-        else
-            check_optional "docs/pm/HANDOVER_PROTOCOL.md" "docs/HANDOVER_PROTOCOL.md"
-        fi
+        case "$m11_scale" in
+            *large*|*enterprise*)
+                echo "  [INFO] Large / Enterprise scale detected: Technical Handover Protocol is MANDATORY."
+                check_required "docs/pm/HANDOVER_PROTOCOL.md" "docs/HANDOVER_PROTOCOL.md" 500
+                ;;
+            *)
+                check_optional "docs/pm/HANDOVER_PROTOCOL.md" "docs/HANDOVER_PROTOCOL.md"
+                ;;
+        esac
     fi
     check_optional "docs/pm/GO_LIVE_REPORT.md"
     echo ""

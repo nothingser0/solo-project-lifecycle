@@ -77,9 +77,13 @@ gate_A01() {
         # as many packages and closed the gate. Phases are "### Phase" headings.
         a01_phases=$(grep -ciE "^#{2,4}[[:space:]]*(phase|fase)[[:space:]]*[0-9]" "$target" 2>/dev/null | tr -dc '0-9')
         a01_phases=${a01_phases:-0}
-        if { [ "$a01_scale" = "large" ] || [ "$a01_scale" = "enterprise" ]; } && [ "$a01_phases" -lt 2 ]; then
-            echo "  ❌ $target defines $a01_phases phase heading(s) at ${a01_scale} scale - phased delivery needs at least two (### Phase 1, ### Phase 2)."
-            GATE_FAILED=1
-        fi
+        case "$a01_scale" in
+            *large*|*enterprise*)
+                if [ "$a01_phases" -lt 2 ]; then
+                    echo "  ❌ $target defines $a01_phases phase heading(s) at ${a01_scale} scale - phased delivery needs at least two (### Phase 1, ### Phase 2)."
+                    GATE_FAILED=1
+                fi
+                ;;
+        esac
     fi
 }
