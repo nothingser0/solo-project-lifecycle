@@ -261,7 +261,15 @@
       "cataloged": false
     },
     {
+      "path": "evals/scenarios/17_CONTEXT_BUDGET_PROGRESSIVE_LOAD.md",
+      "cataloged": false
+    },
+    {
       "path": "evals/scenarios/18_ANTI_YES_MAN_OVERENGINEERING.md",
+      "cataloged": false
+    },
+    {
+      "path": "evals/scenarios/19_MULTI_TURN_TASK_AND_STATE_LOCK.md",
       "cataloged": false
     },
     {
@@ -285,12 +293,20 @@
       "cataloged": true
     },
     {
+      "path": "patterns/architecture/DATABASE_AUDIT_PATTERNS.md",
+      "cataloged": false
+    },
+    {
       "path": "patterns/architecture/DATABASE_SCHEMA_AND_QUERY_OPTIMIZATION_PATTERN.md",
       "cataloged": true
     },
     {
       "path": "patterns/architecture/LEGACY_MODERNIZATION_STRANGLER_PATTERN.md",
       "cataloged": true
+    },
+    {
+      "path": "patterns/architecture/LLM_INTEGRATION_GUARDRAILS.md",
+      "cataloged": false
     },
     {
       "path": "patterns/architecture/REALTIME_COMMUNICATION_AND_API_PROTOCOLS_PATTERN.md",
@@ -457,6 +473,10 @@
       "cataloged": true
     },
     {
+      "path": "patterns/resilience/OBSERVABILITY_ERROR_TRACKING.md",
+      "cataloged": false
+    },
+    {
       "path": "patterns/security/ACCESS_CONTROL_PATTERNS.md",
       "cataloged": true
     },
@@ -552,6 +572,10 @@
       "cataloged": false
     },
     {
+      "path": "references/design/COLOR_PALETTE_ATLAS.md",
+      "cataloged": false
+    },
+    {
       "path": "references/design/CONTENT_QUALITY_SCORECARD.md",
       "cataloged": false
     },
@@ -572,6 +596,10 @@
     },
     {
       "path": "references/design/MOTION_PERSONALITY_GUIDE.md",
+      "cataloged": false
+    },
+    {
+      "path": "references/design/UI_LAYOUT_RECIPES.md",
       "cataloged": false
     },
     {
@@ -751,6 +779,14 @@
       ]
     },
     {
+      "path": "references/stacks/EXPO_QUICKSTART.md",
+      "cataloged": false
+    },
+    {
+      "path": "references/stacks/FASTAPI_QUICKSTART.md",
+      "cataloged": false
+    },
+    {
       "path": "references/stacks/GO_QUICKSTART.md",
       "cataloged": true,
       "modules": [
@@ -784,6 +820,10 @@
       "modules": [
         "M05"
       ]
+    },
+    {
+      "path": "references/stacks/SVELTEKIT_QUICKSTART.md",
+      "cataloged": false
     },
     {
       "path": "references/taxonomy/PROJECT_CATALOG_1000.md",
@@ -872,6 +912,10 @@
       "modules": [
         "M04"
       ]
+    },
+    {
+      "path": "references/technical/SEO_PERFORMANCE_CHECKLIST.md",
+      "cataloged": false
     },
     {
       "path": "references/technical/UI_COMPONENT_ANIMATION_LIBRARY.md",
@@ -1709,6 +1753,10 @@
       "cataloged": true
     },
     {
+      "path": "templates/07-release-handover/CI_CD_WORKFLOW_TEMPLATE.md",
+      "cataloged": false
+    },
+    {
       "path": "templates/07-release-handover/CREDENTIALS_VAULT.md",
       "cataloged": true
     },
@@ -1925,6 +1973,14 @@
       "cataloged": false
     },
     {
+      "path": "templates/ui/app-shell.html",
+      "cataloged": false
+    },
+    {
+      "path": "templates/ui/auth-card.html",
+      "cataloged": false
+    },
+    {
       "path": "templates/ui/charts-core.tsx",
       "cataloged": true
     },
@@ -1935,6 +1991,10 @@
     {
       "path": "templates/ui/component-stress-harness.tsx",
       "cataloged": true
+    },
+    {
+      "path": "templates/ui/data-table-filter.html",
+      "cataloged": false
     },
     {
       "path": "templates/ui/glass-and-elevation.css",
@@ -1959,6 +2019,10 @@
     {
       "path": "templates/ui/scroll-world-index.html",
       "cataloged": true
+    },
+    {
+      "path": "templates/ui/toast-dialog.html",
+      "cataloged": false
     }
   ]
 }
