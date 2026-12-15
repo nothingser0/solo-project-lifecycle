@@ -28,8 +28,8 @@ Validates blocking criteria and mandatory artifacts before progressing between S
 
 | Tool (Bash) | Tool (PowerShell) | Description |
 |:---|:---|:---|
-| [`scripts/gates/validate-gate.sh`](./gates/validate-gate.sh) | [`scripts/gates/validate-gate.ps1`](./gates/validate-gate.ps1) | Validates gate checkpoints for `M00`–`M13` and Enterprise Advisory `A00`–`A04` |
-| [`scripts/gates/classify-scale.sh`](./gates/classify-scale.sh) | — | High-Water-Mark & Solo Capacity Gate classifier (`exit 0` viable · `exit 2` non-delegable/unconfirmed block · `exit 5` capacity override) |
+| [`scripts/gates/validate-gate.sh`](./gates/validate-gate.sh) | [`scripts/gates/validate-gate.ps1`](./gates/validate-gate.ps1) | Validates gate checkpoints for `M00`–`M13` and Enterprise Advisory `A00`–`A04` (`--json` / `-Json` for machine output) |
+| [`scripts/gates/classify-scale.sh`](./gates/classify-scale.sh) | [`scripts/gates/classify-scale.ps1`](./gates/classify-scale.ps1) | High-Water-Mark & Solo Capacity Gate classifier (`--json` / `-Json` supported; `exit 0` viable · `exit 2` block · `exit 5` override) |
 
 ```bash
 # Bash:
@@ -115,6 +115,7 @@ only its aggregate complexity benchmarks (`library-stats.json`).
 | [`scripts/design/capture_states.mjs`](./design/capture_states.mjs) | Multi-state Playwright screenshot & overflow/motion verifier across `375x812` & `1280x800` viewports (`default`, `dark`, `reduced-motion`, `forced-colors`, optional `--freeze-time` & `--dry-run`). |
 | [`scripts/design/svglib.py`](./design/svglib.py) | Shared parser: path geometry, transforms, bounding boxes, colour normalisation, WCAG contrast. |
 | [`scripts/design/library-stats.json`](./design/library-stats.json) | Percentile benchmarks (anchors, colours) from a 1,432-logo corpus. |
+| [`scripts/design/design-picker.js`](./design/design-picker.js) | Queries the 300-item catalog (`references/design/catalog/{palettes,fonts,websites}.json`) by `--domain`, `--style`, `--mode`, and exports CSS tokens (`--export-css <PAL-xxx> <FNT-xxx>`). |
 
 ```bash
 python3 scripts/design/svg_audit.py assets/logo/*.svg
