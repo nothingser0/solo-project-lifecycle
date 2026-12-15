@@ -51,6 +51,7 @@ Deterministic tools for project initialization and template extraction:
 | Tool (Bash) | Tool (PowerShell) | Description |
 |:---|:---|:---|
 | [`scripts/scaffold/init-project.sh`](./scaffold/init-project.sh) | [`scripts/scaffold/init-project.ps1`](./scaffold/init-project.ps1) | Bootstraps project directory tree per scale (`small`, `solo-saas`, `medium`, `large`, `enterprise`) |
+| [`scripts/scaffold/init-wizard.js`](./scaffold/init-wizard.js) | — | Interactive Intake Gate onboarding wizard (9 fields → scale classification → `PROJECT_STATE.md` + scaffold) |
 | [`scripts/scaffold/template-picker.sh`](./scaffold/template-picker.sh) | [`scripts/scaffold/template-picker.ps1`](./scaffold/template-picker.ps1) | Interactive CLI selector to scaffold specific templates |
 | [`scripts/scaffold/generate-fsd.sh`](./scaffold/generate-fsd.sh) | [`scripts/scaffold/generate-fsd.ps1`](./scaffold/generate-fsd.ps1) | Generates initial FSD.md skeleton with pinned package registry versions |
 | [`scripts/scaffold/generate-todo.sh`](./scaffold/generate-todo.sh) | [`scripts/scaffold/generate-todo.ps1`](./scaffold/generate-todo.ps1) | Decomposes SITEMAP, FSD, and design specs into atomic 1-to-1 TODO tasks |
