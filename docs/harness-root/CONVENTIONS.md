@@ -214,7 +214,7 @@
 
 4. **Domain-Grounded Error Mapping & Sanitization**:
    - Never leak raw database error messages, ORM constraint failures (e.g. `Unique constraint failed on the constraint: users_email_key`), or raw stack traces to the client UI.
-   - Services must catch database errors and map them into human-friendly, domain-specific `ActionError` objects (e.g. `ActionError { code: 'EMAIL_ALREADY_REGISTERED', message: 'Alamat email ini sudah terdaftar. Silakan gunakan email lain atau masuk ke akun Anda.' }`).
+   - Services must catch database errors and map them into human-friendly, domain-specific `ActionError` objects (e.g. `ActionError { code: 'EMAIL_ALREADY_REGISTERED', message: 'This email address is already registered. Please sign in or use another email.' }`).
    - Frontend components must display these domain messages in context (under the affected form field or in a toast), never raw technical strings like `Error: P2002` or `Internal Server Error`.
 
 5. **Anti-Style Drift & Semantic Token Lock (Zero Arbitrary Color Spray)**:
