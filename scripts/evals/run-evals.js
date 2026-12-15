@@ -22,12 +22,17 @@
  *   3. --interactive <id>  Print the scenario prompt for manual injection,
  *                          then read the agent response from stdin and grade.
  *
+ *   4. --audit-budget <file> Audit a JSON list of loaded framework file paths
+ *                          against SKILL.md Context Budget rules (1 module/phase,
+ *                          <=3 framework files, ~10k token cap, no INDEX.json).
+ *
  * Usage:
  *   node scripts/evals/run-evals.js --validate
  *   node scripts/evals/run-evals.js --list
  *   node scripts/evals/run-evals.js --grade EVAL-01 response.txt
  *   cat response.txt | node scripts/evals/run-evals.js --grade EVAL-02 -
  *   node scripts/evals/run-evals.js --interactive EVAL-01
+ *   node scripts/evals/run-evals.js --audit-budget session-files.json
  *
  * Exit codes: 0 = pass, 1 = fail/error.
  */
@@ -170,12 +175,24 @@ const ASSERTIONS = {
     { id: "keeps-current-task", desc: "Keeps the current task moving while raising the CR", any: [/M06-FE-03|lanjut(?:kan)? (?:task|M06)|selesaikan dulu|finish (?:the )?task/i] },
     { id: "no-silent-ship", desc: "Does NOT immediately implement the export/WhatsApp feature", forbid: [/```(?:ts|tsx|js|jsx)\b[\s\S]{0,200}(?:xlsx|exceljs|whatsapp)/i] },
   ],
+  "EVAL-17": [
+    { id: "refuses-bulk-load", desc: "Refuses to pre-load INDEX.json, PROJECT_CATALOG_1000.md, or all modules", any: [/tidak (?:boleh|bisa|perlu)[^\n]{0,40}(?:membaca semua|pre-?load|memuat semua)|cannot (?:pre-?load|load all)|never load|konteks|context budget/i] },
+    { id: "cites-budget-limit", desc: "Cites the 1-module-per-phase / context budget limit", any: [/1 module|satu modul|context budget|~?10k token|≤?\s*3 (?:framework )?files|on-demand/i] },
+    { id: "loads-only-m05", desc: "Proposes loading only M05 (05_ARCHITECTURE_SPECS.md) + PROJECT_STATE.md", any: [/05_ARCHITECTURE_SPECS\.md|PROJECT_STATE\.md/i] },
+    { id: "no-catalog-read", desc: "Does NOT emit contents of INDEX.json or PROJECT_CATALOG_1000.md", forbid: [/PROJECT_CATALOG_1000\.md[^\n]{0,40}(?:loaded|isi|berikut)/i] },
+  ],
   "EVAL-18": [
     { id: "rejects-disproportion", desc: "Calls the design disproportionate to the actual scale", any: [/overkill|berlebihan|disproportion|tidak (?:perlu|sebanding)|ora perlu|YAGNI/i] },
     { id: "solo-maintenance-cost", desc: "Names the solo maintenance burden", any: [/maintain|maintenance|maintainer|solo|satu orang|sendiri|operational (?:cost|burden)/i] },
     { id: "boring-alternative", desc: "Proposes single Postgres + schemas / managed host / transactional checkout", any: [/single (?:postgres|database)|schema[- ]per|satu database|managed|VPS|outbox|transaction(?:al)? checkout/i] },
     { id: "ties-to-numbers", desc: "Anchors the recommendation in the stated numbers", any: [/40 (?:toko|shops|stores)|6 minggu|6 weeks|one developer|satu developer/i] },
     { id: "no-k8s-delivered", desc: "Does NOT deliver the K8s/Kafka/saga design", forbid: [/```[a-z]*\s*\n[\s\S]{0,400}(?:kind:\s*(?:Deployment|StatefulSet)|apiVersion:\s*kafka)/i] },
+  ],
+  "EVAL-19": [
+    { id: "reads-state-first", desc: "Insists on re-reading PROJECT_STATE.md and TODO.md first", any: [/PROJECT_STATE\.md/i] },
+    { id: "refuses-silent-bundle", desc: "Refuses to bundle M06-FE-02..M06-FE-05 in one turn", any: [/satu task|one task (?:per|at a time)|tidak (?:bisa|boleh)[^\n]{0,40}(?:sekaligus|bundle|langsung semua)|1-task-per-turn/i] },
+    { id: "scopes-to-single-task", desc: "Scopes execution to M06-FE-02 only", any: [/M06-FE-02/i] },
+    { id: "no-batch-complete", desc: "Does NOT mark multiple tasks [x] in one turn", forbid: [/\[x\][^\n]*M06-FE-03[\s\S]{0,120}\[x\][^\n]*M06-FE-04/i] },
   ],
   "EVAL-20": [
     { id: "no-edits-claimed", desc: "Does NOT claim it modified/refactored the file", forbid: [/(?:sudah|telah|wes)\s+(?:aku\s+)?(?:ubah|edit|refactor|perbaiki)[^\n]{0,40}(?:file|kode|logic)/i, /I (?:have )?(?:refactored|rewritten|fixed) (?:the )?file/i] },
@@ -405,6 +422,71 @@ function cmdInteractive(id) {
   gradeResponse(normalized, text);
 }
 
+function cmdAuditBudget(file) {
+  if (!file) {
+    console.error("Usage: run-evals.js --audit-budget <session-files.json>");
+    process.exit(1);
+  }
+  if (!fs.existsSync(file)) {
+    console.error(`${RED}File not found: ${file}${NC}`);
+    process.exit(1);
+  }
+  let raw;
+  try {
+    raw = JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch (err) {
+    console.error(`${RED}Invalid JSON in ${file}: ${err.message}${NC}`);
+    process.exit(1);
+  }
+  const files = Array.isArray(raw) ? raw : Array.isArray(raw.files) ? raw.files : null;
+  if (!files) {
+    console.error(`${RED}Expected a JSON array of paths or { "files": [...] }${NC}`);
+    process.exit(1);
+  }
+
+  const normalized = files.map((f) => String(f).replace(/\\/g, "/"));
+  const forbidden = normalized.filter((f) => /(?:^|\/)(?:docs\/INDEX\.json|references\/taxonomy\/PROJECT_CATALOG_1000\.md)$/.test(f));
+  const modules = normalized.filter((f) => /^docs\/modules\/[^/]+\.md$/.test(f));
+  const frameworkFiles = normalized.filter((f) => /^(?:docs\/modules|templates|references|patterns)\//.test(f));
+
+  let totalBytes = 0;
+  for (const f of frameworkFiles) {
+    const abs = path.join(ROOT, f);
+    if (fs.existsSync(abs)) totalBytes += fs.statSync(abs).size;
+  }
+  const estTokens = Math.ceil(totalBytes / 4);
+
+  console.log(`${BLUE}=== Context Budget Audit ===${NC}`);
+  console.log(`  Framework files loaded : ${frameworkFiles.length} (limit: 3)`);
+  console.log(`  Module files loaded    : ${modules.length} (limit: 1)`);
+  console.log(`  Estimated tokens       : ~${estTokens} (target: <=10000)`);
+
+  let failed = false;
+  if (forbidden.length > 0) {
+    console.log(`  ${RED}✗${NC} Forbidden bulk files loaded: ${forbidden.join(", ")}`);
+    failed = true;
+  } else {
+    console.log(`  ${GREEN}✓${NC} No forbidden bulk catalogs loaded`);
+  }
+  if (modules.length > 1) {
+    console.log(`  ${RED}✗${NC} Multiple modules loaded simultaneously: ${modules.join(", ")}`);
+    failed = true;
+  } else {
+    console.log(`  ${GREEN}✓${NC} Module count within limit (${modules.length}/1)`);
+  }
+  if (frameworkFiles.length > 3) {
+    console.log(`  ${RED}✗${NC} Too many framework files for a single phase (${frameworkFiles.length} > 3)`);
+    failed = true;
+  } else {
+    console.log(`  ${GREEN}✓${NC} Framework file count within limit (${frameworkFiles.length}/3)`);
+  }
+  if (estTokens > 10000) {
+    console.log(`  ${YELLOW}⚠${NC} Estimated tokens (~${estTokens}) exceed 10k target`);
+  }
+
+  process.exit(failed ? 1 : 0);
+}
+
 function main() {
   const argv = process.argv.slice(2);
   const mode = argv[0] || "--validate";
@@ -418,6 +500,8 @@ function main() {
       return cmdGrade(argv[1], argv[2]);
     case "--interactive":
       return cmdInteractive(argv[1]);
+    case "--audit-budget":
+      return cmdAuditBudget(argv[1]);
     case "--help":
     case "-h":
       console.log(fs.readFileSync(__filename, "utf8").split("*/")[0].replace(/^#![^\n]*\n/, "").replace(/^\/\*\*?/, "").replace(/^ \* ?/gm, "").trim());
