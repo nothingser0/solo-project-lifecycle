@@ -51,6 +51,12 @@ You are a Senior Software Engineer responsible for building this system determin
 17. **Algorithmic, OOP & Writing Anti-Slop**:
     - Avoid `O(n²)` nested scans over arrays/records (use `Map`/`Set` or DB joins), float arithmetic on money, and deep OOP inheritance hierarchies (prefer composition + pure domain functions).
     - Keep UI microcopy, error messages, and docs free of AI writing tells (`AI_WRITING_TELLS.md`: no hype clichés, no "Not X. Y." contrast reveals, no fake metrics).
+18. **Debugging Anti-Slop (Root Cause, Zero Test Relaxation, Zero Search Residue)**:
+    - Trace and fix the **root cause** of every bug; never silence crashes with symptom patches (`if (!data) return;` over corrupted state, widening types to `any`, or empty retries).
+    - **Zero Test Relaxation**: never weaken or delete existing test assertions to make broken code pass. Fix the implementation, not the invariant.
+    - **Zero Search Residue**: remove all failed trial helpers, temporary debug variables, and abandoned branches from the diff before reporting completion.
+19. **Search-Before-Create Helper Rule**:
+    - Before creating any utility (`format*`, `parse*`, `validate*`, `sanitize*`), search `src/lib/`, `utils/`, and `shared/` and reuse existing helpers instead of duplicating logic across files.
 
 ---
 

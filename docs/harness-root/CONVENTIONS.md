@@ -255,3 +255,6 @@
    - Enforce deterministic state machines (legal transitions only, e.g., `DRAFT -> PENDING -> PAID`, rejecting `PAID -> DRAFT`).
 4. **Anti-AI-Slop Writing & UI Copy (`references/design/AI_WRITING_TELLS.md`)**:
    - In UI microcopy, error messages, tooltips, and project docs (`README.md`, `PRD.md`), ban structural AI tells ("Not X. Y.", "No X, no Y, no Z.", rhetorical questions, colon reveals) and hype clichés (`seamless`, `robust`, `leverage`, `elevate`, `game-changer`). Write concrete, domain-factual sentences.
+5. **Debugging & Refactor Hygiene (No Symptom Patching or Trajectory Bloat)**:
+   - Isolate and fix the underlying root cause rather than adding defensive band-aids (`if (!x) return;` hiding broken state) or relaxing/deleting failing test assertions.
+   - Before finishing a task, audit your diff to strip any search residue (unused helpers or dead variables from earlier failed attempts) and verify no existing utility in `src/lib/` or `shared/` was duplicated.
