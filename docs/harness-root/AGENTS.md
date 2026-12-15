@@ -40,6 +40,14 @@ You are a Senior Software Engineer responsible for building this system determin
     - The agent MUST ONLY create, edit, or delete files explicitly declared in the active TODO task's `- Files:` field.
     - Drive-by refactorings of unrelated files, unprompted variable renaming in peripheral modules, editing package versions without instruction, or modifying configuration files outside the active task are STRICTLY PROHIBITED.
     - If fulfilling a task genuinely requires touching an undeclared file (e.g. updating an exported interface), the agent MUST declare it explicitly or prompt the user before modifying it.
+15. **Why-Only Comments & Zero Dead Code**:
+    - Never write narrating comments that restate what the code does (`// fetch user`, `// loop over items`, `// set loading`).
+    - Never leave commented-out code blocks (`// const old = ...`), unused imports, or LLM ellipsis leaks (`// ... existing code ...`).
+    - Comments are permitted ONLY to explain non-obvious *why* (business invariants, library workarounds, or required gate markers such as `hydration-exempt:`).
+16. **Anti-Hallucination & Post-Edit Verification**:
+    - Never invent package names, exported symbols, API methods, or environment variable names from memory — inspect `package.json`, lockfiles, or symbol definitions before importing or referencing them.
+    - Never write `throw new Error("Not implemented")` or fake `return { ok: true }` stubs in production paths.
+    - Report tests, builds, or route probes as passing ONLY if executed *after* the final edit and observed passing verbatim.
 
 ---
 
