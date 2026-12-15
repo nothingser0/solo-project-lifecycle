@@ -89,9 +89,10 @@ STAGE 2: ASSET STAGING & MASTER COMPONENTS SHOWCASE
 ================================================================================
 STAGE 3: HIGH-FIDELITY SCREEN ASSEMBLY & WIREFLOW SCENARIOS
 ================================================================================
-2    HIGH-FIDELITY PROTOTYPE SCREENS (Role-by-Role Assembly & Layout Parity)
-     Assemble screens STRICTLY IN ROLE-BY-ROLE BATCHES (Public -> Tenant/User -> Staff -> Admin),
-     linking docs/design/shared/css/styles.css and shared/js/app.js. Copy markup directly from
+2    HIGH-FIDELITY PROTOTYPE SCREENS (Key/Signature Screens Only — Save Time for M06 Backend)
+     Time-box M04 to ≤20% of total effort (Backend/DB/Integrations in M06 take the majority of build time).
+     Prototype ONLY the 2–4 Key/Signature Screens (e.g. Landing/Auth + Primary Workspace/Dashboard), role-by-role,
+     linking docs/design/shared/css/styles.css and shared/js/app.js. Secondary CRUD screens are specified in SITEMAP + DESIGN_SPEC and built directly in M06 from Component Showcase. Copy markup directly from
      the pre-approved master components in docs/design/components/index.html (zero ad-hoc layout invention or inline `<style>`).
      Layout Parity & Creative Lock: lock style (`WEB_STYLE_MOVEMENTS_ATLAS.md`), tokens (`design-picker.js`), and screen layout (`UI_LAYOUT_RECIPES.md`) before writing HTML.
      HARD CAP — Max 1–2 screens per turn (NEVER dump all screens at once, even within 1 role): build 1–2 screens, run `uiux_audit.py`, STOP & END TURN for human ACC before the next 1–2 screens.
@@ -171,7 +172,7 @@ Viewport Precedence: apply [`patterns/ui/RESPONSIVE_DESIGN_PRIORITY_PATTERN.md`]
 - [ ] All staged fonts, photos/video, SVG icons (1 cohesive family), and audio are 100% royalty-free (`match_fonts.py --list-sources`).
 - [ ] Component showcase `docs/design/components/index.html` created **and** ACC'd before screen assembly (including inline Error state, confirm/undo toast, and mobile-safe `max-height: 90dvh` modals).
 - [ ] `docs/specs/wireflows/` covers happy path, validation and domain-exception runbooks per wireflow screen.
-- [ ] `docs/design/screens/<role>/` covers 100% of SITEMAP routes, per role, no runtime switcher; screen count == DESIGN_SPEC wireflow screens; `<head>` complete (`charset`, unique `<title>`, resolving `rel="icon"`), working `[data-state-trigger]` 5-state toggles, interactive micro-flows (validation/confirm/undo), and `<768px` nav with zero horizontal overflow at `375px`.
+- [ ] `docs/design/screens/<role>/` covers the 2–4 Key/Signature Screens (Landing/Auth + Primary Workspace; secondary CRUD routes stay in `SITEMAP.md` + `DESIGN_SPEC.md` anatomy and are built directly in M06 from Component Showcase), no runtime switcher; `<head>` complete (`charset`, unique `<title>`, resolving `rel="icon"`), working `[data-state-trigger]` 5-state toggles, interactive micro-flows (validation/confirm/undo), and `<768px` nav with zero horizontal overflow at `375px`.
 
 **Computed, not self-approved**
 - [ ] WCAG contrast on DESIGN.md tokens, light and dark: primary text ≥7.0:1; secondary, placeholder and status ≥4.5:1; input borders ≥3:1.
