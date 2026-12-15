@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout and QRIS Payment</title>
+  <style>
+    :root { --bg: #F8FAFC; --surface: #FFFFFF; --border: #E2E8F0; --text: #0F172A; --muted: #475569; --accent: #0F4C81; --success: #047857; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 32px 20px; }
+    .layout { max-width: 880px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: start; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .qr-box { width: 180px; height: 180px; margin: 16px auto; border: 1px dashed var(--border); border-radius: 10px; display: grid; place-items: center; font-size: 12px; color: var(--muted); }
+    .row { display: flex; justify-content: space-between; font-size: 14px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .total { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; padding-top: 12px; display: flex; justify-content: space-between; }
+    .btn { width: 100%; height: 42px; border: 0; border-radius: 8px; background: var(--accent); color: #FFFFFF; font-weight: 600; cursor: pointer; margin-top: 16px; }
+    .status { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 13px; background: #FEF3C7; color: #92400E; text-align: center; }
+    .status.paid { background: #DCFCE7; color: var(--success); }
+    @media (max-width: 720px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="layout">
+    <section class="card">
+      <h1 style="font-size:20px;margin-bottom:6px;">Scan QRIS to Pay</h1>
+      <p style="font-size:13px;color:var(--muted);">Expires in <strong id="timer" style="font-variant-numeric:tabular-nums;">14:59</strong></p>
+      <div class="qr-box" aria-label="QRIS Code Frame">QRIS PAYLOAD FRAME</div>
+      <div id="payStatus" class="status" role="status">Waiting for payment confirmation...</div>
+      <button type="button" id="checkBtn" class="btn">Check Payment Status</button>
+    </section>
+    <aside class="card" aria-label="Order Summary">
+      <h2 style="font-size:16px;margin-bottom:12px;">Order Summary</h2>
+      <div class="row"><span>Growth Plan (Monthly)</span><span style="font-variant-numeric:tabular-nums;">IDR 399,000</span></div>
+      <div class="row"><span>PPN (11%)</span><span style="font-variant-numeric:tabular-nums;">IDR 43,890</span></div>
+      <div class="total"><span>Total</span><span>IDR 442,890</span></div>
+    </aside>
+  </main>
+  <script>
+    const statusEl = document.getElementById("payStatus");
+    const checkBtn = document.getElementById("checkBtn");
+    checkBtn.addEventListener("click", () => {
+      statusEl.textContent = "Payment settled. Receipt INV-2026-089 issued.";
+      statusEl.classList.add("paid");
+      checkBtn.disabled = true;
+      checkBtn.textContent = "Paid";
+    });
+  </script>
+</body>
+</html>

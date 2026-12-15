@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asymmetric Bento Grid</title>
+  <style>
+    :root { --bg: #FAF8F5; --surface: #FFFFFF; --border: #E5E0D8; --text: #1C1917; --muted: #57534E; --accent: #0F766E; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 40px 20px; }
+    .bento { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .cell { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; min-height: 180px; }
+    .cell.anchor { grid-column: span 2; grid-row: span 2; min-height: 376px; background: #1C1917; color: #FAF8F5; border-color: #1C1917; }
+    .tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+    .anchor .tag { color: #2DD4BF; }
+    h2 { font-size: 20px; margin: 8px 0; }
+    p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+    .anchor p { color: #D6D3D1; }
+    @media (max-width: 780px) { .bento { grid-template-columns: 1fr; } .cell.anchor { grid-column: span 1; grid-row: span 1; min-height: 240px; } }
+  </style>
+</head>
+<body>
+  <section class="bento" aria-label="Core Capabilities">
+    <article class="cell anchor">
+      <div>
+        <span class="tag">Primary Workflow</span>
+        <h2 style="font-size:28px;">Real-Time Settlement Ledger</h2>
+        <p>Every incoming payment is verified, reconciled, and recorded in an immutable audit trail within 200ms.</p>
+      </div>
+      <div style="font-variant-numeric:tabular-nums;font-size:13px;color:#A8A29E;">99.98% uptime · Zero duplicate mutations</div>
+    </article>
+    <article class="cell">
+      <div><span class="tag">Security</span><h2>HMAC Signature Guard</h2><p>Rejects unsigned webhooks before touching database state.</p></div>
+    </article>
+    <article class="cell">
+      <div><span class="tag">Compliance</span><h2>UU PDP Export &amp; Masking</h2><p>One-click PII anonymization and audit trail export.</p></div>
+    </article>
+    <article class="cell">
+      <div><span class="tag">Automation</span><h2>Scheduled Reconciliation</h2><p>Nightly diff against bank settlement statements.</p></div>
+    </article>
+    <article class="cell" style="grid-column: span 2;">
+      <div><span class="tag">Developer API</span><h2>Idempotent REST &amp; Webhooks</h2><p>Built-in idempotency keys prevent double charges on client retries.</p></div>
+    </article>
+  </section>
+</body>
+</html>
