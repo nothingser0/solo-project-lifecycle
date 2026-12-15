@@ -92,10 +92,10 @@ STAGE 3: HIGH-FIDELITY SCREEN ASSEMBLY & WIREFLOW SCENARIOS
 2    HIGH-FIDELITY PROTOTYPE SCREENS (Role-by-Role Assembly & Layout Parity)
      Assemble screens STRICTLY IN ROLE-BY-ROLE BATCHES (Public -> Tenant/User -> Staff -> Admin),
      linking docs/design/shared/css/styles.css and shared/js/app.js. Copy markup directly from
-     the pre-approved master components in docs/design/components/index.html (zero ad-hoc layout invention).
-     Layout Parity: faithfully reproduce the reference screenshot's exact shell layout (top-nav height,
-     max-width, grid gaps, canvas tone). Zero bulk dumping: STOP & END TURN after each role batch;
-     present to human and wait for written ACC before starting the next role.
+     the pre-approved master components in docs/design/components/index.html (zero ad-hoc layout invention or inline `<style>`).
+     Layout Parity & Creative Lock: lock style (`WEB_STYLE_MOVEMENTS_ATLAS.md`), tokens (`design-picker.js`), and screen layout (`UI_LAYOUT_RECIPES.md`) before writing HTML.
+     HARD CAP — Max 1–2 screens per turn (NEVER dump all screens at once, even within 1 role): build 1–2 screens, run `uiux_audit.py`, STOP & END TURN for human ACC before the next 1–2 screens.
+     Mandatory Component Reuse: every screen MUST reuse `CMP-01..NN` classes from `docs/design/components/index.html` & `shared/css/styles.css` verbatim — never invent inline buttons/inputs/cards.
      High-fidelity ONLY: M04 never produces low-fidelity sketches or gray wireframe drafts.
      Every screen embeds its staged real photos, circular photo avatars, Lucide SVG icons, and authentic
      domain data (strictly zero "Lorem ipsum", "John Doe", "Jane Doe", or "example.com").
