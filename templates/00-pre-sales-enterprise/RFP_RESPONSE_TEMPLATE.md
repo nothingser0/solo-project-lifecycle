@@ -219,7 +219,7 @@ Sincerely,
 | Role | Name | Experience | Allocation | Rate |
 |:-----|:-----|:-----------|:-----------|:-----|
 | Project Manager | Jane Smith | 10 years | 50% | $150/hr |
-| Tech Lead | John Doe | 12 years | 100% | $180/hr |
+| Tech Lead | <Lead Architect Name> | 12 years | 100% | $180/hr |
 | Senior Backend Dev | Alice Wong | 8 years | 100% | $140/hr |
 | Senior Frontend Dev | Bob Chen | 7 years | 100% | $130/hr |
 | DevOps Engineer | Carol Liu | 6 years | 50% | $120/hr |
@@ -232,7 +232,7 @@ Sincerely,
 
 ### 4.2 Key Personnel Resumes
 
-**John Doe - Tech Lead**
+**<Lead Architect Name> - Tech Lead**
 
 **Experience**: 12 years in enterprise software development
 

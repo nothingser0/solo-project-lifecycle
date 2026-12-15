@@ -18,7 +18,7 @@
 
 **Project Duration**: 8 months (Jan 1 - Aug 31, 2024)
 
-**Budget Holder**: Jane Doe (Project Sponsor)
+**Budget Holder**: <Project Sponsor Name> (Project Sponsor)
 
 ---
 

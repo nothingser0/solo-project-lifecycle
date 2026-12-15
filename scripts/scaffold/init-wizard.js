@@ -49,9 +49,9 @@ function classifyScale(ans) {
     tier = 2;
     reason = "High-Water Mark: External integration/webhook elevates tier to Medium";
   }
-  if (intCount >= 4 && tier < 3) {
+  if (intCount >= 6 && tier < 3) {
     tier = 3;
-    reason = "High-Water Mark: 4+ distinct integrations elevate tier to Large";
+    reason = "High-Water Mark: 6+ distinct integrations (heavy multi-vendor orchestration) elevate tier to Large";
   }
   if (/^(yes|ya|true|multi)/i.test(ans.branchHierarchy || "") && tier < 3) {
     tier = 3;

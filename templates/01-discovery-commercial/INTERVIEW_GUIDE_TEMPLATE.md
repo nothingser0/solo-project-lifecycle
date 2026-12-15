@@ -177,7 +177,7 @@
 
 #### 4. Willingness to Pay & Decision Authority
 - **Current Software Spend**: Rp 0 (relies on free Google Sheets).
-- **Price Anchor**: Considers Rp 150k/month a reasonable price if offline-mode is seamless.
+- **Price Anchor**: Considers Rp 150k/month a reasonable price if offline-mode works reliably without sync drops.
 - **Decision Authority**: Sole owner, full buying authority.
 
 #### 5. Golden Verbatim Quotes
