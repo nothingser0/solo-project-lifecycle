@@ -614,6 +614,18 @@
       ]
     },
     {
+      "path": "references/design/catalog/fonts.json",
+      "cataloged": false
+    },
+    {
+      "path": "references/design/catalog/palettes.json",
+      "cataloged": false
+    },
+    {
+      "path": "references/design/catalog/websites.json",
+      "cataloged": false
+    },
+    {
       "path": "references/growth/BEHAVIORAL_PSYCHOLOGY_FRAMEWORK.md",
       "cataloged": false
     },
@@ -1981,12 +1993,24 @@
       "cataloged": false
     },
     {
+      "path": "templates/ui/bento-grid.html",
+      "cataloged": false
+    },
+    {
       "path": "templates/ui/charts-core.tsx",
       "cataloged": true
     },
     {
       "path": "templates/ui/charts.css",
       "cataloged": true
+    },
+    {
+      "path": "templates/ui/checkout-qris.html",
+      "cataloged": false
+    },
+    {
+      "path": "templates/ui/command-palette.html",
+      "cataloged": false
     },
     {
       "path": "templates/ui/component-stress-harness.tsx",
@@ -2007,6 +2031,10 @@
     {
       "path": "templates/ui/motion-tokens.css",
       "cataloged": true
+    },
+    {
+      "path": "templates/ui/pricing-matrix.html",
+      "cataloged": false
     },
     {
       "path": "templates/ui/proposal-deck-starter.html",
