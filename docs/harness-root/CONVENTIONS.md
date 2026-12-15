@@ -128,8 +128,8 @@
    - Buttons, cards, and input fields must inherit exact height, padding, and corner radius extracted from the human's visual benchmark in `notes.md` (no unprompted pill buttons or excessive rounded corners).
 7. **Zero Internal Spec Leaks in Customer Views**:
    - Screen IDs (`SCR-01`, `SCR-02`), internal document headers, and technical slots (`[WASM Canvas slot]`, `[slot]`) must NEVER appear in rendered customer-facing UI. Use authentic domain-specific nomenclature.
-8. **Jangan Pernah Menggunakan Emoticon (Gunakan Icons Selalu)**:
-   - Dilarang keras menggunakan emoticon atau karakter emoji OS (e.g. ⚙️, 📁, 🚀, ❌, 😊) sebagai icon tindakan, navigasi, header, feature card, badge, atau status pada antarmuka. Selalu gunakan komponen icon SVG terstandarisasi (misalnya Lucide React, Heroicons, Radix Icons).
+8. **Zero Emoticons (Always Use SVG Icons)**:
+   - Using OS emoji or emoticon characters (e.g., ⚙️, 📁, 🚀, ❌, 😊) as action, navigation, header, feature card, badge, or status icons in UI is STRICTLY PROHIBITED. Always use a standardized SVG icon component (e.g., Lucide, Heroicons, Radix Icons).
 9. **Layout Fidelity to Inspiration**:
    - Layout implementations must strictly align with the spatial structure, density, and layout archetypes deposited in `docs/design/inspiration/` and synthesized in `DESIGN.md`.
 10. **Zero Tech Stack Leaks in UI Copy**:
@@ -214,7 +214,7 @@
 
 4. **Domain-Grounded Error Mapping & Sanitization**:
    - Never leak raw database error messages, ORM constraint failures (e.g. `Unique constraint failed on the constraint: users_email_key`), or raw stack traces to the client UI.
-   - Services must catch database errors and map them into human-friendly, domain-specific `ActionError` objects (e.g. `ActionError { code: 'EMAIL_ALREADY_REGISTERED', message: 'Alamat email ini sudah terdaftar. Silakan gunakan email lain atau masuk ke akun Anda.' }`).
+   - Services must catch database errors and map them into human-friendly, domain-specific `ActionError` objects (e.g. `ActionError { code: 'EMAIL_ALREADY_REGISTERED', message: 'This email address is already registered. Please sign in or use another email.' }`).
    - Frontend components must display these domain messages in context (under the affected form field or in a toast), never raw technical strings like `Error: P2002` or `Internal Server Error`.
 
 5. **Anti-Style Drift & Semantic Token Lock (Zero Arbitrary Color Spray)**:
@@ -222,3 +222,43 @@
    - All text, background, and border colors MUST resolve strictly to predefined Semantic Design Tokens (e.g. `text-foreground`, `text-muted-foreground`, `text-primary`, `bg-background`, `bg-card`, `border-border`).
    - **Sibling Inspection Mandate**: Before authoring or modifying any UI component in a new prompt or session, the agent MUST inspect `DESIGN.md` and at least one existing canonical component (`components/ui/*` or reference screen) to mirror typography, font colors, and border styles.
    - **Centralized Variant Authority (`cva`)**: Interactive primitives (buttons, badges, alerts) must encapsulate variants via Class Variance Authority (`cva`). Components must only consume declared variants (e.g. `variant="outline"`), prohibiting ad-hoc inline color overrides.
+
+---
+
+## 8. Code Craft, Comment Discipline & Anti-Hallucination
+
+1. **Why-Only Comments (Zero Narrating Slop)**:
+   - **Prohibited**: comments that narrate *what* the code already says (`// increment counter`, `// fetch user profile`, `// return response`), section-banner dividers (`// =======`), and leftover commented-out code (`// const oldVal = ...`).
+   - **Allowed**: concise docstrings on exported public functions/classes, and inline *why* comments explaining a non-obvious business invariant, concurrency lock, or library workaround.
+2. **Shallow Nesting & Focused Functions**:
+   - Keep nesting depth `<= 3` levels using early returns/guard clauses.
+   - Split functions exceeding `~50` lines into cohesive, single-purpose helpers; never leave unused imports, variables, or unreachable branches.
+3. **Rule of Three (Anti-Over-Abstraction)**:
+   - Do not invent generic factories, base classes, or wrapper layers for logic used only once or twice. Extract a shared helper only when real duplication appears across 3+ call sites or identical business rules diverge at risk of drift.
+4. **Verify-Before-Import & Zero Production Stubs**:
+   - Confirm every third-party package in `package.json`/lockfiles and every local symbol path before writing `import`.
+   - Never ship `throw new Error("Not implemented")`, `// ... existing code ...`, or hardcoded mock success payloads in production routes.
+
+---
+
+## 9. OOP, Composition, Algorithms & Logic Discipline
+
+1. **Composition Over Deep Inheritance (Clean OOP & Structs)**:
+   - Avoid multi-level class inheritance (`BaseEntity -> AbstractService -> CrudService -> OrderService`). Favor small interfaces/contracts, explicit dependency injection, and pure helper composition.
+   - Keep classes and modules cohesive (Single Responsibility): separate pure domain calculations/state transitions from database/HTTP I/O so business logic is unit-testable without mocks.
+2. **Algorithmic Complexity & Collection Lookups**:
+   - Never write accidental `O(n²)` nested loops (`.find()` / `.includes()` inside a `.map()` or `for` loop) over growing collections — index into a `Map` / `Set` / dictionary first for `O(n)` lookup.
+   - Use database-side aggregation, filtering, and cursor pagination rather than loading entire tables into application memory.
+3. **Boundary, Precision & Logic Guards**:
+   - Explicitly guard edge cases at function entry: empty collections (`[]`), `null`/`undefined`, zero/negative quantities, and division by zero.
+   - Never use IEEE-754 floating point (`number` / `float`) for currency or ledger arithmetic — store integer minor units (e.g., cents/Rupiah) or fixed-precision `Decimal` and round only at the final display/tax step.
+   - Enforce deterministic state machines (legal transitions only, e.g., `DRAFT -> PENDING -> PAID`, rejecting `PAID -> DRAFT`).
+4. **Anti-AI-Slop Writing & UI Copy (`references/design/AI_WRITING_TELLS.md`)**:
+   - In UI microcopy, error messages, tooltips, and project docs (`README.md`, `PRD.md`), ban structural AI tells ("Not X. Y.", "No X, no Y, no Z.", rhetorical questions, colon reveals) and hype clichés (`seamless`, `robust`, `leverage`, `elevate`, `game-changer`). Write concrete, domain-factual sentences.
+5. **Debugging & Refactor Hygiene (No Symptom Patching or Trajectory Bloat)**:
+   - Isolate and fix the underlying root cause rather than adding defensive band-aids (`if (!x) return;` hiding broken state) or relaxing/deleting failing test assertions.
+   - Before finishing a task, audit your diff to strip any search residue (unused helpers or dead variables from earlier failed attempts) and verify no existing utility in `src/lib/` or `shared/` was duplicated.
+6. **Integration & Auth Security Guardrails (Anti-IDOR, Anti-SSRF, Timeouts)**:
+   - **Query-Level Ownership**: Scope `findUnique`/`UPDATE`/`DELETE` queries with `tenant_id` / `user_id` directly in the `WHERE` predicate — never rely on `if (!session)` alone.
+   - **SSRF Defense**: Validate user-supplied URLs (`https:` only, allowlist or DNS/IP check blocking RFC 1918 & `169.254.169.254`) before server-side fetching.
+   - **Explicit Timeouts**: All outbound `fetch`/HTTP client calls must specify a bounded timeout (`<= 10s` sync) so hung third-party APIs cannot exhaust server workers.

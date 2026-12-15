@@ -27,11 +27,13 @@
 
 These three decide the tier when the answer is not "none". They are **not optional placeholders**: an absent field is not the same as "none", and while it is absent the classifier cannot see the risk, so a payment webhook or a multi-tenant hierarchy silently stays "Small".
 
-7. **External Integrations** — which third-party business services/webhooks the MVP calls (`none`, or a comma-separated list: Midtrans, Xendit, WhatsApp, SendGrid, …). Built-in BaaS/framework auth (`Supabase Auth`, `NextAuth`, `Clerk`) counts as `none` here when paired with `auth-only`. **Any 1–3 external business integrations/webhooks raise the tier to Medium; 4+ raise it to Large.**
+7. **External Integrations** — which third-party business services/webhooks the MVP calls (`none`, or a comma-separated list: Midtrans, Xendit, WhatsApp, SendGrid, …). Built-in BaaS/framework auth (`Supabase Auth`, `NextAuth`, `Clerk`) counts as `none` here when paired with `auth-only`. **1–5 external integrations raise the tier to Medium; 6+ raise it to Large.**
 8. **Branch / Tenant Hierarchy** — `no | yes` (multi-branch, multi-tenant, or franchise hierarchy). `yes` → Large.
 9. **Privacy and Formal Assurance** — state baseline privacy separately from a formal obligation, using one of these unambiguous forms: `none`; `baseline privacy (UU PDP); formal assurance: none`; or `baseline privacy (UU PDP); formal assurance: required — [specific external audit/certification/sector approval]`. Baseline privacy duties require safeguards but do not alone change scale or block solo coding. Only `formal assurance: required` with a specific non-delegable obligation routes to Enterprise advisory (A00–A04). Phrases such as “no audit required” must never trigger Enterprise.
 
-*(Optional)* **Team Size** — `Team-Size: 1` (default, solo) or `2+` (multi-developer team). When `Team-Size >= 2` and no non-delegable obligation exists, `Large` and `Enterprise (>25 P0)` clear the capacity gate directly **only when paired with a human confirmation** (`Team-Confirmed-By: <real human name>` or `Team-Roster: <names>`). An AI agent may never self-declare `Team-Size >= 2` to bypass solo capacity limits.
+*(Optional — Solo Dev Capacity & SLA Calibrators)*:
+- **Team Size** — `Team-Size: 1` (default, solo) or `2+` (multi-developer team). When `Team-Size >= 2` and no non-delegable obligation exists, `Large` and `Enterprise (>25 P0)` clear the capacity gate directly **only when paired with a human confirmation** (`Team-Confirmed-By: <real human name>` or `Team-Roster: <names>`). An AI agent may never self-declare `Team-Size >= 2` to bypass solo capacity limits.
+- **`Intake-SLA` / `Intake-Architecture`** — optional fields (`best-effort` / `monolith` by default). Declaring `99.9%` / `HA` or `microservices` / `multi-region` escalates to **Large**; `99.99%+` / `24/7` escalates to **Enterprise**.
 
 Answer `none` / `no` explicitly when there is nothing to declare. Leaving the line out fails the Intake Gate.
 

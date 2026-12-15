@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In</title>
+  <style>
+    :root {
+      --bg: #F8FAFC; --surface: #FFFFFF; --border: #CBD5E1;
+      --text: #0F172A; --text-muted: #475569; --accent: #0F4C81; --accent-fg: #FFFFFF; --danger: #B91C1C;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+    .auth-card { width: 100%; max-width: 400px; background: var(--surface); border: 1px solid #E2E8F0; border-radius: 12px; padding: 28px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); }
+    h1 { font-size: 22px; margin-bottom: 6px; }
+    .sub { font-size: 14px; color: var(--text-muted); margin-bottom: 22px; }
+    .field { margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    input { width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; color: var(--text); background: #FFFFFF; }
+    input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.2); }
+    .toggle-pw { position: absolute; right: 8px; background: transparent; border: 0; color: var(--text-muted); font-size: 12px; font-weight: 600; padding: 6px 8px; cursor: pointer; }
+    .err { font-size: 12px; color: var(--danger); margin-top: 6px; min-height: 16px; }
+    .submit-btn { width: 100%; height: 44px; border: 0; border-radius: 8px; background: var(--accent); color: var(--accent-fg); font-size: 14px; font-weight: 600; cursor: pointer; transition: transform 100ms ease, opacity 150ms ease; }
+    .submit-btn:active { transform: scale(0.985); }
+    .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <main class="auth-card">
+    <h1>Sign in to your workspace</h1>
+    <p class="sub">Enter your account credentials to continue.</p>
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="email">Work Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required />
+          <button type="button" id="togglePw" class="toggle-pw" aria-label="Show password">Show</button>
+        </div>
+        <div id="formErr" class="err" role="alert"></div>
+      </div>
+      <button type="submit" id="submitBtn" class="submit-btn">Continue</button>
+    </form>
+  </main>
+  <script>
+    const pw = document.getElementById("password");
+    const toggle = document.getElementById("togglePw");
+    const form = document.getElementById("loginForm");
+    const err = document.getElementById("formErr");
+    const submitBtn = document.getElementById("submitBtn");
+
+    toggle.addEventListener("click", () => {
+      const show = pw.type === "password";
+      pw.type = show ? "text" : "password";
+      toggle.textContent = show ? "Hide" : "Show";
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      err.textContent = "";
+      if (!form.checkValidity()) {
+        err.textContent = "Please enter a valid email and an 8+ character password.";
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Signing in...";
+    });
+  </script>
+</body>
+</html>

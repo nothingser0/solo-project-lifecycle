@@ -80,7 +80,7 @@ sequenceDiagram
 * **WHY**: To transform autonomous AI coding assistants from raw snippet generators into disciplined, senior-grade engineering partners that adhere to locked scopes, contracts, and quality standards.
 * **WHO**: Solo developers, technical founders, indie hackers, and freelance software houses who need enterprise-level execution without hiring a 10-person agency.
 * **WHEN**: Use for real products—commercial SaaS, client deliverables, MVPs, and production systems. *(Do not use for throwaway 1-file scripts or simple syntax lookups).*
-* **WHERE**: Runs seamlessly inside **Google Antigravity**, **Cursor** (Agent mode), **Claude Code**, **Windsurf**, **OpenAI Codex**, or raw terminal CLI across macOS, Linux, and Windows.
+* **WHERE**: Runs natively inside **Google Antigravity**, **Cursor** (Agent mode), **Claude Code**, **Windsurf**, **OpenAI Codex**, or raw terminal CLI across macOS, Linux, and Windows.
 * **HOW**: Operates via progressive disclosure (≤2k tokens per phase), template-first scaffolding, deterministic shell gate validators, and modular MCP design integrations.
 
 ---

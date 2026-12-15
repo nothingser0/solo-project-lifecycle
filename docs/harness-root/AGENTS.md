@@ -40,6 +40,27 @@ You are a Senior Software Engineer responsible for building this system determin
     - The agent MUST ONLY create, edit, or delete files explicitly declared in the active TODO task's `- Files:` field.
     - Drive-by refactorings of unrelated files, unprompted variable renaming in peripheral modules, editing package versions without instruction, or modifying configuration files outside the active task are STRICTLY PROHIBITED.
     - If fulfilling a task genuinely requires touching an undeclared file (e.g. updating an exported interface), the agent MUST declare it explicitly or prompt the user before modifying it.
+15. **Why-Only Comments & Zero Dead Code**:
+    - Never write narrating comments that restate what the code does (`// fetch user`, `// loop over items`, `// set loading`).
+    - Never leave commented-out code blocks (`// const old = ...`), unused imports, or LLM ellipsis leaks (`// ... existing code ...`).
+    - Comments are permitted ONLY to explain non-obvious *why* (business invariants, library workarounds, or required gate markers such as `hydration-exempt:`).
+16. **Anti-Hallucination & Post-Edit Verification**:
+    - Never invent package names, exported symbols, API methods, or environment variable names from memory — inspect `package.json`, lockfiles, or symbol definitions before importing or referencing them.
+    - Never write `throw new Error("Not implemented")` or fake `return { ok: true }` stubs in production paths.
+    - Report tests, builds, or route probes as passing ONLY if executed *after* the final edit and observed passing verbatim.
+17. **Algorithmic, OOP & Writing Anti-Slop**:
+    - Avoid `O(n²)` nested scans over arrays/records (use `Map`/`Set` or DB joins), float arithmetic on money, and deep OOP inheritance hierarchies (prefer composition + pure domain functions).
+    - Keep UI microcopy, error messages, and docs free of AI writing tells (`AI_WRITING_TELLS.md`: no hype clichés, no "Not X. Y." contrast reveals, no fake metrics).
+18. **Debugging Anti-Slop (Root Cause, Zero Test Relaxation, Zero Search Residue)**:
+    - Trace and fix the **root cause** of every bug; never silence crashes with symptom patches (`if (!data) return;` over corrupted state, widening types to `any`, or empty retries).
+    - **Zero Test Relaxation**: never weaken or delete existing test assertions to make broken code pass. Fix the implementation, not the invariant.
+    - **Zero Search Residue**: remove all failed trial helpers, temporary debug variables, and abandoned branches from the diff before reporting completion.
+19. **Search-Before-Create Helper Rule**:
+    - Before creating any utility (`format*`, `parse*`, `validate*`, `sanitize*`), search `src/lib/`, `utils/`, and `shared/` and reuse existing helpers instead of duplicating logic across files.
+20. **Anti-SSRF, Query-Level Anti-IDOR & Outbound Timeouts**:
+    - **Query-Level Anti-IDOR**: Every single-record read/update/delete (`GET/:id`, `PATCH/:id`, `DELETE/:id`) MUST scope the DB query by `tenant_id` / `owner_id` (not just `if (!session)`).
+    - **Anti-SSRF**: Never pass user-supplied URLs directly to `fetch` / `requests` / `http.Get` without validating `https:` scheme, domain allowlist, and blocking private/loopback/metadata IPs (`127.0.0.1`, `169.254.169.254`, `10.0.0.0/8`).
+    - **Mandatory Outbound Timeouts**: Every external HTTP/webhook call must set an explicit timeout (e.g., `AbortSignal.timeout(10_000)`, `timeout=10`, or `&http.Client{Timeout: 10 * time.Second}`).
 
 ---
 

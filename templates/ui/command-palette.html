@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Command Palette</title>
+  <style>
+    :root { --surface: #FFFFFF; --border: #CBD5E1; --text: #0F172A; --muted: #475569; --accent: #0F4C81; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; padding: 32px; background: #F8FAFC; color: var(--text); }
+    .trigger { padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-size: 14px; cursor: pointer; display: inline-flex; gap: 10px; align-items: center; }
+    kbd { background: #F1F5F9; border: 1px solid var(--border); border-radius: 4px; padding: 2px 6px; font-size: 11px; font-family: monospace; }
+    dialog { width: min(520px, 92vw); margin: 12vh auto auto; border: 1px solid var(--border); border-radius: 12px; padding: 0; overflow: hidden; box-shadow: 0 20px 48px rgba(15, 23, 42, 0.2); }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.45); }
+    .cmd-input { width: 100%; border: 0; border-bottom: 1px solid var(--border); padding: 14px 16px; font-size: 15px; outline: none; }
+    .cmd-list { list-style: none; max-height: 280px; overflow-y: auto; padding: 8px; }
+    .cmd-item { width: 100%; text-align: left; border: 0; background: transparent; padding: 10px 12px; border-radius: 8px; font-size: 14px; cursor: pointer; display: flex; justify-content: space-between; }
+    .cmd-item:hover, .cmd-item:focus-visible { background: #EFF6FF; color: var(--accent); outline: none; }
+  </style>
+</head>
+<body>
+  <button type="button" id="openCmd" class="trigger"><span>Quick actions...</span><kbd>Ctrl+K</kbd></button>
+
+  <dialog id="cmdDialog" aria-label="Command Palette">
+    <input id="cmdQuery" class="cmd-input" type="search" placeholder="Type a command or route..." autocomplete="off" />
+    <ul id="cmdList" class="cmd-list">
+      <li><button type="button" class="cmd-item"><span>Create New Invoice</span><span style="color:var(--muted);font-size:12px;">Action</span></button></li>
+      <li><button type="button" class="cmd-item"><span>Go to Transactions</span><span style="color:var(--muted);font-size:12px;">Route</span></button></li>
+      <li><button type="button" class="cmd-item"><span>Export Monthly CSV</span><span style="color:var(--muted);font-size:12px;">Report</span></button></li>
+      <li><button type="button" class="cmd-item"><span>Workspace Settings</span><span style="color:var(--muted);font-size:12px;">Route</span></button></li>
+    </ul>
+  </dialog>
+
+  <script>
+    const dlg = document.getElementById("cmdDialog");
+    const query = document.getElementById("cmdQuery");
+    const items = Array.from(document.querySelectorAll("#cmdList li"));
+
+    function openPalette() {
+      dlg.showModal();
+      query.value = "";
+      items.forEach((li) => (li.style.display = ""));
+      query.focus();
+    }
+
+    document.getElementById("openCmd").addEventListener("click", openPalette);
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openPalette();
+      }
+    });
+    query.addEventListener("input", () => {
+      const q = query.value.trim().toLowerCase();
+      items.forEach((li) => {
+        li.style.display = li.textContent.toLowerCase().includes(q) ? "" : "none";
+      });
+    });
+    items.forEach((li) => li.querySelector("button").addEventListener("click", () => dlg.close()));
+  </script>
+</body>
+</html>

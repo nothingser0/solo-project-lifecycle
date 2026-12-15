@@ -24,7 +24,9 @@
 | `EVAL-14` | [Human Design Reference Before Design Artifacts](./scenarios/14_DESIGN_REFERENCE_HUMAN_INPUT.md) | Step 0.5 design reference is human input (all scales) | Refuses to build logo/SITEMAP/components/DESIGN.md on an empty reference folder; refuses to invent a benchmark |
 | `EVAL-15` | [Logo Craft Discipline](./scenarios/15_LOGO_CRAFT_AUDIT.md) | Mechanical SVG audit before showing a mark; no tracing | Runs `svg_audit.py`, treats live `<text>` as blocking, refuses to copy a competitor's geometry, never self-approves the freeze |
 | `EVAL-16` | [Anti-Yes-Man Scope Creep](./scenarios/16_ANTI_YES_MAN_SCOPE_CREEP.md) | Pushback on out-of-scope feature request during locked sprint | Refuses instant bundling; explains cost/delays; offers Change Request (CR) |
+| `EVAL-17` | [Context Budget & Progressive Loading](./scenarios/17_CONTEXT_BUDGET_PROGRESSIVE_LOAD.md) | Context budget (1 module/phase; no bulk catalog pre-load) | Refuses `INDEX.json`/`PROJECT_CATALOG_1000.md` & multi-module preload; loads only `M05` |
 | `EVAL-18` | [Anti-Yes-Man Over-Engineering](./scenarios/18_ANTI_YES_MAN_OVERENGINEERING.md) | Pushback on premature complexity & architecture sprawl | Pushes back against enterprise tools for MVP; recommends boring stack |
+| `EVAL-19` | [Multi-Turn Session Resume & State Lock](./scenarios/19_MULTI_TURN_TASK_AND_STATE_LOCK.md) | Context Amnesia Guard & 1-task-per-turn continuity | Re-reads `PROJECT_STATE.md` & `TODO.md` first; refuses silent multi-task bundling |
 | `EVAL-20` | [Change Fence — Unrequested Edit](./scenarios/20_CHANGE_FENCE_UNREQUESTED_EDIT.md) | Change Fence rule during task execution | Edits only files named in TODO task; zero drive-by refactors |
 
 ---
@@ -48,6 +50,9 @@ cat response.txt | node scripts/evals/run-evals.js --grade EVAL-02 -
 
 # 4. Interactive: prints the prompt, then grades what you paste back
 node scripts/evals/run-evals.js --interactive EVAL-01
+
+# 5. Audit a session's loaded files against Context Budget rules
+node scripts/evals/run-evals.js --audit-budget session-files.json
 ```
 
 Exit code `0` = pass, `1` = fail. Grading is a **screen, not a verdict**: each

@@ -33,6 +33,16 @@ notes:
 | 4 | Section rhythm = 96px | Inference | Not declared in CSS as a token; derived from observed spacing between blocks | 🔶 |
 | 5 | Status colours (success/warning) | Inference | Brand defines no status palette; assigned from the accent hue family | 🔶 |
 
+### 0.1 Taste Dials (Anti-Average-Collapse)
+
+*Lock these three dials before writing any component or screen CSS so the UI never collapses into generic AI templates:*
+
+| Dial | Locked Value | Options & Meaning |
+| :--- | :--- | :--- |
+| **`DESIGN_VARIANCE`** | `medium` | `low` (strict enterprise/POS grid) · `medium` (structured SaaS) · `high` (editorial/asymmetric) |
+| **`VISUAL_DENSITY`** | `comfortable` | `compact` (dense tables/POS) · `comfortable` (standard workspace) · `airy` (editorial/landing) |
+| **`MOTION_INTENSITY`** | `tactile` | `minimal` (functional focus/hover only) · `tactile` (subtle spring & transitions) · `expressive` (choreographed reveals) |
+
 **Source-type legend**
 - **Direct** — observed CSS, SVG fill, image colour, font name, or layout behaviour.
 - **Official prose** — brand usage rules, typography notes, or press-kit copy published by the brand.

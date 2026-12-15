@@ -948,6 +948,23 @@ PYEOF
         else
             echo "  ✅ Anti-slop: zero raw emoticons detected in UI source"
         fi
+        # 4l. LLM Ellipsis Leaks & Not-Implemented Production Stubs (BLOCKER)
+        # Silent when clean to preserve golden gate output parity; fails on any hit.
+        llm_leaks=$(grep -rInE "(//|#)[[:space:]]*\.\.\.[[:space:]]*(existing|rest of|more|same as)[[:space:]]*(code|file|above|below)|throw new Error\(['\"]Not implemented['\"]\)|NotImplementedError|panic\(['\"]not implemented['\"]\)|\bdd\(" $scan_dirs 2>/dev/null \
+            | grep -vE "(\.test\.|\.spec\.|__tests__|node_modules|\.d\.ts|\.json|\.md)" | wc -l | tr -d ' ')
+        if [ "${llm_leaks:-0}" -gt 0 ]; then
+            echo "  ❌ Anti-slop: found ${llm_leaks} LLM ellipsis leak(s) or 'Not implemented' stub(s) in production source!"
+            echo "     Replace placeholder ellipses ('// ... existing code ...') and stub throws with complete implementation."
+            GATE_FAILED=1
+        fi
+        # 4m. Commented-Out Code Blocks (ADVISORY/BLOCKER)
+        commented_code=$(grep -rInE "^[[:space:]]*//[[:space:]]*(import |export |const |let |function |return )" $scan_dirs 2>/dev/null \
+            | grep -vE "(\.test\.|\.spec\.|__tests__|node_modules|\.d\.ts|\.json|\.md)" | wc -l | tr -d ' ')
+        if [ "${commented_code:-0}" -gt 0 ]; then
+            echo "  ❌ Anti-slop: found ${commented_code} commented-out code line(s) in production source!"
+            echo "     Delete dead/commented-out code instead of leaving it behind."
+            GATE_FAILED=1
+        fi
         # 5. Hydration discipline.
         # Only a component that is ACTUALLY HYDRATED can mismatch, so the scan is
         # hydration-model aware — the same pattern means opposite things per stack:

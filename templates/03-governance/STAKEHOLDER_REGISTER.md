@@ -10,8 +10,8 @@
 
 | Name | Role | Organization | Interest | Influence | Engagement Strategy |
 |:-----|:-----|:-------------|:---------|:----------|:--------------------|
-| Jane Doe | Project Sponsor | Internal - Exec | Budget, Timeline | High | Monthly exec review |
-| John Smith | Tech Lead | Internal - Engineering | Architecture, Quality | High | Daily collaboration |
+| <Project Sponsor Name> | Project Sponsor | Internal - Exec | Budget, Timeline | High | Monthly exec review |
+| <Tech Lead Name> | Tech Lead | Internal - Engineering | Architecture, Quality | High | Daily collaboration |
 | Sarah Chen | Product Manager | Internal - Product | Features, UX | Medium | Weekly sync |
 | Client PIC | IT Manager | Client - IT Dept | Delivery, Training | High | Bi-weekly steering |
 | Mike Wang | Security Lead | Internal - Security | Compliance, Security | Medium | As-needed reviews |
@@ -58,7 +58,7 @@
 
 ## Stakeholder Analysis
 
-### Stakeholder #1: Jane Doe (Project Sponsor)
+### Stakeholder #1: <Project Sponsor Name> (Project Sponsor)
 
 **Role**: VP Engineering, Project Sponsor
 

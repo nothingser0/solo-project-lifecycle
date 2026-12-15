@@ -89,13 +89,14 @@ STAGE 2: ASSET STAGING & MASTER COMPONENTS SHOWCASE
 ================================================================================
 STAGE 3: HIGH-FIDELITY SCREEN ASSEMBLY & WIREFLOW SCENARIOS
 ================================================================================
-2    HIGH-FIDELITY PROTOTYPE SCREENS (Role-by-Role Assembly & Layout Parity)
-     Assemble screens STRICTLY IN ROLE-BY-ROLE BATCHES (Public -> Tenant/User -> Staff -> Admin),
-     linking docs/design/shared/css/styles.css and shared/js/app.js. Copy markup directly from
-     the pre-approved master components in docs/design/components/index.html (zero ad-hoc layout invention).
-     Layout Parity: faithfully reproduce the reference screenshot's exact shell layout (top-nav height,
-     max-width, grid gaps, canvas tone). Zero bulk dumping: STOP & END TURN after each role batch;
-     present to human and wait for written ACC before starting the next role.
+2    HIGH-FIDELITY PROTOTYPE SCREENS (Calibrated by Delivery & Scale — Max 1–2 Screens/Turn)
+     Solo SaaS / Small / Internal: prototype ONLY the 2–4 Key/Signature Screens (Landing/Auth + Core Workspace) so M06 Backend/DB gets full focus; secondary CRUD routes are built directly in M06 from Component Showcase.
+     Client (Medium / Large): prototype all unique/primary SITEMAP screens so Design Freeze protects against late UAT rework — still strictly at max 1–2 screens per turn (NEVER bulk dump).
+     Link docs/design/shared/css/styles.css and shared/js/app.js. Copy markup directly from
+     the pre-approved master components in docs/design/components/index.html (zero ad-hoc layout invention or inline `<style>`).
+     Layout Parity & Creative Lock: lock style (`WEB_STYLE_MOVEMENTS_ATLAS.md`), tokens (`design-picker.js`), and screen layout (`UI_LAYOUT_RECIPES.md`) before writing HTML.
+     HARD CAP — Max 1–2 screens per turn (NEVER dump all screens at once, even within 1 role): build 1–2 screens, run `uiux_audit.py`, STOP & END TURN for human ACC before the next 1–2 screens.
+     Mandatory Component Reuse: every screen MUST reuse `CMP-01..NN` classes from `docs/design/components/index.html` & `shared/css/styles.css` verbatim — never invent inline buttons/inputs/cards.
      High-fidelity ONLY: M04 never produces low-fidelity sketches or gray wireframe drafts.
      Every screen embeds its staged real photos, circular photo avatars, Lucide SVG icons, and authentic
      domain data (strictly zero "Lorem ipsum", "John Doe", "Jane Doe", or "example.com").
@@ -171,7 +172,7 @@ Viewport Precedence: apply [`patterns/ui/RESPONSIVE_DESIGN_PRIORITY_PATTERN.md`]
 - [ ] All staged fonts, photos/video, SVG icons (1 cohesive family), and audio are 100% royalty-free (`match_fonts.py --list-sources`).
 - [ ] Component showcase `docs/design/components/index.html` created **and** ACC'd before screen assembly (including inline Error state, confirm/undo toast, and mobile-safe `max-height: 90dvh` modals).
 - [ ] `docs/specs/wireflows/` covers happy path, validation and domain-exception runbooks per wireflow screen.
-- [ ] `docs/design/screens/<role>/` covers 100% of SITEMAP routes, per role, no runtime switcher; screen count == DESIGN_SPEC wireflow screens; `<head>` complete (`charset`, unique `<title>`, resolving `rel="icon"`), working `[data-state-trigger]` 5-state toggles, interactive micro-flows (validation/confirm/undo), and `<768px` nav with zero horizontal overflow at `375px`.
+- [ ] `docs/design/screens/<role>/` covers **2–4 Key/Signature Screens** on Solo SaaS/Small/Internal (CRUD routes built in M06 from Component Showcase) OR **all unique/primary SITEMAP routes** on Client (Medium/Large), per role, no runtime switcher; `<head>` complete (`charset`, unique `<title>`, resolving `rel="icon"`), working `[data-state-trigger]` 5-state toggles, interactive micro-flows (validation/confirm/undo), and `<768px` nav with zero horizontal overflow at `375px`.
 
 **Computed, not self-approved**
 - [ ] WCAG contrast on DESIGN.md tokens, light and dark: primary text ≥7.0:1; secondary, placeholder and status ≥4.5:1; input borders ≥3:1.

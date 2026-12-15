@@ -261,7 +261,15 @@
       "cataloged": false
     },
     {
+      "path": "evals/scenarios/17_CONTEXT_BUDGET_PROGRESSIVE_LOAD.md",
+      "cataloged": false
+    },
+    {
       "path": "evals/scenarios/18_ANTI_YES_MAN_OVERENGINEERING.md",
+      "cataloged": false
+    },
+    {
+      "path": "evals/scenarios/19_MULTI_TURN_TASK_AND_STATE_LOCK.md",
       "cataloged": false
     },
     {
@@ -285,11 +293,19 @@
       "cataloged": true
     },
     {
+      "path": "patterns/architecture/DATABASE_AUDIT_PATTERNS.md",
+      "cataloged": true
+    },
+    {
       "path": "patterns/architecture/DATABASE_SCHEMA_AND_QUERY_OPTIMIZATION_PATTERN.md",
       "cataloged": true
     },
     {
       "path": "patterns/architecture/LEGACY_MODERNIZATION_STRANGLER_PATTERN.md",
+      "cataloged": true
+    },
+    {
+      "path": "patterns/architecture/LLM_INTEGRATION_GUARDRAILS.md",
       "cataloged": true
     },
     {
@@ -457,6 +473,10 @@
       "cataloged": true
     },
     {
+      "path": "patterns/resilience/OBSERVABILITY_ERROR_TRACKING.md",
+      "cataloged": true
+    },
+    {
       "path": "patterns/security/ACCESS_CONTROL_PATTERNS.md",
       "cataloged": true
     },
@@ -552,6 +572,13 @@
       "cataloged": false
     },
     {
+      "path": "references/design/COLOR_PALETTE_ATLAS.md",
+      "cataloged": true,
+      "modules": [
+        "M04"
+      ]
+    },
+    {
       "path": "references/design/CONTENT_QUALITY_SCORECARD.md",
       "cataloged": false
     },
@@ -575,6 +602,13 @@
       "cataloged": false
     },
     {
+      "path": "references/design/UI_LAYOUT_RECIPES.md",
+      "cataloged": true,
+      "modules": [
+        "M04"
+      ]
+    },
+    {
       "path": "references/design/UI_MOTION_GUIDELINES.md",
       "cataloged": false
     },
@@ -584,6 +618,18 @@
       "modules": [
         "M04"
       ]
+    },
+    {
+      "path": "references/design/catalog/fonts.json",
+      "cataloged": false
+    },
+    {
+      "path": "references/design/catalog/palettes.json",
+      "cataloged": true
+    },
+    {
+      "path": "references/design/catalog/websites.json",
+      "cataloged": false
     },
     {
       "path": "references/growth/BEHAVIORAL_PSYCHOLOGY_FRAMEWORK.md",
@@ -751,6 +797,20 @@
       ]
     },
     {
+      "path": "references/stacks/EXPO_QUICKSTART.md",
+      "cataloged": true,
+      "modules": [
+        "M05"
+      ]
+    },
+    {
+      "path": "references/stacks/FASTAPI_QUICKSTART.md",
+      "cataloged": true,
+      "modules": [
+        "M05"
+      ]
+    },
+    {
       "path": "references/stacks/GO_QUICKSTART.md",
       "cataloged": true,
       "modules": [
@@ -780,6 +840,13 @@
     },
     {
       "path": "references/stacks/STACK_SUPPORT_MATRIX.md",
+      "cataloged": true,
+      "modules": [
+        "M05"
+      ]
+    },
+    {
+      "path": "references/stacks/SVELTEKIT_QUICKSTART.md",
       "cataloged": true,
       "modules": [
         "M05"
@@ -871,6 +938,13 @@
       "cataloged": true,
       "modules": [
         "M04"
+      ]
+    },
+    {
+      "path": "references/technical/SEO_PERFORMANCE_CHECKLIST.md",
+      "cataloged": true,
+      "modules": [
+        "M07"
       ]
     },
     {
@@ -1237,6 +1311,10 @@
       "cataloged": true
     },
     {
+      "path": "templates/03-architecture-specs/DATABASE_SCHEMA_TEMPLATE.md",
+      "cataloged": false
+    },
+    {
       "path": "templates/03-architecture-specs/DESIGN_PATTERN_DECISION_TREE_TEMPLATE.md",
       "cataloged": true
     },
@@ -1449,6 +1527,10 @@
       "cataloged": true
     },
     {
+      "path": "templates/04-dev-execution/eslint.ai-slop.config.mjs",
+      "cataloged": false
+    },
+    {
       "path": "templates/04-dev-execution/examples/TODO_EXAMPLE_POS_RETAIL.md",
       "cataloged": true
     },
@@ -1491,6 +1573,10 @@
     {
       "path": "templates/04-dev-execution/go/ENV_EXAMPLE.md",
       "cataloged": true
+    },
+    {
+      "path": "templates/04-dev-execution/golangci.ai-slop.yml",
+      "cataloged": false
     },
     {
       "path": "templates/04-dev-execution/jamstack/AGENTS.md",
@@ -1569,6 +1655,10 @@
       "cataloged": true
     },
     {
+      "path": "templates/04-dev-execution/ruff.ai-slop.toml",
+      "cataloged": false
+    },
+    {
       "path": "templates/04-dev-execution/scripts/check-dependencies.sh",
       "cataloged": false
     },
@@ -1578,6 +1668,10 @@
     },
     {
       "path": "templates/04-dev-execution/scripts/smoke-test-routes.sh",
+      "cataloged": false
+    },
+    {
+      "path": "templates/04-dev-execution/semgrep-ai-slop.yml",
       "cataloged": false
     },
     {
@@ -1707,6 +1801,10 @@
     {
       "path": "templates/07-release-handover/CHANGELOG_TEMPLATE.md",
       "cataloged": true
+    },
+    {
+      "path": "templates/07-release-handover/CI_CD_WORKFLOW_TEMPLATE.md",
+      "cataloged": false
     },
     {
       "path": "templates/07-release-handover/CREDENTIALS_VAULT.md",
@@ -1925,6 +2023,18 @@
       "cataloged": false
     },
     {
+      "path": "templates/ui/app-shell.html",
+      "cataloged": false
+    },
+    {
+      "path": "templates/ui/auth-card.html",
+      "cataloged": false
+    },
+    {
+      "path": "templates/ui/bento-grid.html",
+      "cataloged": false
+    },
+    {
       "path": "templates/ui/charts-core.tsx",
       "cataloged": true
     },
@@ -1933,8 +2043,20 @@
       "cataloged": true
     },
     {
+      "path": "templates/ui/checkout-qris.html",
+      "cataloged": false
+    },
+    {
+      "path": "templates/ui/command-palette.html",
+      "cataloged": false
+    },
+    {
       "path": "templates/ui/component-stress-harness.tsx",
       "cataloged": true
+    },
+    {
+      "path": "templates/ui/data-table-filter.html",
+      "cataloged": false
     },
     {
       "path": "templates/ui/glass-and-elevation.css",
@@ -1949,6 +2071,10 @@
       "cataloged": true
     },
     {
+      "path": "templates/ui/pricing-matrix.html",
+      "cataloged": false
+    },
+    {
       "path": "templates/ui/proposal-deck-starter.html",
       "cataloged": true
     },
@@ -1959,6 +2085,10 @@
     {
       "path": "templates/ui/scroll-world-index.html",
       "cataloged": true
+    },
+    {
+      "path": "templates/ui/toast-dialog.html",
+      "cataloged": false
     }
   ]
 }

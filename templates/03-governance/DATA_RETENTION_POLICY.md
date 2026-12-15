@@ -275,8 +275,8 @@ echo "Data retention job complete: $(date)"
 ```json
 {
   "user_id": "12345",
-  "email": "john@example.com",
-  "name": "John Doe",
+  "email": "user@internal.test",
+  "name": "<Exported User Name>",
   "created_at": "2020-01-15",
   "orders": [
     {"order_id": "ORD-001", "date": "2024-01-20", "total": "$50.00"}

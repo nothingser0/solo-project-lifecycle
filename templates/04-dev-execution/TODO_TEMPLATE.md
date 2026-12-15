@@ -38,14 +38,14 @@
 
 1. **Before coding Sprint 0 (M06 STEP 5 Pre-Approval)**: run `"<skill-dir>/scripts/verify/verify-task.sh" --audit-todo` (Windows: `.ps1 -AuditTodo`) to mechanically verify this generated `TODO.md` has zero leftover `<placeholders>`, DB before Auth, 1-to-1 `SCR-xx` parity, and `API / Data Binding` on every FE task.
 2. **Start 1 task (default)**:
-   > `Kerjakan <TASK_ID> di TODO.md. Baca Read First + Exports dari Depends, tampilkan Pre-Code Fact Check 5 baris dulu, implementasi hanya dalam batas Files:, lalu jalankan verify-task + Verify, isi Exports / Handoff, dan STOP.`
+   > `Execute <TASK_ID> in TODO.md. Read Read First + Exports from Depends, print the 5-line Pre-Code Fact Check first, implement strictly within Files:, run verify-task + Verify, fill Exports / Handoff, and STOP.`
 3. **Resume in a fresh chat (recommended every Sprint or every 3–5 tasks)**:
-   > `Baca ./AGENTS.md, ./DESIGN.md, dan §0 + §0.1 di ./TODO.md, lalu kerjakan task Next Task yang tercatat di sana sesuai protokol.`
+   > `Read ./AGENTS.md, ./DESIGN.md, and §0 + §0.1 in ./TODO.md, then execute the Next Task recorded there according to protocol.`
 4. **Approve / Reject after your `Human Check`**:
-   - **Approve**: `acc, centang [x] dengan Approved hari ini atas nama <Namamu>, update §0.1, lalu lanjut task berikutnya.`
-   - **Reject**: `belum cocok: <jelaskan bedanya>. Jangan buat task baru — perbaiki di task yang sama, re-run verify-task + Verify, dan STOP.` *(3-Attempt Circuit Breaker: jika 3x gagal/ditolak pada task yang sama, STOP dan audit ulang FSD/arsitektur — jangan tambal sulam.)*
+   - **Approve**: `Approved — mark [x] with Approved today under <Your Name>, update §0.1, then proceed to the next task.`
+   - **Reject**: `Not quite right: <explain difference>. Do not create a new task — fix inside this same task, re-run verify-task + Verify, and STOP.` *(3-Attempt Circuit Breaker: if 3 consecutive attempts fail on the same task, STOP and re-audit FSD/architecture — do not patch on top of patches.)*
 5. **Opt-in batch (small uniform tasks only)**:
-   > `Kerjakan M06-DB-01 sampai M06-DB-03 berurutan, jalankan verify-task + Verify tiap task, lalu STOP untuk saya cek sekaligus.`
+   > `Execute M06-DB-01 through M06-DB-03 sequentially, run verify-task + Verify after each task, then STOP for review.`
 
 ---
 

@@ -502,6 +502,8 @@ expect_m06_slop() {
         emoji)   echo "$out" | grep -q "raw emoji / emoticon" && got="FAIL" ;;
         comment) echo "$out" | grep -q "narrating / redundant comment" && got="FAIL" ;;
         todo)    echo "$out" | grep -q "placeholder TODO stub" && got="FAIL" ;;
+        llmleak) echo "$out" | grep -q "LLM ellipsis leak" && got="FAIL" ;;
+        deadcode) echo "$out" | grep -q "commented-out code" && got="FAIL" ;;
     esac
     if [ "$got" = "$want" ]; then
         echo -e "  ${GREEN}✓${NC} $name  (slop:$mode -> $got)"
@@ -518,6 +520,9 @@ expect_m06_slop "banner-and-lowercase comments block" FAIL '// =================
 expect_m06_slop "shouted comment blocks" FAIL '// THIS IS THE LOGIN PAGE OK\nexport const d = 1;' comment
 expect_m06_slop "TODO left in source blocks" FAIL '// TODO: add validation later\nexport const e = 1;' todo
 expect_m06_slop "a why-comment is allowed" PASS '// Retry once because the payment provider times out on cold start.\nexport const f = 1;' comment
+expect_m06_slop "LLM ellipsis leak blocks" FAIL '// ... existing code ...\nexport const g = 1;' llmleak
+expect_m06_slop "Not implemented stub blocks" FAIL 'export function run() { throw new Error("Not implemented"); }' llmleak
+expect_m06_slop "commented-out code blocks" FAIL '// const legacy = true;\nexport const h = 1;' deadcode
 
 # expect_m08_m09 <name> <PASS|FAIL> <mode:m08map|m08rows|m09model|m09incomplete> <body>
 expect_m08_m09() {

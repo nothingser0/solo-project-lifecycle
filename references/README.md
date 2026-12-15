@@ -1,6 +1,6 @@
 # References Library Catalog
 
-Comprehensive index of the engineering guides, checklists, playbooks, stack quickstarts and pre-sales references in the `references/` directory — **67 files across 13 directories, this index included**. Recount before editing any count below; a catalog that drifts is worse than one that omits.
+Comprehensive index of the engineering guides, checklists, playbooks, stack quickstarts and pre-sales references in the `references/` directory — **across 13 directories, this index included**. See [`docs/INDEX.json`](../docs/INDEX.json) for the authoritative machine-verified inventory.
 
 ---
 
@@ -103,6 +103,9 @@ references/
 | [`GO_QUICKSTART.md`](./stacks/GO_QUICKSTART.md) | Go (v1.23–v1.27+) + Fiber/Echo/Chi + PostgreSQL 16+ setup & live version verification guide | Module 06 |
 | [`LARAVEL_QUICKSTART.md`](./stacks/LARAVEL_QUICKSTART.md) | Laravel (v11–v13+) + PHP 8.3+ + MySQL/PostgreSQL + Livewire/Inertia setup & live version verification guide | Module 06 |
 | [`NEXTJS_QUICKSTART.md`](./stacks/NEXTJS_QUICKSTART.md) | Next.js (v15–v16+) + React 19+ + TypeScript + Prisma/Supabase setup & live version verification guide | Module 06 |
+| [`FASTAPI_QUICKSTART.md`](./stacks/FASTAPI_QUICKSTART.md) | FastAPI + Python 3.12+ + SQLAlchemy Async + Alembic + Pytest/Ruff/Mypy quickstart | Module 05, 06 |
+| [`EXPO_QUICKSTART.md`](./stacks/EXPO_QUICKSTART.md) | Expo Router (React Native) + SecureStore + React Query mobile architecture & verification | Module 05, 06 |
+| [`SVELTEKIT_QUICKSTART.md`](./stacks/SVELTEKIT_QUICKSTART.md) | SvelteKit + Svelte 5 + Drizzle + Zod full-stack TypeScript quickstart | Module 05, 06 |
 
 ---
 
@@ -121,6 +124,7 @@ references/
 | [`HYDRATION_FREE_RENDERING.md`](./technical/HYDRATION_FREE_RENDERING.md) | Server-first rendering: no-hydration decision ladder, deterministic date/number formatting, per-stack notes (Next/Nuxt/SvelteKit/Remix/Astro/MERN) | Module 06, 07 |
 | [`MOBILE_ARCHITECTURE_GUIDE.md`](./technical/MOBILE_ARCHITECTURE_GUIDE.md) | Mobile viewport responsiveness, touch ergonomics, PWA configuration, cross-platform layouts | Module 04 |
 | [`UI_COMPONENT_ANIMATION_LIBRARY.md`](./technical/UI_COMPONENT_ANIMATION_LIBRARY.md) | Production micro-interaction animation patterns, Framer Motion/CSS transitions | Module 04 |
+| [`SEO_PERFORMANCE_CHECKLIST.md`](./technical/SEO_PERFORMANCE_CHECKLIST.md) | Pre-launch SEO metadata, OpenGraph, robots/sitemap, and Core Web Vitals checklist | Module 07, 10 |
 
 ---
 
@@ -131,5 +135,8 @@ references/
 | [`WEB_STYLE_MOVEMENTS_ATLAS.md`](./design/WEB_STYLE_MOVEMENTS_ATLAS.md) | 6 style families covering 70+ web movements (Swiss Grid, Neo-Brutalism, Glassmorphism, Dark Luxury, CAD/HUD, Pixel, Organic) + CSS physics & audit waivers | Module 04 |
 | [`FONT_PAIRING_GUIDE.md`](./design/FONT_PAIRING_GUIDE.md) | Curated webfont pairings per Style Family, verified weight tables, CDN/self-hosting snippets, and M04 typography checklist | Module 04 |
 | [`AI_DEFAULTS_REFERENCE.md`](./design/AI_DEFAULTS_REFERENCE.md) | Measured model defaults, calm-white slop checks, mobile-native tells, fix-cost ladder | Module 04, 06 |
+| [`COLOR_PALETTE_ATLAS.md`](./design/COLOR_PALETTE_ATLAS.md) | 8 domain light/dark color systems with WCAG AA/AAA contrast ratios and CSS variables | Module 04 |
+| [`UI_LAYOUT_RECIPES.md`](./design/UI_LAYOUT_RECIPES.md) | Concrete layout blueprints (SaaS Landing, Dashboard Shell, Dense Table, QRIS Checkout, Auth) | Module 04 |
+| [`catalog/`](./design/catalog/palettes.json) | 300-item structured design catalog (`palettes.json`, `fonts.json`, `websites.json`), queried via `scripts/design/design-picker.js` | Module 04 |
 
 

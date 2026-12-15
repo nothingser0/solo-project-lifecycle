@@ -1,0 +1,98 @@
+# semgrep-ai-slop.yml - Multi-Stack AST Guardrails Against AI Slop
+# Supports: TypeScript/JS (Next.js/SvelteKit/Expo), Python (FastAPI/Django), Go, PHP (Laravel)
+# Copy to `.semgrep/ai-slop.yml` in your target project and run:
+#   semgrep --config .semgrep/ai-slop.yml src/
+rules:
+  - id: ai-slop-double-type-assertion
+    severity: ERROR
+    message: "Unsafe double type assertion ('as unknown as T') bypasses TypeScript safety."
+    languages: [typescript, tsx]
+    pattern: $X as unknown as $TYPE
+
+  - id: ai-slop-not-implemented-stub
+    severity: ERROR
+    message: "Production stub ('Not implemented') left in source code."
+    languages: [javascript, typescript, tsx, python, go, php]
+    pattern-either:
+      - pattern: throw new Error("Not implemented")
+      - pattern: throw new Error('Not implemented')
+      - pattern: raise NotImplementedError(...)
+      - pattern: panic("not implemented")
+      - pattern: throw new \Exception("Not implemented")
+      - pattern: throw new \Exception('Not implemented')
+
+  - id: ai-slop-empty-catch-js
+    severity: ERROR
+    message: "Empty catch block silently swallows errors."
+    languages: [javascript, typescript, tsx]
+    pattern: |
+      try {
+        ...
+      } catch ($ERR) {
+      }
+
+  - id: ai-slop-empty-catch-php
+    severity: ERROR
+    message: "Empty PHP catch block silently swallows backend exceptions."
+    languages: [php]
+    pattern: |
+      try {
+        ...
+      } catch ($ERR) {
+      }
+
+  - id: ai-slop-python-bare-except
+    severity: ERROR
+    message: "Bare 'except: pass' silently swallows backend exceptions."
+    languages: [python]
+    pattern: |
+      try:
+        ...
+      except:
+        pass
+
+  - id: ai-slop-go-ignored-error
+    severity: ERROR
+    message: "Empty 'if err != nil {}' silently ignores Go error."
+    languages: [go]
+    pattern: |
+      if err != nil {
+      }
+
+  - id: ai-slop-php-debug-dump
+    severity: ERROR
+    message: "Stray Laravel/PHP debug dump (dd/dump/var_dump) in production source."
+    languages: [php]
+    pattern-either:
+      - pattern: dd(...)
+      - pattern: dump(...)
+      - pattern: var_dump(...)
+
+  - id: ai-slop-raw-browser-dialog
+    severity: ERROR
+    message: "Raw browser alert/confirm/prompt is forbidden; use accessible Dialog or Toast."
+    languages: [javascript, typescript, tsx]
+    pattern-either:
+      - pattern: alert(...)
+      - pattern: confirm(...)
+      - pattern: prompt(...)
+      - pattern: window.alert(...)
+      - pattern: window.confirm(...)
+      - pattern: window.prompt(...)
+
+  - id: ai-slop-python-requests-no-timeout
+    severity: WARNING
+    message: "Outbound requests call missing explicit timeout (risk of worker exhaustion)."
+    languages: [python]
+    pattern-either:
+      - pattern: requests.get($URL)
+      - pattern: requests.post($URL, ...)
+    pattern-not: requests.get($URL, ..., timeout=$T, ...)
+
+  - id: ai-slop-go-default-http-get
+    severity: WARNING
+    message: "Avoid http.Get/http.Post without a timeout; use &http.Client{Timeout: ...}."
+    languages: [go]
+    pattern-either:
+      - pattern: http.Get(...)
+      - pattern: http.Post(...)

@@ -659,6 +659,11 @@ PYCOLLAPSE
                 echo "  ❌ ${comp_inline} file(s) in docs/design/components/ carry a <style> block — component styles belong in docs/design/shared/css/styles.css."
                 GATE_FAILED=1
             fi
+            screen_inline=$(grep -rliE '<style' docs/design/screens 2>/dev/null | wc -l | tr -d ' ')
+            if [ "${screen_inline:-0}" -gt 0 ]; then
+                echo "  ❌ ${screen_inline} screen(s) in docs/design/screens/ carry an inline <style> block — screens must reuse docs/design/shared/css/styles.css and Component Showcase classes."
+                GATE_FAILED=1
+            fi
             comp_token_hexes=$( { grep -rhoiE "#[0-9a-f]{6}\b" "$design_file" 2>/dev/null
                                   grep -rhoiE "#[0-9a-f]{6}\b" docs/design/shared 2>/dev/null; } \
                                 | tr '[:upper:]' '[:lower:]' | sort -u || true)

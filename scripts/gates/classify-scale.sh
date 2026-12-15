@@ -18,10 +18,43 @@
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_STATE="${1:-docs/pm/PROJECT_STATE.md}"
+PROJECT_STATE=""
+JSON_MODE=0
+for arg in "$@"; do
+    case "$arg" in
+        --json) JSON_MODE=1 ;;
+        *) [ -z "$PROJECT_STATE" ] && PROJECT_STATE="$arg" ;;
+    esac
+done
+[ -n "$PROJECT_STATE" ] || PROJECT_STATE="docs/pm/PROJECT_STATE.md"
 SOLO_HOURS_PER_WEEK="${SOLO_HOURS_PER_WEEK:-28}"
 
+json_esc() {
+    printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' -e 's/\t/\\t/g' | tr -d '\r'
+}
+
+emit_json_and_exit() {
+    local status="$1" detail="$2" code="$3"
+    printf '{"target":"%s","scale":"%s","tier":%d,"delivery":"%s","p0Count":%d,"integrationCount":%d,"teamSize":%d,"rationale":"%s","status":"%s","detail":"%s","exitCode":%d}\n' \
+        "$(json_esc "$PROJECT_STATE")" \
+        "$(json_esc "${FINAL_SCALE:-unknown}")" \
+        "${TIER:-0}" \
+        "$(json_esc "${DELIVERY:-}")" \
+        "${P0_COUNT:-0}" \
+        "${INTEGRATION_COUNT:-0}" \
+        "${TEAM_SIZE:-1}" \
+        "$(json_esc "${REASON:-}")" \
+        "$(json_esc "$status")" \
+        "$(json_esc "$detail")" \
+        "$code"
+    exit "$code"
+}
+
 if [ ! -f "$PROJECT_STATE" ]; then
+    if [ $JSON_MODE -eq 1 ]; then
+        printf '{"target":"%s","status":"ERROR","detail":"PROJECT_STATE file not found","exitCode":1}\n' "$(json_esc "$PROJECT_STATE")"
+        exit 1
+    fi
     echo "Usage: $0 [path/to/PROJECT_STATE.md]"
     echo "Error: $PROJECT_STATE not found."
     exit 1
@@ -35,9 +68,11 @@ get_field() {
         | head -1
 }
 
-echo "=== Engineering Scale Classifier (High-Water Mark + Solo Capacity) ==="
-echo "Target: $PROJECT_STATE"
-echo "Assumed solo productive hours/week: $SOLO_HOURS_PER_WEEK"
+if [ $JSON_MODE -eq 0 ]; then
+    echo "=== Engineering Scale Classifier (High-Water Mark + Solo Capacity) ==="
+    echo "Target: $PROJECT_STATE"
+    echo "Assumed solo productive hours/week: $SOLO_HOURS_PER_WEEK"
+fi
 
 TIER=1
 REASON="1-5 P0 features, isolated DB, best-effort SLA"
@@ -61,6 +96,8 @@ INTEGRATIONS=$(get_field "Intake-Integrations" "$PROJECT_STATE")
 BRANCH_HIER=$(get_field "Intake-Branch-Hierarchy" "$PROJECT_STATE")
 COMPLIANCE=$(get_field "Intake-Compliance" "$PROJECT_STATE")
 LEGACY_CORE=$(get_field "Intake-Legacy-Core" "$PROJECT_STATE")
+SLA_REQ=$(get_field "Intake-SLA" "$PROJECT_STATE")
+ARCH_REQ=$(get_field "Intake-Architecture" "$PROJECT_STATE")
 
 # P0 count: structured field first, else scope artifacts.
 P0_COUNT=0
@@ -88,9 +125,11 @@ if [ -n "$INTEGRATIONS" ] && ! echo "$INTEGRATIONS" | grep -qiE "^\s*(none|no|ti
     fi
 fi
 
-echo "Delivery (structured)        : ${DELIVERY:-[not declared]}"
-echo "Detected P0 Must-Have Count  : $P0_COUNT"
-echo "Detected Distinct Integrations: $INTEGRATION_COUNT"
+if [ $JSON_MODE -eq 0 ]; then
+    echo "Delivery (structured)        : ${DELIVERY:-[not declared]}"
+    echo "Detected P0 Must-Have Count  : $P0_COUNT"
+    echo "Detected Distinct Integrations: $INTEGRATION_COUNT"
+fi
 
 if [ "$P0_COUNT" -gt 25 ]; then
     TIER=4; REASON=">25 P0 features (Enterprise scope)"
@@ -113,8 +152,20 @@ fi
 if [ "$INTEGRATION_COUNT" -ge 1 ] && [ $TIER -lt 2 ]; then
     TIER=2; REASON="High-Water Mark: External integration/webhook elevates tier to Medium"
 fi
-if [ "$INTEGRATION_COUNT" -ge 4 ] && [ $TIER -lt 3 ]; then
-    TIER=3; REASON="High-Water Mark: 4+ distinct integrations (multi-vendor) elevate tier to Large"
+if [ "$INTEGRATION_COUNT" -ge 6 ] && [ $TIER -lt 3 ]; then
+    TIER=3; REASON="High-Water Mark: 6+ distinct integrations (heavy multi-vendor orchestration) elevate tier to Large"
+fi
+
+if [ -n "$SLA_REQ" ]; then
+    if echo "$SLA_REQ" | grep -qiE "99\.99|four nines|five nines|24/7" 2>/dev/null; then
+        TIER=4; REASON="High-Water Mark: High-availability SLA ($SLA_REQ) elevates tier to Enterprise"
+    elif echo "$SLA_REQ" | grep -qiE "99\.9|zero[- ]downtime|high availability|\bHA\b" 2>/dev/null && [ $TIER -lt 3 ]; then
+        TIER=3; REASON="High-Water Mark: Strict SLA ($SLA_REQ) elevates tier to Large"
+    fi
+fi
+
+if [ -n "$ARCH_REQ" ] && echo "$ARCH_REQ" | grep -qiE "microservice|distributed|multi[- ]region|sharding" 2>/dev/null && [ $TIER -lt 3 ]; then
+    TIER=3; REASON="High-Water Mark: Distributed architecture ($ARCH_REQ) elevates tier to Large"
 fi
 
 if echo "$BRANCH_HIER" | grep -qiE "^\s*(yes|ya|true|multi)" 2>/dev/null; then
@@ -135,9 +186,11 @@ case $TIER in
     4) FINAL_SCALE="enterprise" ;;
 esac
 
-echo "------------------------------------------------------"
-echo "Evaluated Scale   : $FINAL_SCALE"
-echo "Primary Rationale : $REASON"
+if [ $JSON_MODE -eq 0 ]; then
+    echo "------------------------------------------------------"
+    echo "Evaluated Scale   : $FINAL_SCALE"
+    echo "Primary Rationale : $REASON"
+fi
 
 # --- SOLO CAPACITY GATE ---------------------------------------------------------
 # Predicate 1 — NON-DELEGABLE, checked at EVERY tier (INTAKE_GATE Q6, SKILL.md and
@@ -170,6 +223,9 @@ if echo "$LEGACY_CORE" | grep -qiE "^\s*(yes|ya|true)" 2>/dev/null; then
 fi
 
 if [ -n "$NON_DELEGABLE" ]; then
+    if [ $JSON_MODE -eq 1 ]; then
+        emit_json_and_exit "BLOCKED_NON_DELEGABLE" "$NON_DELEGABLE" 2
+    fi
     echo "------------------------------------------------------"
     echo "⛔ NON-DELEGABLE GATE: $FINAL_SCALE — the obligation cannot be discharged solo."
     echo "   Reason: $NON_DELEGABLE"
@@ -193,6 +249,9 @@ if [ "$TIER" -ge 3 ]; then
         if [ -z "$team_conf_clean" ] \
             || echo "$team_conf_clean" | grep -qiE "^\[.*\]|\[.*\]|your name|<.*>|^tbd$|^tba$|^name$|_\{3,\}|^$" \
             || echo "$team_conf_clean" | grep -qiE "$AI_MODEL_RE"; then
+            if [ $JSON_MODE -eq 1 ]; then
+                emit_json_and_exit "BLOCKED_CAPACITY" "Team-Size $TEAM_SIZE declared without valid human Team-Confirmed-By" 2
+            fi
             echo "------------------------------------------------------"
             echo "⛔ SOLO CAPACITY GATE: Team-Size: $TEAM_SIZE declared without valid human confirmation."
             echo "   Team-Confirmed-By found: '${team_conf_clean:-<empty>}'."
@@ -200,6 +259,9 @@ if [ "$TIER" -ge 3 ]; then
             echo "   An AI agent may never self-declare a multi-dev team to bypass capacity limits."
             echo "   Exit code: 2 (blocked pending human confirmation of Team-Size)."
             exit 2
+        fi
+        if [ $JSON_MODE -eq 1 ]; then
+            emit_json_and_exit "VIABLE" "Multi-dev team confirmed by $team_conf_clean" 0
         fi
         echo "------------------------------------------------------"
         echo "✅ Multi-dev team declared (Team-Size: $TEAM_SIZE, confirmed by: $team_conf_clean) — capacity gate cleared for $FINAL_SCALE."
@@ -209,6 +271,9 @@ if [ "$TIER" -ge 3 ]; then
         exit 0
     fi
     if [ ! -f "$ACCEPTANCE_FILE" ]; then
+        if [ $JSON_MODE -eq 1 ]; then
+            emit_json_and_exit "BLOCKED_CAPACITY" "Missing written risk acceptance: $ACCEPTANCE_FILE" 2
+        fi
         echo "------------------------------------------------------"
         echo "⛔ SOLO CAPACITY GATE: $FINAL_SCALE EXCEEDS SOLO DEVELOPER CAPACITY."
         echo "   No non-delegable obligation was declared, so this is a CAPACITY risk —"
@@ -227,6 +292,9 @@ if [ "$TIER" -ge 3 ]; then
     if [ -z "$acc_by" ] || echo "$acc_by" | grep -qiE "^\[.*\]|\[.*\]|your name|<.*>|^tbd$|^tba$|^name$|_\{3,\}|^$" \
         || echo "$acc_by" | grep -qiE "$AI_MODEL_RE" \
         || ! echo "$acc_on" | grep -qE "[0-9]{4}-[0-9]{2}-[0-9]{2}"; then
+        if [ $JSON_MODE -eq 1 ]; then
+            emit_json_and_exit "BLOCKED_CAPACITY" "Risk acceptance in $ACCEPTANCE_FILE is incomplete or holds placeholders" 2
+        fi
         echo "------------------------------------------------------"
         echo "⛔ SOLO CAPACITY GATE: risk-acceptance is incomplete or holds placeholders."
         echo "   In $ACCEPTANCE_FILE: Accepted-By found: '${acc_by:-<empty>}', Accepted-On found: '${acc_on:-<empty>}'."
@@ -234,6 +302,9 @@ if [ "$TIER" -ge 3 ]; then
         echo "   may draft this file but may never accept the risk on the human's behalf."
         echo "   Exit code: 2 (blocked pending a valid risk acceptance)."
         exit 2
+    fi
+    if [ $JSON_MODE -eq 1 ]; then
+        emit_json_and_exit "CAPACITY_OVERRIDE" "Accepted-By: $acc_by on $acc_on" 5
     fi
     echo "------------------------------------------------------"
     echo "⚠️  SOLO CAPACITY OVERRIDE: $FINAL_SCALE — capacity risk accepted in writing."
@@ -247,6 +318,9 @@ if [ "$TIER" -ge 3 ]; then
     exit 5
 fi
 
+if [ $JSON_MODE -eq 1 ]; then
+    emit_json_and_exit "VIABLE" "Within solo capacity" 0
+fi
 echo "------------------------------------------------------"
 echo "✅ Within solo capacity. Proceed with $FINAL_SCALE path."
 exit 0
