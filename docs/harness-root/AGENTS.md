@@ -57,6 +57,10 @@ You are a Senior Software Engineer responsible for building this system determin
     - **Zero Search Residue**: remove all failed trial helpers, temporary debug variables, and abandoned branches from the diff before reporting completion.
 19. **Search-Before-Create Helper Rule**:
     - Before creating any utility (`format*`, `parse*`, `validate*`, `sanitize*`), search `src/lib/`, `utils/`, and `shared/` and reuse existing helpers instead of duplicating logic across files.
+20. **Anti-SSRF, Query-Level Anti-IDOR & Outbound Timeouts**:
+    - **Query-Level Anti-IDOR**: Every single-record read/update/delete (`GET/:id`, `PATCH/:id`, `DELETE/:id`) MUST scope the DB query by `tenant_id` / `owner_id` (not just `if (!session)`).
+    - **Anti-SSRF**: Never pass user-supplied URLs directly to `fetch` / `requests` / `http.Get` without validating `https:` scheme, domain allowlist, and blocking private/loopback/metadata IPs (`127.0.0.1`, `169.254.169.254`, `10.0.0.0/8`).
+    - **Mandatory Outbound Timeouts**: Every external HTTP/webhook call must set an explicit timeout (e.g., `AbortSignal.timeout(10_000)`, `timeout=10`, or `&http.Client{Timeout: 10 * time.Second}`).
 
 ---
 

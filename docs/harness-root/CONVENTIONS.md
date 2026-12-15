@@ -258,3 +258,7 @@
 5. **Debugging & Refactor Hygiene (No Symptom Patching or Trajectory Bloat)**:
    - Isolate and fix the underlying root cause rather than adding defensive band-aids (`if (!x) return;` hiding broken state) or relaxing/deleting failing test assertions.
    - Before finishing a task, audit your diff to strip any search residue (unused helpers or dead variables from earlier failed attempts) and verify no existing utility in `src/lib/` or `shared/` was duplicated.
+6. **Integration & Auth Security Guardrails (Anti-IDOR, Anti-SSRF, Timeouts)**:
+   - **Query-Level Ownership**: Scope `findUnique`/`UPDATE`/`DELETE` queries with `tenant_id` / `user_id` directly in the `WHERE` predicate — never rely on `if (!session)` alone.
+   - **SSRF Defense**: Validate user-supplied URLs (`https:` only, allowlist or DNS/IP check blocking RFC 1918 & `169.254.169.254`) before server-side fetching.
+   - **Explicit Timeouts**: All outbound `fetch`/HTTP client calls must specify a bounded timeout (`<= 10s` sync) so hung third-party APIs cannot exhaust server workers.

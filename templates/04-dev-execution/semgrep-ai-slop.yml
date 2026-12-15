@@ -79,3 +79,20 @@ rules:
       - pattern: window.alert(...)
       - pattern: window.confirm(...)
       - pattern: window.prompt(...)
+
+  - id: ai-slop-python-requests-no-timeout
+    severity: WARNING
+    message: "Outbound requests call missing explicit timeout (risk of worker exhaustion)."
+    languages: [python]
+    pattern-either:
+      - pattern: requests.get($URL)
+      - pattern: requests.post($URL, ...)
+    pattern-not: requests.get($URL, ..., timeout=$T, ...)
+
+  - id: ai-slop-go-default-http-get
+    severity: WARNING
+    message: "Avoid http.Get/http.Post without a timeout; use &http.Client{Timeout: ...}."
+    languages: [go]
+    pattern-either:
+      - pattern: http.Get(...)
+      - pattern: http.Post(...)
