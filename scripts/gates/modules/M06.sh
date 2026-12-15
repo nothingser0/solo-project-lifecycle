@@ -950,7 +950,7 @@ PYEOF
         fi
         # 4l. LLM Ellipsis Leaks & Not-Implemented Production Stubs (BLOCKER)
         # Silent when clean to preserve golden gate output parity; fails on any hit.
-        llm_leaks=$(grep -rInE "(//|#)[[:space:]]*\.\.\.[[:space:]]*(existing|rest of|more|same as)[[:space:]]*(code|file|above|below)|throw new Error\(['\"]Not implemented['\"]\)|NotImplementedError" $scan_dirs 2>/dev/null \
+        llm_leaks=$(grep -rInE "(//|#)[[:space:]]*\.\.\.[[:space:]]*(existing|rest of|more|same as)[[:space:]]*(code|file|above|below)|throw new Error\(['\"]Not implemented['\"]\)|NotImplementedError|panic\(['\"]not implemented['\"]\)|\bdd\(" $scan_dirs 2>/dev/null \
             | grep -vE "(\.test\.|\.spec\.|__tests__|node_modules|\.d\.ts|\.json|\.md)" | wc -l | tr -d ' ')
         if [ "${llm_leaks:-0}" -gt 0 ]; then
             echo "  ❌ Anti-slop: found ${llm_leaks} LLM ellipsis leak(s) or 'Not implemented' stub(s) in production source!"

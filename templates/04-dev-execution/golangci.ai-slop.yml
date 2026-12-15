@@ -1,0 +1,18 @@
+# golangci.ai-slop.yml - Drop-in Go Anti-AI-Slop Linter Config
+# Copy to `.golangci.yml` in your Go project during M06 STEP 1-2.
+
+linters:
+  enable:
+    - errcheck      # Catch silently ignored errors
+    - ineffassign   # Catch dead/unused variable assignments
+    - unused        # Catch hallucinated/dead functions and imports
+    - govet         # Catch suspicious constructs
+    - gocognit      # Prevent deeply nested arrow anti-pattern
+    - forbidigo     # Block stray fmt.Print* debug leftovers
+
+linters-settings:
+  gocognit:
+    min-complexity: 15
+  forbidigo:
+    forbid:
+      - '^fmt\.Print.*$'

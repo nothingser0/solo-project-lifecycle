@@ -1575,6 +1575,10 @@
       "cataloged": true
     },
     {
+      "path": "templates/04-dev-execution/golangci.ai-slop.yml",
+      "cataloged": false
+    },
+    {
       "path": "templates/04-dev-execution/jamstack/AGENTS.md",
       "cataloged": true
     },
@@ -1649,6 +1653,10 @@
     {
       "path": "templates/04-dev-execution/remix/README.md",
       "cataloged": true
+    },
+    {
+      "path": "templates/04-dev-execution/ruff.ai-slop.toml",
+      "cataloged": false
     },
     {
       "path": "templates/04-dev-execution/scripts/check-dependencies.sh",

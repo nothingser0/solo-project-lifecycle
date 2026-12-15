@@ -1,4 +1,5 @@
-# semgrep-ai-slop.yml - AST-based Structural AI Slop & Backend Guardrails
+# semgrep-ai-slop.yml - Multi-Stack AST Guardrails Against AI Slop
+# Supports: TypeScript/JS (Next.js/SvelteKit/Expo), Python (FastAPI/Django), Go, PHP (Laravel)
 # Copy to `.semgrep/ai-slop.yml` in your target project and run:
 #   semgrep --config .semgrep/ai-slop.yml src/
 rules:
@@ -11,11 +12,14 @@ rules:
   - id: ai-slop-not-implemented-stub
     severity: ERROR
     message: "Production stub ('Not implemented') left in source code."
-    languages: [javascript, typescript, tsx, python]
+    languages: [javascript, typescript, tsx, python, go, php]
     pattern-either:
       - pattern: throw new Error("Not implemented")
       - pattern: throw new Error('Not implemented')
       - pattern: raise NotImplementedError(...)
+      - pattern: panic("not implemented")
+      - pattern: throw new \Exception("Not implemented")
+      - pattern: throw new \Exception('Not implemented')
 
   - id: ai-slop-empty-catch-js
     severity: ERROR
@@ -26,6 +30,43 @@ rules:
         ...
       } catch ($ERR) {
       }
+
+  - id: ai-slop-empty-catch-php
+    severity: ERROR
+    message: "Empty PHP catch block silently swallows backend exceptions."
+    languages: [php]
+    pattern: |
+      try {
+        ...
+      } catch ($ERR) {
+      }
+
+  - id: ai-slop-python-bare-except
+    severity: ERROR
+    message: "Bare 'except: pass' silently swallows backend exceptions."
+    languages: [python]
+    pattern: |
+      try:
+        ...
+      except:
+        pass
+
+  - id: ai-slop-go-ignored-error
+    severity: ERROR
+    message: "Empty 'if err != nil {}' silently ignores Go error."
+    languages: [go]
+    pattern: |
+      if err != nil {
+      }
+
+  - id: ai-slop-php-debug-dump
+    severity: ERROR
+    message: "Stray Laravel/PHP debug dump (dd/dump/var_dump) in production source."
+    languages: [php]
+    pattern-either:
+      - pattern: dd(...)
+      - pattern: dump(...)
+      - pattern: var_dump(...)
 
   - id: ai-slop-raw-browser-dialog
     severity: ERROR
@@ -38,13 +79,3 @@ rules:
       - pattern: window.alert(...)
       - pattern: window.confirm(...)
       - pattern: window.prompt(...)
-
-  - id: ai-slop-python-bare-except
-    severity: ERROR
-    message: "Bare 'except: pass' silently swallows backend exceptions."
-    languages: [python]
-    pattern: |
-      try:
-        ...
-      except:
-        pass

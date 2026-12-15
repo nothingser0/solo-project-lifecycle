@@ -1,0 +1,17 @@
+# ruff.ai-slop.toml - Drop-in Python (FastAPI / Django) Anti-AI-Slop Linter Config
+# Copy or merge into `pyproject.toml` / `ruff.toml` during M06 STEP 1-2.
+
+[lint]
+select = [
+  "F401",  # Hallucinated / unused imports
+  "F841",  # Unused local variables
+  "E722",  # Bare except (swallowed errors)
+  "B001",  # Do not use bare `except:`
+  "B012",  # Jump statements in `finally`
+  "T201",  # Stray print() debug statements (use structured logger)
+  "C901",  # Overly complex / deeply nested functions
+  "UP",    # Deprecated Python syntax idioms
+]
+
+[lint.mccabe]
+max-complexity = 10
