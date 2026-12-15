@@ -222,3 +222,19 @@
    - All text, background, and border colors MUST resolve strictly to predefined Semantic Design Tokens (e.g. `text-foreground`, `text-muted-foreground`, `text-primary`, `bg-background`, `bg-card`, `border-border`).
    - **Sibling Inspection Mandate**: Before authoring or modifying any UI component in a new prompt or session, the agent MUST inspect `DESIGN.md` and at least one existing canonical component (`components/ui/*` or reference screen) to mirror typography, font colors, and border styles.
    - **Centralized Variant Authority (`cva`)**: Interactive primitives (buttons, badges, alerts) must encapsulate variants via Class Variance Authority (`cva`). Components must only consume declared variants (e.g. `variant="outline"`), prohibiting ad-hoc inline color overrides.
+
+---
+
+## 8. Code Craft, Comment Discipline & Anti-Hallucination
+
+1. **Why-Only Comments (Zero Narrating Slop)**:
+   - **Prohibited**: comments that narrate *what* the code already says (`// increment counter`, `// fetch user profile`, `// return response`), section-banner dividers (`// =======`), and leftover commented-out code (`// const oldVal = ...`).
+   - **Allowed**: concise docstrings on exported public functions/classes, and inline *why* comments explaining a non-obvious business invariant, concurrency lock, or library workaround.
+2. **Shallow Nesting & Focused Functions**:
+   - Keep nesting depth `<= 3` levels using early returns/guard clauses.
+   - Split functions exceeding `~50` lines into cohesive, single-purpose helpers; never leave unused imports, variables, or unreachable branches.
+3. **Rule of Three (Anti-Over-Abstraction)**:
+   - Do not invent generic factories, base classes, or wrapper layers for logic used only once or twice. Extract a shared helper only when real duplication appears across 3+ call sites or identical business rules diverge at risk of drift.
+4. **Verify-Before-Import & Zero Production Stubs**:
+   - Confirm every third-party package in `package.json`/lockfiles and every local symbol path before writing `import`.
+   - Never ship `throw new Error("Not implemented")`, `// ... existing code ...`, or hardcoded mock success payloads in production routes.
