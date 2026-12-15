@@ -128,8 +128,8 @@
    - Buttons, cards, and input fields must inherit exact height, padding, and corner radius extracted from the human's visual benchmark in `notes.md` (no unprompted pill buttons or excessive rounded corners).
 7. **Zero Internal Spec Leaks in Customer Views**:
    - Screen IDs (`SCR-01`, `SCR-02`), internal document headers, and technical slots (`[WASM Canvas slot]`, `[slot]`) must NEVER appear in rendered customer-facing UI. Use authentic domain-specific nomenclature.
-8. **Jangan Pernah Menggunakan Emoticon (Gunakan Icons Selalu)**:
-   - Dilarang keras menggunakan emoticon atau karakter emoji OS (e.g. ⚙️, 📁, 🚀, ❌, 😊) sebagai icon tindakan, navigasi, header, feature card, badge, atau status pada antarmuka. Selalu gunakan komponen icon SVG terstandarisasi (misalnya Lucide React, Heroicons, Radix Icons).
+8. **Zero Emoticons (Always Use SVG Icons)**:
+   - Using OS emoji or emoticon characters (e.g., ⚙️, 📁, 🚀, ❌, 😊) as action, navigation, header, feature card, badge, or status icons in UI is STRICTLY PROHIBITED. Always use a standardized SVG icon component (e.g., Lucide, Heroicons, Radix Icons).
 9. **Layout Fidelity to Inspiration**:
    - Layout implementations must strictly align with the spatial structure, density, and layout archetypes deposited in `docs/design/inspiration/` and synthesized in `DESIGN.md`.
 10. **Zero Tech Stack Leaks in UI Copy**:
@@ -238,3 +238,20 @@
 4. **Verify-Before-Import & Zero Production Stubs**:
    - Confirm every third-party package in `package.json`/lockfiles and every local symbol path before writing `import`.
    - Never ship `throw new Error("Not implemented")`, `// ... existing code ...`, or hardcoded mock success payloads in production routes.
+
+---
+
+## 9. OOP, Composition, Algorithms & Logic Discipline
+
+1. **Composition Over Deep Inheritance (Clean OOP & Structs)**:
+   - Avoid multi-level class inheritance (`BaseEntity -> AbstractService -> CrudService -> OrderService`). Favor small interfaces/contracts, explicit dependency injection, and pure helper composition.
+   - Keep classes and modules cohesive (Single Responsibility): separate pure domain calculations/state transitions from database/HTTP I/O so business logic is unit-testable without mocks.
+2. **Algorithmic Complexity & Collection Lookups**:
+   - Never write accidental `O(n²)` nested loops (`.find()` / `.includes()` inside a `.map()` or `for` loop) over growing collections — index into a `Map` / `Set` / dictionary first for `O(n)` lookup.
+   - Use database-side aggregation, filtering, and cursor pagination rather than loading entire tables into application memory.
+3. **Boundary, Precision & Logic Guards**:
+   - Explicitly guard edge cases at function entry: empty collections (`[]`), `null`/`undefined`, zero/negative quantities, and division by zero.
+   - Never use IEEE-754 floating point (`number` / `float`) for currency or ledger arithmetic — store integer minor units (e.g., cents/Rupiah) or fixed-precision `Decimal` and round only at the final display/tax step.
+   - Enforce deterministic state machines (legal transitions only, e.g., `DRAFT -> PENDING -> PAID`, rejecting `PAID -> DRAFT`).
+4. **Anti-AI-Slop Writing & UI Copy (`references/design/AI_WRITING_TELLS.md`)**:
+   - In UI microcopy, error messages, tooltips, and project docs (`README.md`, `PRD.md`), ban structural AI tells ("Not X. Y.", "No X, no Y, no Z.", rhetorical questions, colon reveals) and hype clichés (`seamless`, `robust`, `leverage`, `elevate`, `game-changer`). Write concrete, domain-factual sentences.

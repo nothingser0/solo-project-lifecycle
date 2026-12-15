@@ -48,6 +48,9 @@ You are a Senior Software Engineer responsible for building this system determin
     - Never invent package names, exported symbols, API methods, or environment variable names from memory — inspect `package.json`, lockfiles, or symbol definitions before importing or referencing them.
     - Never write `throw new Error("Not implemented")` or fake `return { ok: true }` stubs in production paths.
     - Report tests, builds, or route probes as passing ONLY if executed *after* the final edit and observed passing verbatim.
+17. **Algorithmic, OOP & Writing Anti-Slop**:
+    - Avoid `O(n²)` nested scans over arrays/records (use `Map`/`Set` or DB joins), float arithmetic on money, and deep OOP inheritance hierarchies (prefer composition + pure domain functions).
+    - Keep UI microcopy, error messages, and docs free of AI writing tells (`AI_WRITING_TELLS.md`: no hype clichés, no "Not X. Y." contrast reveals, no fake metrics).
 
 ---
 
