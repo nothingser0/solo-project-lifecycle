@@ -77,6 +77,15 @@ jobs:
         run: |
           bash scripts/verify/test-gate-output.sh
 
+      - name: Smoke test JSON gate, context budget, and onboarding wizard
+        run: |
+          (cd /tmp/mock-project && "$GITHUB_WORKSPACE/scripts/gates/validate-gate.sh" M00 --json | node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8")); if(d.module!=="M00"||d.exitCode!==0) process.exit(1)')
+          "$GITHUB_WORKSPACE/scripts/gates/classify-scale.sh" /tmp/mock-project/docs/pm/PROJECT_STATE.md --json | node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8")); if(!d.scale) process.exit(1)'
+          printf '%s\n' '["SKILL.md","docs/modules/05_ARCHITECTURE_SPECS.md"]' > /tmp/budget.json
+          node scripts/evals/run-evals.js --audit-budget /tmp/budget.json
+          printf '%s\n' '{"projectName":"ci-mvp","delivery":"solo","successMetric":"10 users","p0Count":3,"p0Summary":"auth, crud, dashboard","nonFeatures":"mobile","timeCapacity":"20h x 2w","sensitiveData":"auth-only","legacyCore":"no","integrations":"none","branchHierarchy":"no","compliance":"none"}' > /tmp/wizard.json
+          node scripts/scaffold/init-wizard.js /tmp/ci-wizard-demo --answers /tmp/wizard.json --dry-run
+
   powershell-validation:
     name: PowerShell Scripts Tokenization & Execution
     runs-on: windows-latest
