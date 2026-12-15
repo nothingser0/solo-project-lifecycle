@@ -1,0 +1,1506 @@
+{
+  "version": "1.0.0",
+  "count": 100,
+  "websites": [
+    {
+      "id": "WEB-001",
+      "domain": "fintech",
+      "archetype": "Payment Gateway Dashboard",
+      "recommendedStyle": "fintech-precision",
+      "heroPattern": "Asymmetric 2-col split with live interactive product frame",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-002",
+      "domain": "fintech",
+      "archetype": "B2B Invoicing SaaS",
+      "recommendedStyle": "fintech-precision",
+      "heroPattern": "Full-bleed typographic statement + single primary action",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-003",
+      "domain": "fintech",
+      "archetype": "Expense & Reimbursement Portal",
+      "recommendedStyle": "fintech-precision",
+      "heroPattern": "Workbench shell directly on entry (zero marketing fluff)",
+      "navPattern": "Minimal top masthead + floating bottom dock on mobile",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-004",
+      "domain": "fintech",
+      "archetype": "QRIS Merchant Console",
+      "recommendedStyle": "fintech-precision",
+      "heroPattern": "Editorial monograph header with high-contrast specimen plate",
+      "navPattern": "Breadcrumb topbar + Cmd+K command palette trigger",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-005",
+      "domain": "fintech",
+      "archetype": "Payroll & Tax Calculator",
+      "recommendedStyle": "fintech-precision",
+      "heroPattern": "KPI summary strip + immediate filterable action queue",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-006",
+      "domain": "fintech",
+      "archetype": "Treasury Cashflow Monitor",
+      "recommendedStyle": "fintech-precision",
+      "heroPattern": "Asymmetric 2-col split with live interactive product frame",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-007",
+      "domain": "fintech",
+      "archetype": "Loan Origination Portal",
+      "recommendedStyle": "fintech-precision",
+      "heroPattern": "Full-bleed typographic statement + single primary action",
+      "navPattern": "Minimal top masthead + floating bottom dock on mobile",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-008",
+      "domain": "fintech",
+      "archetype": "Crypto/Asset Portfolio",
+      "recommendedStyle": "fintech-precision",
+      "heroPattern": "Workbench shell directly on entry (zero marketing fluff)",
+      "navPattern": "Breadcrumb topbar + Cmd+K command palette trigger",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-009",
+      "domain": "fintech",
+      "archetype": "Subscription Billing Hub",
+      "recommendedStyle": "fintech-precision",
+      "heroPattern": "Editorial monograph header with high-contrast specimen plate",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-010",
+      "domain": "fintech",
+      "archetype": "Accounting Ledger App",
+      "recommendedStyle": "fintech-precision",
+      "heroPattern": "KPI summary strip + immediate filterable action queue",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-011",
+      "domain": "saas",
+      "archetype": "CRM Pipeline Workspace",
+      "recommendedStyle": "saas-modern",
+      "heroPattern": "Asymmetric 2-col split with live interactive product frame",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-012",
+      "domain": "saas",
+      "archetype": "Project & Sprint Tracker",
+      "recommendedStyle": "saas-modern",
+      "heroPattern": "Full-bleed typographic statement + single primary action",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-013",
+      "domain": "saas",
+      "archetype": "Helpdesk & Ticketing Hub",
+      "recommendedStyle": "saas-modern",
+      "heroPattern": "Workbench shell directly on entry (zero marketing fluff)",
+      "navPattern": "Minimal top masthead + floating bottom dock on mobile",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-014",
+      "domain": "saas",
+      "archetype": "HRIS & Attendance Portal",
+      "recommendedStyle": "saas-modern",
+      "heroPattern": "Editorial monograph header with high-contrast specimen plate",
+      "navPattern": "Breadcrumb topbar + Cmd+K command palette trigger",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-015",
+      "domain": "saas",
+      "archetype": "Booking & Scheduling App",
+      "recommendedStyle": "saas-modern",
+      "heroPattern": "KPI summary strip + immediate filterable action queue",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-016",
+      "domain": "saas",
+      "archetype": "Form & Survey Builder",
+      "recommendedStyle": "saas-modern",
+      "heroPattern": "Asymmetric 2-col split with live interactive product frame",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-017",
+      "domain": "saas",
+      "archetype": "Email Campaign Studio",
+      "recommendedStyle": "saas-modern",
+      "heroPattern": "Full-bleed typographic statement + single primary action",
+      "navPattern": "Minimal top masthead + floating bottom dock on mobile",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-018",
+      "domain": "saas",
+      "archetype": "Document E-Sign Portal",
+      "recommendedStyle": "saas-modern",
+      "heroPattern": "Workbench shell directly on entry (zero marketing fluff)",
+      "navPattern": "Breadcrumb topbar + Cmd+K command palette trigger",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-019",
+      "domain": "saas",
+      "archetype": "Partner Affiliate Portal",
+      "recommendedStyle": "saas-modern",
+      "heroPattern": "Editorial monograph header with high-contrast specimen plate",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-020",
+      "domain": "saas",
+      "archetype": "OKR & Goal Tracker",
+      "recommendedStyle": "saas-modern",
+      "heroPattern": "KPI summary strip + immediate filterable action queue",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-021",
+      "domain": "healthcare",
+      "archetype": "Clinic Appointment Booking",
+      "recommendedStyle": "healthcare-calm",
+      "heroPattern": "Asymmetric 2-col split with live interactive product frame",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-022",
+      "domain": "healthcare",
+      "archetype": "Telemedicine Video Portal",
+      "recommendedStyle": "healthcare-calm",
+      "heroPattern": "Full-bleed typographic statement + single primary action",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-023",
+      "domain": "healthcare",
+      "archetype": "Electronic Medical Record",
+      "recommendedStyle": "healthcare-calm",
+      "heroPattern": "Workbench shell directly on entry (zero marketing fluff)",
+      "navPattern": "Minimal top masthead + floating bottom dock on mobile",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-024",
+      "domain": "healthcare",
+      "archetype": "Pharmacy POS & Stock",
+      "recommendedStyle": "healthcare-calm",
+      "heroPattern": "Editorial monograph header with high-contrast specimen plate",
+      "navPattern": "Breadcrumb topbar + Cmd+K command palette trigger",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-025",
+      "domain": "healthcare",
+      "archetype": "Lab Test Results Portal",
+      "recommendedStyle": "healthcare-calm",
+      "heroPattern": "KPI summary strip + immediate filterable action queue",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-026",
+      "domain": "healthcare",
+      "archetype": "Dental Practice Suite",
+      "recommendedStyle": "healthcare-calm",
+      "heroPattern": "Asymmetric 2-col split with live interactive product frame",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-027",
+      "domain": "healthcare",
+      "archetype": "Mental Wellness Companion",
+      "recommendedStyle": "healthcare-calm",
+      "heroPattern": "Full-bleed typographic statement + single primary action",
+      "navPattern": "Minimal top masthead + floating bottom dock on mobile",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-028",
+      "domain": "healthcare",
+      "archetype": "Nutrition & Habit Coach",
+      "recommendedStyle": "healthcare-calm",
+      "heroPattern": "Workbench shell directly on entry (zero marketing fluff)",
+      "navPattern": "Breadcrumb topbar + Cmd+K command palette trigger",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-029",
+      "domain": "healthcare",
+      "archetype": "Homecare Nurse Dispatch",
+      "recommendedStyle": "healthcare-calm",
+      "heroPattern": "Editorial monograph header with high-contrast specimen plate",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-030",
+      "domain": "healthcare",
+      "archetype": "Hospital Bed Queue",
+      "recommendedStyle": "healthcare-calm",
+      "heroPattern": "KPI summary strip + immediate filterable action queue",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-031",
+      "domain": "ecommerce",
+      "archetype": "Fashion Lookbook Storefront",
+      "recommendedStyle": "ecommerce-warm",
+      "heroPattern": "Asymmetric 2-col split with live interactive product frame",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-032",
+      "domain": "ecommerce",
+      "archetype": "Specialty Coffee D2C",
+      "recommendedStyle": "ecommerce-warm",
+      "heroPattern": "Full-bleed typographic statement + single primary action",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-033",
+      "domain": "ecommerce",
+      "archetype": "Multi-Vendor Marketplace",
+      "recommendedStyle": "ecommerce-warm",
+      "heroPattern": "Workbench shell directly on entry (zero marketing fluff)",
+      "navPattern": "Minimal top masthead + floating bottom dock on mobile",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-034",
+      "domain": "ecommerce",
+      "archetype": "Digital Downloads Store",
+      "recommendedStyle": "ecommerce-warm",
+      "heroPattern": "Editorial monograph header with high-contrast specimen plate",
+      "navPattern": "Breadcrumb topbar + Cmd+K command palette trigger",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-035",
+      "domain": "ecommerce",
+      "archetype": "Custom Merch Configurator",
+      "recommendedStyle": "ecommerce-warm",
+      "heroPattern": "KPI summary strip + immediate filterable action queue",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-036",
+      "domain": "ecommerce",
+      "archetype": "Skincare Routine Quiz",
+      "recommendedStyle": "ecommerce-warm",
+      "heroPattern": "Asymmetric 2-col split with live interactive product frame",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-037",
+      "domain": "ecommerce",
+      "archetype": "Wholesale B2B Catalog",
+      "recommendedStyle": "ecommerce-warm",
+      "heroPattern": "Full-bleed typographic statement + single primary action",
+      "navPattern": "Minimal top masthead + floating bottom dock on mobile",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-038",
+      "domain": "ecommerce",
+      "archetype": "Flash-Sale Drop Page",
+      "recommendedStyle": "ecommerce-warm",
+      "heroPattern": "Workbench shell directly on entry (zero marketing fluff)",
+      "navPattern": "Breadcrumb topbar + Cmd+K command palette trigger",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-039",
+      "domain": "ecommerce",
+      "archetype": "Furniture Showroom",
+      "recommendedStyle": "ecommerce-warm",
+      "heroPattern": "Editorial monograph header with high-contrast specimen plate",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-040",
+      "domain": "ecommerce",
+      "archetype": "Subscription Box Flow",
+      "recommendedStyle": "ecommerce-warm",
+      "heroPattern": "KPI summary strip + immediate filterable action queue",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-041",
+      "domain": "devtools",
+      "archetype": "API Docs & Playground",
+      "recommendedStyle": "devtools-mono",
+      "heroPattern": "Asymmetric 2-col split with live interactive product frame",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-042",
+      "domain": "devtools",
+      "archetype": "Error & Log Explorer",
+      "recommendedStyle": "devtools-mono",
+      "heroPattern": "Full-bleed typographic statement + single primary action",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-043",
+      "domain": "devtools",
+      "archetype": "CI/CD Pipeline Monitor",
+      "recommendedStyle": "devtools-mono",
+      "heroPattern": "Workbench shell directly on entry (zero marketing fluff)",
+      "navPattern": "Minimal top masthead + floating bottom dock on mobile",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-044",
+      "domain": "devtools",
+      "archetype": "Feature Flag Console",
+      "recommendedStyle": "devtools-mono",
+      "heroPattern": "Editorial monograph header with high-contrast specimen plate",
+      "navPattern": "Breadcrumb topbar + Cmd+K command palette trigger",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-045",
+      "domain": "devtools",
+      "archetype": "Database Schema Browser",
+      "recommendedStyle": "devtools-mono",
+      "heroPattern": "KPI summary strip + immediate filterable action queue",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-046",
+      "domain": "devtools",
+      "archetype": "Webhook Inspector",
+      "recommendedStyle": "devtools-mono",
+      "heroPattern": "Asymmetric 2-col split with live interactive product frame",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-047",
+      "domain": "devtools",
+      "archetype": "LLM Prompt Workbench",
+      "recommendedStyle": "devtools-mono",
+      "heroPattern": "Full-bleed typographic statement + single primary action",
+      "navPattern": "Minimal top masthead + floating bottom dock on mobile",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-048",
+      "domain": "devtools",
+      "archetype": "Uptime Status Page",
+      "recommendedStyle": "devtools-mono",
+      "heroPattern": "Workbench shell directly on entry (zero marketing fluff)",
+      "navPattern": "Breadcrumb topbar + Cmd+K command palette trigger",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-049",
+      "domain": "devtools",
+      "archetype": "CLI Tool Landing Page",
+      "recommendedStyle": "devtools-mono",
+      "heroPattern": "Editorial monograph header with high-contrast specimen plate",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-050",
+      "domain": "devtools",
+      "archetype": "SDK Package Registry",
+      "recommendedStyle": "devtools-mono",
+      "heroPattern": "KPI summary strip + immediate filterable action queue",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-051",
+      "domain": "pos-logistics",
+      "archetype": "Retail Cashier POS",
+      "recommendedStyle": "swiss-grid",
+      "heroPattern": "Asymmetric 2-col split with live interactive product frame",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-052",
+      "domain": "pos-logistics",
+      "archetype": "F&B Kitchen Display",
+      "recommendedStyle": "swiss-grid",
+      "heroPattern": "Full-bleed typographic statement + single primary action",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-053",
+      "domain": "pos-logistics",
+      "archetype": "Warehouse Barcode Inventory",
+      "recommendedStyle": "swiss-grid",
+      "heroPattern": "Workbench shell directly on entry (zero marketing fluff)",
+      "navPattern": "Minimal top masthead + floating bottom dock on mobile",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-054",
+      "domain": "pos-logistics",
+      "archetype": "Fleet & Courier Tracker",
+      "recommendedStyle": "swiss-grid",
+      "heroPattern": "Editorial monograph header with high-contrast specimen plate",
+      "navPattern": "Breadcrumb topbar + Cmd+K command palette trigger",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-055",
+      "domain": "pos-logistics",
+      "archetype": "Cold-Chain Sensor Board",
+      "recommendedStyle": "swiss-grid",
+      "heroPattern": "KPI summary strip + immediate filterable action queue",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-056",
+      "domain": "pos-logistics",
+      "archetype": "Laundry Order Tracker",
+      "recommendedStyle": "swiss-grid",
+      "heroPattern": "Asymmetric 2-col split with live interactive product frame",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-057",
+      "domain": "pos-logistics",
+      "archetype": "Workshop Service Bay",
+      "recommendedStyle": "swiss-grid",
+      "heroPattern": "Full-bleed typographic statement + single primary action",
+      "navPattern": "Minimal top masthead + floating bottom dock on mobile",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-058",
+      "domain": "pos-logistics",
+      "archetype": "Spareparts Catalog",
+      "recommendedStyle": "swiss-grid",
+      "heroPattern": "Workbench shell directly on entry (zero marketing fluff)",
+      "navPattern": "Breadcrumb topbar + Cmd+K command palette trigger",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-059",
+      "domain": "pos-logistics",
+      "archetype": "Cross-Docking Manifest",
+      "recommendedStyle": "swiss-grid",
+      "heroPattern": "Editorial monograph header with high-contrast specimen plate",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-060",
+      "domain": "pos-logistics",
+      "archetype": "Outlet Stock Transfer",
+      "recommendedStyle": "swiss-grid",
+      "heroPattern": "KPI summary strip + immediate filterable action queue",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-061",
+      "domain": "education",
+      "archetype": "Cohort Course Platform",
+      "recommendedStyle": "editorial",
+      "heroPattern": "Asymmetric 2-col split with live interactive product frame",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-062",
+      "domain": "education",
+      "archetype": "Interactive Coding Lab",
+      "recommendedStyle": "editorial",
+      "heroPattern": "Full-bleed typographic statement + single primary action",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-063",
+      "domain": "education",
+      "archetype": "School Parent Portal",
+      "recommendedStyle": "editorial",
+      "heroPattern": "Workbench shell directly on entry (zero marketing fluff)",
+      "navPattern": "Minimal top masthead + floating bottom dock on mobile",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-064",
+      "domain": "education",
+      "archetype": "Exam & Tryout Simulator",
+      "recommendedStyle": "editorial",
+      "heroPattern": "Editorial monograph header with high-contrast specimen plate",
+      "navPattern": "Breadcrumb topbar + Cmd+K command palette trigger",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-065",
+      "domain": "education",
+      "archetype": "Tutor Marketplace",
+      "recommendedStyle": "editorial",
+      "heroPattern": "KPI summary strip + immediate filterable action queue",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-066",
+      "domain": "education",
+      "archetype": "Corporate LMS Academy",
+      "recommendedStyle": "editorial",
+      "heroPattern": "Asymmetric 2-col split with live interactive product frame",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-067",
+      "domain": "education",
+      "archetype": "Flashcard Spaced Repetition",
+      "recommendedStyle": "editorial",
+      "heroPattern": "Full-bleed typographic statement + single primary action",
+      "navPattern": "Minimal top masthead + floating bottom dock on mobile",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-068",
+      "domain": "education",
+      "archetype": "Research Paper Reader",
+      "recommendedStyle": "editorial",
+      "heroPattern": "Workbench shell directly on entry (zero marketing fluff)",
+      "navPattern": "Breadcrumb topbar + Cmd+K command palette trigger",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-069",
+      "domain": "education",
+      "archetype": "Scholarship Portal",
+      "recommendedStyle": "editorial",
+      "heroPattern": "Editorial monograph header with high-contrast specimen plate",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-070",
+      "domain": "education",
+      "archetype": "Language Practice App",
+      "recommendedStyle": "editorial",
+      "heroPattern": "KPI summary strip + immediate filterable action queue",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-071",
+      "domain": "editorial",
+      "archetype": "Independent Magazine",
+      "recommendedStyle": "editorial",
+      "heroPattern": "Asymmetric 2-col split with live interactive product frame",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-072",
+      "domain": "editorial",
+      "archetype": "Law Firm Advisory Site",
+      "recommendedStyle": "editorial",
+      "heroPattern": "Full-bleed typographic statement + single primary action",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-073",
+      "domain": "editorial",
+      "archetype": "Newsletter Archive",
+      "recommendedStyle": "editorial",
+      "heroPattern": "Workbench shell directly on entry (zero marketing fluff)",
+      "navPattern": "Minimal top masthead + floating bottom dock on mobile",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-074",
+      "domain": "editorial",
+      "archetype": "Annual Impact Report",
+      "recommendedStyle": "editorial",
+      "heroPattern": "Editorial monograph header with high-contrast specimen plate",
+      "navPattern": "Breadcrumb topbar + Cmd+K command palette trigger",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-075",
+      "domain": "editorial",
+      "archetype": "Policy Think-Tank",
+      "recommendedStyle": "editorial",
+      "heroPattern": "KPI summary strip + immediate filterable action queue",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-076",
+      "domain": "editorial",
+      "archetype": "Architecture Monograph",
+      "recommendedStyle": "editorial",
+      "heroPattern": "Asymmetric 2-col split with live interactive product frame",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-077",
+      "domain": "editorial",
+      "archetype": "Book Launch Microsite",
+      "recommendedStyle": "editorial",
+      "heroPattern": "Full-bleed typographic statement + single primary action",
+      "navPattern": "Minimal top masthead + floating bottom dock on mobile",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-078",
+      "domain": "editorial",
+      "archetype": "Podcast Show Hub",
+      "recommendedStyle": "editorial",
+      "heroPattern": "Workbench shell directly on entry (zero marketing fluff)",
+      "navPattern": "Breadcrumb topbar + Cmd+K command palette trigger",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-079",
+      "domain": "editorial",
+      "archetype": "Investigative Longform",
+      "recommendedStyle": "editorial",
+      "heroPattern": "Editorial monograph header with high-contrast specimen plate",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-080",
+      "domain": "editorial",
+      "archetype": "B2B Whitepaper Library",
+      "recommendedStyle": "editorial",
+      "heroPattern": "KPI summary strip + immediate filterable action queue",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-081",
+      "domain": "creative",
+      "archetype": "Design Studio Portfolio",
+      "recommendedStyle": "brutalist",
+      "heroPattern": "Asymmetric 2-col split with live interactive product frame",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-082",
+      "domain": "creative",
+      "archetype": "3D Motion Reel Showcase",
+      "recommendedStyle": "brutalist",
+      "heroPattern": "Full-bleed typographic statement + single primary action",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-083",
+      "domain": "creative",
+      "archetype": "Indie Game Presskit",
+      "recommendedStyle": "brutalist",
+      "heroPattern": "Workbench shell directly on entry (zero marketing fluff)",
+      "navPattern": "Minimal top masthead + floating bottom dock on mobile",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-084",
+      "domain": "creative",
+      "archetype": "Music Festival Lineup",
+      "recommendedStyle": "brutalist",
+      "heroPattern": "Editorial monograph header with high-contrast specimen plate",
+      "navPattern": "Breadcrumb topbar + Cmd+K command palette trigger",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-085",
+      "domain": "creative",
+      "archetype": "Photography Exhibition",
+      "recommendedStyle": "brutalist",
+      "heroPattern": "KPI summary strip + immediate filterable action queue",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-086",
+      "domain": "creative",
+      "archetype": "Type Foundry Specimen",
+      "recommendedStyle": "brutalist",
+      "heroPattern": "Asymmetric 2-col split with live interactive product frame",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-087",
+      "domain": "creative",
+      "archetype": "Architecture Studio",
+      "recommendedStyle": "brutalist",
+      "heroPattern": "Full-bleed typographic statement + single primary action",
+      "navPattern": "Minimal top masthead + floating bottom dock on mobile",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-088",
+      "domain": "creative",
+      "archetype": "Creative Agency Pitch",
+      "recommendedStyle": "brutalist",
+      "heroPattern": "Workbench shell directly on entry (zero marketing fluff)",
+      "navPattern": "Breadcrumb topbar + Cmd+K command palette trigger",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-089",
+      "domain": "creative",
+      "archetype": "Artisan Craft Collective",
+      "recommendedStyle": "brutalist",
+      "heroPattern": "Editorial monograph header with high-contrast specimen plate",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-090",
+      "domain": "creative",
+      "archetype": "Film Production House",
+      "recommendedStyle": "brutalist",
+      "heroPattern": "KPI summary strip + immediate filterable action queue",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-091",
+      "domain": "hospitality",
+      "archetype": "Boutique Hotel Booking",
+      "recommendedStyle": "luxury",
+      "heroPattern": "Asymmetric 2-col split with live interactive product frame",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-092",
+      "domain": "hospitality",
+      "archetype": "Fine Dining Reservation",
+      "recommendedStyle": "luxury",
+      "heroPattern": "Full-bleed typographic statement + single primary action",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-093",
+      "domain": "hospitality",
+      "archetype": "Villa & Resort Showcase",
+      "recommendedStyle": "luxury",
+      "heroPattern": "Workbench shell directly on entry (zero marketing fluff)",
+      "navPattern": "Minimal top masthead + floating bottom dock on mobile",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-094",
+      "domain": "hospitality",
+      "archetype": "Co-Working Space Pass",
+      "recommendedStyle": "luxury",
+      "heroPattern": "Editorial monograph header with high-contrast specimen plate",
+      "navPattern": "Breadcrumb topbar + Cmd+K command palette trigger",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-095",
+      "domain": "hospitality",
+      "archetype": "Event Venue Inquiry",
+      "recommendedStyle": "luxury",
+      "heroPattern": "KPI summary strip + immediate filterable action queue",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-096",
+      "domain": "hospitality",
+      "archetype": "Travel Itinerary Builder",
+      "recommendedStyle": "luxury",
+      "heroPattern": "Asymmetric 2-col split with live interactive product frame",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-097",
+      "domain": "hospitality",
+      "archetype": "Spa & Retreat Booking",
+      "recommendedStyle": "luxury",
+      "heroPattern": "Full-bleed typographic statement + single primary action",
+      "navPattern": "Minimal top masthead + floating bottom dock on mobile",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-098",
+      "domain": "hospitality",
+      "archetype": "Car Rental Fleet",
+      "recommendedStyle": "luxury",
+      "heroPattern": "Workbench shell directly on entry (zero marketing fluff)",
+      "navPattern": "Breadcrumb topbar + Cmd+K command palette trigger",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-099",
+      "domain": "hospitality",
+      "archetype": "Tour Operator Package",
+      "recommendedStyle": "luxury",
+      "heroPattern": "Editorial monograph header with high-contrast specimen plate",
+      "navPattern": "Sticky 56px topbar with 4 links + 1 primary CTA",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    },
+    {
+      "id": "WEB-100",
+      "domain": "hospitality",
+      "archetype": "Membership Club Portal",
+      "recommendedStyle": "luxury",
+      "heroPattern": "KPI summary strip + immediate filterable action queue",
+      "navPattern": "Fixed 240px left sidebar + mobile slide-over drawer",
+      "keySections": [
+        "Primary Value / Core Workspace",
+        "Interactive Filter / Data View",
+        "Trust / Verification / Status Feedback",
+        "Clear Action & Empty/Error States"
+      ],
+      "antiSlopRule": "Use tabular-nums, zero dead # links, custom accessible controls, and real domain copy."
+    }
+  ]
+}
