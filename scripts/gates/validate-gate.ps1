@@ -16,7 +16,8 @@
 
 param(
     [Parameter(Position = 0)]
-    [string]$Module
+    [string]$Module,
+    [switch]$Json
 )
 
 $ErrorActionPreference = "Stop"
@@ -43,5 +44,7 @@ if (-not $bashCmd) {
 }
 
 # Run from the CALLER's directory: the gate reads the project being validated.
-Invoke-Bash -Bash $bashCmd -Script $bashScript -Arguments @($Module)
+$passArgs = @($Module)
+if ($Json) { $passArgs += "--json" }
+Invoke-Bash -Bash $bashCmd -Script $bashScript -Arguments $passArgs
 exit $script:LastBashExitCode

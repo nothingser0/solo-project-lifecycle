@@ -11,7 +11,8 @@
 
 param(
     [string]$ProjectState = "docs/pm/PROJECT_STATE.md",
-    [int]$SoloHoursPerWeek = 28
+    [int]$SoloHoursPerWeek = 28,
+    [switch]$Json
 )
 
 $ErrorActionPreference = "Stop"
@@ -31,5 +32,7 @@ if (-not $bashCmd) {
 }
 
 $env:SOLO_HOURS_PER_WEEK = "$SoloHoursPerWeek"
-Invoke-Bash -Bash $bashCmd -Script $bashScript -Arguments @($ProjectState)
+$passArgs = @($ProjectState)
+if ($Json) { $passArgs += "--json" }
+Invoke-Bash -Bash $bashCmd -Script $bashScript -Arguments $passArgs
 exit $script:LastBashExitCode
