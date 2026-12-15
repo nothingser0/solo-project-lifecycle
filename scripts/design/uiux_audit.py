@@ -322,6 +322,13 @@ class ScreenAudit:
         if neon_matches:
             self.warnings.append(f"Uncalibrated colors/classes detected: {', '.join(set(neon_matches))}")
 
+        # 8b. Unsolicited Indigo/Purple Gradient & Fake Pulsing Pill Detection
+        purple_grad = re.findall(r"(?:from|via|to)-(?:purple|indigo|violet)-\d+|#(?:6366f1|8b5cf6|a855f7)\b", clean_content, re.IGNORECASE)
+        if purple_grad:
+            self.warnings.append(f"Generic AI-slop indigo/purple gradient/hex detected ({', '.join(set(purple_grad))}); use domain-calibrated DESIGN.md tokens.")
+        if re.search(r"animate-pulse[^\"'\n]{0,80}(?:online|live|beta|v\d)", clean_content, re.IGNORECASE):
+            self.warnings.append("Fake pulsing status pill ('animate-pulse' with online/live/beta) detected; remove unrequested decorative status badges.")
+
         if mode != "components":
             # 9. Extract Navigation Links for Cross-Screen Parity
             nav_matches = re.findall(r'<(?:a|button)[^>]+class=["\'][^"\']*(?:sidebar-link|nav-link)[^"\']*["\'][^>]*>(.*?)</(?:a|button)>', self.content, re.IGNORECASE | re.DOTALL)

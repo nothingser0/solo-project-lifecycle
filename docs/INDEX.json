@@ -1527,6 +1527,10 @@
       "cataloged": true
     },
     {
+      "path": "templates/04-dev-execution/eslint.ai-slop.config.mjs",
+      "cataloged": false
+    },
+    {
       "path": "templates/04-dev-execution/examples/TODO_EXAMPLE_POS_RETAIL.md",
       "cataloged": true
     },
@@ -1656,6 +1660,10 @@
     },
     {
       "path": "templates/04-dev-execution/scripts/smoke-test-routes.sh",
+      "cataloged": false
+    },
+    {
+      "path": "templates/04-dev-execution/semgrep-ai-slop.yml",
       "cataloged": false
     },
     {
