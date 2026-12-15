@@ -58,7 +58,7 @@
 
 ## Stakeholder Analysis
 
-### Stakeholder #1: Jane Doe (Project Sponsor)
+### Stakeholder #1: <Project Sponsor Name> (Project Sponsor)
 
 **Role**: VP Engineering, Project Sponsor
 
