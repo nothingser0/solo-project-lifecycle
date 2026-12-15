@@ -294,7 +294,7 @@
     },
     {
       "path": "patterns/architecture/DATABASE_AUDIT_PATTERNS.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "patterns/architecture/DATABASE_SCHEMA_AND_QUERY_OPTIMIZATION_PATTERN.md",
@@ -306,7 +306,7 @@
     },
     {
       "path": "patterns/architecture/LLM_INTEGRATION_GUARDRAILS.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "patterns/architecture/REALTIME_COMMUNICATION_AND_API_PROTOCOLS_PATTERN.md",
@@ -474,7 +474,7 @@
     },
     {
       "path": "patterns/resilience/OBSERVABILITY_ERROR_TRACKING.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "patterns/security/ACCESS_CONTROL_PATTERNS.md",
@@ -573,7 +573,10 @@
     },
     {
       "path": "references/design/COLOR_PALETTE_ATLAS.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M04"
+      ]
     },
     {
       "path": "references/design/CONTENT_QUALITY_SCORECARD.md",
@@ -600,7 +603,10 @@
     },
     {
       "path": "references/design/UI_LAYOUT_RECIPES.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M04"
+      ]
     },
     {
       "path": "references/design/UI_MOTION_GUIDELINES.md",
@@ -619,7 +625,7 @@
     },
     {
       "path": "references/design/catalog/palettes.json",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "references/design/catalog/websites.json",
@@ -792,11 +798,17 @@
     },
     {
       "path": "references/stacks/EXPO_QUICKSTART.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M05"
+      ]
     },
     {
       "path": "references/stacks/FASTAPI_QUICKSTART.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M05"
+      ]
     },
     {
       "path": "references/stacks/GO_QUICKSTART.md",
@@ -835,7 +847,10 @@
     },
     {
       "path": "references/stacks/SVELTEKIT_QUICKSTART.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M05"
+      ]
     },
     {
       "path": "references/taxonomy/PROJECT_CATALOG_1000.md",
@@ -927,7 +942,10 @@
     },
     {
       "path": "references/technical/SEO_PERFORMANCE_CHECKLIST.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M07"
+      ]
     },
     {
       "path": "references/technical/UI_COMPONENT_ANIMATION_LIBRARY.md",
