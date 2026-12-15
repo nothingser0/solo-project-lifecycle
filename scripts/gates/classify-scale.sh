@@ -96,6 +96,8 @@ INTEGRATIONS=$(get_field "Intake-Integrations" "$PROJECT_STATE")
 BRANCH_HIER=$(get_field "Intake-Branch-Hierarchy" "$PROJECT_STATE")
 COMPLIANCE=$(get_field "Intake-Compliance" "$PROJECT_STATE")
 LEGACY_CORE=$(get_field "Intake-Legacy-Core" "$PROJECT_STATE")
+SLA_REQ=$(get_field "Intake-SLA" "$PROJECT_STATE")
+ARCH_REQ=$(get_field "Intake-Architecture" "$PROJECT_STATE")
 
 # P0 count: structured field first, else scope artifacts.
 P0_COUNT=0
@@ -150,8 +152,20 @@ fi
 if [ "$INTEGRATION_COUNT" -ge 1 ] && [ $TIER -lt 2 ]; then
     TIER=2; REASON="High-Water Mark: External integration/webhook elevates tier to Medium"
 fi
-if [ "$INTEGRATION_COUNT" -ge 4 ] && [ $TIER -lt 3 ]; then
-    TIER=3; REASON="High-Water Mark: 4+ distinct integrations (multi-vendor) elevate tier to Large"
+if [ "$INTEGRATION_COUNT" -ge 6 ] && [ $TIER -lt 3 ]; then
+    TIER=3; REASON="High-Water Mark: 6+ distinct integrations (heavy multi-vendor orchestration) elevate tier to Large"
+fi
+
+if [ -n "$SLA_REQ" ]; then
+    if echo "$SLA_REQ" | grep -qiE "99\.99|four nines|five nines|24/7" 2>/dev/null; then
+        TIER=4; REASON="High-Water Mark: High-availability SLA ($SLA_REQ) elevates tier to Enterprise"
+    elif echo "$SLA_REQ" | grep -qiE "99\.9|zero[- ]downtime|high availability|\bHA\b" 2>/dev/null && [ $TIER -lt 3 ]; then
+        TIER=3; REASON="High-Water Mark: Strict SLA ($SLA_REQ) elevates tier to Large"
+    fi
+fi
+
+if [ -n "$ARCH_REQ" ] && echo "$ARCH_REQ" | grep -qiE "microservice|distributed|multi[- ]region|sharding" 2>/dev/null && [ $TIER -lt 3 ]; then
+    TIER=3; REASON="High-Water Mark: Distributed architecture ($ARCH_REQ) elevates tier to Large"
 fi
 
 if echo "$BRANCH_HIER" | grep -qiE "^\s*(yes|ya|true|multi)" 2>/dev/null; then
