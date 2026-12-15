@@ -1311,6 +1311,10 @@
       "cataloged": true
     },
     {
+      "path": "templates/03-architecture-specs/DATABASE_SCHEMA_TEMPLATE.md",
+      "cataloged": false
+    },
+    {
       "path": "templates/03-architecture-specs/DESIGN_PATTERN_DECISION_TREE_TEMPLATE.md",
       "cataloged": true
     },
