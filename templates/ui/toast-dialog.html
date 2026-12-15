@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toast and Confirmation Dialog</title>
+  <style>
+    :root { --surface: #FFFFFF; --border: #CBD5E1; --text: #0F172A; --muted: #475569; --danger: #B91C1C; --accent: #0F4C81; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; padding: 32px; color: var(--text); background: #F8FAFC; }
+    .btn { padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); font-size: 14px; font-weight: 600; cursor: pointer; }
+    .btn-danger { background: var(--danger); color: #FFFFFF; border-color: var(--danger); }
+    dialog { border: 1px solid var(--border); border-radius: 12px; padding: 24px; max-width: 400px; margin: auto; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.15); }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.45); }
+    .actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+    .toast-region { position: fixed; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 8px; z-index: 50; }
+    .toast { background: #0F172A; color: #FFFFFF; padding: 12px 16px; border-radius: 8px; font-size: 13px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); }
+  </style>
+</head>
+<body>
+  <button type="button" id="openConfirm" class="btn btn-danger">Archive Record</button>
+
+  <dialog id="confirmDialog" aria-labelledby="dlgTitle">
+    <h2 id="dlgTitle" style="font-size:17px;margin-bottom:8px;">Confirm archive</h2>
+    <p style="font-size:14px;color:var(--muted);">This record will be moved to the archive and hidden from active views.</p>
+    <div class="actions">
+      <button type="button" id="cancelBtn" class="btn">Cancel</button>
+      <button type="button" id="confirmBtn" class="btn btn-danger">Confirm</button>
+    </div>
+  </dialog>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+
+  <script>
+    const dlg = document.getElementById("confirmDialog");
+    const toastRegion = document.getElementById("toastRegion");
+
+    function showToast(msg) {
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      toastRegion.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    document.getElementById("openConfirm").addEventListener("click", () => dlg.showModal());
+    document.getElementById("cancelBtn").addEventListener("click", () => dlg.close());
+    document.getElementById("confirmBtn").addEventListener("click", () => {
+      dlg.close();
+      showToast("Record archived.");
+    });
+  </script>
+</body>
+</html>
