@@ -1,10 +1,10 @@
 # Module 05: Architecture & Technical Specifications (PRD & FSD)
 
 > **Templates**: `templates/03-architecture-specs/PRD_FINAL_TEMPLATE.md`, `FSD_TECHNICAL_TEMPLATE.md` · `templates/03-architecture-specs/ARCHITECTURE_DEBT_AND_DRIFT_REGISTER_TEMPLATE.md` · Medium+: `templates/03-governance/ADR_TEMPLATE.md` (→ `docs/governance/ADR.md`)
-> 📖 **Optional** (do NOT preload): `references/solo/SOLO_ARCHITECTURE_GUIDE.md` · `references/stacks/STACK_SUPPORT_MATRIX.md` · `references/architecture/PRODUCTION_DISTRIBUTED_SYSTEMS_CHECKLIST.md` (111 production realities — read only the rows your scale requires; state per-subsystem CAP choice and acceptance of the skipped items) · `patterns/product/BUSINESS_ANALYSIS_DISCOVERY_PATTERN.md` §6 (the five review passes) · deep dive `deep-dives/05_ARCHITECTURE_SPECS.md`
-> **Conditional patterns** (open only when the project needs it): `patterns/` holds the Indonesia-specific rails — `compliance/UU_PDP_COMPLIANCE.md`, `payments/INDONESIA_PAYMENT_GATEWAYS.md`, `offline/OFFLINE_FIRST_SYNC.md`, `security/ACCESS_CONTROL_PATTERNS.md`, `security/THREAT_MODELING_STRIDE_PATTERN.md`, `architecture/*` queue/LTREE/strangler patterns, `resilience/FAULT_TOLERANCE_AND_DEGRADATION_PATTERN.md`; `references/architecture/` holds the BOTEC capacity playbook and the quality-attribute frame. Load a pattern only for the concern in front of you.
+> **Optional** (do NOT preload): `references/solo/SOLO_ARCHITECTURE_GUIDE.md` · `references/stacks/STACK_SUPPORT_MATRIX.md` · `references/architecture/PRODUCTION_DISTRIBUTED_SYSTEMS_CHECKLIST.md` (read only rows your scale needs; record CAP choice & skipped items) · `patterns/product/BUSINESS_ANALYSIS_DISCOVERY_PATTERN.md` §6 · deep dive [`deep-dives/05_ARCHITECTURE_SPECS.md`](deep-dives/05_ARCHITECTURE_SPECS.md)
+> **Conditional patterns** (load only when needed): `patterns/` (`compliance/UU_PDP_COMPLIANCE.md`, `payments/INDONESIA_PAYMENT_GATEWAYS.md`, `offline/OFFLINE_FIRST_SYNC.md`, `security/ACCESS_CONTROL_PATTERNS.md`, `security/THREAT_MODELING_STRIDE_PATTERN.md`, `architecture/*`, `resilience/FAULT_TOLERANCE_AND_DEGRADATION_PATTERN.md`) and `references/architecture/` (BOTEC & quality attributes).
 
-> **Pushback applies here**: an enterprise stack or a duplicate-purpose library set is challenged with its concrete cost before the lock is recorded — protocol in `references/process/ANTI_YES_MAN.md`.
+> **Pushback applies here**: challenge enterprise stacks or duplicate-purpose libraries with concrete cost before locking (`references/process/ANTI_YES_MAN.md`).
 
 **Inputs**: `SCOPE_STATEMENT.md` (M02) + `DESIGN_SPEC.md` (M04) + Wireflow Scenarios in `docs/specs/wireflows/` (`SCENARIOS_WFxx.md`); Small uses `PROJECT_LITE.md`.
 **Outputs**: `docs/specs/PRD.md` + `docs/specs/FSD.md` → ready for M06. Small: pinned into `PROJECT_LITE.md` §5 + human sign-off (§6).
@@ -38,9 +38,9 @@ Never trust training-data versions. Run the registry check for the locked framew
 
 ### STEP 1: Resolve Architecture Inputs (BLOCKS STACK LOCK)
 
-**Existing codebase (conditional)**: extending or replacing a repo? Inspect entry points, runtime/config, data stores and models, integrations, auth boundaries, tests and deployment path first. Cite files or commands as evidence and mark anything unverified `UNKNOWN`. Use `patterns/architecture/LEGACY_MODERNIZATION_STRANGLER_PATTERN.md` when replacement is incremental. Greenfield → record `N/A — no existing codebase`.
+**Existing codebase (conditional)**: when extending/replacing a repo, inspect entry points, config, data stores, integrations, auth boundaries, tests, and deploy path first (cite files/commands; unknown = `UNKNOWN`). Use `patterns/architecture/LEGACY_MODERNIZATION_STRANGLER_PATTERN.md` for incremental replacement; greenfield → `N/A — no existing codebase`.
 
-Review M01/M02 decisions, `PROJECT_STATE.md`, the approved scope and the M04 design before asking anything; reuse confirmed answers and cite their source. Ask only targeted questions about missing or conflicting decisions that change stack, data, deployment or compliance. Prompt bank (not a second intake interview): **team expertise · database experience · deployment topology · expected scale (year 1) · data model · DevOps tolerance · critical feature priority · compliance**. Present 2–3 viable options with trade-offs when the stack is undecided; the human records the stack lock, and earlier decisions that still hold are carried forward.
+Review M01/M02, `PROJECT_STATE.md`, approved scope, and M04 design before asking; reuse confirmed answers. Ask only targeted gaps affecting stack, data, deploy, or compliance (8-topic bank in deep dive: **team expertise · DB experience · deploy topology · year-1 scale · data model · DevOps tolerance · critical feature priority · compliance**). Present 2–3 viable options with trade-offs; the human locks the stack.
 
 ### STEP 2: Tech Stack Justification & Ecosystem Libraries Locking
 
@@ -93,9 +93,9 @@ Justify the chosen stack, name the **alternatives rejected with reasons**, and a
 
 ### STEP 7: Technical Sign-Off
 
-Before sign-off, review the FSD (or Section 5 of `PROJECT_LITE.md` for Small) against approved requirements/scope, any PRD, and the M04 handoff: confirm traceability, consistent decisions and diagrams, explicit assumptions/open items, and enough data/API/security/failure behavior for implementation without guessing. Resolve blockers or record an owner and decision point for non-blocking items. For existing repositories, verify the proposed changes account for the observed codebase constraints.
+Review the FSD (Small: `PROJECT_LITE.md` §5) against scope, PRD, M04 handoff, and any existing-codebase constraints: confirm traceability, consistent diagrams, explicit open items, and implementation-ready specs.
 
-The **human** signs (Client Single PIC, or on solo work the developer); an AI agent is never a valid approver. The gate **fails** on residual `____` / `[YYYY-MM-DD]` / `[Your Name]` fields — a real name + date is required (same false-green the M04 Design Freeze guard closes). After human sign-off and a passing gate, **STOP AND END TURN** for explicit approval before M06 (`SKILL.md` Rule 3: Small's first `[STOP]` is after M05; Solo SaaS and Client projects also confirm stack/spec lock before coding). Changes requested → revise and re-run.
+The **human** signs (Client PIC, or solo developer); AI is never a valid approver, and residual `____` / `[YYYY-MM-DD]` / `[Your Name]` fail the gate. After human sign-off and a passing gate, **STOP AND END TURN** before M06 (`SKILL.md` Rule 3). Revisions → update and re-run.
 
 ---
 

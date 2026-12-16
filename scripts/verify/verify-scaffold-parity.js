@@ -49,11 +49,6 @@ const ALLOWED = new Set([]);
 const badSh = onlySh.filter((f) => !ALLOWED.has(f));
 const badPs1 = onlyPs1.filter((f) => !ALLOWED.has(f));
 
-if (badSh.length === 0 && badPs1.length === 0) {
-  console.log('✅ Both scaffolds stage the same template set.');
-  process.exit(0);
-}
-
 if (badSh.length) {
   console.error(`\n❌ Staged by ${FILES.sh} only:`);
   badSh.forEach((f) => console.error(`     ${f}`));
@@ -62,5 +57,71 @@ if (badPs1.length) {
   console.error(`\n❌ Staged by ${FILES.ps1} only:`);
   badPs1.forEach((f) => console.error(`     ${f}`));
 }
-console.error('\nA Windows user and a Unix user would get different projects. Mirror the branch.');
-process.exit(1);
+if (badSh.length || badPs1.length) {
+  console.error('\nA Windows user and a Unix user would get different projects. Mirror the branch.');
+  process.exit(1);
+}
+console.log('✅ Both scaffolds stage the same template set.');
+
+// --- Extended .sh vs .ps1 parity checks ---
+function compareSets(label, shSet, ps1Set) {
+  const onlyA = [...shSet].filter((x) => !ps1Set.has(x)).sort();
+  const onlyB = [...ps1Set].filter((x) => !shSet.has(x)).sort();
+  if (onlyA.length === 0 && onlyB.length === 0) {
+    console.log(`✅ ${label}: ${shSet.size} items in parity.`);
+    return true;
+  }
+  console.error(`\n❌ ${label} parity mismatch:`);
+  if (onlyA.length) console.error(`   .sh only : ${onlyA.join(', ')}`);
+  if (onlyB.length) console.error(`   .ps1 only: ${onlyB.join(', ')}`);
+  return false;
+}
+
+let allOk = true;
+
+// 2. check-package-versions (.sh vs .ps1) — 16 supported frameworks
+const cpvSh = fs.readFileSync(path.join(ROOT, 'scripts/verify/check-package-versions.sh'), 'utf8');
+const cpvPs = fs.readFileSync(path.join(ROOT, 'scripts/verify/check-package-versions.ps1'), 'utf8');
+const cpvShSet = new Set([...cpvSh.matchAll(/^\s{4}([a-z0-9-]+)(?:\|[a-z0-9|-]+)?\)/gm)].map((m) => m[1]));
+const cpvPsSet = new Set([...cpvPs.matchAll(/^\s{4}"([a-z0-9-]+)"\s*\{/gm)].map((m) => m[1]));
+if (!compareSets('check-package-versions frameworks', cpvShSet, cpvPsSet)) allOk = false;
+
+// 3. verify-framework-version (.sh vs .ps1) — 9 lockfile comparators
+const vfvSh = fs.readFileSync(path.join(ROOT, 'scripts/verify/verify-framework-version.sh'), 'utf8');
+const vfvPs = fs.readFileSync(path.join(ROOT, 'scripts/verify/verify-framework-version.ps1'), 'utf8');
+const vfvShSet = new Set(
+  [...vfvSh.matchAll(/^\s{4}([A-Za-z0-9.]+)(?:\|[^\n)]*)?\)/gm)]
+    .map((m) => m[1].toLowerCase())
+    .filter((k) => k !== '*')
+);
+const vfvPsSet = new Set(
+  [...vfvPs.matchAll(/^\s{4}(?:\{\s*\$_ -in\s*"([^"]+)"|"([^"]+)")/gm)]
+    .map((m) => (m[1] || m[2]).toLowerCase())
+);
+if (!compareSets('verify-framework-version comparators', vfvShSet, vfvPsSet)) allOk = false;
+
+// 4. template-picker (.sh vs .ps1) source templates
+const tpSh = fs.readFileSync(path.join(ROOT, 'scripts/scaffold/template-picker.sh'), 'utf8');
+const tpPs = fs.readFileSync(path.join(ROOT, 'scripts/scaffold/template-picker.ps1'), 'utf8');
+const tpRe = /\$TEMPLATES_?DIR\/(\d{2}-[a-z-]+\/[A-Za-z0-9_.-]+\.(?:md|yml))/gi;
+const tpShSet = new Set([...tpSh.matchAll(tpRe)].map((m) => m[1]));
+const tpPsSet = new Set([...tpPs.matchAll(tpRe)].map((m) => m[1]));
+if (!compareSets('template-picker templates', tpShSet, tpPsSet)) allOk = false;
+
+// 5. Required paired scripts exist in both Bash and PowerShell
+for (const base of [
+  'scripts/scaffold/generate-fsd',
+  'scripts/scaffold/generate-todo',
+  'scripts/scaffold/template-picker',
+  'scripts/gates/validate-gate',
+  'scripts/gates/classify-scale',
+]) {
+  for (const ext of ['.sh', '.ps1']) {
+    if (!fs.existsSync(path.join(ROOT, `${base}${ext}`))) {
+      console.error(`❌ Missing paired script: ${base}${ext}`);
+      allOk = false;
+    }
+  }
+}
+
+process.exit(allOk ? 0 : 1);

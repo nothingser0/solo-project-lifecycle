@@ -95,14 +95,14 @@
 **Purpose**: AI agent instructions (coding standards, context)  
 **Time**: 15 minutes  
 **Must-use**: Every project with AI assistance  
-**Output**: `./AGENTS.md` (live at project root from M00; upgraded with locked stack rules at M06 STEP 2)
+**Output**: `./AGENTS.md` (live at project root from M00; upgraded with `{stack}/AGENTS.md` in M06 STEP 2)
 
 ```bash
-# Placed at project root during M00 init-project
+# Placed directly at project root from M00 (init-project)
 cp templates/04-dev-execution/AGENTS_TEMPLATE.md ./AGENTS.md
 
-# Upgraded with locked stack rules after M06 _scaffold/ merge
-cp templates/04-dev-execution/<stack>/AGENTS.md ./AGENTS.md
+# Upgraded in M06 STEP 2 after _scaffold/ merge (example: nextjs)
+cp templates/04-dev-execution/nextjs/AGENTS.md ./AGENTS.md
 ```
 
 ---
@@ -111,7 +111,7 @@ cp templates/04-dev-execution/<stack>/AGENTS.md ./AGENTS.md
 **Path**: `../04-dev-execution/ARCHITECTURE_TEMPLATE.md`  
 **Purpose**: Tech architecture summary for AI/new developers  
 **Time**: 15 minutes  
-**Output**: `./ARCHITECTURE.md` (live at project root from M05 / M06 STEP 2)
+**Output**: `./ARCHITECTURE.md` (project root; M05 / M06 STEP 2 for Medium+)
 
 ```bash
 cp templates/04-dev-execution/ARCHITECTURE_TEMPLATE.md ./ARCHITECTURE.md
@@ -137,7 +137,7 @@ cp templates/07-release-handover/BAST_TEMPLATE.md contracts/BAST.md
 **Path**: `../04-dev-execution/CONTEXT_TEMPLATE.md`  
 **Purpose**: Business context, user roles, out-of-scope boundaries  
 **Time**: 10 minutes  
-**Output**: `./CONTEXT.md` (live at project root from M05 / M06 STEP 2)
+**Output**: `./CONTEXT.md` (project root; M05 / M06 STEP 2 for Medium+)
 
 ```bash
 cp templates/04-dev-execution/CONTEXT_TEMPLATE.md ./CONTEXT.md
@@ -149,7 +149,7 @@ cp templates/04-dev-execution/CONTEXT_TEMPLATE.md ./CONTEXT.md
 **Path**: `../04-dev-execution/CONVENTIONS_TEMPLATE.md`  
 **Purpose**: Code style rules (naming, formatting, patterns)  
 **Time**: 10 minutes  
-**Output**: `./CONVENTIONS.md` (created at project root at M06 STEP 2)
+**Output**: `./CONVENTIONS.md` (project root; M06 STEP 2 for Medium+)
 
 ```bash
 cp templates/04-dev-execution/CONVENTIONS_TEMPLATE.md ./CONVENTIONS.md
@@ -243,11 +243,10 @@ cp templates/03-architecture-specs/PROJECT_LITE_TEMPLATE.md PROJECT_LITE.md
 **Purpose**: Local setup (clone → run → verify)  
 **Time**: 30 minutes  
 **Must-use**: Every project (for onboarding)  
-**Output**: `docs/RUNBOOK_LOCAL.md`
+**Output**: `./RUNBOOK_LOCAL.md` (project root; M06 STEP 2 / finalized STEP 8)
 
 ```bash
-mkdir -p docs
-cp templates/04-dev-execution/RUNBOOK_LOCAL_TEMPLATE.md docs/RUNBOOK_LOCAL.md
+cp templates/04-dev-execution/RUNBOOK_LOCAL_TEMPLATE.md ./RUNBOOK_LOCAL.md
 ```
 
 ---
@@ -298,7 +297,7 @@ cp templates/01-discovery-commercial/SOW_CONTRACT_CONSOLIDATED_TEMPLATE.md contr
 **Purpose**: Atomic task queue for AI agents  
 **Time**: 20 minutes  
 **Must-use**: AI-assisted development  
-**Output**: `./TODO.md` (generated at project root at M06 STEP 5)
+**Output**: `./TODO.md` (project root; generated in M06 STEP 5)
 
 ```bash
 cp templates/04-dev-execution/TODO_TEMPLATE.md ./TODO.md
@@ -339,7 +338,7 @@ cp templates/08-maintenance-ops/WARRANTY_POLICY_TEMPLATE.md docs/pm/WARRANTY_POL
 **Purpose**: Environment variable template  
 **Time**: 10 minutes  
 **Must-use**: Every project  
-**Output**: `./.env.example` (created at project root at M06 STEP 2)
+**Output**: `./.env.example` (project root; M06 STEP 2 for Medium+)
 
 ```bash
 cp templates/04-dev-execution/ENV_EXAMPLE_TEMPLATE.md ./.env.example
@@ -372,12 +371,4 @@ cp templates/04-dev-execution/ENV_EXAMPLE_TEMPLATE.md ./.env.example
 | BAST | 60% | 30m | High (legal closure) |
 | DEPLOYMENT_PROTOCOL | 100% | 1h | Critical |
 
-**Observation**: Top 5 templates cover 80% of project needs (Pareto principle)
-
----
-
-**See also**:
-- `../by-use-case/mvp-fast-track/` - Minimal MVP workflow
-- `../by-use-case/client-commercial/` - Client project workflow
-- `../by-use-case/technical-specs/` - Team documentation workflow
-- `../by-use-case/operations/` - Production operations workflow
+**Observation**: Top 5 te

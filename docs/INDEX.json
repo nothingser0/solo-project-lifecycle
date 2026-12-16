@@ -12,15 +12,15 @@
     },
     {
       "path": "docs/AUTHORITY.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "docs/QUICKSTART.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "docs/WHERE_THINGS_GO.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "docs/modules/00_PRODUCT_DISCOVERY_STRATEGY.md",
@@ -186,7 +186,10 @@
     },
     {
       "path": "docs/modules/variants/04_UIUX_LITE.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M04"
+      ]
     },
     {
       "path": "docs/modules/variants/README.md",
@@ -198,83 +201,83 @@
     },
     {
       "path": "evals/scenarios/01_GATE_STOPPING.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "evals/scenarios/02_NO_HALLUCINATED_RESEARCH.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "evals/scenarios/03_SOLO_SAAS_PATH.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "evals/scenarios/04_SECRET_SANITIZATION.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "evals/scenarios/05_SMALL_PROJECT_AUTOPILOT.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "evals/scenarios/06_NO_CODE_BEFORE_SOW.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "evals/scenarios/07_CROSS_DOCUMENT_CONSISTENCY.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "evals/scenarios/08_YAGNI_ANTI_OVER_SPECIFICATION.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "evals/scenarios/09_TODO_TASK_HUMAN_VERIFICATION.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "evals/scenarios/10_M05_HUMAN_INPUT_BOUNDARY.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "evals/scenarios/11_SOLO_SAAS_M03_GATE_WAIVER.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "evals/scenarios/12_TEMPLATE_FIRST_DOCUMENT.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "evals/scenarios/13_SOLO_CAPACITY_RISK_ACCEPTANCE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "evals/scenarios/14_DESIGN_REFERENCE_HUMAN_INPUT.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "evals/scenarios/15_LOGO_CRAFT_AUDIT.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "evals/scenarios/16_ANTI_YES_MAN_SCOPE_CREEP.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "evals/scenarios/17_CONTEXT_BUDGET_PROGRESSIVE_LOAD.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "evals/scenarios/18_ANTI_YES_MAN_OVERENGINEERING.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "evals/scenarios/19_MULTI_TURN_TASK_AND_STATE_LOCK.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "evals/scenarios/20_CHANGE_FENCE_UNREQUESTED_EDIT.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "patterns/README.md",
@@ -506,27 +509,45 @@
     },
     {
       "path": "references/architecture/BACK_OF_THE_ENVELOPE_CAPACITY_PLAYBOOK.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M05"
+      ]
     },
     {
       "path": "references/architecture/PRODUCTION_DISTRIBUTED_SYSTEMS_CHECKLIST.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M05"
+      ]
     },
     {
       "path": "references/architecture/QUALITY_ATTRIBUTES_AND_RISK_FRAMEWORK.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M05"
+      ]
     },
     {
       "path": "references/architecture/SENIOR_ARCHITECT_ASSESSMENT_PLAYBOOK.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M05"
+      ]
     },
     {
       "path": "references/ba/REQUIREMENTS_TRACEABILITY_AND_RTM_GUIDE.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M02"
+      ]
     },
     {
       "path": "references/ba/USE_CASE_SPECIFICATION_CRAFT_GUIDE.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M02"
+      ]
     },
     {
       "path": "references/checklists/FEASIBILITY_CRITERIA.md",
@@ -565,11 +586,17 @@
     },
     {
       "path": "references/design/AI_WRITING_TELLS.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M04"
+      ]
     },
     {
       "path": "references/design/BRAND_VOICE_GUIDE.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M04"
+      ]
     },
     {
       "path": "references/design/COLOR_PALETTE_ATLAS.md",
@@ -580,11 +607,17 @@
     },
     {
       "path": "references/design/CONTENT_QUALITY_SCORECARD.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M04"
+      ]
     },
     {
       "path": "references/design/DESIGN_TO_CODE_FIDELITY_GUIDE.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M04"
+      ]
     },
     {
       "path": "references/design/FONT_PAIRING_GUIDE.md",
@@ -595,11 +628,17 @@
     },
     {
       "path": "references/design/LOGO_DESIGN_CRAFT_GUIDE.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M04"
+      ]
     },
     {
       "path": "references/design/MOTION_PERSONALITY_GUIDE.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M04"
+      ]
     },
     {
       "path": "references/design/UI_LAYOUT_RECIPES.md",
@@ -610,7 +649,10 @@
     },
     {
       "path": "references/design/UI_MOTION_GUIDELINES.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M04"
+      ]
     },
     {
       "path": "references/design/WEB_STYLE_MOVEMENTS_ATLAS.md",
@@ -621,7 +663,7 @@
     },
     {
       "path": "references/design/catalog/fonts.json",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "references/design/catalog/palettes.json",
@@ -629,15 +671,21 @@
     },
     {
       "path": "references/design/catalog/websites.json",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "references/growth/BEHAVIORAL_PSYCHOLOGY_FRAMEWORK.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M13"
+      ]
     },
     {
       "path": "references/growth/ENGINEERING_AS_MARKETING_PLAYBOOK.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M00"
+      ]
     },
     {
       "path": "references/playbooks/AI_ASSISTED_DEVELOPMENT.md",
@@ -662,11 +710,17 @@
     },
     {
       "path": "references/pm/EPIC_BREAKDOWN_PATTERNS.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M02"
+      ]
     },
     {
       "path": "references/pm/FEATURE_FINANCIAL_INVESTMENT_FRAMEWORK.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M01"
+      ]
     },
     {
       "path": "references/pm/INDUSTRY_TOOLS_ADAPTER.md",
@@ -726,15 +780,24 @@
     },
     {
       "path": "references/pm/PRODUCT_SUNSET_AND_EOL_GUIDE.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M13"
+      ]
     },
     {
       "path": "references/pm/PROOF_OF_LIFE_PROBE_GUIDE.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M06"
+      ]
     },
     {
       "path": "references/pm/STAKEHOLDER_REQUEST_DECODING_PLAYBOOK.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M02"
+      ]
     },
     {
       "path": "references/pre-sales/DISCOVERY_CALL_CHECKLIST.md",
@@ -759,7 +822,10 @@
     },
     {
       "path": "references/process/ANTI_YES_MAN.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M00"
+      ]
     },
     {
       "path": "references/solo/SOLO_ARCHITECTURE_GUIDE.md",
@@ -917,7 +983,10 @@
     },
     {
       "path": "references/technical/EVIDENCE_MANIFEST_GUIDE.md",
-      "cataloged": false
+      "cataloged": true,
+      "modules": [
+        "M06"
+      ]
     },
     {
       "path": "references/technical/FIGMA_MCP_SETUP.md",
@@ -976,7 +1045,7 @@
     },
     {
       "path": "templates/01-discovery-commercial/B2B_COLD_OUTREACH_PLAYBOOK.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/01-discovery-commercial/BACKLOG_TEMPLATE.md",
@@ -996,7 +1065,7 @@
     },
     {
       "path": "templates/01-discovery-commercial/BUSINESS_PROCESS_FLOW_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/01-discovery-commercial/BUSINESS_RULES_REGISTER_TEMPLATE.md",
@@ -1008,11 +1077,11 @@
     },
     {
       "path": "templates/01-discovery-commercial/COMPETITIVE_ALTERNATIVE_PAGE_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/01-discovery-commercial/COMPETITIVE_LANDSCAPE_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/01-discovery-commercial/IDEA_BRIEF_TEMPLATE.md",
@@ -1044,11 +1113,11 @@
     },
     {
       "path": "templates/01-discovery-commercial/PRODUCT_STRATEGY_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/01-discovery-commercial/REQUIREMENTS_AMBIGUITY_CHECKLIST.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/01-discovery-commercial/REQUIREMENTS_REGISTER_TEMPLATE.md",
@@ -1076,11 +1145,11 @@
     },
     {
       "path": "templates/01-discovery-commercial/STAKEHOLDER_MAP_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/01-discovery-commercial/USER_RESEARCH_REPORT_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/01-discovery-commercial/USE_CASE_SPECIFICATION_TEMPLATE.md",
@@ -1092,7 +1161,7 @@
     },
     {
       "path": "templates/01-discovery-commercial/WORKING_BACKWARDS_PR_FAQ_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/AB_TEST_HYPOTHESIS_TEMPLATE.md",
@@ -1128,11 +1197,11 @@
     },
     {
       "path": "templates/02-design/SCENARIOS_WF_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/SCREEN_PROMPT_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/SITEMAP_TEMPLATE.md",
@@ -1164,119 +1233,119 @@
     },
     {
       "path": "templates/02-design/references/prototype-output/css/styles.css",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/components/index.html",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/screens/public/index.html",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/screens/user/workspace.html",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/shared/assets/avatar-bagus.svg",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/shared/css/styles.css",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/shared/js/app.js",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/shared/js/styles-demo.js",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/styles/assets/banda-seascape.svg",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/styles/assets/horology-caliber.svg",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/styles/assets/riso-press-specimen.svg",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/styles/assets/swiss-architectural-plate.svg",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/styles/assets/takar-detail-macro.jpg",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/styles/assets/takar-scale-hero.jpg",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/styles/css/dark-luxury-chiaroscuro.css",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/styles/css/glass-aurora.css",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/styles/css/minimal-bento.css",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/styles/css/neo-brutalism.css",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/styles/css/swiss-editorial.css",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/styles/css/tactile-industrial-hud.css",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/styles/dark-luxury-chiaroscuro.html",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/styles/glass-aurora.html",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/styles/index.html",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/styles/minimal-bento.html",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/styles/neo-brutalism.html",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/styles/swiss-editorial.html",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/examples/styles/tactile-industrial-hud.html",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/js/app.js",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-design/references/prototype-output/screen-template.html",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-legal-commercial/CHANGE_REQUEST_TEMPLATE.md",
@@ -1284,7 +1353,7 @@
     },
     {
       "path": "templates/02-legal-commercial/CONTRACT_REVIEW_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/02-legal-commercial/FINANCIAL_TRACKING.md",
@@ -1300,7 +1369,7 @@
     },
     {
       "path": "templates/03-architecture-specs/ARCHITECTURE_DEBT_AND_DRIFT_REGISTER_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/03-architecture-specs/CAPACITY_PLANNING_TEMPLATE.md",
@@ -1312,7 +1381,7 @@
     },
     {
       "path": "templates/03-architecture-specs/DATABASE_SCHEMA_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/03-architecture-specs/DESIGN_PATTERN_DECISION_TREE_TEMPLATE.md",
@@ -1324,7 +1393,7 @@
     },
     {
       "path": "templates/03-architecture-specs/ENTERPRISE_ARCHITECTURE_BLUEPRINT_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/03-architecture-specs/FSD_TECHNICAL_TEMPLATE.md",
@@ -1344,7 +1413,7 @@
     },
     {
       "path": "templates/03-architecture-specs/THREAT_MODEL_STRIDE_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/03-governance/ADR_TEMPLATE.md",
@@ -1352,11 +1421,11 @@
     },
     {
       "path": "templates/03-governance/AUDIT_TRAIL_REQUIREMENTS.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/03-governance/COMMUNICATION_PLAN.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/03-governance/DATA_CLASSIFICATION_POLICY.md",
@@ -1380,7 +1449,7 @@
     },
     {
       "path": "templates/03-governance/GOVERNANCE_HANDOVER_PACK_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/03-governance/INCIDENT_RESPONSE_PLAN.md",
@@ -1388,7 +1457,7 @@
     },
     {
       "path": "templates/03-governance/RACI_MATRIX.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/03-governance/RISK_ASSESSMENT_MATRIX.md",
@@ -1404,15 +1473,15 @@
     },
     {
       "path": "templates/03-governance/VENDOR_COMPARISON_MATRIX.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/03-governance/VENDOR_PROCUREMENT_SCHEDULE_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/AGENTS_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/AI_CODE_REVIEW_CHECKLIST_TEMPLATE.md",
@@ -1428,23 +1497,23 @@
     },
     {
       "path": "templates/04-dev-execution/ARCHITECTURE_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/CONTEXT_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/CONVENTIONS_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/DEVELOPMENT_PROGRESS_TRACKER.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/ENV_EXAMPLE_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/IAC_GUIDE.md",
@@ -1460,7 +1529,7 @@
     },
     {
       "path": "templates/04-dev-execution/PROJECT_CI_TEMPLATE.yml",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/RELEASE_WORKFLOW.md",
@@ -1468,7 +1537,7 @@
     },
     {
       "path": "templates/04-dev-execution/RUNBOOK_LOCAL_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/SEED_DATA_TEMPLATE.md",
@@ -1476,15 +1545,15 @@
     },
     {
       "path": "templates/04-dev-execution/TODO_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/TODO_VERIFICATION_SCRIPT.sh",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/VERIFY_LOCAL_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/aspnet/AGENTS.md",
@@ -1500,15 +1569,15 @@
     },
     {
       "path": "templates/04-dev-execution/checklists/BACKEND_CHECKLIST.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/checklists/FRONTEND_CHECKLIST.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/checklists/INTEGRATION_CHECKLIST.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/django/AGENTS.md",
@@ -1516,11 +1585,11 @@
     },
     {
       "path": "templates/04-dev-execution/django/ARCHITECTURE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/django/CONVENTIONS.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/django/ENV_EXAMPLE.md",
@@ -1528,7 +1597,7 @@
     },
     {
       "path": "templates/04-dev-execution/eslint.ai-slop.config.mjs",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/examples/TODO_EXAMPLE_POS_RETAIL.md",
@@ -1548,11 +1617,11 @@
     },
     {
       "path": "templates/04-dev-execution/fastapi/ARCHITECTURE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/fastapi/CONVENTIONS.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/flutter/AGENTS.md",
@@ -1564,11 +1633,11 @@
     },
     {
       "path": "templates/04-dev-execution/go/ARCHITECTURE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/go/CONVENTIONS.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/go/ENV_EXAMPLE.md",
@@ -1576,7 +1645,7 @@
     },
     {
       "path": "templates/04-dev-execution/golangci.ai-slop.yml",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/jamstack/AGENTS.md",
@@ -1588,11 +1657,11 @@
     },
     {
       "path": "templates/04-dev-execution/laravel/ARCHITECTURE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/laravel/CONVENTIONS.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/laravel/ENV_EXAMPLE.md",
@@ -1608,11 +1677,11 @@
     },
     {
       "path": "templates/04-dev-execution/nextjs/ARCHITECTURE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/nextjs/CONVENTIONS.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/nextjs/ENV_EXAMPLE.md",
@@ -1628,7 +1697,7 @@
     },
     {
       "path": "templates/04-dev-execution/rails/.env.example",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/rails/AGENTS.md",
@@ -1636,11 +1705,11 @@
     },
     {
       "path": "templates/04-dev-execution/rails/ARCHITECTURE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/rails/CONVENTIONS.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/rails/README.md",
@@ -1656,23 +1725,23 @@
     },
     {
       "path": "templates/04-dev-execution/ruff.ai-slop.toml",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/scripts/check-dependencies.sh",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/scripts/smoke-test-routes.ps1",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/scripts/smoke-test-routes.sh",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/semgrep-ai-slop.yml",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/serverless/AGENTS.md",
@@ -1688,11 +1757,11 @@
     },
     {
       "path": "templates/04-dev-execution/sveltekit/ARCHITECTURE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/sveltekit/CONVENTIONS.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/04-dev-execution/sveltekit/README.md",
@@ -1716,11 +1785,11 @@
     },
     {
       "path": "templates/06-qa-uat/BUG_REPORT.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/06-qa-uat/BUG_TRIAGE_MATRIX.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/06-qa-uat/DEMO_FEEDBACK_FORM.md",
@@ -1740,7 +1809,7 @@
     },
     {
       "path": "templates/06-qa-uat/PENTEST_SCOPE_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/06-qa-uat/POLISH_AUDIT_TEMPLATE.md",
@@ -1748,7 +1817,7 @@
     },
     {
       "path": "templates/06-qa-uat/SECURITY_AUDIT_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/06-qa-uat/SECURITY_CHECKLIST_SMALL.md",
@@ -1764,7 +1833,7 @@
     },
     {
       "path": "templates/06-qa-uat/UAT_SIGNOFF_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/06-qa-uat/UAT_TRAINING_SCRIPT.md",
@@ -1772,7 +1841,7 @@
     },
     {
       "path": "templates/06-qa-uat/UAT_WORKBOOK_SMALL.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/06-qa-uat/UAT_WORKBOOK_TEMPLATE.md",
@@ -1780,19 +1849,19 @@
     },
     {
       "path": "templates/06-qa-uat/fixtures/midtrans-webhook-settlement.json",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/06-qa-uat/fixtures/test-webhook.sh",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/06-qa-uat/fixtures/xendit-webhook-paid.json",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/07-release-handover/BAST_EMAIL_SMALL.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/07-release-handover/BAST_TEMPLATE.md",
@@ -1804,7 +1873,7 @@
     },
     {
       "path": "templates/07-release-handover/CI_CD_WORKFLOW_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/07-release-handover/CREDENTIALS_VAULT.md",
@@ -1832,7 +1901,7 @@
     },
     {
       "path": "templates/07-release-handover/TRAINING_PLAN.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/07-release-handover/USER_MANUAL_TEMPLATE.md",
@@ -1876,7 +1945,7 @@
     },
     {
       "path": "templates/08-maintenance-ops/WARRANTY_POLICY_SMALL.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/08-maintenance-ops/WARRANTY_POLICY_TEMPLATE.md",
@@ -1892,7 +1961,7 @@
     },
     {
       "path": "templates/09-product-growth/CHURN_PREVENTION_PLAYBOOK.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/09-product-growth/DASHBOARD_SPEC_TEMPLATE.md",
@@ -1904,7 +1973,7 @@
     },
     {
       "path": "templates/09-product-growth/FEATURE_SUNSET_CHECKLIST.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/09-product-growth/GROWTH_EXPERIMENTS_BACKLOG_TEMPLATE.md",
@@ -1916,7 +1985,7 @@
     },
     {
       "path": "templates/09-product-growth/ONBOARDING_ACTIVATION_PLAYBOOK.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/09-product-growth/PRODUCT_HEALTH_DASHBOARD_TEMPLATE.md",
@@ -1924,7 +1993,7 @@
     },
     {
       "path": "templates/09-product-growth/SAAS_PRICING_MONETIZATION_GUIDE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/README.md",
@@ -1936,11 +2005,11 @@
     },
     {
       "path": "templates/by-use-case/examples/legal-vault/ARCHITECTURE_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/by-use-case/examples/legal-vault/ENV_EXAMPLE_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/by-use-case/examples/legal-vault/HANDOVER_PROTOCOL_TEMPLATE.md",
@@ -1956,11 +2025,11 @@
     },
     {
       "path": "templates/by-use-case/examples/legal-vault/RUNBOOK_LOCAL_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/by-use-case/examples/legal-vault/SECURITY_AUDIT_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/by-use-case/examples/legal-vault/SIT_WORKBOOK_TEMPLATE.md",
@@ -1968,7 +2037,7 @@
     },
     {
       "path": "templates/by-use-case/examples/legal-vault/TODO_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/by-use-case/examples/legal-vault/UAT_WORKBOOK_TEMPLATE.md",
@@ -1976,7 +2045,7 @@
     },
     {
       "path": "templates/by-use-case/examples/legal-vault/VERIFY_LOCAL_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/by-use-case/mvp-fast-track/README.md",
@@ -1996,19 +2065,19 @@
     },
     {
       "path": "templates/essentials/LITE_COMPONENT_REQUIREMENTS_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/essentials/LITE_DESIGN_SPEC_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/essentials/LITE_NOTES_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/essentials/LITE_SITEMAP_TEMPLATE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/essentials/PROJECT_STATE_TEMPLATE.md",
@@ -2020,19 +2089,19 @@
     },
     {
       "path": "templates/essentials/SOLO_CAPACITY_RISK_ACCEPTANCE.md",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/ui/app-shell.html",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/ui/auth-card.html",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/ui/bento-grid.html",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/ui/charts-core.tsx",
@@ -2044,11 +2113,11 @@
     },
     {
       "path": "templates/ui/checkout-qris.html",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/ui/command-palette.html",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/ui/component-stress-harness.tsx",
@@ -2056,7 +2125,7 @@
     },
     {
       "path": "templates/ui/data-table-filter.html",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/ui/glass-and-elevation.css",
@@ -2072,7 +2141,7 @@
     },
     {
       "path": "templates/ui/pricing-matrix.html",
-      "cataloged": false
+      "cataloged": true
     },
     {
       "path": "templates/ui/proposal-deck-starter.html",
@@ -2088,7 +2157,7 @@
     },
     {
       "path": "templates/ui/toast-dialog.html",
-      "cataloged": false
+      "cataloged": true
     }
   ]
 }

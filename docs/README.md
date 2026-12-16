@@ -1,6 +1,6 @@
 # Solo Software Lifecycle Orchestrator
 
-> **This file is a human-facing overview.** The agent-facing entry point is [`SKILL.md`](../SKILL.md). Quick start: [`QUICKSTART.md`](./QUICKSTART.md).
+> **This file is a human-facing overview.** The agent-facing entry point is [`SKILL.md`](../SKILL.md). Quick start: [`QUICKSTART.md`](./QUICKSTART.md) · Role authority: [`AUTHORITY.md`](./AUTHORITY.md) · Folder map: [`WHERE_THINGS_GO.md`](./WHERE_THINGS_GO.md).
 
 Software operational framework for solo developers executing projects from Small (MVP) to Enterprise scale with scope protection, AI automation, and tiered quality gates.
 
@@ -75,4 +75,4 @@ Modules live in `docs/modules/` — each is a compact runbook (≤~4.5k tokens) 
 - **Scaffold**: `./scripts/scaffold/init-project.sh <dir> <scale>` (proportional per scale).
 - **Package version check**: `./scripts/verify/check-package-versions.sh <framework>` — see [`PACKAGE_VERSION_AUTO_CHECK.md`](./PACKAGE_VERSION_AUTO_CHECK.md).
 - **Integrity suite**: `./scripts/verify/verify-all.sh` (also runs in CI).
-- **Evals**: `evals/` — 18 behavioral scenarios (gate stopping, anti-hallucination, classifier, secret sanitization, per-task human verification, anti-yes-man, change fence, design reference & logo craft).
+- **Evals**: `evals/` — 20 behavioral scenarios (gate stopping, anti-hallucination, classifier, secret sanitization, per-task human verification, anti-yes-man, change fence, design reference & logo craft).

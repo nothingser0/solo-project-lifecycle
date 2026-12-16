@@ -1,8 +1,8 @@
 ---
 name: solo-project-lifecycle
 description: Structured, gate-controlled SDLC framework for solo devs and lean teams, from idea to release. Use for new projects (MVP, SaaS, client work) that need phase structure, document templates, quality gates, and post-launch A/B test analysis. Do NOT use for one-off throwaway scripts, single-file bug fixes, or routine coding syntax questions.
-version: 0.1.4
-updated: 2026-12-08
+version: 0.1.7
+updated: 2026-12-16
 ---
 
 # Solo Project Lifecycle

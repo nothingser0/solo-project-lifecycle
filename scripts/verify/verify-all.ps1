@@ -1,8 +1,13 @@
 # ==============================================================================
 # verify-all.ps1 - Repository Integrity & Sanity Checker (PowerShell)
 # Validates PowerShell scripts syntax, module files, catalogs, case studies,
-# and code pattern files.
+# code pattern files, token budgets, Node integrity checks, and Bash checks.
 # ==============================================================================
+
+param(
+    [switch]$Full,
+    [switch]$SkipBashChecks
+)
 
 $ErrorActionPreference = "Continue"
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -183,6 +188,92 @@ if (Get-Command node -ErrorAction SilentlyContinue) {
         } else {
             Write-Host "  [FAIL] Credential/secret leak scanner detected issues" -ForegroundColor Red
             $errors++
+        }
+    }
+    if (Test-Path scripts/verify/verify-no-absolute-paths.js) {
+        $absRes = node scripts/verify/verify-no-absolute-paths.js 2>&1
+        if ($LASTEXITCODE -eq 0) {
+            Write-Host "  [OK] No leaked absolute paths in tracked files" -ForegroundColor Green
+        } else {
+            Write-Host "  [FAIL] Absolute paths detected in tracked files" -ForegroundColor Red
+            $errors++
+        }
+    }
+    if (Test-Path scripts/verify/verify-git-integrity.js) {
+        $gitIntRes = node scripts/verify/verify-git-integrity.js 2>&1
+        if ($LASTEXITCODE -eq 0) {
+            Write-Host "  [OK] All tracked text files valid UTF-8 with zero corruption" -ForegroundColor Green
+        } else {
+            Write-Host "  [FAIL] Corrupted tracked text file(s) detected (run: node scripts/verify/verify-git-integrity.js)" -ForegroundColor Red
+            $errors++
+        }
+    }
+    if (Test-Path scripts/evals/run-evals.js) {
+        $evalRes = node scripts/evals/run-evals.js --validate 2>&1
+        if ($LASTEXITCODE -eq 0) {
+            Write-Host "  [OK] Eval scenario catalog valid" -ForegroundColor Green
+        } else {
+            Write-Host "  [FAIL] Eval scenario catalog validation failed" -ForegroundColor Red
+            $errors++
+        }
+    }
+}
+
+# 7. Runbook Token Budget Check (<= ~4.5k tokens each, mirrors verify-all.sh)
+Write-Host ""
+Write-Host "7. Checking Runbook Token Budget (<=~4.5k each)..."
+$budgetLimit = 4500
+$budgetWarn = 0
+Get-ChildItem -Path "docs/modules" -Filter "*.md" | Where-Object { $_.Name -ne "README.md" } | ForEach-Object {
+    $tok = [math]::Floor($_.Length / 4)
+    if ($tok -gt $budgetLimit) {
+        Write-Host ("  [WARN] docs/modules/{0} ~{1} tokens (>{2}) -- move detail to docs/modules/deep-dives/" -f $_.Name, $tok, $budgetLimit) -ForegroundColor Yellow
+        $budgetWarn++
+    }
+}
+if ($budgetWarn -eq 0) {
+    Write-Host "  [OK] all runbooks within the ~4.5k token budget" -ForegroundColor Green
+} else {
+    Write-Host "  [WARN] $budgetWarn runbook(s) over budget (non-blocking)" -ForegroundColor Yellow
+}
+
+# 8. Bash-backed static & regression checks (via BashResolver)
+if (-not $SkipBashChecks) {
+    Write-Host ""
+    Write-Host "8. Checking Bash-backed static guards..."
+    $resolver = Join-Path $PSScriptRoot "..\gates\lib\BashResolver.ps1"
+    $bashExe = $null
+    if (Test-Path $resolver) {
+        . $resolver
+        $bashExe = Resolve-Bash
+    }
+    if (-not $bashExe) {
+        Write-Host "  [WARN] No usable bash found -- skipping bash-backed checks" -ForegroundColor Yellow
+    } else {
+        $bashChecks = @(
+            "scripts/verify/verify-scale-bands.sh",
+            "scripts/verify/verify-no-duplicate-functions.sh"
+        )
+        if ($Full) {
+            $bashChecks += @(
+                "scripts/verify/verify-template-lint.sh",
+                "scripts/verify/test-template-pairing.sh",
+                "scripts/verify/test-scaffold-per-scale.sh",
+                "scripts/verify/test-gate-regressions.sh",
+                "scripts/verify/test-gate-output.sh"
+            )
+        }
+        $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
+        foreach ($bc in $bashChecks) {
+            if (Test-Path $bc) {
+                $null = Invoke-Bash -Bash $bashExe -Script (Join-Path $repoRoot $bc) -WorkingDirectory $repoRoot 2>&1
+                if ($script:LastBashExitCode -eq 0) {
+                    Write-Host "  [OK] $bc" -ForegroundColor Green
+                } else {
+                    Write-Host "  [FAIL] $bc failed (exit $($script:LastBashExitCode))" -ForegroundColor Red
+                    $errors++
+                }
+            }
         }
     }
 }

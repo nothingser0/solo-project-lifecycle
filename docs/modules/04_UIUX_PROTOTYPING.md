@@ -46,93 +46,66 @@ STAGE 1: INSPIRATION, BRAND IDENTITY & DESIGN TOKENS
      Makro: URL, F-xx, SHELL-*, RBAC matrix & redirects; Meso: desktop/mobile nav, OVL-* overlays &
      user journeys; Mikro: URL query state, element triggers, breadcrumbs & unique <title>.
 0C   COMPONENT_REQUIREMENTS.md -- 3-tier inventory (primitives / composites / domain) at WCAG 2.2 AA:
-     verbatim porting of 4-6 benchmark signature organisms from notes.md §4 into §3.3; custom popover menu
-     instead of a raw native select; FormField inline error >=13px and >=4.5:1 with focus on first invalid
-     field (submit is never disabled while pristine); SubmitButton with debounce + spinner so a double click
-     cannot post twice; CurrencyInput uses inputmode="numeric"; tables reflow into stacked cards under 640px;
-     modal z-50, popover z-55 so it clears the modal, toast z-60 with error/offline toasts that stay until
-     dismissed; search + filter pills toolbar; EmptyState with an actionable CTA.
+     verbatim porting of 4-6 benchmark signature organisms from notes.md §4 into §3.3; custom `.select-popover`
+     (no raw `<select>`); FormField inline error >=13px & >=4.5:1 with first-invalid focus (submit never disabled
+     pristine); debounced SubmitButton; `inputmode="numeric"` for currency; <640px table-to-card reflow; z-50 modal /
+     z-55 popover / z-60 non-dismissing error/offline toast; search+filter toolbar; EmptyState with CTA.
 1    DESIGN.md at project root (./DESIGN.md) -- provenance log, layout shell tokens (--layout-shell: top-nav | sidebar),
-     5-line Direction (Product/Use/Character without "clean/modern/premium", see AI_DEFAULTS_REFERENCE.md),
-     type scale (16px mobile inputs, tabular-nums), semantic triad, 4px spacing, z-index, one icon set,
-     plus Accepted Waivers for deliberate brand choices.
-     STOP & END TURN (Checkpoint 1): Present the winning benchmark selection, locked layout shell
-     (--layout-shell: top-nav vs sidebar), and 4-6 signature organisms table to human. Halt turn; wait for confirmation.
+     5-line Direction (no "clean/modern/premium", see AI_DEFAULTS_REFERENCE.md), type scale (16px mobile inputs,
+     tabular-nums), semantic triad, 4px spacing, z-index, one icon set, and Accepted Waivers.
+     STOP & END TURN (Checkpoint 1): Present benchmark selection, locked layout shell, and 4-6 signature organisms
+     table to human; wait for confirmation.
 
 ================================================================================
 STAGE 2: ASSET STAGING & MASTER COMPONENTS SHOWCASE
 ================================================================================
 1A   MEDIA ASSET & ICON STAGING (Zero-Search Handoff to M06)
-     - 100% Royalty-Free License Gate: ALL fonts (SIL OFL/Apache/Fontshare ITF-FTL), images/video
-       (Unsplash/Pexels/CC0/owned), SVG icons (Lucide/Tabler/Heroicons/MIT/ISC), and music/audio SFX
-       (CC0/Mixkit/Web Audio) MUST be royalty-free for commercial use (match_fonts.py --list-sources).
-     - Unified SVG Icons: 1 cohesive SVG family matched to the locked Style Movement (1px sharp Swiss/Luxury, 2.5px Brutalist, or 1.75px Lucide). Zero emoji or stick-figure placeholders.
-     - Curated Domain Visuals: Stage real high-res photos or bespoke domain SVG plates/diagrams in assets/media/ (with aspect-ratio + object-fit). Blank boxes, text-only card walls, or initials/silhouette avatars are FORBIDDEN.
+     - 100% Royalty-Free License Gate: fonts (SIL OFL/Apache/Fontshare ITF-FTL), media (Unsplash/Pexels/CC0/owned),
+       1 cohesive SVG icon family (Lucide/Tabler/Heroicons), and audio (CC0/Mixkit/Web Audio) must permit commercial use
+       (match_fonts.py --list-sources). Zero emoji or stick-figure placeholders.
+     - Curated Domain Visuals: real photos or bespoke SVG plates in assets/media/ (aspect-ratio + object-fit). Blank
+       boxes, text-only card walls, or monochrome initial avatars are FORBIDDEN.
 1B   REUSABLE COMPONENT SHOWCASE (Component-by-Component Build & 100% ACC Mandate)
-     Scaffold docs/design/components/index.html (or modular cmp-xx files) linked to shared styles.css
-     and app.js. Build strictly COMPONENT-BY-COMPONENT matching CMP-01..CMP-NN in COMPONENT_REQUIREMENTS.md:
-     (1) §3.1 Primitives -> (2) §3.2 Composites -> (3) §3.3 Benchmark Organisms. Never bulk dump.
-     Primitive Composition Lock: before building CMP-10..CMP-NN, re-read styles.css and CMP-01..09.
-     Composites/Organisms MUST compose CMP-01..09 classes verbatim (.btn .btn-*, .input, .textarea,
-     .select-popover, .badge); zero ad-hoc button colors/paddings or custom input/select fills.
-     Any new variant must be added to and ACC'd in CMP-01..09 first.
-     Re-inspect docs/design/inspiration/ per component for exact shadows, radius, padding, states.
-     Showcase interactive & validation states: inline field Error state, destructive confirm modal +
-     undo toast (where applicable), and mobile-safe modals/popovers (max-height: 90dvh; overflow-y: auto).
-     Render 100% of CMPs; STOP & END TURN per component/tier batch for ACC before screen assembly.
+     Build docs/design/components/index.html (linked to shared styles.css + app.js) strictly COMPONENT-BY-COMPONENT
+     matching CMP-01..NN: (1) §3.1 Primitives -> (2) §3.2 Composites -> (3) §3.3 Benchmark Organisms. Never bulk dump.
+     Primitive Composition Lock: CMP-10..NN MUST compose CMP-01..09 classes verbatim (.btn .btn-*, .input, .textarea,
+     .select-popover, .badge); zero ad-hoc button/input overrides (add & ACC new variants in CMP-01..09 first).
+     Re-inspect inspiration/ per component; render inline field Error, confirm modal + undo toast, mobile-safe
+     modals (max-height: 90dvh; overflow-y: auto). STOP & END TURN per tier/batch for ACC before screens.
 1C   STATE COPY & INITIAL DESIGN SPEC (Lock Copy & Anatomy BEFORE Screen Assembly)
-     Author docs/specs/STATE_COPY.md (from STATE_COPY_TEMPLATE.md) and draft Screen Section Anatomy +
-     5-state matrix in docs/specs/DESIGN_SPEC.md BEFORE building HTML screens: define first-use /
-     user-cleared / no-results empty states, layered error copy + retry, success copy, destructive
-     confirm/undo policy, and mobile scroll-padding-bottom >=96px up front so Step 2 builds from locked copy.
+     Author docs/specs/STATE_COPY.md (first-use / user-cleared / no-results empty states, layered error+retry, success,
+     confirm/undo policy) and draft Screen Section Anatomy + 5-state matrix in DESIGN_SPEC.md (mobile
+     scroll-padding-bottom >=96px) BEFORE building HTML screens.
 
 ================================================================================
 STAGE 3: HIGH-FIDELITY SCREEN ASSEMBLY & WIREFLOW SCENARIOS
 ================================================================================
-2    HIGH-FIDELITY PROTOTYPE SCREENS (Calibrated by Delivery & Scale — Max 1–2 Screens/Turn)
-     Solo SaaS / Small / Internal: prototype ONLY the 2–4 Key/Signature Screens (Landing/Auth + Core Workspace) so M06 Backend/DB gets full focus; secondary CRUD routes are built directly in M06 from Component Showcase.
-     Client (Medium / Large): prototype all unique/primary SITEMAP screens so Design Freeze protects against late UAT rework — still strictly at max 1–2 screens per turn (NEVER bulk dump).
-     Link docs/design/shared/css/styles.css and shared/js/app.js. Copy markup directly from
-     the pre-approved master components in docs/design/components/index.html (zero ad-hoc layout invention or inline `<style>`).
-     Layout Parity & Creative Lock: lock style (`WEB_STYLE_MOVEMENTS_ATLAS.md`), tokens (`design-picker.js`), and screen layout (`UI_LAYOUT_RECIPES.md`) before writing HTML.
-     HARD CAP — Max 1–2 screens per turn (NEVER dump all screens at once, even within 1 role): build 1–2 screens, run `uiux_audit.py`, STOP & END TURN for human ACC before the next 1–2 screens.
-     Mandatory Component Reuse: every screen MUST reuse `CMP-01..NN` classes from `docs/design/components/index.html` & `shared/css/styles.css` verbatim — never invent inline buttons/inputs/cards.
-     High-fidelity ONLY: M04 never produces low-fidelity sketches or gray wireframe drafts.
-     Every screen embeds its staged real photos, circular photo avatars, Lucide SVG icons, and authentic
-     domain data (strictly zero "Lorem ipsum", "John Doe", "Jane Doe", or "example.com").
-     Visual DNA: CSS Grid timelines; 60-30-10 tinted palette from DESIGN.md (zero zinc/rainbow cards);
-     imported webfonts (zero bare Inter/Segoe fallback); non-cloned spatial layout + textured/layered
-     backdrop; <=1 primary action per card; real media with aspect-ratio; style-matched SVG icons &
-     portrait avatars; tokens/radius/shadow/motion locked to DESIGN.md §0.1; zero meta-UI copy,
-     alert/confirm/prompt, SCR-/REQ-/M06-/FSD- codes, or href="#" dead links.
-     Interactive prototype & ergonomics: primary screens MUST implement Step 1C copy/anatomy, working
-     [data-state-trigger] toggles (Default / Loading / Empty / Error / Success), real interactive
-     micro-flows in app.js (pristine submit triggers inline error + first-invalid focus, delete opens
-     confirm modal/undo toast, and [data-theme] toggle if dual-theme), working <768px drawer/bottom-tab
-     nav, and zero horizontal overflow (scrollWidth <= innerWidth at 375px). Include valid HTML/a11y
-     basics enforced by gate (<html lang>, charset, unique <title> per screen, resolving rel="icon",
-     img alt, label[for], no unguarded min-width:0). Render data visualizations with structured SVG/CSS
-     charts + readable axes and non-color indicators (never fake PNGs/empty boxes), and locale-consistent
-     numbers/dates/currency (tabular-nums).
-     Shared CSS/JS linkage; zero style drift. M06 ports approved screens as-is without inventing layouts.
-2.5  WIREFLOW INTERACTION RUNBOOKS -- docs/specs/wireflows/SCENARIOS_WFxx.md per wireflow screen.
-     (NOTE: Wireflows are behavioral test runbooks, NOT wireframe drawings): baseline fixture,
-     happy path, sad path (inline validation errors), domain exceptions (offline/timeout/zero results),
-     and RBAC error handling. Sunny-day-only wireflows are PROHIBITED.
+2    HIGH-FIDELITY PROTOTYPE SCREENS (Max 1–2 Screens/Turn; Never Bulk Dump)
+     - Scope: Solo SaaS/Small/Internal = 2–4 Key/Signature Screens (CRUD routes built in M06 from Showcase);
+       Client (Medium/Large) = all unique/primary SITEMAP screens so Design Freeze prevents late UAT rework.
+     - Lock style (WEB_STYLE_MOVEMENTS_ATLAS.md), tokens (design-picker.js), and layout (UI_LAYOUT_RECIPES.md) first.
+     - Build 1–2 screens in docs/design/screens/<role>/ (no runtime role switcher), linked to shared/css/styles.css
+       and shared/js/app.js, reusing CMP-01..NN classes verbatim -> run uiux_audit.py -> STOP & END TURN for ACC.
+     - High-fidelity & Visual DNA: zero gray wireframes, placeholder slop (Lorem ipsum, John/Jane Doe, example.com),
+       alert/confirm/prompt, SCR-/REQ-/M06-/FSD- leaks, or dead href="#". Use CSS Grid timelines, 60-30-10 tinted
+       palette, imported webfonts, real media + circular portrait avatars, <=1 primary action/card, structured SVG/CSS
+       charts, and locale-consistent numbers (tabular-nums).
+     - Interactive & A11y basics: [data-state-trigger] 5-state toggles, working app.js micro-flows (pristine submit ->
+       inline error + focus; delete -> confirm modal/undo toast; [data-theme] toggle if dual-theme), <768px mobile
+       nav with zero horizontal overflow at 375px, <html lang>, charset, unique <title>, resolving rel="icon",
+       img alt, label[for], and no unguarded min-width:0.
+2.5  WIREFLOW INTERACTION RUNBOOKS -- docs/specs/wireflows/SCENARIOS_WFxx.md per wireflow screen (behavioral test
+     runbooks, NOT drawings): baseline fixture, happy path, sad path (inline validation), domain exceptions
+     (offline/timeout/zero results), and RBAC errors. Sunny-day-only wireflows are PROHIBITED.
 
 ================================================================================
 STAGE 4: STATE COVERAGE, AUDIT & DESIGN FREEZE
 ================================================================================
-3    DESIGN_SPEC.md & STATE_COPY.md Reconciliation: sync any new sad-path states, edge cases, or microcopy
-     discovered during Steps 2-2.5 back into DESIGN_SPEC.md and STATE_COPY.md before freeze.
-4    Run uiux_audit.py on docs/design/components/ (primitive compliance, zero ad-hoc style drift)
-     and docs/design/screens/ --fix (Windows uiux-audit.ps1 -Fix): uniformity, motion, zero emoji,
-     cross-screen parity, shared stylesheet and viewport links.
-5    Walkthrough + Browser Interactive QA + Design Freeze: inspect in browser at 1440px desktop & 375px
-     mobile (verify loaded webfonts instead of system fallback, keyboard Tab/Shift+Tab/Enter/Space/Esc,
-     and both light & dark themes if defined in DESIGN.md §1.1-1.2); score five Visual Review dimensions
-     0-2 in DESIGN_SPEC.md side-by-side against the reference, human signs. No M05/M06 before sign-off.
-     Conversion flows (landing, signup, paywall) also review offer clarity, friction, trust, hesitation.
+3    DESIGN_SPEC.md & STATE_COPY.md Reconciliation: sync sad-path states, edge cases, and copy back before freeze.
+4    Run uiux_audit.py on docs/design/components/ and docs/design/screens/ --fix (Windows: uiux-audit.ps1 -Fix).
+5    Walkthrough + Browser Interactive QA + Design Freeze: inspect at 1440px & 375px (loaded webfonts, Tab/Shift+Tab/
+     Enter/Space/Esc, light & dark themes if defined); score 5 Visual Review dimensions 0-2 in DESIGN_SPEC.md; human
+     signs. Conversion flows (landing/signup/paywall) also review offer clarity, friction, trust, hesitation.
 
 OUTPUT: 7 artifacts + staged assets + component showcase + high-fidelity screens + wireflow runbooks -> M05
 ```
@@ -147,14 +120,11 @@ above is ambiguous.
 3. Full 5-state matrix only for 1–3 main data screens; secondary screens need default state only (`components/index.html` & `wireflows/` optional/recommended).
 4. All 7 spec/design artifacts still required, proportional and concise (1–2 pages per document).
 
-**Step 0C validation rules**: nomenclature parity (100% names in mapping exist in inventory) · Anti-Disabled Pristine (submit never disabled pristine; click triggers validation + autofocus) · Non-dismissing error/offline toasts · `inputmode="numeric"` for currency, never `type="number"` · Modal/popover layers preserve access to nested controls · Error text ≥13px, ≥4.5:1 · **Mobile Table Card Reflow**: Data tables on viewports `<640px` MUST reflow into stacked key-value cards (never unconstrained horizontal scroll that hides action buttons) · **Keyboard Access**: Never remove focus indication without a visible replacement; verify all actions by keyboard.
-
-**Step 0.5 acceptance (gate-enforced, every scale)**: `docs/design/inspiration/` contains ≥1 file that is not `notes.md`/`README.md`/`NOTES_TEMPLATE.md`/dotfile, and `notes.md` cites a filename that actually exists in that folder. `validate-gate.sh M04` fails without both; M06 re-checks it for projects that started before this rule existed.
+**Step 0C & 0.5 gates**: Step 0C requires 100% nomenclature parity, Anti-Disabled Pristine, keyboard-verified focus, and `<640px` table-to-card reflow. Step 0.5 requires `docs/design/inspiration/` to hold ≥1 human-supplied file cited by `notes.md` (`validate-gate.sh M04` and `M06` enforce this).
 
 ## 2. Outputs
-`docs/specs/LOGO_DESIGN_BRIEF.md` · `docs/specs/SITEMAP.md` · `docs/specs/COMPONENT_REQUIREMENTS.md` · `docs/design/inspiration/notes.md` · `./DESIGN.md` · `docs/specs/DESIGN_SPEC.md` · `docs/specs/STATE_COPY.md` — plus `docs/design/brand/` (`logo.svg`, `favicon.svg`, `logo-horizontal.svg`, `logo-dark.svg`), `assets/media/`, reusable component showcase in `docs/design/components/index.html` (verified and ACC'd by human first), wireflow interaction runbooks in `docs/specs/wireflows/` (`SCENARIOS_WF01.md`..`SCENARIOS_WFNN.md`), and interactive prototype screens in dedicated role subfolders `docs/design/screens/<role>/` (sharing `docs/design/shared/css/styles.css` and `docs/design/shared/js/app.js`).
-Location rules: `DESIGN_SPEC.md` MUST be in `docs/specs/` (root placement forbidden). DESIGN.md + DESIGN_SPEC.md mandatory regardless of prototype choice.
-Viewport Precedence: apply [`patterns/ui/RESPONSIVE_DESIGN_PRIORITY_PATTERN.md`](../../patterns/ui/RESPONSIVE_DESIGN_PRIORITY_PATTERN.md) — Mobile-First is default for consumer/SaaS/portals; Desktop-First permitted only for dense ERP/canvas tools with mobile card reflow.
+7 artifacts (`LOGO_DESIGN_BRIEF.md`, `SITEMAP.md`, `COMPONENT_REQUIREMENTS.md`, `inspiration/notes.md`, `./DESIGN.md`, `docs/specs/DESIGN_SPEC.md` [never root], `STATE_COPY.md`), vector SVGs in `docs/design/brand/`, `assets/media/`, interactive `docs/design/components/index.html`, `docs/specs/wireflows/SCENARIOS_WFxx.md`, and `docs/design/screens/<role>/` sharing `shared/css/styles.css` + `shared/js/app.js`.
+Viewport Precedence: apply [`patterns/ui/RESPONSIVE_DESIGN_PRIORITY_PATTERN.md`](../../patterns/ui/RESPONSIVE_DESIGN_PRIORITY_PATTERN.md) (Mobile-First default; Desktop-First only for dense ERP/canvas tools with mobile card reflow).
 
 ## 3. Gate Exit Criteria [GATE] — BLOCKING
 

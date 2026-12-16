@@ -66,6 +66,32 @@ Write-Host "-----------------------------------------------------------"
 git checkout $Base
 git checkout -B $ReleaseBranch
 
+# 1b. Sync SKILL.md frontmatter version & updated date on release branch
+$SkillVersion = $Version -replace '^v', ''
+$Today = (Get-Date).ToString("yyyy-MM-dd")
+if (Test-Path "SKILL.md") {
+    $rawSkill = [System.IO.File]::ReadAllText((Resolve-Path "SKILL.md"), [System.Text.Encoding]::UTF8)
+    $updatedSkill = [regex]::Replace(
+        $rawSkill,
+        '(?s)^---\r?\n(.*?)\r?\n---',
+        {
+            param($m)
+            $fm = $m.Groups[1].Value
+            $fm = [regex]::Replace($fm, '(?m)^version:.*$', "version: $SkillVersion")
+            $fm = [regex]::Replace($fm, '(?m)^updated:.*$', "updated: $Today")
+            $nl = if ($m.Value.Contains("`r`n")) { "`r`n" } else { "`n" }
+            return "---$nl$fm$nl---"
+        },
+        1
+    )
+    if ($updatedSkill -ne $rawSkill) {
+        [System.IO.File]::WriteAllText((Resolve-Path "SKILL.md"), $updatedSkill, (New-Object System.Text.UTF8Encoding($false)))
+        git add SKILL.md
+        git commit -m "chore(release): sync SKILL.md version to $SkillVersion"
+        Write-Host "  synced SKILL.md -> version: $SkillVersion, updated: $Today"
+    }
+}
+
 # 2. Strip excluded paths ON THE RELEASE BRANCH (so the target history stays clean)
 $stripped = 0
 foreach ($path in $excludes) {

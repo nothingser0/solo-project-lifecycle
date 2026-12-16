@@ -25,39 +25,34 @@ $warnings = @()
 $isRawTemplate = ($File -match "templates[\\/]" -or $File -match "_TEMPLATE")
 if ($isRawTemplate) {
     $placeholders = @(
-        "\[FILL.*?\]",
-        "\[TODO:.*?\]",
-        "\[REPLACE_ME_TEST.*?\]",
+        "\[FILL[^\]]*\]",
         "PLACEHOLDER",
-        "FIXME",
+        "TODO:",
+        "FIXME:",
+        "XXX:",
         "<INSERT",
         "<DESCRIBE",
         "<LIST"
     )
 } else {
     $placeholders = @(
-        "\[YOUR_.*?\]",
-        "\[FILL.*?\]",
-        "\[TODO.*?\]",
-        "\[REPLACE.*?\]",
-        "\[Nama.*?\]",
-        "\[isi.*?\]",
-        "\[Client.*?\]",
-        "\[Your.*?\]",
-        "xxx",
-        "yyy",
-        "zzz"
+        "\[(FILL|Nama|isi|Your|Client|Company|Project|YYYY|Amount|[0-9]+%|[XYZ])[^\]]*\]",
+        "PLACEHOLDER",
+        "TODO:",
+        "FIXME:",
+        "XXX:",
+        "<INSERT",
+        "<DESCRIBE",
+        "<LIST"
     )
 }
 
 $scanContent = $content -replace '`[^`]*`', ''  # inline-code spans are documentation, not placeholders
 
 foreach ($pattern in $placeholders) {
-    if ($scanContent -match $pattern) {
-        $matches = [regex]::Matches($scanContent, $pattern)
-        foreach ($match in $matches) {
-            $issues += "Placeholder not replaced: $($match.Value)"
-        }
+    $matches = [regex]::Matches($scanContent, $pattern)
+    foreach ($match in $matches) {
+        $issues += "Placeholder not replaced: $($match.Value)"
     }
 }
 
