@@ -1624,6 +1624,10 @@
       "cataloged": true
     },
     {
+      "path": "templates/04-dev-execution/fastapi/ENV_EXAMPLE.md",
+      "cataloged": true
+    },
+    {
       "path": "templates/04-dev-execution/flutter/AGENTS.md",
       "cataloged": true
     },
@@ -1761,6 +1765,10 @@
     },
     {
       "path": "templates/04-dev-execution/sveltekit/CONVENTIONS.md",
+      "cataloged": true
+    },
+    {
+      "path": "templates/04-dev-execution/sveltekit/ENV_EXAMPLE.md",
       "cataloged": true
     },
     {

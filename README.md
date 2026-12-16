@@ -76,7 +76,7 @@ sequenceDiagram
 
 ## 🎯 5W + 1H Quick Overview
 
-* **WHAT**: An agent-agnostic SDLC framework consisting of **14 Lifecycle Modules (`M00`–`M13`)**, **Enterprise Series (`A00`–`A04`)**, **150+ operational templates**, and deterministic **CLI gate scripts**.
+* **WHAT**: An agent-agnostic SDLC framework consisting of **14 Lifecycle Modules (`M00`–`M13`)**, **Enterprise Series (`A00`–`A04`)**, **150+ operational templates**, **20 behavioral evals**, and deterministic **CLI gate scripts** (including `--json` / `-Json` machine output).
 * **WHY**: To transform autonomous AI coding assistants from raw snippet generators into disciplined, senior-grade engineering partners that adhere to locked scopes, contracts, and quality standards.
 * **WHO**: Solo developers, technical founders, indie hackers, and freelance software houses who need enterprise-level execution without hiring a 10-person agency.
 * **WHEN**: Use for real products—commercial SaaS, client deliverables, MVPs, and production systems. *(Do not use for throwaway 1-file scripts or simple syntax lookups).*
@@ -148,13 +148,19 @@ The framework calibrates governance overhead based on project complexity:
 ## 💻 CLI & Gate Validator Tooling
 
 ```bash
-# 1. Scaffolding a structured project directory
+# 1. Interactive Intake Gate onboarding wizard (classifies scale & scaffolds project)
+node scripts/scaffold/init-wizard.js ~/projects/my-saas
+
+# 2. Or scaffold directly for a chosen scale
 ./scripts/scaffold/init-project.sh ~/projects/my-saas medium
 
-# 2. Decomposing FSD & Sitemap specs into 1-to-1 executable TODO tasks
+# 3. Query the 300-item design catalog (palettes, fonts, benchmarks) & export CSS tokens
+node scripts/design/design-picker.js --domain saas --mode dark
+
+# 4. Decompose FSD & Sitemap specs into 1-to-1 executable TODO tasks
 ./scripts/scaffold/generate-todo.sh TODO.md
 
-# 3. Deterministic Gate Validation (Windows PowerShell or Bash)
+# 5. Deterministic Gate Validation (Windows PowerShell or Bash; supports --json / -Json)
 powershell -File ./scripts/gates/validate-gate.ps1 M05
 # Output:
 #   🔍 Validating Gate: M05 (Architecture & Specs)
@@ -162,6 +168,9 @@ powershell -File ./scripts/gates/validate-gate.ps1 M05
 #   ✅ Entity model relationships verified
 #   ============================================================
 #   ✅ Gate validation PASSED (Exit code: 0)
+
+# 6. Validate agent behavioral evals & context budget
+python scripts/evals/run-evals.py --validate
 ```
 
 ---
