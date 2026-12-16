@@ -21,12 +21,16 @@ cp "$ROOT_DIR/README.md" "$DIST_PACKAGE/"
  
 # Copy core skill directories
 # (docs/INDEX.json rides along with the docs/ copy below — verify-all.sh checks it in-package)
-for dir in docs templates patterns references scripts case-studies evals archive; do
+for dir in docs templates patterns references scripts case-studies evals; do
     if [ -d "$ROOT_DIR/$dir" ]; then
         echo "Copying $dir/..."
         cp -r "$ROOT_DIR/$dir" "$DIST_PACKAGE/"
     fi
 done
+
+# Strip Python bytecode caches from packaged scripts
+find "$DIST_PACKAGE" -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
+find "$DIST_PACKAGE" -type f \( -name "*.pyc" -o -name "*.pyo" \) -delete 2>/dev/null || true
 
 # Build ZIP archive if zip utility is available
 if command -v zip >/dev/null 2>&1; then

@@ -43,6 +43,8 @@ const CATALOGS = [
   'references/README.md',
   'patterns/README.md',
   'docs/modules/README.md',
+  'docs/README.md',
+  'evals/README.md',
 ];
 
 const SKIP = new Set(['.git', 'node_modules', 'dist', '.gitkeep']);
@@ -65,6 +67,7 @@ function walk(dir, acc = []) {
  */
 function parseCatalogs() {
   const cataloged = new Set();
+  const catalogedDirs = [];
   const moduleMap = {};
   for (const cat of CATALOGS) {
     const abs = path.join(ROOT, cat);
@@ -74,14 +77,21 @@ function parseCatalogs() {
     for (const line of lines) {
       // Links resolve relative to the catalog's directory.
       for (const m of line.matchAll(/\]\(\.?\/?([^)#\s]+)\)/g)) {
-        const file = path.normalize(path.join(catDir, m[1])).split(path.sep).join('/');
+        const rawTarget = m[1];
+        const file = path.normalize(path.join(catDir, rawTarget)).split(path.sep).join('/');
+        if (rawTarget.endsWith('/')) catalogedDirs.push(file.endsWith('/') ? file : `${file}/`);
         cataloged.add(file);
         cataloged.add(path.basename(file));
       }
-      // Bare `name.md` tokens (tree blocks, prose) — match by basename only.
-      for (const m of line.matchAll(/(`[\w./-]+(?:\.md|\.example)`)|\b([\w./-]+\.md)\b/g)) {
-        const token = (m[1] || m[2] || '').replace(/[`]/g, '');
-        cataloged.add(token.replace(/^\.\//, ''));
+      // Bare `name.ext` or `dir/` tokens in backticks / tree blocks.
+      for (const m of line.matchAll(/(`[\w./-]+(?:\.(?:md|example|yml|yaml|toml|mjs|sh|ps1|json|html|css|js)|\/)`)|\b([\w./-]+\.md)\b/g)) {
+        const token = (m[1] || m[2] || '').replace(/[`]/g, '').replace(/^\.\//, '');
+        if (token.endsWith('/')) {
+          const dirPrefix = path.normalize(path.join(catDir, token)).split(path.sep).join('/');
+          catalogedDirs.push(dirPrefix.endsWith('/') ? dirPrefix : `${dirPrefix}/`);
+          continue;
+        }
+        cataloged.add(token);
         cataloged.add(path.basename(token));
       }
       for (const m of line.matchAll(/([\w./-]+\.md)/g)) {
@@ -100,11 +110,11 @@ function parseCatalogs() {
   }
   const modules = {};
   for (const [k, v] of Object.entries(moduleMap)) modules[k] = [...v].sort();
-  return { cataloged, modules };
+  return { cataloged, catalogedDirs, modules };
 }
 
 function buildManifest() {
-  const { cataloged, modules } = parseCatalogs();
+  const { cataloged, catalogedDirs, modules } = parseCatalogs();
   const files = [];
   for (const dir of TRACKED_DIRS) files.push(...walk(path.join(ROOT, dir)));
   for (const f of TRACKED_ROOT_DOCS) if (fs.existsSync(path.join(ROOT, f))) files.push(f);
@@ -113,7 +123,11 @@ function buildManifest() {
     generated: 'scripts/verify/index-manifest.js',
     note: 'Machine-readable index. `cataloged: false` means no catalog README mentions the file (potential orphan).',
     files: files.map((f) => {
-      const entry = { path: f, cataloged: cataloged.has(f) || cataloged.has(path.basename(f)) };
+      const isCataloged =
+        cataloged.has(f) ||
+        cataloged.has(path.basename(f)) ||
+        catalogedDirs.some((d) => f.startsWith(d));
+      const entry = { path: f, cataloged: isCataloged };
       const mods = modules[f];
       if (mods) entry.modules = mods;
       return entry;

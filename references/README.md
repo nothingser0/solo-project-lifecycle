@@ -15,14 +15,14 @@ references/
 ├── playbooks/           (2 files)  - AI-assisted development, scale workflows
 ├── architecture/        (4 files)  - BOTEC sizing, quality attributes & risk, senior-architect assessment, production reality checklist (111 items)
 ├── ba/                  (2 files)  - Use case specification craft, requirements traceability & RTM
-├── design/              (10 files) - Style Movements Atlas (70+ web styles), Font Pairing Guide, AI writing tells, content quality, motion, logo craft, design-to-code fidelity
+├── design/              (15 files) - Style Movements Atlas (70+ web styles), Font Pairing Guide, AI writing tells, content quality, motion, logo craft, design-to-code fidelity, design catalog
 ├── growth/              (2 files)  - Product growth patterns
 ├── pm/                 (14 files)  - Prioritization, analytics, communication, testing, tooling, stakeholder decoding, Kanban card craft, A/B test analysis
 ├── pre-sales/           (3 files)  - Discovery call checklists, proposals, quotation templates
 ├── solo/                (4 files)  - Solo developer architecture, patterns, standards, UI/UX
 ├── process/             (1 file)   - Anti-yes-man critical pushback rule
-├── stacks/              (6 files)  - Decision metrics, 2026 support matrix & anti-overkill, quickstarts
-└── technical/          (12 files)  - Deep research, design systems, APM, compliance, animation, hydration policy, tooling comparison
+├── stacks/              (9 files)  - Decision metrics, 2026 support matrix & anti-overkill, quickstarts
+└── technical/          (13 files)  - Deep research, design systems, APM, compliance, animation, hydration policy, tooling comparison, evidence manifest guide
 ```
 
 ---
@@ -69,6 +69,11 @@ references/
 | [`PM_USER_TESTING_GUIDE.md`](./pm/PM_USER_TESTING_GUIDE.md) | User testing facilitation scripts, usability test plans, SUS scoring calculation | Module 04 |
 | [`INDUSTRY_TOOLS_ADAPTER.md`](./pm/INDUSTRY_TOOLS_ADAPTER.md) | Integration bridge for Notion databases, Linear/Jira CSV import, and remote Figma MCP | Module 01, 04 |
 | [`KANBAN_CARD_CRAFT_GUIDE.md`](./pm/KANBAN_CARD_CRAFT_GUIDE.md) | Reusable standard for Solo Kanban & Jira optimization: Workflow & WIP limits, field automation (Assignee/Labels/Due date), punchy scannable card structure, work-type examples | Module 02, 06 |
+| [`EPIC_BREAKDOWN_PATTERNS.md`](./pm/EPIC_BREAKDOWN_PATTERNS.md) | Vertical slicing & epic decomposition patterns (SPIDR, workflow steps, data variations) | Module 02, 06 |
+| [`FEATURE_FINANCIAL_INVESTMENT_FRAMEWORK.md`](./pm/FEATURE_FINANCIAL_INVESTMENT_FRAMEWORK.md) | ROI, payback period, and build-vs-buy financial evaluation for proposed features | Module 01, 13 |
+| [`PRODUCT_SUNSET_AND_EOL_GUIDE.md`](./pm/PRODUCT_SUNSET_AND_EOL_GUIDE.md) | Graceful deprecation, customer migration, and end-of-life communication protocol | Module 13 |
+| [`PROOF_OF_LIFE_PROBE_GUIDE.md`](./pm/PROOF_OF_LIFE_PROBE_GUIDE.md) | Live smoke & proof-of-life probes for validating running services without fake mocks | Module 06, 07 |
+| [`STAKEHOLDER_REQUEST_DECODING_PLAYBOOK.md`](./pm/STAKEHOLDER_REQUEST_DECODING_PLAYBOOK.md) | Translating vague stakeholder feature asks into underlying jobs, constraints, and scope options | Module 02 |
 
 ---
 
@@ -125,6 +130,7 @@ references/
 | [`MOBILE_ARCHITECTURE_GUIDE.md`](./technical/MOBILE_ARCHITECTURE_GUIDE.md) | Mobile viewport responsiveness, touch ergonomics, PWA configuration, cross-platform layouts | Module 04 |
 | [`UI_COMPONENT_ANIMATION_LIBRARY.md`](./technical/UI_COMPONENT_ANIMATION_LIBRARY.md) | Production micro-interaction animation patterns, Framer Motion/CSS transitions | Module 04 |
 | [`SEO_PERFORMANCE_CHECKLIST.md`](./technical/SEO_PERFORMANCE_CHECKLIST.md) | Pre-launch SEO metadata, OpenGraph, robots/sitemap, and Core Web Vitals checklist | Module 07, 10 |
+| [`EVIDENCE_MANIFEST_GUIDE.md`](./technical/EVIDENCE_MANIFEST_GUIDE.md) | Verifiable completion evidence manifests (`check_evidence.py`) and anti-stub rules | Module 06, 07 |
 
 ---
 
@@ -137,6 +143,29 @@ references/
 | [`AI_DEFAULTS_REFERENCE.md`](./design/AI_DEFAULTS_REFERENCE.md) | Measured model defaults, calm-white slop checks, mobile-native tells, fix-cost ladder | Module 04, 06 |
 | [`COLOR_PALETTE_ATLAS.md`](./design/COLOR_PALETTE_ATLAS.md) | 8 domain light/dark color systems with WCAG AA/AAA contrast ratios and CSS variables | Module 04 |
 | [`UI_LAYOUT_RECIPES.md`](./design/UI_LAYOUT_RECIPES.md) | Concrete layout blueprints (SaaS Landing, Dashboard Shell, Dense Table, QRIS Checkout, Auth) | Module 04 |
-| [`catalog/`](./design/catalog/palettes.json) | 300-item structured design catalog (`palettes.json`, `fonts.json`, `websites.json`), queried via `scripts/design/design-picker.js` | Module 04 |
+| [`AI_WRITING_TELLS.md`](./design/AI_WRITING_TELLS.md) | AI copywriting anti-slop tells and natural editorial rewriting rules | Module 04, 06 |
+| [`BRAND_VOICE_GUIDE.md`](./design/BRAND_VOICE_GUIDE.md) | Tone-of-voice matrix, brand lexicon, and microcopy calibration | Module 04 |
+| [`CONTENT_QUALITY_SCORECARD.md`](./design/CONTENT_QUALITY_SCORECARD.md) | Scoring rubric for landing/UI copy clarity, specificity, and conversion readiness | Module 04, 13 |
+| [`DESIGN_TO_CODE_FIDELITY_GUIDE.md`](./design/DESIGN_TO_CODE_FIDELITY_GUIDE.md) | Pixel/token parity checklist and `compare_png.py` visual diff protocol | Module 04, 06 |
+| [`LOGO_DESIGN_CRAFT_GUIDE.md`](./design/LOGO_DESIGN_CRAFT_GUIDE.md) | Vector mark geometry, outline conversion, optical balance, and `svg_audit.py` standards | Module 04 |
+| [`MOTION_PERSONALITY_GUIDE.md`](./design/MOTION_PERSONALITY_GUIDE.md) | Movement-aligned easing, duration budgets, and tactile interaction personality | Module 04 |
+| [`UI_MOTION_GUIDELINES.md`](./design/UI_MOTION_GUIDELINES.md) | Functional motion grammar, `prefers-reduced-motion`, and GPU-composited transitions | Module 04, 06 |
+| [`catalog/`](./design/catalog/palettes.json) | 300-item structured design catalog ([`palettes.json`](./design/catalog/palettes.json), [`fonts.json`](./design/catalog/fonts.json), [`websites.json`](./design/catalog/websites.json)), queried via `scripts/design/design-picker.js` | Module 04 |
+
+---
+
+## 10. Architecture, BA, Growth & Process (`references/architecture/`, `ba/`, `growth/`, `process/`)
+
+| File | Purpose | Referenced In |
+|---|---|---|
+| [`BACK_OF_THE_ENVELOPE_CAPACITY_PLAYBOOK.md`](./architecture/BACK_OF_THE_ENVELOPE_CAPACITY_PLAYBOOK.md) | QPS, storage, bandwidth, and latency sizing calculations | Module 05 |
+| [`PRODUCTION_DISTRIBUTED_SYSTEMS_CHECKLIST.md`](./architecture/PRODUCTION_DISTRIBUTED_SYSTEMS_CHECKLIST.md) | 111 distributed production realities, CAP trade-offs, and failure modes | Module 05, 07 |
+| [`QUALITY_ATTRIBUTES_AND_RISK_FRAMEWORK.md`](./architecture/QUALITY_ATTRIBUTES_AND_RISK_FRAMEWORK.md) | ISO-style quality scenarios (availability, latency, security, maintainability) | Module 05 |
+| [`SENIOR_ARCHITECT_ASSESSMENT_PLAYBOOK.md`](./architecture/SENIOR_ARCHITECT_ASSESSMENT_PLAYBOOK.md) | Structured architecture review, coupling/boundary audit, and risk sign-off | Module 05 |
+| [`REQUIREMENTS_TRACEABILITY_AND_RTM_GUIDE.md`](./ba/REQUIREMENTS_TRACEABILITY_AND_RTM_GUIDE.md) | End-to-end Requirements Traceability Matrix (Scope → PRD → FSD → TODO → UAT) | Module 02, 05 |
+| [`USE_CASE_SPECIFICATION_CRAFT_GUIDE.md`](./ba/USE_CASE_SPECIFICATION_CRAFT_GUIDE.md) | Preconditions, main flow, alternate/exception paths, and postconditions craft | Module 02 |
+| [`BEHAVIORAL_PSYCHOLOGY_FRAMEWORK.md`](./growth/BEHAVIORAL_PSYCHOLOGY_FRAMEWORK.md) | Ethical habit loops, onboarding friction removal, and activation triggers | Module 13 |
+| [`ENGINEERING_AS_MARKETING_PLAYBOOK.md`](./growth/ENGINEERING_AS_MARKETING_PLAYBOOK.md) | Free micro-tools, calculators, and interactive lead magnets for SaaS growth | Module 00, 13 |
+| [`ANTI_YES_MAN.md`](./process/ANTI_YES_MAN.md) | Mandatory critical pushback protocol against scope creep and over-engineering | Module 00–13 |
 
 

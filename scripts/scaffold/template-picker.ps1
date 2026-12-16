@@ -137,10 +137,12 @@ function Show-DesignMenu {
     Write-Host "  3. DESIGN_SYSTEM_AUDIT (Visual inconsistency audit)"
     Write-Host "  4. DESIGN_TOKENS_SPEC (Primitive + semantic tokens)"
     Write-Host "  5. COMPONENT_API_SPEC (Props, variants, accessibility)"
-    Write-Host "  6. Back to main menu"
+    Write-Host "  6. LOGO_DESIGN_BRIEF (Brand identity)"
+    Write-Host "  7. AB_TEST_HYPOTHESIS (Experiment design)"
+    Write-Host "  8. Back to main menu"
     Write-Host ""
 
-    $choice = Read-Host "Select template (1-6)"
+    $choice = Read-Host "Select template (1-8)"
     
     switch ($choice) {
         "1" { Copy-Template "$TemplatesDir/02-design/DESIGN_MD_TEMPLATE.md" "DESIGN.md" }
@@ -148,7 +150,9 @@ function Show-DesignMenu {
         "3" { Copy-Template "$TemplatesDir/02-design/DESIGN_SYSTEM_AUDIT_TEMPLATE.md" "docs/design/DESIGN_SYSTEM_AUDIT.md" }
         "4" { Copy-Template "$TemplatesDir/02-design/DESIGN_TOKENS_SPEC_TEMPLATE.md" "tokens/design-tokens.json" }
         "5" { Copy-Template "$TemplatesDir/02-design/COMPONENT_API_SPEC_TEMPLATE.md" "docs/design/COMPONENT_API_SPEC.md" }
-        "6" { return }
+        "6" { Copy-Template "$TemplatesDir/02-design/LOGO_DESIGN_BRIEF_TEMPLATE.md" "docs/specs/LOGO_DESIGN_BRIEF.md" }
+        "7" { Copy-Template "$TemplatesDir/02-design/AB_TEST_HYPOTHESIS_TEMPLATE.md" "docs/analytics/AB_TEST_HYPOTHESIS.md" }
+        "8" { return }
         default { Write-Host "Invalid choice" -ForegroundColor Red }
     }
 }
@@ -347,21 +351,25 @@ function Show-MaintenanceMenu {
     Write-Host "  2. SLA_RETAINER_CONTRACT (Monthly retainer)"
     Write-Host "  3. INCIDENT_RESPONSE (RCA, post-mortem)"
     Write-Host "  4. EVENT_TAXONOMY (Analytics event spec)"
-    Write-Host "  5. METRICS_BASELINE_REPORT (30-day baseline)"
-    Write-Host "  6. GROWTH_EXPERIMENTS_BACKLOG (RICE-scored experiments)"
-    Write-Host "  7. AB_TEST_REPORT (Experiment results)"
-    Write-Host "  8. Back to main menu"
+    Write-Host "  5. ANALYTICS_IMPLEMENTATION_PLAN (SDK integration)"
+    Write-Host "  6. DASHBOARD_SPEC (North Star Metric dashboard)"
+    Write-Host "  7. METRICS_BASELINE_REPORT (30-day baseline)"
+    Write-Host "  8. GROWTH_EXPERIMENTS_BACKLOG (RICE-scored experiments)"
+    Write-Host "  9. AB_TEST_REPORT (Experiment results)"
+    Write-Host "  10. Back to main menu"
     Write-Host ""
-    $choice = Read-Host "Select template (1-8)"
+    $choice = Read-Host "Select template (1-10)"
     switch ($choice) {
-        "1" { Copy-Template "$TemplatesDir/08-maintenance-ops/WARRANTY_POLICY_TEMPLATE.md" "docs/WARRANTY_POLICY.md" }
+        "1" { Copy-Template "$TemplatesDir/08-maintenance-ops/WARRANTY_POLICY_TEMPLATE.md" "docs/pm/WARRANTY_POLICY.md" }
         "2" { Copy-Template "$TemplatesDir/08-maintenance-ops/SLA_RETAINER_CONTRACT_TEMPLATE.md" "contracts/SLA_RETAINER.md" }
-        "3" { Copy-Template "$TemplatesDir/08-maintenance-ops/INCIDENT_RESPONSE_TEMPLATE.md" "docs/INCIDENT_RESPONSE.md" }
+        "3" { Copy-Template "$TemplatesDir/08-maintenance-ops/INCIDENT_RESPONSE_TEMPLATE.md" "docs/pm/INCIDENT_RESPONSE.md" }
         "4" { Copy-Template "$TemplatesDir/09-product-growth/EVENT_TAXONOMY_TEMPLATE.md" "docs/analytics/EVENT_TAXONOMY.md" }
-        "5" { Copy-Template "$TemplatesDir/09-product-growth/METRICS_BASELINE_REPORT_TEMPLATE.md" "docs/pm/METRICS_BASELINE_REPORT.md" }
-        "6" { Copy-Template "$TemplatesDir/09-product-growth/GROWTH_EXPERIMENTS_BACKLOG_TEMPLATE.md" "docs/pm/GROWTH_EXPERIMENTS_BACKLOG.md" }
-        "7" { Copy-Template "$TemplatesDir/09-product-growth/AB_TEST_REPORT_TEMPLATE.md" "docs/analytics/AB_TEST_REPORT.md" }
-        "8" { return }
+        "5" { Copy-Template "$TemplatesDir/09-product-growth/ANALYTICS_IMPLEMENTATION_PLAN_TEMPLATE.md" "docs/analytics/ANALYTICS_PLAN.md" }
+        "6" { Copy-Template "$TemplatesDir/09-product-growth/DASHBOARD_SPEC_TEMPLATE.md" "docs/analytics/DASHBOARD_SPEC.md" }
+        "7" { Copy-Template "$TemplatesDir/09-product-growth/METRICS_BASELINE_REPORT_TEMPLATE.md" "docs/pm/METRICS_BASELINE_REPORT.md" }
+        "8" { Copy-Template "$TemplatesDir/09-product-growth/GROWTH_EXPERIMENTS_BACKLOG_TEMPLATE.md" "docs/pm/GROWTH_EXPERIMENTS_BACKLOG.md" }
+        "9" { Copy-Template "$TemplatesDir/09-product-growth/AB_TEST_REPORT_TEMPLATE.md" "docs/analytics/AB_TEST_REPORT.md" }
+        "10" { return }
         default { Write-Host "Invalid choice" -ForegroundColor Red }
     }
 }
@@ -386,7 +394,7 @@ function Show-UseCaseMenu {
             Write-Host "MVP Fast-Track templates:" -ForegroundColor Yellow
             Copy-Template "$TemplatesDir/03-architecture-specs/PROJECT_LITE_TEMPLATE.md" "PROJECT_LITE.md"
             Copy-Template "$TemplatesDir/02-design/DESIGN_MD_TEMPLATE.md" "DESIGN.md"
-            Copy-Template "$TemplatesDir/04-dev-execution/RUNBOOK_LOCAL_TEMPLATE.md" "docs/RUNBOOK_LOCAL.md"
+            Copy-Template "$TemplatesDir/04-dev-execution/RUNBOOK_LOCAL_TEMPLATE.md" "RUNBOOK_LOCAL.md"
             Write-Host "[OK] MVP Fast-Track complete" -ForegroundColor Green
             Write-Host "See templates/by-use-case/mvp-fast-track/README.md for workflow" -ForegroundColor Gray
         }
@@ -413,10 +421,10 @@ function Show-UseCaseMenu {
         "4" {
             Write-Host ""
             Write-Host "Operations templates:" -ForegroundColor Yellow
-            Copy-Template "$TemplatesDir/04-dev-execution/RUNBOOK_LOCAL_TEMPLATE.md" "docs/RUNBOOK_LOCAL.md"
+            Copy-Template "$TemplatesDir/04-dev-execution/RUNBOOK_LOCAL_TEMPLATE.md" "RUNBOOK_LOCAL.md"
             Copy-Template "$TemplatesDir/07-release-handover/DEPLOYMENT_PROTOCOL_TEMPLATE.md" "docs/DEPLOYMENT_PROTOCOL.md"
             Copy-Template "$TemplatesDir/07-release-handover/ROLLBACK_PLAN_TEMPLATE.md" "docs/ROLLBACK_PLAN.md"
-            Copy-Template "$TemplatesDir/08-maintenance-ops/INCIDENT_RESPONSE_TEMPLATE.md" "docs/INCIDENT_RESPONSE.md"
+            Copy-Template "$TemplatesDir/08-maintenance-ops/INCIDENT_RESPONSE_TEMPLATE.md" "docs/pm/INCIDENT_RESPONSE.md"
             Copy-Template "$TemplatesDir/08-maintenance-ops/SLA_RETAINER_CONTRACT_TEMPLATE.md" "contracts/SLA_RETAINER.md"
             Write-Host "[OK] Operations complete" -ForegroundColor Green
             Write-Host "See templates/by-use-case/operations/README.md for workflow" -ForegroundColor Gray

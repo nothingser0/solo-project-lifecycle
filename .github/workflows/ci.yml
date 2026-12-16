@@ -18,7 +18,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js (for fallback package version check)
+      - name: Setup Node.js (for integrity checks and fallback package check)
         uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -26,13 +26,6 @@ jobs:
       - name: Full framework integrity check (verify-all)
         run: |
           bash scripts/verify/verify-all.sh
-
-      - name: Syntax check Bash scripts (bash -n)
-        run: |
-          for script in scripts/*/*.sh scripts/*/*/*.sh templates/04-dev-execution/TODO_VERIFICATION_SCRIPT.sh templates/04-dev-execution/scripts/check-dependencies.sh; do
-            echo "Checking syntax: $script"
-            bash -n "$script"
-          done
 
       - name: Verify CLI template picker dry-run
         run: |
@@ -45,18 +38,6 @@ jobs:
           cp scripts/verify/fixtures/m00-lite-pass.md /tmp/mock-project/docs/pm/M00_LITE.md
           (cd /tmp/mock-project && "$GITHUB_WORKSPACE/scripts/gates/validate-gate.sh" M00)
 
-      - name: Verify SKILL.md frontmatter
-        run: |
-          node scripts/verify/verify-skill-frontmatter.js
-
-      - name: Verify Markdown internal links
-        run: |
-          node scripts/verify/verify-links.js
-
-      - name: Verify tracked text file integrity
-        run: |
-          node scripts/verify/verify-git-integrity.js
-
       - name: Verify ETL importer execution
         run: |
           node scripts/runtime/etl-import.js --source /tmp/mock.csv --dry-run
@@ -68,18 +49,6 @@ jobs:
       - name: Lint sample PRD template
         run: |
           ./scripts/verify/lint-template.sh templates/03-architecture-specs/PRD_FINAL_TEMPLATE.md
-
-      - name: Validate eval scenario catalog
-        run: |
-          node scripts/evals/run-evals.js --validate
-
-      - name: Gate behavioral regression tests
-        run: |
-          bash scripts/verify/test-gate-regressions.sh
-
-      - name: Gate output parity (byte-for-byte vs golden)
-        run: |
-          bash scripts/verify/test-gate-output.sh
 
       - name: Smoke test JSON gate, context budget, and onboarding wizard
         run: |
@@ -96,6 +65,11 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Setup Node.js (for verify-all.ps1 integrity checks)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
 
       - name: Tokenize PowerShell scripts (PSParser)
         shell: powershell
@@ -157,3 +131,16 @@ jobs:
           # 2. the wrapper changing directory to the framework repo, so a gate run
           #    against a project validated the framework's own tree instead.
           .\scripts\verify\test-ps1-wrappers.ps1
+
+      - name: Run full PowerShell integrity check (verify-all.ps1)
+        shell: powershell
+        run: |
+          .\scripts\verify\verify-all.ps1
+
+      - name: Verify UI/UX audit PowerShell wrapper & Python evals runner
+        shell: powershell
+        run: |
+          .\scripts\design\uiux-audit.ps1 -ListRules | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw "uiux-audit.ps1 -ListRules failed" }
+          python scripts/evals/run-evals.py --validate
+          if ($LASTEXITCODE -ne 0) { throw "run-evals.py --validate failed" }

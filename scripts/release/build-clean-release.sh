@@ -74,6 +74,24 @@ echo "-----------------------------------------------------------"
 git checkout "$BASE"
 git checkout -B "$RELEASE_BRANCH"
 
+# 1b. Sync SKILL.md frontmatter version & updated date on release branch
+SKILL_VERSION="${VERSION#v}"
+TODAY="$(date +%Y-%m-%d)"
+if [ -f "SKILL.md" ]; then
+  awk -v ver="$SKILL_VERSION" -v dt="$TODAY" '
+    BEGIN { fm = 0 }
+    /^---[[:space:]]*$/ { fm++; print; next }
+    fm == 1 && /^version:/ { print "version: " ver; next }
+    fm == 1 && /^updated:/ { print "updated: " dt; next }
+    { print }
+  ' SKILL.md > SKILL.md.tmp && mv SKILL.md.tmp SKILL.md
+  if ! git diff --quiet -- SKILL.md; then
+    git add SKILL.md
+    git commit -m "chore(release): sync SKILL.md version to $SKILL_VERSION"
+    echo "  synced SKILL.md -> version: $SKILL_VERSION, updated: $TODAY"
+  fi
+fi
+
 # 2. Strip excluded paths ON THE RELEASE BRANCH (so the target history stays clean)
 stripped=0
 for path in "${EXCLUDES[@]}"; do

@@ -57,6 +57,10 @@ function classifyScale(ans) {
     tier = 3;
     reason = "High-Water Mark: Multi-branch/multi-tenant hierarchy elevates tier to Large";
   }
+  if (/^(yes|ya|true)/i.test(ans.legacyCore || "")) {
+    tier = 4;
+    reason = "High-Water Mark: Legacy core replacement is non-delegable and elevates tier to Enterprise";
+  }
   if (/formal assurance:\s*(required|yes|mandatory)/i.test(ans.compliance || "")) {
     tier = 4;
     reason = "High-Water Mark: Explicit formal assurance obligation elevates tier to Enterprise";
@@ -151,7 +155,9 @@ async function main() {
     process.exit(1);
   }
 
-  const ans = answersFile ? JSON.parse(fs.readFileSync(answersFile, "utf8")) : await askQuestions(targetDir);
+  const ans = answersFile
+    ? JSON.parse(fs.readFileSync(answersFile, "utf8").replace(/^\uFEFF/, ""))
+    : await askQuestions(targetDir);
   const classified = classifyScale(ans);
   const content = buildProjectState(ans, classified);
 
@@ -165,12 +171,20 @@ async function main() {
 
   const absTarget = path.resolve(targetDir);
   const initSh = path.join(ROOT, "scripts", "scaffold", "init-project.sh");
-  if (fs.existsSync(initSh)) {
+  const initPs1 = path.join(ROOT, "scripts", "scaffold", "init-project.ps1");
+  let scaffoldRan = false;
+  if (process.platform === "win32" && fs.existsSync(initPs1)) {
+    const res = spawnSync(
+      "powershell.exe",
+      ["-ExecutionPolicy", "Bypass", "-File", initPs1, absTarget, classified.scale],
+      { stdio: "inherit" }
+    );
+    scaffoldRan = !res.error && res.status === 0;
+  } else if (fs.existsSync(initSh)) {
     const res = spawnSync("bash", [initSh, absTarget, classified.scale], { stdio: "inherit" });
-    if (res.error) {
-      fs.mkdirSync(path.join(absTarget, "docs", "pm"), { recursive: true });
-    }
-  } else {
+    scaffoldRan = !res.error && res.status === 0;
+  }
+  if (!scaffoldRan) {
     fs.mkdirSync(path.join(absTarget, "docs", "pm"), { recursive: true });
   }
 

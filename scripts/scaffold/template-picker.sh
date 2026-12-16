@@ -132,7 +132,7 @@ phase_discovery() {
     case $choice in
         1) copy_template "$TEMPLATES_DIR/01-discovery-commercial/IDEA_BRIEF_TEMPLATE.md" "docs/pm/IDEA_BRIEF.md" ;;
         2) copy_template "$TEMPLATES_DIR/01-discovery-commercial/SCOPE_STATEMENT_TEMPLATE.md" "docs/pm/SCOPE_STATEMENT.md" ;;
-        3) copy_template "$TEMPLATES_DIR/01-discovery-commercial/SOW_CONTRACT_CONSOLIDATED_TEMPLATE.md" "docs/pm/SOW_CONTRACT.md" ;;
+        3) copy_template "$TEMPLATES_DIR/01-discovery-commercial/SOW_CONTRACT_CONSOLIDATED_TEMPLATE.md" "contracts/SOW_CONTRACT.md" ;;
         4) copy_template "$TEMPLATES_DIR/01-discovery-commercial/MARKET_RESEARCH_TEMPLATE.md" "docs/pm/MARKET_RESEARCH.md" ;;
         5) copy_template "$TEMPLATES_DIR/01-discovery-commercial/PRODUCT_STRATEGY_TEMPLATE.md" "docs/pm/PRODUCT_STRATEGY.md" ;;
         6) copy_template "$TEMPLATES_DIR/01-discovery-commercial/OKR_TEMPLATE.md" "docs/pm/OKR.md" ;;
@@ -184,7 +184,7 @@ phase_design() {
         3) copy_template "$TEMPLATES_DIR/02-design/DESIGN_SYSTEM_AUDIT_TEMPLATE.md" "docs/design/DESIGN_SYSTEM_AUDIT.md" ;;
         4) copy_template "$TEMPLATES_DIR/02-design/DESIGN_TOKENS_SPEC_TEMPLATE.md" "tokens/design-tokens.json" ;;
         5) copy_template "$TEMPLATES_DIR/02-design/COMPONENT_API_SPEC_TEMPLATE.md" "docs/design/COMPONENT_API_SPEC.md" ;;
-        6) copy_template "$TEMPLATES_DIR/02-design/LOGO_DESIGN_BRIEF_TEMPLATE.md" "docs/design/LOGO_BRIEF.md" ;;
+        6) copy_template "$TEMPLATES_DIR/02-design/LOGO_DESIGN_BRIEF_TEMPLATE.md" "docs/specs/LOGO_DESIGN_BRIEF.md" ;;
         7) copy_template "$TEMPLATES_DIR/02-design/AB_TEST_HYPOTHESIS_TEMPLATE.md" "docs/analytics/AB_TEST_HYPOTHESIS.md" ;;
         8) return ;;
         *) echo "Invalid choice" ;;
@@ -393,9 +393,9 @@ phase_maintenance() {
     choice=$(get_choice "Select template (1-10): " 1)
     
     case $choice in
-        1) copy_template "$TEMPLATES_DIR/08-maintenance-ops/WARRANTY_POLICY_TEMPLATE.md" "docs/WARRANTY_POLICY.md" ;;
+        1) copy_template "$TEMPLATES_DIR/08-maintenance-ops/WARRANTY_POLICY_TEMPLATE.md" "docs/pm/WARRANTY_POLICY.md" ;;
         2) copy_template "$TEMPLATES_DIR/08-maintenance-ops/SLA_RETAINER_CONTRACT_TEMPLATE.md" "contracts/SLA_RETAINER.md" ;;
-        3) copy_template "$TEMPLATES_DIR/08-maintenance-ops/INCIDENT_RESPONSE_TEMPLATE.md" "docs/INCIDENT_RESPONSE.md" ;;
+        3) copy_template "$TEMPLATES_DIR/08-maintenance-ops/INCIDENT_RESPONSE_TEMPLATE.md" "docs/pm/INCIDENT_RESPONSE.md" ;;
         4) copy_template "$TEMPLATES_DIR/09-product-growth/EVENT_TAXONOMY_TEMPLATE.md" "docs/analytics/EVENT_TAXONOMY.md" ;;
         5) copy_template "$TEMPLATES_DIR/09-product-growth/ANALYTICS_IMPLEMENTATION_PLAN_TEMPLATE.md" "docs/analytics/ANALYTICS_PLAN.md" ;;
         6) copy_template "$TEMPLATES_DIR/09-product-growth/DASHBOARD_SPEC_TEMPLATE.md" "docs/analytics/DASHBOARD_SPEC.md" ;;
@@ -414,18 +414,18 @@ mvp_fasttrack() {
     echo "Copying minimal MVP templates:"
     echo ""
     
-    copy_template "$TEMPLATES_DIR/03-architecture-specs/PROJECT_LITE_TEMPLATE.md" "PROJECT.md"
+    copy_template "$TEMPLATES_DIR/03-architecture-specs/PROJECT_LITE_TEMPLATE.md" "PROJECT_LITE.md"
     copy_template "$TEMPLATES_DIR/02-design/DESIGN_MD_TEMPLATE.md" "DESIGN.md"
-    copy_template "$TEMPLATES_DIR/07-release-handover/DEPLOYMENT_PROTOCOL_TEMPLATE.md" "DEPLOY.md"
+    copy_template "$TEMPLATES_DIR/04-dev-execution/RUNBOOK_LOCAL_TEMPLATE.md" "RUNBOOK_LOCAL.md"
     
     echo ""
     echo -e "${GREEN}✅ MVP templates ready${NC}"
     echo ""
     echo "Next steps:"
-    echo "1. Fill PROJECT.md (problem, solution, 3 features, DB schema)"
+    echo "1. Fill PROJECT_LITE.md (problem, solution, 1-5 P0 features, DB schema)"
     echo "2. Fill DESIGN.md (color palette, typography, components)"
     echo "3. Build in 2-4 weeks"
-    echo "4. Deploy using DEPLOY.md checklist"
+    echo "4. Run & verify locally using RUNBOOK_LOCAL.md"
     echo ""
     echo "Read: docs/QUICKSTART.md for detailed guide"
     echo ""

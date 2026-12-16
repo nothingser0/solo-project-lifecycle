@@ -153,10 +153,10 @@ Automated evaluation runner for verifying AI coding agent compliance with the fr
 
 | Tool | Description |
 |:---|:---|
-| [`scripts/evals/run-evals.py`](./evals/run-evals.py) | Python 3 evaluation harness runner (`--validate`, `--list`, `--grade`, `--interactive`) |
+| [`scripts/evals/run-evals.py`](./evals/run-evals.py) | Python 3 evaluation harness runner (`--validate`, `--list`, `--grade`, `--interactive`, `--audit-budget`) |
 | [`scripts/evals/run-evals.js`](./evals/run-evals.js) | Node.js evaluation harness runner |
 
 ```bash
-# Validate all 18 eval scenario rubrics:
+# Validate all 20 eval scenario rubrics:
 python3 scripts/evals/run-evals.py --validate
 ```

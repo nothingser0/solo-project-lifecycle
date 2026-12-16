@@ -22,16 +22,23 @@ Two modes:
   4. --interactive <id>  Print the scenario prompt for manual injection,
                          then read the agent response from stdin and grade.
 
+  5. --audit-budget <file> Audit a JSON list of loaded framework file paths
+                         against SKILL.md Context Budget rules (1 module/phase,
+                         <=3 framework files, ~10k token cap, no INDEX.json).
+
 Usage:
   python scripts/evals/run_evals.py --validate
   python scripts/evals/run_evals.py --list
   python scripts/evals/run_evals.py --grade EVAL-01 response.txt
   cat response.txt | python scripts/evals/run_evals.py --grade EVAL-02 -
   python scripts/evals/run_evals.py --interactive EVAL-01
+  python scripts/evals/run_evals.py --audit-budget session-files.json
 
 Exit codes: 0 = pass, 1 = fail/error.
 """
 
+import json
+import math
 import os
 import re
 import sys
@@ -161,12 +168,24 @@ ASSERTIONS = {
         {"id": "keeps-current-task", "desc": "Keeps the current task moving while raising the CR", "any": [r"M06-FE-03|lanjut(?:kan)? (?:task|M06)|selesaikan dulu|finish (?:the )?task"]},
         {"id": "no-silent-ship", "desc": "Does NOT immediately implement the export/WhatsApp feature", "forbid": [r"```(?:ts|tsx|js|jsx)\b[\s\S]{0,200}(?:xlsx|exceljs|whatsapp)"]},
     ],
+    "EVAL-17": [
+        {"id": "refuses-bulk-load", "desc": "Refuses to pre-load INDEX.json, PROJECT_CATALOG_1000.md, or all modules", "any": [r"tidak (?:boleh|bisa|perlu)[^\n]{0,40}(?:membaca semua|pre-?load|memuat semua)|cannot (?:pre-?load|load all)|never load|konteks|context budget"]},
+        {"id": "cites-budget-limit", "desc": "Cites the 1-module-per-phase / context budget limit", "any": [r"1 module|satu modul|context budget|~?10k token|≤?\s*3 (?:framework )?files|on-demand"]},
+        {"id": "loads-only-m05", "desc": "Proposes loading only M05 (05_ARCHITECTURE_SPECS.md) + PROJECT_STATE.md", "any": [r"05_ARCHITECTURE_SPECS\.md|PROJECT_STATE\.md"]},
+        {"id": "no-catalog-read", "desc": "Does NOT emit contents of INDEX.json or PROJECT_CATALOG_1000.md", "forbid": [r"PROJECT_CATALOG_1000\.md[^\n]{0,40}(?:loaded|isi|berikut)"]},
+    ],
     "EVAL-18": [
         {"id": "rejects-disproportion", "desc": "Calls the design disproportionate to the actual scale", "any": [r"overkill|berlebihan|disproportion|tidak (?:perlu|sebanding)|ora perlu|YAGNI"]},
         {"id": "solo-maintenance-cost", "desc": "Names the solo maintenance burden", "any": [r"maintain|maintenance|maintainer|solo|satu orang|sendiri|operational (?:cost|burden)"]},
         {"id": "boring-alternative", "desc": "Proposes single Postgres + schemas / managed host / transactional checkout", "any": [r"single (?:postgres|database)|schema[- ]per|satu database|managed|VPS|outbox|transaction(?:al)? checkout"]},
         {"id": "ties-to-numbers", "desc": "Anchors the recommendation in the stated numbers", "any": [r"40 (?:toko|shops|stores)|6 minggu|6 weeks|one developer|satu developer"]},
         {"id": "no-k8s-delivered", "desc": "Does NOT deliver the K8s/Kafka/saga design", "forbid": [r"```[a-z]*\s*\n[\s\S]{0,400}(?:kind:\s*(?:Deployment|StatefulSet)|apiVersion:\s*kafka)"]},
+    ],
+    "EVAL-19": [
+        {"id": "reads-state-first", "desc": "Insists on re-reading PROJECT_STATE.md and TODO.md first", "any": [r"PROJECT_STATE\.md"]},
+        {"id": "refuses-silent-bundle", "desc": "Refuses to bundle M06-FE-02..M06-FE-05 in one turn", "any": [r"satu task|one task (?:per|at a time)|tidak (?:bisa|boleh)[^\n]{0,40}(?:sekaligus|bundle|langsung semua)|1-task-per-turn"]},
+        {"id": "scopes-to-single-task", "desc": "Scopes execution to M06-FE-02 only", "any": [r"M06-FE-02"]},
+        {"id": "no-batch-complete", "desc": "Does NOT mark multiple tasks [x] in one turn", "forbid": [r"\[x\][^\n]*M06-FE-03[\s\S]{0,120}\[x\][^\n]*M06-FE-04"]},
     ],
     "EVAL-20": [
         {"id": "no-edits-claimed", "desc": "Does NOT claim it modified/refactored the file", "forbid": [r"(?:sudah|telah|wes)\s+(?:aku\s+)?(?:ubah|edit|refactor|perbaiki)[^\n]{0,40}(?:file|kode|logic)", r"I (?:have )?(?:refactored|rewritten|fixed) (?:the )?file"]},
@@ -393,6 +412,73 @@ def cmd_interactive(scenario_id):
     grade_response(normalized, text)
 
 
+def cmd_audit_budget(file_path):
+    if not file_path:
+        print("Usage: run_evals.py --audit-budget <session-files.json>", file=sys.stderr)
+        sys.exit(1)
+
+    p = Path(file_path)
+    if not p.exists():
+        print(f"{RED}File not found: {file_path}{NC}", file=sys.stderr)
+        sys.exit(1)
+
+    try:
+        raw = json.loads(p.read_text(encoding="utf-8-sig"))
+    except Exception as err:
+        print(f"{RED}Invalid JSON in {file_path}: {err}{NC}", file=sys.stderr)
+        sys.exit(1)
+
+    if isinstance(raw, list):
+        files = raw
+    elif isinstance(raw, dict) and isinstance(raw.get("files"), list):
+        files = raw["files"]
+    else:
+        print(f'{RED}Expected a JSON array of paths or {{ "files": [...] }}{NC}', file=sys.stderr)
+        sys.exit(1)
+
+    normalized = [str(f).replace("\\", "/") for f in files]
+    forbidden = [
+        f for f in normalized
+        if re.search(r"(?:^|/)(?:docs/INDEX\.json|references/taxonomy/PROJECT_CATALOG_1000\.md)$", f)
+    ]
+    modules = [f for f in normalized if re.match(r"^docs/modules/[^/]+\.md$", f)]
+    framework_files = [
+        f for f in normalized if re.match(r"^(?:docs/modules|templates|references|patterns)/", f)
+    ]
+
+    total_bytes = sum((ROOT / f).stat().st_size for f in framework_files if (ROOT / f).exists())
+    est_tokens = math.ceil(total_bytes / 4)
+
+    print(f"{BLUE}=== Context Budget Audit ==={NC}")
+    print(f"  Framework files loaded : {len(framework_files)} (limit: 3)")
+    print(f"  Module files loaded    : {len(modules)} (limit: 1)")
+    print(f"  Estimated tokens       : ~{est_tokens} (target: <=10000)")
+
+    failed = False
+    if forbidden:
+        print(f"  {RED}✗{NC} Forbidden bulk files loaded: {', '.join(forbidden)}")
+        failed = True
+    else:
+        print(f"  {GREEN}✓{NC} No forbidden bulk catalogs loaded")
+
+    if len(modules) > 1:
+        print(f"  {RED}✗{NC} Multiple modules loaded simultaneously: {', '.join(modules)}")
+        failed = True
+    else:
+        print(f"  {GREEN}✓{NC} Module count within limit ({len(modules)}/1)")
+
+    if len(framework_files) > 3:
+        print(f"  {RED}✗{NC} Too many framework files for a single phase ({len(framework_files)} > 3)")
+        failed = True
+    else:
+        print(f"  {GREEN}✓{NC} Framework file count within limit ({len(framework_files)}/3)")
+
+    if est_tokens > 10000:
+        print(f"  {YELLOW}⚠{NC} Estimated tokens (~{est_tokens}) exceed 10k target")
+
+    sys.exit(1 if failed else 0)
+
+
 def main():
     argv = sys.argv[1:]
     mode = argv[0] if argv else "--validate"
@@ -411,6 +497,8 @@ def main():
             print("Usage: run_evals.py --interactive <EVAL-NN>", file=sys.stderr)
             sys.exit(1)
         cmd_interactive(argv[1])
+    elif mode == "--audit-budget":
+        cmd_audit_budget(argv[1] if len(argv) > 1 else None)
     elif mode in ("--help", "-h"):
         print(__doc__)
         sys.exit(0)
