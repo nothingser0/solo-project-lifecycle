@@ -5,8 +5,32 @@
  */
 
 import * as fs from 'node:fs';
-import * as path from 'node:path';
 import * as readline from 'node:readline';
+import { Readable } from 'node:stream';
+
+function parseCsvLine(line: string): string[] {
+  const cols: string[] = [];
+  let cur = '';
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        cur += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === ',' && !inQuotes) {
+      cols.push(cur.trim());
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  cols.push(cur.trim());
+  return cols;
+}
 
 interface MigrationStats {
   totalExtracted: number;
@@ -54,18 +78,24 @@ async function processBatch(records: Array<Record<string, unknown>>): Promise<nu
 }
 
 async function runMigration() {
+  let inputStream: NodeJS.ReadableStream;
   if (!fs.existsSync(sourceFile)) {
-    console.warn(`[WARN] Source file "${sourceFile}" not found. Creating mock sample for demonstration.`);
-    fs.mkdirSync(path.dirname(sourceFile), { recursive: true });
-    fs.writeFileSync(
-      sourceFile,
-      'id,name,email,created_at\n1,Alice,alice@example.com,2025-01-01\n2,Bob,bob@example.com,2025-01-02\n'
-    );
+    if (!isDryRun) {
+      console.error(`[ERROR] Source file "${sourceFile}" not found. Real migration requires human-provided source data (M08).`);
+      process.exit(1);
+    }
+    console.warn(`[DRY-RUN] Source file "${sourceFile}" not found; validating in-memory sample CSV (no disk/DB writes).`);
+    inputStream = Readable.from([
+      'id,customer_name,contact_email,created_at\n',
+      '1,"PT Karya Mandiri",finance@karyamandiri.id,2026-01-01\n',
+      '2,"CV Sinar Jaya",billing@sinarjaya.id,2026-01-02\n',
+    ]);
+  } else {
+    inputStream = fs.createReadStream(sourceFile);
   }
 
-  const fileStream = fs.createReadStream(sourceFile);
   const rl = readline.createInterface({
-    input: fileStream,
+    input: inputStream,
     crlfDelay: Infinity,
   });
 
@@ -80,13 +110,13 @@ async function runMigration() {
     if (!trimmed) continue;
 
     if (isHeader) {
-      headers = trimmed.split(',').map((h) => h.trim());
+      headers = parseCsvLine(trimmed);
       isHeader = false;
       continue;
     }
 
     stats.totalExtracted++;
-    const values = trimmed.split(',').map((v) => v.trim());
+    const values = parseCsvLine(trimmed);
 
     if (values.length !== headers.length) {
       stats.totalRejected++;

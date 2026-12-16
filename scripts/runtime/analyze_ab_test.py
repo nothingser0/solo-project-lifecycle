@@ -50,7 +50,7 @@ def parse_args():
     parser.add_argument("--hypothesis", type=str, default="Proposed change will improve target metric", help="Hypothesis statement")
     parser.add_argument("--duration-days", type=int, default=14, help="Test duration in days (minimum 7-14 for business cycles)")
     parser.add_argument("--split", type=float, default=0.5, help="Expected traffic fraction to Control (default 0.5 for 50/50)")
-    parser.add_argument("--alpha", type=float, default=0.05, help="Significance level alpha (default 0.05 for 95% confidence)")
+    parser.add_argument("--alpha", type=float, default=0.05, help="Significance level alpha (default 0.05 for 95%% confidence)")
     parser.add_argument("--mde", type=float, default=10.0, help="Minimum Detectable Effect (relative percentage, e.g. 10.0 for 10%%)")
     parser.add_argument("--metric-name", type=str, default="Conversion Rate", help="Primary metric name")
 

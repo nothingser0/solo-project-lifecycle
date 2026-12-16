@@ -27,12 +27,23 @@ $Stack = "nextjs"
 $SpecText = if (Test-Path $FsdPath) { Get-Content $FsdPath -Raw } else { "" }
 $PkgText = if (Test-Path "package.json") { Get-Content "package.json" -Raw } else { "" }
 
+$ReqText = if (Test-Path "requirements.txt") { Get-Content "requirements.txt" -Raw } else { "" }
+$PyprojText = if (Test-Path "pyproject.toml") { Get-Content "pyproject.toml" -Raw } else { "" }
+
 if ((Test-Path "composer.json") -or ($SpecText -match "(?i)Stack Decision LOCKED:.*laravel")) {
     $Stack = "laravel"
 } elseif ((Test-Path "manage.py") -or ($SpecText -match "(?i)Stack Decision LOCKED:.*django")) {
     $Stack = "django"
+} elseif (($ReqText -match "(?im)^fastapi") -or ($PyprojText -match "(?i)fastapi") -or ($SpecText -match "(?i)Stack Decision LOCKED:.*fastapi")) {
+    $Stack = "fastapi"
 } elseif ((Test-Path "go.mod") -or ($SpecText -match "(?i)Stack Decision LOCKED:.*\bgo\b")) {
     $Stack = "go"
+} elseif ((Test-Path "Gemfile") -or ($SpecText -match "(?i)Stack Decision LOCKED:.*rails")) {
+    $Stack = "rails"
+} elseif (($PkgText -match '"@sveltejs/kit"') -or ($SpecText -match "(?i)Stack Decision LOCKED:.*sveltekit")) {
+    $Stack = "sveltekit"
+} elseif (($PkgText -match '"nuxt"') -or ($SpecText -match "(?i)Stack Decision LOCKED:.*nuxt")) {
+    $Stack = "nuxt"
 } elseif (($PkgText -match '"expo"') -or ($SpecText -match "(?i)Stack Decision LOCKED:.*expo")) {
     $Stack = "expo"
 }
@@ -50,11 +61,35 @@ switch ($Stack) {
         $DevCmd = "python manage.py runserver"; $BaseUrl = "http://localhost:8000"
         $TypecheckCmd = "mypy ."; $TestCmd = "pytest"; $BuildCmd = "python manage.py check --deploy"
     }
+    "fastapi" {
+        $DbDir = "alembic/versions"; $SeedFile = "app/db/seed.py"
+        $BeDir = "app/api"; $UiDir = "templates/components"; $FeDir = "templates"
+        $DevCmd = "uvicorn app.main:app --reload"; $BaseUrl = "http://localhost:8000"
+        $TypecheckCmd = "mypy app"; $TestCmd = "pytest"; $BuildCmd = "ruff check ."
+    }
     "go" {
         $DbDir = "db/migrations"; $SeedFile = "cmd/seed/main.go"
         $BeDir = "internal/handlers"; $UiDir = "web/components"; $FeDir = "web/pages"
         $DevCmd = "go run ./cmd/api"; $BaseUrl = "http://localhost:8080"
         $TypecheckCmd = "go vet ./..."; $TestCmd = "go test ./..."; $BuildCmd = "go build ./..."
+    }
+    "rails" {
+        $DbDir = "db/migrate"; $SeedFile = "db/seeds.rb"
+        $BeDir = "app/controllers"; $UiDir = "app/views/components"; $FeDir = "app/views"
+        $DevCmd = "bin/rails server"; $BaseUrl = "http://localhost:3000"
+        $TypecheckCmd = "bundle exec rubocop"; $TestCmd = "bundle exec rspec"; $BuildCmd = "bin/rails assets:precompile"
+    }
+    "sveltekit" {
+        $DbDir = "drizzle/migrations"; $SeedFile = "src/lib/server/db/seed.ts"
+        $BeDir = "src/routes/api"; $UiDir = "src/lib/components/ui"; $FeDir = "src/routes"
+        $DevCmd = "pnpm dev"; $BaseUrl = "http://localhost:5173"
+        $TypecheckCmd = "pnpm check"; $TestCmd = "pnpm test"; $BuildCmd = "pnpm build"
+    }
+    "nuxt" {
+        $DbDir = "server/database/migrations"; $SeedFile = "server/database/seed.ts"
+        $BeDir = "server/api"; $UiDir = "components/ui"; $FeDir = "pages"
+        $DevCmd = "pnpm dev"; $BaseUrl = "http://localhost:3000"
+        $TypecheckCmd = "pnpm nuxi typecheck"; $TestCmd = "pnpm test"; $BuildCmd = "pnpm build"
     }
     "expo" {
         $DbDir = "db/migrations"; $SeedFile = "db/seed.ts"

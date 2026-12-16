@@ -1,7 +1,7 @@
 # DESIGN.md — design tokens (copied from Module 04)
 
-> **Source of truth**: `docs/harness-root/DESIGN.md` written and frozen in Module 04 (copied to
-> root after M06 scaffold). Copy the token tables here verbatim; do not invent values during
+> **Source of truth**: `./DESIGN.md` written directly at the project root and frozen in Module 04
+> (preserved across the M06 `_scaffold/` merge). Copy the token tables here verbatim; do not invent values during
 > implementation. Every colour, size and spacing used in `src/` must exist below.
 
 ## 1. Colour tokens

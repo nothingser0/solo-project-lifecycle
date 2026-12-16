@@ -78,8 +78,8 @@ You are a Senior Software Engineer responsible for building this system determin
   into components; never invent a card, filter or layout from memory. Record `SCR-xx` port
   traceability in component tests (`src/__tests__/screens.spec.ts`) or `src/screen-map.json` —
   never leak `SCR-xx`, `REQ-xx`, or `M06-xx` codes into user-facing UI markup or rendered copy.
-- **Design tokens**: take every colour and size from `DESIGN.md` at the project root (deployed from
-  `docs/harness-root/DESIGN.md` after M06 scaffold). A hex value that is not a token is a defect, not a choice.
+- **Design tokens**: take every colour and size from `./DESIGN.md` at the project root (written in
+  Module 04 and preserved across the M06 `_scaffold/` merge). A hex value that is not a token is a defect, not a choice.
 - **Database & ORM**: PostgreSQL 16 + Prisma ORM / Drizzle ORM (or Eloquent / GORM / Django ORM)
 - **Data Validation**: Zod (Parse, don't validate) / Form Requests / Pydantic
 - **File Storage**: S3-compatible (Cloudflare R2 / AWS S3) encrypted with AES-256-GCM

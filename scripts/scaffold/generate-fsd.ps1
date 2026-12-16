@@ -13,8 +13,18 @@ $versionScript = Join-Path (Split-Path -Parent $scriptDir) "verify/check-package
 $versionHints = ""
 if (Test-Path $versionScript) {
     try {
-        $rawOutput = & powershell -ExecutionPolicy Bypass -File $versionScript -Framework $Framework 2>$null
-        $versionHints = $rawOutput | Out-String
+        $rawLines = @(& $versionScript -Framework $Framework 6>&1 2>$null | ForEach-Object { "$_".TrimEnd() })
+        $matchIdx = -1
+        for ($i = 0; $i -lt $rawLines.Count; $i++) {
+            if ($rawLines[$i] -match "Recommended Pinned Versions") {
+                $matchIdx = $i
+                break
+            }
+        }
+        if ($matchIdx -ge 0) {
+            $endIdx = [Math]::Min($matchIdx + 10, $rawLines.Count - 1)
+            $versionHints = ($rawLines[$matchIdx..$endIdx]) -join "`n"
+        }
     } catch {
         $versionHints = "# Pinned versions verified via lifecycle registry"
     }

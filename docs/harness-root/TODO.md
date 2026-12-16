@@ -95,10 +95,10 @@ The framework defines the following standard task categories across all project 
 
 - [ ] **M06-SETUP-01: Project Scaffolding & Local Environment Staging**
   - **Files**: `package.json` (or stack equivalent), `.env.local` (from `.env.example`)
-  - **Action**: Run framework scaffold command locked in M05 (e.g. `pnpm create next-app@latest`). Copy staged root harness files from `docs/harness-root/` to root (Medium+: all 9 files including `.env.example`; Small: `AGENTS.md`, `TODO.md`, `DESIGN.md`), verify every required file exists in root, then delete `docs/harness-root/`. Fill local DB credentials, secrets, API keys.
+  - **Action**: Run the M05-locked framework scaffold command into a temporary `_scaffold/` directory (e.g. `pnpm create next-app@latest _scaffold`), merge into `./` **without overwriting** existing root harness files (`./AGENTS.md`, `./DESIGN.md`, `./CONTEXT.md`, `./ARCHITECTURE.md`) or `docs/`, remove `_scaffold/`, upgrade `./AGENTS.md` with the locked `{stack}` template, and add remaining root harness files (Medium+: all 9 files including `.env.example`; Small: `AGENTS.md`, `TODO.md`, `DESIGN.md`). Fill local DB credentials, secrets, and API keys.
   - **Out of Scope**: No custom business logic or UI application code.
   - **Verify**: `npm run dev` (or stack equivalent: `php artisan serve` / `go run .`) boots clean and `./scripts/verify/verify-framework-version.sh` passes.
-  - **Expected**: Project running cleanly locally, lockfile matching M05 locked versions, root harness deployed and staging removed.
+  - **Expected**: Project running cleanly locally, lockfile matching M05 locked versions, root harness complete at project root.
   - **Human Check**: run `npm run dev` (or the stack equivalent) in your own terminal and open
     `http://localhost:3000` — the default page loads, the terminal shows no error, and stopping it
     with Ctrl-C is clean. Confirm `.env.local` has every key listed in `.env.example` (values may

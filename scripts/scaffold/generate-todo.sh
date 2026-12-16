@@ -29,8 +29,16 @@ if [ -f "composer.json" ] || printf '%s' "$SPEC_TEXT" | grep -qiE "Stack Decisio
     STACK="laravel"
 elif [ -f "manage.py" ] || printf '%s' "$SPEC_TEXT" | grep -qiE "Stack Decision LOCKED:.*django"; then
     STACK="django"
+elif { [ -f "requirements.txt" ] && grep -qi '^fastapi' requirements.txt 2>/dev/null; } || { [ -f "pyproject.toml" ] && grep -qi 'fastapi' pyproject.toml 2>/dev/null; } || printf '%s' "$SPEC_TEXT" | grep -qiE "Stack Decision LOCKED:.*fastapi"; then
+    STACK="fastapi"
 elif [ -f "go.mod" ] || printf '%s' "$SPEC_TEXT" | grep -qiE "Stack Decision LOCKED:.*\bgo\b"; then
     STACK="go"
+elif [ -f "Gemfile" ] || printf '%s' "$SPEC_TEXT" | grep -qiE "Stack Decision LOCKED:.*rails"; then
+    STACK="rails"
+elif { [ -f "package.json" ] && grep -qi '"@sveltejs/kit"' package.json 2>/dev/null; } || printf '%s' "$SPEC_TEXT" | grep -qiE "Stack Decision LOCKED:.*sveltekit"; then
+    STACK="sveltekit"
+elif { [ -f "package.json" ] && grep -qi '"nuxt"' package.json 2>/dev/null; } || printf '%s' "$SPEC_TEXT" | grep -qiE "Stack Decision LOCKED:.*nuxt"; then
+    STACK="nuxt"
 elif { [ -f "package.json" ] && grep -qi '"expo"' package.json 2>/dev/null; } || printf '%s' "$SPEC_TEXT" | grep -qiE "Stack Decision LOCKED:.*expo"; then
     STACK="expo"
 fi
@@ -60,6 +68,18 @@ case "$STACK" in
         TEST_CMD="pytest"
         BUILD_CMD="python manage.py check --deploy"
         ;;
+    fastapi)
+        DB_DIR="alembic/versions"
+        SEED_FILE="app/db/seed.py"
+        BE_DIR="app/api"
+        UI_DIR="templates/components"
+        FE_DIR="templates"
+        DEV_CMD="uvicorn app.main:app --reload"
+        BASE_URL="http://localhost:8000"
+        TYPECHECK_CMD="mypy app"
+        TEST_CMD="pytest"
+        BUILD_CMD="ruff check ."
+        ;;
     go)
         DB_DIR="db/migrations"
         SEED_FILE="cmd/seed/main.go"
@@ -71,6 +91,42 @@ case "$STACK" in
         TYPECHECK_CMD="go vet ./..."
         TEST_CMD="go test ./..."
         BUILD_CMD="go build ./..."
+        ;;
+    rails)
+        DB_DIR="db/migrate"
+        SEED_FILE="db/seeds.rb"
+        BE_DIR="app/controllers"
+        UI_DIR="app/views/components"
+        FE_DIR="app/views"
+        DEV_CMD="bin/rails server"
+        BASE_URL="http://localhost:3000"
+        TYPECHECK_CMD="bundle exec rubocop"
+        TEST_CMD="bundle exec rspec"
+        BUILD_CMD="bin/rails assets:precompile"
+        ;;
+    sveltekit)
+        DB_DIR="drizzle/migrations"
+        SEED_FILE="src/lib/server/db/seed.ts"
+        BE_DIR="src/routes/api"
+        UI_DIR="src/lib/components/ui"
+        FE_DIR="src/routes"
+        DEV_CMD="pnpm dev"
+        BASE_URL="http://localhost:5173"
+        TYPECHECK_CMD="pnpm check"
+        TEST_CMD="pnpm test"
+        BUILD_CMD="pnpm build"
+        ;;
+    nuxt)
+        DB_DIR="server/database/migrations"
+        SEED_FILE="server/database/seed.ts"
+        BE_DIR="server/api"
+        UI_DIR="components/ui"
+        FE_DIR="pages"
+        DEV_CMD="pnpm dev"
+        BASE_URL="http://localhost:3000"
+        TYPECHECK_CMD="pnpm nuxi typecheck"
+        TEST_CMD="pnpm test"
+        BUILD_CMD="pnpm build"
         ;;
     expo)
         DB_DIR="db/migrations"

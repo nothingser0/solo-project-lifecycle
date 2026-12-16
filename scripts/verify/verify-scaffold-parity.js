@@ -85,6 +85,8 @@ const cpvPs = fs.readFileSync(path.join(ROOT, 'scripts/verify/check-package-vers
 const cpvShSet = new Set([...cpvSh.matchAll(/^\s{4}([a-z0-9-]+)(?:\|[a-z0-9|-]+)?\)/gm)].map((m) => m[1]));
 const cpvPsSet = new Set([...cpvPs.matchAll(/^\s{4}"([a-z0-9-]+)"\s*\{/gm)].map((m) => m[1]));
 if (!compareSets('check-package-versions frameworks', cpvShSet, cpvPsSet)) allOk = false;
+const cpvPsMapTargets = new Set([...cpvPs.matchAll(/^\s{4}"[a-z0-9-]+"\s*=\s*"([a-z0-9-]+)"/gm)].map((m) => m[1]));
+if (!compareSets('check-package-versions.ps1 frameworkMap targets', cpvPsSet, cpvPsMapTargets)) allOk = false;
 
 // 3. verify-framework-version (.sh vs .ps1) — 9 lockfile comparators
 const vfvSh = fs.readFileSync(path.join(ROOT, 'scripts/verify/verify-framework-version.sh'), 'utf8');
@@ -107,6 +109,17 @@ const tpRe = /\$TEMPLATES_?DIR\/(\d{2}-[a-z-]+\/[A-Za-z0-9_.-]+\.(?:md|yml))/gi;
 const tpShSet = new Set([...tpSh.matchAll(tpRe)].map((m) => m[1]));
 const tpPsSet = new Set([...tpPs.matchAll(tpRe)].map((m) => m[1]));
 if (!compareSets('template-picker templates', tpShSet, tpPsSet)) allOk = false;
+
+// 4b. generate-todo (.sh vs .ps1) stack command maps
+const gtSh = fs.readFileSync(path.join(ROOT, 'scripts/scaffold/generate-todo.sh'), 'utf8');
+const gtPs = fs.readFileSync(path.join(ROOT, 'scripts/scaffold/generate-todo.ps1'), 'utf8');
+const gtShSet = new Set(
+  [...gtSh.matchAll(/^\s{4}([a-z0-9]+)\)/gm)].map((m) => m[1]).filter((k) => k !== '*')
+);
+const gtPsSet = new Set(
+  [...gtPs.matchAll(/^\s{4}"([a-z0-9]+)"\s*\{/gm)].map((m) => m[1])
+);
+if (!compareSets('generate-todo stacks', gtShSet, gtPsSet)) allOk = false;
 
 // 5. Required paired scripts exist in both Bash and PowerShell
 for (const base of [

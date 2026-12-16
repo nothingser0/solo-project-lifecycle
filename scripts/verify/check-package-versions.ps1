@@ -102,6 +102,9 @@ $frameworkMap = @{
     "remix"      = "remix"
     "astro"      = "astro"
     "jamstack"   = "astro"
+    "sveltekit"  = "sveltekit"
+    "svelte"     = "sveltekit"
+    "nuxt"       = "nuxt"
 }
 
 $fw = $Framework.ToLower().Trim()
