@@ -10,6 +10,7 @@
  *   node scripts/design/design-picker.js --domain fintech --mode dark
  *   node scripts/design/design-picker.js --style editorial
  *   node scripts/design/design-picker.js --export-css PAL-001 FNT-036
+ *   node scripts/design/design-picker.js --export-design-md PAL-001 FNT-036
  */
 
 const fs = require("node:fs");
@@ -35,6 +36,9 @@ function parseArgs(argv) {
     else if (a === "--export-css") {
       out.exportPalette = argv[++i];
       out.exportFont = argv[++i];
+    } else if (a === "--export-design-md") {
+      out.exportDesignPalette = argv[++i];
+      out.exportDesignFont = argv[++i];
     }
   }
   return out;
@@ -48,6 +52,7 @@ function main() {
     console.log("  node scripts/design/design-picker.js --domain <domain> [--mode light|dark] [--limit N]");
     console.log("  node scripts/design/design-picker.js --style <style> [--limit N]");
     console.log("  node scripts/design/design-picker.js --export-css <PAL-xxx> <FNT-xxx>");
+    console.log("  node scripts/design/design-picker.js --export-design-md <PAL-xxx> <FNT-xxx>");
     process.exit(0);
   }
 
@@ -84,6 +89,28 @@ function main() {
     console.log(`  --font-body: "${f.body}", sans-serif;`);
     console.log(`  --font-mono: "${f.mono}", monospace;`);
     console.log(`}`);
+    process.exit(0);
+  }
+
+  if (args.exportDesignPalette && args.exportDesignFont) {
+    const p = palData.palettes.find((x) => x.id === args.exportDesignPalette.toUpperCase());
+    const f = fntData.fonts.find((x) => x.id === args.exportDesignFont.toUpperCase());
+    if (!p || !f) {
+      console.error("Palette or Font ID not found.");
+      process.exit(1);
+    }
+    const variance = p.domain === "editorial" || p.domain === "creative" ? "high" : p.domain === "pos-logistics" ? "low" : "medium";
+    const density = p.domain === "pos-logistics" || p.domain === "devtools" ? "compact" : p.domain === "editorial" ? "airy" : "comfortable";
+    console.log(`## Design Tokens & Taste Dials (${p.id} + ${f.id})`);
+    console.log("");
+    console.log(`- **Palette**: \`${p.id}\` (${p.name}, ${p.mode}, text contrast ${p.textContrast}:1)`);
+    console.log(`- **Typography**: \`${f.id}\` (${f.name}, mono: \`${f.mono}\`, scaleRatio: ${f.scaleRatio})`);
+    console.log(`- **Google Fonts**: ${f.googleFontsUrl}`);
+    console.log(`- **DESIGN_VARIANCE**: \`${variance}\` · **VISUAL_DENSITY**: \`${density}\` · **MOTION_INTENSITY**: \`tactile\``);
+    console.log("");
+    console.log("```css");
+    console.log(`:root { --bg: ${p.bg}; --surface: ${p.surface}; --border: ${p.border}; --text: ${p.text}; --text-muted: ${p.textMuted}; --accent: ${p.accent}; --accent-fg: ${p.accentFg}; }`);
+    console.log("```");
     process.exit(0);
   }
 

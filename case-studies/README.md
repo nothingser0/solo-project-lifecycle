@@ -100,6 +100,20 @@ Real-world implementations and hypothetical examples demonstrating framework usa
 
 ---
 
+### 6. [AI Document Copilot SaaS (Solo SaaS)](./06_AI_SAAS_WORKED_EXAMPLE.md)
+**Scale**: Medium (Solo SaaS · 8 P0 features + LLM API + Billing)  
+**Stack**: FastAPI + PostgreSQL + Upstash Redis + Next.js  
+**Highlights**: Pre-call token quota locking, PII redaction, streaming 4-state UI, `ruff.ai-slop.toml` + `semgrep-ai-slop.yml` enforcement.
+
+---
+
+### 7. [Field Inspection Mobile App (Expo MVP)](./07_MOBILE_EXPO_MVP_WORKED_EXAMPLE.md)
+**Scale**: Medium (Client · 7 P0 features + Offline-first sync)  
+**Stack**: Expo Router + `expo-sqlite` + PostgreSQL + Cloudflare R2  
+**Highlights**: `expo-secure-store` auth, idempotent offline mutation queue, presigned R2 uploads (zero base64 in DB), real-device M07 verification.
+
+---
+
 ## Scale Comparison
 
 | Scale | Duration | Modules Used | Team Size | Example |

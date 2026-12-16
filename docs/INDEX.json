@@ -1600,6 +1600,10 @@
       "cataloged": true
     },
     {
+      "path": "templates/04-dev-execution/examples/TODO_EXAMPLE_FASTAPI.md",
+      "cataloged": true
+    },
+    {
       "path": "templates/04-dev-execution/examples/TODO_EXAMPLE_POS_RETAIL.md",
       "cataloged": true
     },
